@@ -17,7 +17,7 @@ import { emailShell, p, button } from './_lib/email-shell.js';
 const SITE = 'https://www.highair-expeditions.com';
 export const GEAR_PDFS = {
   kilimanjaro: { label: 'Kilimanjaro', he: 'קילימנג׳רו', pdf: '/docs/gear/kilimanjaro.pdf', file: 'HighAir-Kilimanjaro-gear-list.pdf' },
-  ebc:         { label: 'Everest Base Camp', he: 'הטרק לבסיס האוורסט', pdf: '/docs/gear/ebc.pdf', file: 'HighAir-Everest-Base-Camp-gear-list.pdf' },
+  ebc:         { label: 'Everest Base Camp', he: 'הטרק לאוורסט בייס קמפ', pdf: '/docs/gear/ebc.pdf', file: 'HighAir-Everest-Base-Camp-gear-list.pdf' },
   aconcagua:   { label: 'Aconcagua', he: 'אקונקגואה', pdf: '/docs/gear/aconcagua.pdf', file: 'HighAir-Aconcagua-gear-list.pdf' },
 };
 const TABLE = 'Gear Downloads';

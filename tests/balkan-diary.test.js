@@ -28,7 +28,7 @@ describe('the Balkan diary: route and post', () => {
   it('is one of the newest posts, a news story, in Hebrew and English', () => {
     expect(POSTS.indexOf(post)).toBeLessThan(6);   // among the newest (the Everest diary, the day trips and the three gear lists came after it)
     expect(post.customPage).toBe(true);
-    expect(post.category).toBe('חדשות');
+    expect(post.category).toBe('יומן מסע');   // its own category (owner, 29 Nov 2026)
     expect(BLOG_LANGS[DIARY_SLUG]).toEqual(['he', 'en']);
   });
   it('the card and the static page say what the page says', () => {

@@ -20,9 +20,9 @@ describe('authors', () => {
       expect(() => readFileSync(`public${a.photo}`), a.photo).not.toThrow();
     }
   });
-  it('guides are signed by Chen; news stays the company\'s', () => {
+  it('guides are signed by Chen; news stays the company\'s; a diary is its writer\'s (guestAuthor)', () => {
     for (const p of POSTS) {
-      if (isNewsPost(p)) expect(p.authorId, p.slug).toBeUndefined();
+      if (isNewsPost(p) || p.guestAuthor) expect(p.authorId, p.slug).toBeUndefined();
       else expect(p.authorId, p.slug).toBe('chen-shaked');
     }
   });

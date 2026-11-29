@@ -12,8 +12,8 @@ describe('magazine cards are uniform', () => {
   it('descriptions fill three lines', () => {
     expect(POSTS.filter(p => p.excerpt.length < 135 || p.excerpt.length > 145).map(p => `${p.slug} ${p.excerpt.length}`)).toEqual([]);
   });
-  it('two categories only', () => {
-    expect([...new Set(POSTS.map(p => p.category))].sort()).toEqual(['חדשות', 'מדריכים']);
-    expect([...new Set(POSTS.map(p => p.categoryEn))].sort()).toEqual(['Guides', 'News']);
+  it('three categories only: news, guides and trip diaries (owner, 29 Nov 2026: "קטגוריה גם של יומן מסע")', () => {
+    expect([...new Set(POSTS.map(p => p.category))].sort()).toEqual(['חדשות', 'יומן מסע', 'מדריכים']);
+    expect([...new Set(POSTS.map(p => p.categoryEn))].sort()).toEqual(['Guides', 'News', 'Trip Diary']);
   });
 });

@@ -31,7 +31,7 @@ describe('the Everest diary: route and post', () => {
   });
   it('is one of the newest posts, a news story with its own page and text, in Hebrew and English', () => {
     expect(POSTS.indexOf(post)).toBeLessThan(5);   // among the newest (the day trips guide and the three gear lists came after it)
-    expect(post).toMatchObject({ customPage: true, ownText: true, heroKind: 'diary-ev', category: 'חדשות' });
+    expect(post).toMatchObject({ customPage: true, ownText: true, heroKind: 'diary-ev', category: 'יומן מסע', categoryEn: 'Trip Diary' });
     expect(BLOG_LANGS[EVEREST_SLUG]).toEqual(['he', 'en']);
   });
   it('the static page says what the page says, Eli is its author', () => {

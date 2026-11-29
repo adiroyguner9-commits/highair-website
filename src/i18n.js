@@ -79,7 +79,7 @@ const he = {
     captions: [
       'קבוצת HighAir במסע',
       'טרק HighAir Expeditions',
-      'מחנה בסיס אוורסט עם HighAir',
+      'אוורסט בייס קמפ עם HighAir',
       'טיול בישראל עם HighAir',
       'משלחת HighAir בהרים',
       'פסגת HighAir Expeditions',
