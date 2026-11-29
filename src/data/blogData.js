@@ -7,6 +7,7 @@
  * (main.jsx routes its address to it); its entry here still lists it in the magazine and
  * the sitemap and builds its static page (scripts/generate-html-shells.mjs).
  */
+import { gearContent, gearContentEn, GEAR_ITEMS } from './gear/gearPost.js';
 import { DIARY, diaryBlocks, photoPos, HERO_PHOTO } from './balkanDiary.js';
 import { EVEREST, everestBlocks, everestImg, photoPos as everestPos, HERO_PHOTO as EVEREST_HERO } from './everestDiary.js';
 
@@ -26,6 +27,42 @@ const MATERUNI_PHOTOS = [
 ];
 
 export const POSTS = [
+
+  /* ═══════════════════════════════════════════════════════════════════
+   *  id:43  kilimanjaro-gear-list  (2026-11-29)
+   *  The packing list and the gear & clothing guide our climbers get in the app, as an article
+   *  (owner, 29 Nov 2026: "להעלות כמאמר את הרשימת ציוד אינטרקטיבי ומדריך ציוד אינטרקטיבי לאתר",
+   *  "כן עם התמונות זה בסדר"). Its page is GearArticle.jsx (customPage, its own route in
+   *  main.jsx): the checklist, the guide with the product photos, the layers. `content` is the
+   *  same data as text (./gear/gearPost.js), for the static page, the sitemap and search.
+   * ═══════════════════════════════════════════════════════════════════ */
+  {
+      id:              43,
+      slug:            'kilimanjaro-gear-list',
+      customPage:      true,
+      title:           'רשימת ציוד לקילימנג׳רו',
+      titleEn:         'Kilimanjaro Packing List',
+      headline:        'רשימת ציוד לקילימנג׳רו: הרשימה המלאה ומדריך לכל פריט',
+      headlineEn:      'Kilimanjaro Packing List and Gear Guide',
+      seoTitle:        'רשימת ציוד לקילימנג׳רו: הרשימה המלאה ומדריך לכל פריט',
+      seoTitleEn:      'Kilimanjaro Packing List and Gear Guide',
+      author:          'חן שקד',
+      authorId:        'chen-shaked',
+      dateIso:         '2026-11-29',
+      dateModified:    '2026-11-29',
+      dateHe:          '29 בנובמבר 2026',
+      dateEn:          'November 29, 2026',
+      category:        'מדריכים',
+      categoryEn:      'Guides',
+      img:             '/images/gallery/kilimanjaro/9.webp',
+      imgPosition:     'center 60%',
+      imgPositionCard: 'center 60%',
+      imgCredit:       '',
+      excerpt:         `מה לארוז לקילימנג׳רו: ${GEAR_ITEMS} פריטים ברשימה אינטראקטיבית שאפשר לסמן, ומדריך לכל פריט עם תמונה, מה לחפש וחברות מומלצות. הרשימה שהמטפסים שלנו מקבלים.`,
+      excerptEn:       `What to pack for Kilimanjaro: the ${GEAR_ITEMS}-item list our climbers get, from boots to the first aid kit.`,
+      content:         gearContent(),
+      contentEn:       gearContentEn(),
+  },
 
   /* ═══════════════════════════════════════════════════════════════════
    *  id:42  tanzania-day-trips  (2026-11-24)

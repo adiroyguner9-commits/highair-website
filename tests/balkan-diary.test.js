@@ -26,7 +26,7 @@ describe('the Balkan diary: route and post', () => {
     expect(own).toBeLessThan(main.indexOf('<Route path="/blog/:slug"'));
   });
   it('is one of the newest posts, a news story, in Hebrew and English', () => {
-    expect(POSTS.indexOf(post)).toBeLessThan(3);   // among the newest (the Everest diary came after it)
+    expect(POSTS.indexOf(post)).toBeLessThan(4);   // among the newest (the Everest diary, the day trips and the gear list came after it)
     expect(post.customPage).toBe(true);
     expect(post.category).toBe('חדשות');
     expect(BLOG_LANGS[DIARY_SLUG]).toEqual(['he', 'en']);
