@@ -15,7 +15,6 @@
 .gg-hero{padding-top:clamp(24px,4vw,48px);padding-bottom:0}
 .gg-kick{font-weight:700;color:var(--p);margin-bottom:10px;font-size:15px}
 .gg-lede{font-size:19px;color:var(--mute);max-width:700px}
-.gg-meta{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:15px;color:var(--mute)}
 .gg-jump{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
 .gg-jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:700;font-size:15px;text-decoration:none}
 .gg-jump a:hover{border-color:var(--p);color:var(--p)}

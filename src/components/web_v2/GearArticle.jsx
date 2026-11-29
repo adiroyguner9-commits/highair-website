@@ -165,7 +165,6 @@ function Article({ a }) {
               <div className="gg-kick">מדריכים · ציוד</div>
               <h1>{post.headline}</h1>
               <p className="gg-lede">{post.excerpt}</p>
-              <div className="gg-meta"><span>{post.author}</span><span>{post.dateHe}</span><span>{total} פריטים</span></div>
               <nav className="gg-jump" aria-label="תוכן העמוד">
                 <a href="#list">רשימת הציוד</a>
                 <a href="#guide">מדריך הציוד</a>

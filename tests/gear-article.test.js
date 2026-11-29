@@ -69,3 +69,10 @@ describe('the links to them', () => {
     expect(links('aconcagua-climbing-guide')).toContain('/blog/aconcagua-gear-list');
   });
 });
+
+describe('the opening', () => {
+  it('no author, date or item count under the title (owner, 29 Nov 2026: "תסיר את זה בבקשה")', () => {
+    const page = readFileSync(new URL('../src/components/web_v2/GearArticle.jsx', import.meta.url), 'utf8');
+    expect(page).not.toMatch(/post\.author|post\.dateHe|gg-meta/);
+  });
+});
