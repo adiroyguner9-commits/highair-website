@@ -42,6 +42,9 @@ const large = url => cld(url, 'f_auto,q_auto,w_1000');
 const itemKey = (sec, t) => `${sec}:${t}`;
 const storeOf = dest => `ha_gear_article_${dest}`;
 
+/* the site's phone width (useBreakpoint.js), read once when the page opens */
+export const phoneWidth = () => { try { return window.matchMedia('(max-width: 767.98px)').matches; } catch { return false; } };
+
 function readTicks(dest) {
   try { return new Set(JSON.parse(localStorage.getItem(storeOf(dest)) || '[]')); } catch { return new Set(); }
 }
@@ -136,7 +139,9 @@ function Article({ a }) {
   });
 
   const [ticks, setTicks] = useState(() => readTicks(DATA.dest));
-  const [open, setOpen] = useState(() => new Set(DATA.sections.map(s => s.key)));
+  /* On a phone only the first group opens, the rest one tap away, so the PDF card under the list
+     is a short scroll away (owner, 29 Nov 2026: "כן תסגור"); on a computer every group is open. */
+  const [open, setOpen] = useState(() => new Set(phoneWidth() ? [DATA.sections[0].key] : DATA.sections.map(s => s.key)));
   const [zoom, setZoom] = useState(null);
   const gallery = useMemo(() => galleryOf(DATA, a.place), [DATA, a.place]);
   const hasRent = DATA.sections.some(s => s.items.some(i => i.rent));

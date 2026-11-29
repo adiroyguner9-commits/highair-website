@@ -111,3 +111,11 @@ describe('one PDF button, at the list (owner, 29 Nov 2026: "לא נראלי שצ
     expect(src.match(/className="gg-pdfbtn"/g)).toHaveLength(1);
   });
 });
+
+describe('the list on a phone (owner, 29 Nov 2026: "כן תסגור")', () => {
+  it('opens only the first group on a phone, every group on a computer', () => {
+    const src = readFileSync(new URL('../src/components/web_v2/GearArticle.jsx', import.meta.url), 'utf8');
+    expect(src).toContain("window.matchMedia('(max-width: 767.98px)')");
+    expect(src).toContain('phoneWidth() ? [DATA.sections[0].key] : DATA.sections.map(s => s.key)');
+  });
+});
