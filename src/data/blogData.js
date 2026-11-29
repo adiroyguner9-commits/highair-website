@@ -6844,7 +6844,7 @@ export const POSTS = [
 
     /* ── Hebrew content ── */
     content: [
-      { type: 'text', value: 'בבוקר ה-27 במאי 2026 עמדה קריסטין הרילה על פסגת האוורסט, 8,849 מ׳, הנקודה הגבוהה ביותר על פני כדור הארץ. עם ההעפלה הזו היא השלימה את "שלושת הכתרים", נופטסה, להוטסה והאוורסט, שלוש הפסגות הגבוהות באזור האוורסט, בעונת טיפוס אחת. רק ארבעה בני אדם בהיסטוריה עשו זאת לפניה, ואף אישה לא הייתה ביניהם.' },
+      { type: 'text', value: 'בבוקר ה-27 במאי 2026 עמדה קריסטין הרילה על פסגת האוורסט, 8,848 מ׳, הנקודה הגבוהה ביותר על פני כדור הארץ. עם ההעפלה הזו היא השלימה את "שלושת הכתרים", נופטסה, להוטסה והאוורסט, שלוש הפסגות הגבוהות באזור האוורסט, בעונת טיפוס אחת. רק ארבעה בני אדם בהיסטוריה עשו זאת לפניה, ואף אישה לא הייתה ביניהם.' },
       { type: 'text', value: 'אבל כדי להבין למה ההעפלה הזו חשובה כל כך, לא רק להרילה אלא לכל מי שאוהב הרים, צריך לחזור שלוש שנים אחורה, אל הר אחר, ואל יום אחד באוקטובר.' },
 
       { type: 'section', value: 'מי היא קריסטין הרילה' },
@@ -6878,11 +6878,11 @@ export const POSTS = [
       { type: 'subheading', value: 'להוטסה, 8,516 מ׳' },
       { type: 'text', value: 'ההר הרביעי בגובהו בעולם, צמוד לאוורסט וחולק איתו חלק מן המסלול. הרילה העפילה לפסגת להוטסה ב-21 במאי 2026.' },
       { type: 'image', src: '/images/blog/harila-lhotse-summit.jpg', alt: 'קריסטין הרילה כורעת על פסגת להוטסה עם דגל נורווגיה', caption: 'קריסטין הרילה בפסגת להוטסה, 21 במאי 2026. גובה 8,516 מ׳' },
-      { type: 'subheading', value: 'האוורסט, 8,849 מ׳' },
+      { type: 'subheading', value: 'האוורסט, 8,848 מ׳' },
       { type: 'text', value: 'הגבוה בעולם.' },
       { type: 'text', value: 'הקושי אינו רק בגובה. הוא בהצטברות. שלוש העפלות לגובה קיצוני בתוך חלון זמן אחד, בלי שהגוף מספיק להתאושש באמת בין אחת לשנייה, הן עומס שמעט מאוד בני אדם מסוגלים לשאת. רק ארבעה מטפסים בהיסטוריה השלימו את שלושת הכתרים לפני הרילה, ואף אישה לא הייתה ביניהם.' },
       { type: 'text', value: 'הרילה השלימה את הרצף בתוך כעשרה ימים: נופטסה ב-17 במאי, להוטסה ב-21 בו, והאוורסט ב-27 בו. חשוב לדייק: התוכנית המקורית הייתה לטפס את שלוש הפסגות ללא חמצן משלים. נופטסה והאוורסט נעשו ללא חמצן, אך לפי דיווח של אתר The Tourism Times שציטט את מנהל המשלחת, בלהוטסה נעזרה הרילה בחמצן. שלושת הכתרים הושלמו, אך ככל הנראה לא בגרסת ה"ללא חמצן" המלאה שאליה כיוונה.' },
-      { type: 'image', src: '/images/blog/harila-everest-summit.jpg', alt: 'קריסטין הרילה בפסגת האוורסט עם שלט MT. EVEREST Spring 2026', caption: 'קריסטין הרילה בפסגת האוורסט, 27 במאי 2026. גובה 8,849 מ׳, השלמת שלושת הכתרים' },
+      { type: 'image', src: '/images/blog/harila-everest-summit.jpg', alt: 'קריסטין הרילה בפסגת האוורסט עם שלט MT. EVEREST Spring 2026', caption: 'קריסטין הרילה בפסגת האוורסט, 27 במאי 2026. גובה 8,848 מ׳, השלמת שלושת הכתרים' },
 
       { type: 'section', value: 'למה דווקא בלי חמצן' },
       { type: 'text', value: 'ההחלטה המשמעותית ביותר באתגר של הרילה היא לא בחירת ההרים. היא הוויתור על החמצן.' },
@@ -6920,7 +6920,7 @@ export const POSTS = [
     /* ── English content ── */
     titleEn: 'Kristin Harila: The Triple Crown',
     contentEn: [
-      { type: 'text', value: 'On the morning of 27 May 2026, Kristin Harila stood on the summit of Everest at 8,849 meters, the highest point on Earth. With that ascent she completed the Everest Triple Crown, Nuptse, Lhotse and Everest, the three highest peaks of the Everest massif, in a single climbing season. Only four people in history had done this before her, and no woman had ever been among them.' },
+      { type: 'text', value: 'On the morning of 27 May 2026, Kristin Harila stood on the summit of Everest at 8,848 meters, the highest point on Earth. With that ascent she completed the Everest Triple Crown, Nuptse, Lhotse and Everest, the three highest peaks of the Everest massif, in a single climbing season. Only four people in history had done this before her, and no woman had ever been among them.' },
       { type: 'text', value: 'But to understand why this achievement matters so much, not just for Harila but for everyone who loves mountains, you have to go back three years, to a different mountain, and to one day in October.' },
 
       { type: 'section', value: 'Who is Kristin Harila' },
@@ -6954,11 +6954,11 @@ export const POSTS = [
       { type: 'subheading', value: 'Lhotse, 8,516 meters' },
       { type: 'text', value: 'The fourth highest mountain in the world, adjacent to Everest and sharing part of its route. Harila summited Lhotse on 21 May 2026.' },
       { type: 'image', src: '/images/blog/harila-lhotse-summit.jpg', alt: 'Kristin Harila kneeling on the snowy summit of Lhotse with the Norwegian flag', caption: 'Kristin Harila on the summit of Lhotse, 21 May 2026. 8,516 meters' },
-      { type: 'subheading', value: 'Everest, 8,849 meters' },
+      { type: 'subheading', value: 'Everest, 8,848 meters' },
       { type: 'text', value: 'The highest point on Earth.' },
       { type: 'text', value: 'The difficulty is not only about altitude. It is cumulative. Three summit pushes to extreme altitude within one weather window, without the body ever truly recovering between them, is a load that very few people can bear. Only four climbers in history have completed the Triple Crown before Harila, and no woman had ever been among them.' },
       { type: 'text', value: 'Harila completed the sequence within roughly ten days: Nuptse on 17 May, Lhotse on 21 May, and Everest on 27 May. One important clarification: the original plan was to climb all three peaks without supplemental oxygen. Nuptse and Everest were done without oxygen, but according to a report by The Tourism Times citing the expedition manager, Harila used oxygen on Lhotse. The Triple Crown was completed, though not in the full no-oxygen version originally planned.' },
-      { type: 'image', src: '/images/blog/harila-everest-summit.jpg', alt: 'Kristin Harila at the Everest summit holding a MT. EVEREST Spring 2026 sign', caption: 'Kristin Harila on the summit of Everest, 27 May 2026. 8,849 meters, completing the Triple Crown' },
+      { type: 'image', src: '/images/blog/harila-everest-summit.jpg', alt: 'Kristin Harila at the Everest summit holding a MT. EVEREST Spring 2026 sign', caption: 'Kristin Harila on the summit of Everest, 27 May 2026. 8,848 meters, completing the Triple Crown' },
 
       { type: 'section', value: 'Why without oxygen' },
       { type: 'text', value: 'The most significant decision in Harila\'s challenge is not the choice of mountains. It is the decision to go without oxygen.' },

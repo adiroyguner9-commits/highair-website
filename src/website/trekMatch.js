@@ -96,7 +96,7 @@ const SHORT={"sinai":"הר גבוה בסיני","olympus":"אולימפוס","pe
 const ALIAS=[
  ["manaslu",["פסגת מנסלו","manaslu summit","manaslu peak"]],
  ["manaslu-circuit",["מנסלו","manaslu"]],
- [8849,["פסגת אוורסט","everest summit"]],
+ [8848,["פסגת אוורסט","everest summit"]],
  ["everest-base-camp",["אוורסט","everest","בייס קמפ","בייסקמפ","base camp","ebc","קאלה פטאר","kala patthar","kala pattar","גוקיו","gokyo"]],
  ["kilimanjaro",["קילימנג","קילימנז","קילי ","kilimanjaro","kili ","אוהורו","uhuru"]],
  ["annapurna",["אנאפורנה","אנפורנה","annapurna","תורונג","thorong"]],

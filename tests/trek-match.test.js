@@ -164,7 +164,7 @@ describe('the QA round of 10 Nov 2026', () => {
     expect(parsePeaks('אוורסט').ids).toEqual(['everest-base-camp']);
     const p = parsePeaks('פסגת אוורסט');
     expect(p.ids).toEqual([]);
-    expect(p.others.map(o => o.alt)).toEqual([8849]);
+    expect(p.others.map(o => o.alt)).toEqual([8848]);
   });
   it('the claims and stays as the site states them', () => {
     expect(page).toMatch(/ובטיפוסים הטכניים עד 12\./);

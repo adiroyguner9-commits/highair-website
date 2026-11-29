@@ -28,6 +28,7 @@ const RULES = [
   ['אקלום', /אקלום/],
   ['פאר-אתלט', /פאר-?אתלט/],
   ['raised maqaf', /־/],
+  ['Everest 8,849', /(?<![\d,.])8[,.]?849(?!\d)/],   // owner, 29 Nov 2026: Everest is 8,848
 ];
 /* formRules.js lets a customer type a maqaf in a name field: that is input, not our copy */
 const EXEMPT = { 'raised maqaf': ['src/website/formRules.js'] };
