@@ -18,6 +18,12 @@
 .gg-jump{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
 .gg-jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:700;font-size:15px;text-decoration:none}
 .gg-jump a:hover{border-color:var(--p);color:var(--p)}
+/* On a phone the three buttons share one row (owner, 29 Nov 2026): equal thirds, tighter padding,
+   text that shrinks a little on the narrowest screens instead of wrapping. */
+@media(max-width:767.98px){
+  .gg-jump{flex-wrap:nowrap;gap:8px}
+  .gg-jump a{flex:1 1 0;justify-content:center;padding:0 6px;font-size:clamp(13px,3.7vw,15px);white-space:nowrap}
+}
 .gg-photo{position:relative;margin:0;border-radius:20px;overflow:hidden;background:#eee}
 .gg-photo img{display:block;width:100%;height:100%;object-fit:cover}
 .gg-heroimg{height:clamp(240px,40vw,480px);margin-top:28px}

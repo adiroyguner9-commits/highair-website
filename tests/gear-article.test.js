@@ -119,3 +119,13 @@ describe('the list on a phone (owner, 29 Nov 2026: "כן תסגור")', () => {
     expect(src).toContain('phoneWidth() ? [DATA.sections[0].key] : DATA.sections.map(s => s.key)');
   });
 });
+
+describe('the three buttons under the opening (owner, 29 Nov 2026: "שכולם יהיו באותה שורה במובייל")', () => {
+  it('share one row on a phone', () => {
+    const css = readFileSync(new URL('../src/components/web_v2/gearArticle.css', import.meta.url), 'utf8');
+    const phone = css.slice(css.indexOf('@media(max-width:767.98px){\n  .gg-jump'));
+    expect(phone).toContain('.gg-jump{flex-wrap:nowrap');
+    expect(phone).toContain('.gg-jump a{flex:1 1 0');
+    expect(phone).toContain('white-space:nowrap');
+  });
+});
