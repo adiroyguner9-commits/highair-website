@@ -12,6 +12,10 @@ export const BLOG_LANGS = {
   "he",
   "en"
  ],
+ "everest-base-camp-trek-cost": [
+  "he",
+  "en"
+ ],
  "trek-training-guide": [
   "he",
   "en"
