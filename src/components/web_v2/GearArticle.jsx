@@ -21,6 +21,7 @@ import { blogLang } from '../../data/blogLang.js';
 import { usePageMeta } from '../../website/usePageMeta.js';
 import { useBreakpoint } from '../../website/useBreakpoint.js';
 import { GEAR_ARTICLES } from '../../data/gear/gearArticles.js';
+import GearPdfDialog, { askedBefore } from './GearPdfDialog.jsx';
 import Header from './Header.jsx';
 import SiteFooter from './SiteFooter.jsx';
 import './gearArticle.css';
@@ -143,6 +144,9 @@ function Article({ a }) {
      is a short scroll away (owner, 29 Nov 2026: "כן תסגור"); on a computer every group is open. */
   const [open, setOpen] = useState(() => new Set(phoneWidth() ? [DATA.sections[0].key] : DATA.sections.map(s => s.key)));
   const [zoom, setZoom] = useState(null);
+  const [pdfAsk, setPdfAsk] = useState(false);
+  /* The PDF for a name and an email the first time; straight away after that (GearPdfDialog). */
+  const getPdf = e => { if (askedBefore()) return; e.preventDefault(); setPdfAsk(true); };
   const gallery = useMemo(() => galleryOf(DATA, a.place), [DATA, a.place]);
   const hasRent = DATA.sections.some(s => s.items.some(i => i.rent));
   const total = DATA.sections.reduce((n, s) => n + s.items.length, 0);
@@ -228,16 +232,16 @@ function Article({ a }) {
               {/* The PDF to take away (owner, 29 Nov 2026, after an example he liked: "אפשר לייצר משהו דומה
                   ויפה?"): the real first page of our own PDF, tilted beside the offer. */}
               <div id="pdf" className="gg-pdfcard">
+                {/* Short and to the point (owner, 29 Nov 2026: "נוריד שם את כל המלל הזה") */}
                 <div className="gg-pdftext">
-                  <div className="gg-pdfkick">קובץ להדפסה</div>
                   <h3>{a.pdfTitle}</h3>
-                  <p>עמוד אחד מסודר עם כל {total} הפריטים לפי קבוצות. מדפיסים, מסמנים ואורזים, או שומרים בטלפון לקניות.</p>
-                  <a href={DATA.pdf} className="gg-pdfbtn" target="_blank" rel="noopener">
+                  <p>{total} פריטים בעמוד אחד, מוכן להדפסה.</p>
+                  <a href={DATA.pdf} className="gg-pdfbtn" target="_blank" rel="noopener" onClick={getPdf}>
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14" /></svg>
                     הורדת ה-PDF
                   </a>
                 </div>
-                <a href={DATA.pdf} className="gg-pdfimg" target="_blank" rel="noopener" aria-label={`${a.pdfTitle}, PDF`}>
+                <a href={DATA.pdf} className="gg-pdfimg" target="_blank" rel="noopener" aria-label={`${a.pdfTitle}, PDF`} onClick={getPdf}>
                   <img loading="lazy" decoding="async" src={`/images/gear/${DATA.dest}-pdf.webp`} alt="" width="480" height="679" />
                   <span className="gg-pdftag">PDF</span>
                 </a>
@@ -311,6 +315,7 @@ function Article({ a }) {
       </main>
       <SiteFooter />
       {zoom !== null && <Viewer items={gallery} index={zoom} onIndex={setZoom} onClose={() => setZoom(null)} />}
+      {pdfAsk && <GearPdfDialog dest={DATA.dest} title={a.pdfTitle} pdf={DATA.pdf} cover={`/images/gear/${DATA.dest}-pdf.webp`} onClose={() => setPdfAsk(false)} />}
     </div>
   );
 }

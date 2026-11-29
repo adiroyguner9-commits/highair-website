@@ -89,6 +89,7 @@ const RATE_LIMITS = {
   default:      { max: 30, windowMs: 60_000  },   // 30 req/min
   'submit-lead':{ max:  5, windowMs: 300_000 },   // 5 submissions per 5 min
   'book-slot':  { max:  5, windowMs: 300_000 },   // 5 bookings per 5 min
+  'gear-pdf':   { max:  5, windowMs: 300_000 },   // gear list PDF requests (29 Nov 2026)
   'wa-intent':  { max: 20, windowMs: 60_000  },   // WhatsApp button taps
   /* One call a page, mostly answered by the CDN; generous so a visitor going
      through trip pages never loses the dates (7 Nov 2026). */
