@@ -164,7 +164,9 @@ function Article({ a }) {
             <div className="gg-wrap">
               <div className="gg-kick">מדריכים · ציוד</div>
               <h1>{post.headline}</h1>
-              <p className="gg-lede">{post.excerpt}</p>
+              {/* The opening, as a guide opens (owner, 29 Nov 2026: "שיהיה תיאור כמו שצריך כמדריך"); the
+                  short description stays for the magazine card and search results. */}
+              {a.intro.map((t, i) => <p key={i} className={i === 0 ? 'gg-lede' : 'gg-read'}>{t}</p>)}
               <nav className="gg-jump" aria-label="תוכן העמוד">
                 <a href="#list">רשימת הציוד</a>
                 <a href="#guide">מדריך הציוד</a>
@@ -180,7 +182,7 @@ function Article({ a }) {
           <section id="list" className="gg-band gg-soft">
             <div className="gg-wrap">
               <h2>{a.listTitle}</h2>
-              <p className="gg-read">זו הרשימה ש{a.people} שלנו מקבלים באפליקציה, פריט אחרי פריט. סמנו כל פריט שארזתם: הסימונים נשמרים במכשיר שלכם, ואפשר לחזור לרשימה בכל שלב של ההכנות.</p>
+              <p className="gg-read">סמנו כל פריט שארזתם: הסימונים נשמרים במכשיר שלכם, ואפשר לחזור לרשימה בכל שלב של ההכנות.</p>
               <div className="gg-progress" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={done}>
                 <div className="gg-track"><i style={{ width: `${pct}%` }} /></div>
                 <div className="gg-count"><b>{done}</b> מתוך {total} פריטים ארוזים{done === total ? ', אתם מוכנים לטיסה' : ''}</div>
@@ -219,8 +221,22 @@ function Article({ a }) {
                   );
                 })}
               </div>
-              <div className="gg-cta-row">
-                <a href={DATA.pdf} className="gg-btn" target="_blank" rel="noopener">הורדת הרשימה כ-PDF להדפסה</a>
+              {/* The PDF to take away (owner, 29 Nov 2026, after an example he liked: "אפשר לייצר משהו דומה
+                  ויפה?"): the real first page of our own PDF, tilted beside the offer. */}
+              <div id="pdf" className="gg-pdfcard">
+                <div className="gg-pdftext">
+                  <div className="gg-pdfkick">קובץ להדפסה</div>
+                  <h3>{a.pdfTitle}</h3>
+                  <p>עמוד אחד מסודר עם כל {total} הפריטים לפי קבוצות. מדפיסים, מסמנים ואורזים, או שומרים בטלפון לקניות.</p>
+                  <a href={DATA.pdf} className="gg-pdfbtn" target="_blank" rel="noopener">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14" /></svg>
+                    הורדת ה-PDF
+                  </a>
+                </div>
+                <a href={DATA.pdf} className="gg-pdfimg" target="_blank" rel="noopener" aria-label={`${a.pdfTitle}, PDF`}>
+                  <img loading="lazy" decoding="async" src={`/images/gear/${DATA.dest}-pdf.webp`} alt="" width="480" height="679" />
+                  <span className="gg-pdftag">PDF</span>
+                </a>
               </div>
             </div>
           </section>

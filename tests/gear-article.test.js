@@ -76,3 +76,29 @@ describe('the opening', () => {
     expect(page).not.toMatch(/post\.author|post\.dateHe|gg-meta/);
   });
 });
+
+describe('the opening reads like a guide (owner, 29 Nov 2026: "שיהיה תיאור כמו שצריך כמדריך")', () => {
+  it('every article opens with its own paragraphs, the same on the page and in the static text', async () => {
+    const { GEAR_ARTICLES: A } = await import('../src/data/gear/gearArticles.js');
+    const { gearContent: text } = await import('../src/data/gear/gearPost.js');
+    for (const [dest, a] of Object.entries(A)) {
+      expect(a.intro.length).toBeGreaterThanOrEqual(3);
+      expect(text(dest).slice(0, a.intro.length).map(b => b.value)).toEqual(a.intro);
+      for (const t of a.intro) expect(t).not.toMatch(/[—–־]|כובש/);
+    }
+  });
+});
+
+describe('the PDF card (owner, 29 Nov 2026: "אפשר לייצר משהו דומה ויפה?")', () => {
+  it('shows the real first page of each PDF and downloads it', async () => {
+    const { existsSync } = await import('node:fs');
+    const { GEAR_ARTICLES: A } = await import('../src/data/gear/gearArticles.js');
+    const src = readFileSync(new URL('../src/components/web_v2/GearArticle.jsx', import.meta.url), 'utf8');
+    expect(src).toContain('<div id="pdf" className="gg-pdfcard">');
+    expect(src).toContain('src={`/images/gear/${DATA.dest}-pdf.webp`}');
+    for (const a of Object.values(A)) {
+      expect(a.pdfTitle).toMatch(/^רשימת הציוד ל/);
+      expect(existsSync(new URL(`../public/images/gear/${a.data.dest}-pdf.webp`, import.meta.url))).toBe(true);
+    }
+  });
+});

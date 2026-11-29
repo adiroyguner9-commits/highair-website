@@ -11,7 +11,7 @@ export const gearCount = d => d.sections.reduce((n, s) => n + s.items.length, 0)
 export function gearContent(dest = 'kilimanjaro') {
   const a = GEAR_ARTICLES[dest], d = a.data;
   const out = [
-    { type: 'text', value: `זו רשימת הציוד ש${a.people} של HighAir מקבלים לקראת ${a.tripName}: ${gearCount(d)} פריטים בחמש קבוצות, מהנעליים ועד תיק העזרה הראשונה, ולצידה מדריך שמסביר למה כל פריט חשוב ועל מה להקפיד כשקונים אותו.` },
+    ...a.intro.map(value => ({ type: 'text', value })),
     { type: 'section', value: `בקצרה: מה לארוז ל${a.tripName.replace(/^ה/, '')}?` },
     { type: 'list', items: a.summary },
   ];
