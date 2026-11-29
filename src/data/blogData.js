@@ -7,7 +7,7 @@
  * (main.jsx routes its address to it); its entry here still lists it in the magazine and
  * the sitemap and builds its static page (scripts/generate-html-shells.mjs).
  */
-import { gearContent, gearContentEn, GEAR_ITEMS, gearItems } from './gear/gearPost.js';
+import { gearContent, gearContentEn } from './gear/gearPost.js';
 import { DIARY, diaryBlocks, photoPos, HERO_PHOTO } from './balkanDiary.js';
 import { EVEREST, everestBlocks, everestImg, photoPos as everestPos, HERO_PHOTO as EVEREST_HERO } from './everestDiary.js';
 
@@ -58,8 +58,8 @@ export const POSTS = [
       imgPosition:     'center 60%',
       imgPositionCard: 'center 60%',
       imgCredit:       '',
-      excerpt:         `מה לארוז לקילימנג׳רו: ${GEAR_ITEMS} פריטים ברשימה אינטראקטיבית שאפשר לסמן, ומדריך לכל פריט עם תמונה, מה לחפש וחברות מומלצות. הרשימה שהמטפסים שלנו מקבלים.`,
-      excerptEn:       `What to pack for Kilimanjaro: the ${GEAR_ITEMS}-item list our climbers get, from boots to the first aid kit.`,
+      excerpt:         'מה לארוז לקילימנג׳רו: רשימה אינטראקטיבית שאפשר לסמן ולהוריד, ומדריך לכל פריט עם תמונה, מה לחפש וחברות מומלצות. הרשימה שהמטפסים שלנו מקבלים.',
+      excerptEn:       'What to pack for Kilimanjaro: the list our climbers get, from boots to the first aid kit.',
       content:         gearContent('kilimanjaro'),
       contentEn:       gearContentEn('kilimanjaro'),
   },
@@ -89,8 +89,8 @@ export const POSTS = [
       imgPosition:     'center 55%',
       imgPositionCard: 'center 55%',
       imgCredit:       '',
-      excerpt:         `מה לארוז לטרק לבסיס האוורסט: ${gearItems('ebc')} פריטים ברשימה אינטראקטיבית שאפשר לסמן, ומדריך לכל פריט עם תמונה, מה לחפש וחברות מומלצות. הרשימה של המטיילים שלנו.`,
-      excerptEn:       `What to pack for the Everest Base Camp trek: the ${gearItems('ebc')}-item list our trekkers get.`,
+      excerpt:         'מה לארוז לטרק לבסיס האוורסט: רשימה אינטראקטיבית שאפשר לסמן ולהוריד, ומדריך לכל פריט עם תמונה, מה לחפש וחברות מומלצות. הרשימה של המטיילים שלנו.',
+      excerptEn:       'What to pack for the Everest Base Camp trek: the list our trekkers get.',
       content:         gearContent('ebc'),
       contentEn:       gearContentEn('ebc'),
   },
@@ -116,8 +116,8 @@ export const POSTS = [
       imgPosition:     'center 45%',
       imgPositionCard: 'center 45%',
       imgCredit:       '',
-      excerpt:         `מה לארוז לאקונקגואה: ${gearItems('aconcagua')} פריטים ברשימה אינטראקטיבית, מנעלי הטיפוס ועד הקרמפונים, ומדריך לכל פריט עם תמונה וחברות מומלצות. הרשימה של המטפסים שלנו.`,
-      excerptEn:       `What to pack for Aconcagua: the ${gearItems('aconcagua')}-item list our climbers get.`,
+      excerpt:         'מה לארוז לאקונקגואה: רשימה אינטראקטיבית שאפשר לסמן ולהוריד, מנעלי הטיפוס ועד הקרמפונים, ומדריך לכל פריט עם תמונה וחברות מומלצות. הרשימה שלנו.',
+      excerptEn:       'What to pack for Aconcagua: the list our climbers get.',
       content:         gearContent('aconcagua'),
       contentEn:       gearContentEn('aconcagua'),
   },

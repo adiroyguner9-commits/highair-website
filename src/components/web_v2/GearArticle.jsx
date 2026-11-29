@@ -232,10 +232,10 @@ function Article({ a }) {
               {/* The PDF to take away (owner, 29 Nov 2026, after an example he liked: "אפשר לייצר משהו דומה
                   ויפה?"): the real first page of our own PDF, tilted beside the offer. */}
               <div id="pdf" className="gg-pdfcard">
-                {/* Short and to the point (owner, 29 Nov 2026: "נוריד שם את כל המלל הזה") */}
+                {/* Short and to the point (owner, 29 Nov 2026: "נוריד שם את כל המלל הזה"), and no item count,
+                    which can put people off ("רשימת הציוד המושלמת לקילימנג׳רו") */}
                 <div className="gg-pdftext">
                   <h3>{a.pdfTitle}</h3>
-                  <p>{total} פריטים בעמוד אחד, מוכן להדפסה.</p>
                   <a href={DATA.pdf} className="gg-pdfbtn" target="_blank" rel="noopener" onClick={getPdf}>
                     <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2.4" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><path d="M12 3v12M7 10l5 5 5-5M5 21h14" /></svg>
                     הורדת ה-PDF

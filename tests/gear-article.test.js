@@ -97,7 +97,7 @@ describe('the PDF card (owner, 29 Nov 2026: "אפשר לייצר משהו דומ
     expect(src).toContain('<div id="pdf" className="gg-pdfcard">');
     expect(src).toContain('src={`/images/gear/${DATA.dest}-pdf.webp`}');
     for (const a of Object.values(A)) {
-      expect(a.pdfTitle).toMatch(/^רשימת הציוד ל/);
+      expect(a.pdfTitle).toMatch(/^רשימת הציוד המושלמת ל/);
       expect(existsSync(new URL(`../public/images/gear/${a.data.dest}-pdf.webp`, import.meta.url))).toBe(true);
     }
   });

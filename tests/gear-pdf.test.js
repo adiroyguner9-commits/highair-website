@@ -73,7 +73,7 @@ describe('the window on the page', () => {
     expect(dlg).toContain('<a href={pdf} target="_blank" rel="noopener" className="gpd-btn">פתיחת ה-PDF</a>');
   });
   it('the card is short: a title, one line, the button (owner: "נוריד שם את כל המלל הזה")', () => {
-    expect(page).toContain('<p>{total} פריטים בעמוד אחד, מוכן להדפסה.</p>');
+    expect(page).not.toMatch(/\{total\} פריטים בעמוד/);   // no item count on the card, it can put people off
     expect(page).not.toContain('gg-pdfkick');
   });
 });
