@@ -1,5 +1,5 @@
 /**
- * GearArticle.jsx - /blog/kilimanjaro-gear-list
+ * GearArticle.jsx - /blog/kilimanjaro-gear-list, /blog/everest-base-camp-gear-list, /blog/aconcagua-gear-list
  *
  * The packing list and the gear & clothing guide our climbers get in the app, as an article
  * anyone can use (owner, 29 Nov 2026: "להעלות כמאמר את הרשימת ציוד אינטרקטיבי ומדריך ציוד
@@ -20,37 +20,37 @@ import { POSTS } from 'virtual:blog-index';
 import { blogLang } from '../../data/blogLang.js';
 import { usePageMeta } from '../../website/usePageMeta.js';
 import { useBreakpoint } from '../../website/useBreakpoint.js';
-import KILI from '../../data/gear/kilimanjaro.js';
+import { GEAR_ARTICLES } from '../../data/gear/gearArticles.js';
 import Header from './Header.jsx';
 import SiteFooter from './SiteFooter.jsx';
 import './gearArticle.css';
 
 const BlogPost = lazy(() => import('./BlogPost.jsx'));
 const BASE = 'https://www.highair-expeditions.com';
-export const GEAR_SLUG = 'kilimanjaro-gear-list';
-const DATA = KILI;
-const STORE = `ha_gear_article_${DATA.dest}`;
-
-/* The app says "rent it in the app"; a reader of the site is not a customer yet. */
-export const RENT_NOTE = 'ללקוחות HighAir: אפשר לשכור ולקבל בהגעה לטנזניה';
+/* The app says "rent it in the app" and "you get it as a gift"; a reader of the site is not a
+   customer yet, so both are said for HighAir customers. */
+export const rentNote = place => `ללקוחות HighAir: אפשר לשכור ולקבל בהגעה ל${place}`;
 const RENT_BADGE = /אפשר לשכור דרך האפליקציה/;
-const badgeOf = b => (RENT_BADGE.test(b || '') ? RENT_NOTE : b || '');
+const TAG_SITE = { 'מקבלים במתנה': 'מתנה ללקוחות HighAir' };
+const tagOf = t => TAG_SITE[t] || t;
+const badgeOf = (b, place) => (RENT_BADGE.test(b || '') ? rentNote(place) : tagOf(b || ''));
 
 /* Cloudinary: ask for the size on screen, on white */
 const cld = (url, t) => (url.includes('/upload/') ? url.replace('/upload/', `/upload/${t}/`) : url);
 const thumb = url => cld(url, 'f_auto,q_auto,w_160,h_160,c_pad,b_white');
 const large = url => cld(url, 'f_auto,q_auto,w_1000');
 const itemKey = (sec, t) => `${sec}:${t}`;
+const storeOf = dest => `ha_gear_article_${dest}`;
 
-function readTicks() {
-  try { return new Set(JSON.parse(localStorage.getItem(STORE) || '[]')); } catch { return new Set(); }
+function readTicks(dest) {
+  try { return new Set(JSON.parse(localStorage.getItem(storeOf(dest)) || '[]')); } catch { return new Set(); }
 }
 
 /* Every photo of the guide in its order, with what it is: the enlarged view moves between them */
-export function galleryOf(data = DATA) {
+export function galleryOf(data, place = '') {
   const out = [];
   for (const b of data.guide) {
-    if (b.product && data.photos[b.product]) out.push({ key: `p:${b.product}:${b.name}`, url: data.photos[b.product], name: b.name, badge: badgeOf(b.badge), d: b.d, brands: b.brands });
+    if (b.product && data.photos[b.product]) out.push({ key: `p:${b.product}:${b.name}`, url: data.photos[b.product], name: b.name, badge: badgeOf(b.badge, place), d: b.d, brands: b.brands });
     if (b.layers) for (const [name, t, key, role, own] of b.items) {
       const url = data.photos[own] || data.photos[key];
       if (url) out.push({ key: `l:${name}`, url, name, badge: role, d: t });
@@ -123,26 +123,28 @@ function Viewer({ items, index, onIndex, onClose }) {
   );
 }
 
-function Article() {
-  const post = POSTS.find(p => p.slug === GEAR_SLUG);
+function Article({ a }) {
+  const DATA = a.data;
+  const post = POSTS.find(p => p.slug === a.slug);
   const { isMobile } = useBreakpoint();
   usePageMeta({
     title:         `${post.seoTitle || post.title} | HighAir Expeditions`,
     description:   post.excerpt,
-    canonicalPath: `/blog/${GEAR_SLUG}`,
+    canonicalPath: `/blog/${a.slug}`,
     image:         `${BASE}${post.ogImg || post.img}`,
     ogType:        'article',
   });
 
-  const [ticks, setTicks] = useState(readTicks);
+  const [ticks, setTicks] = useState(() => readTicks(DATA.dest));
   const [open, setOpen] = useState(() => new Set(DATA.sections.map(s => s.key)));
   const [zoom, setZoom] = useState(null);
-  const gallery = useMemo(() => galleryOf(DATA), []);
+  const gallery = useMemo(() => galleryOf(DATA, a.place), [DATA, a.place]);
+  const hasRent = DATA.sections.some(s => s.items.some(i => i.rent));
   const total = DATA.sections.reduce((n, s) => n + s.items.length, 0);
   const done = DATA.sections.reduce((n, s) => n + s.items.filter(i => ticks.has(itemKey(s.key, i.t))).length, 0);
   const pct = Math.round((done / total) * 100);
 
-  useEffect(() => { try { localStorage.setItem(STORE, JSON.stringify([...ticks])); } catch { /* private mode: ticks last this visit */ } }, [ticks]);
+  useEffect(() => { try { localStorage.setItem(storeOf(DATA.dest), JSON.stringify([...ticks])); } catch { /* private mode: ticks last this visit */ } }, [ticks, DATA.dest]);
 
   const toggle = k => setTicks(prev => { const next = new Set(prev); if (next.has(k)) next.delete(k); else next.add(k); return next; });
   const flip = k => setOpen(prev => { const next = new Set(prev); if (next.has(k)) next.delete(k); else next.add(k); return next; });
@@ -171,21 +173,21 @@ function Article() {
                 <a href={DATA.pdf} className="gg-pdf" target="_blank" rel="noopener">הורדת הרשימה כ-PDF</a>
               </nav>
               <figure className="gg-photo gg-heroimg">
-                <img src={post.img} alt="מטפסים של HighAir בדרך לפסגת הקילימנג׳רו" style={{ objectPosition: post.imgPosition || 'center' }} />
+                <img src={post.img} alt={a.heroAlt} style={{ objectPosition: post.imgPosition || 'center' }} />
               </figure>
             </div>
           </section>
 
           <section id="list" className="gg-band gg-soft">
             <div className="gg-wrap">
-              <h2>רשימת הציוד: מה לארוז לקילימנג׳רו</h2>
-              <p className="gg-read">זו הרשימה שהמטפסים שלנו מקבלים באפליקציה, פריט אחרי פריט. סמנו כל פריט שארזתם: הסימונים נשמרים במכשיר שלכם, ואפשר לחזור לרשימה בכל שלב של ההכנות.</p>
+              <h2>{a.listTitle}</h2>
+              <p className="gg-read">זו הרשימה ש{a.people} שלנו מקבלים באפליקציה, פריט אחרי פריט. סמנו כל פריט שארזתם: הסימונים נשמרים במכשיר שלכם, ואפשר לחזור לרשימה בכל שלב של ההכנות.</p>
               <div className="gg-progress" role="progressbar" aria-valuemin={0} aria-valuemax={total} aria-valuenow={done}>
                 <div className="gg-track"><i style={{ width: `${pct}%` }} /></div>
                 <div className="gg-count"><b>{done}</b> מתוך {total} פריטים ארוזים{done === total ? ', אתם מוכנים לטיסה' : ''}</div>
                 {done > 0 && <button type="button" className="gg-reset" onClick={() => setTicks(new Set())}>איפוס הסימונים</button>}
               </div>
-              <p className="gg-rentnote"><span aria-hidden="true" />את הפריטים בסגול לקוחות HighAir יכולים לשכור אצלנו ולקבל בהגעה לטנזניה.</p>
+              {hasRent && <p className="gg-rentnote"><span aria-hidden="true" />את הפריטים בסגול לקוחות HighAir יכולים לשכור אצלנו ולקבל בהגעה ל{a.place}.</p>}
               <div className="gg-cols">
                 {DATA.sections.map(s => {
                   const got = s.items.filter(i => ticks.has(itemKey(s.key, i.t))).length;
@@ -208,7 +210,7 @@ function Article() {
                               <span className="gg-box" aria-hidden="true" />
                               <span className="gg-t">{i.t}</span>
                               {i.n && <span className="gg-qty" dir="ltr">×{i.n}</span>}
-                              {i.tag && <span className="gg-tag">{i.tag}</span>}
+                              {i.tag && <span className="gg-tag">{tagOf(i.tag)}</span>}
                             </label>
                             {photo && <button type="button" className="gg-thumb" onClick={() => zoomPhoto(i.photo)} aria-label={`תמונה: ${i.t}`}><img loading="lazy" decoding="async" src={thumb(photo)} alt="" /></button>}
                           </div>
@@ -227,12 +229,12 @@ function Article() {
           <section id="guide" className="gg-band">
             <div className="gg-wrap">
               <h2>מדריך הציוד: מה לחפש בכל פריט</h2>
-              <p className="gg-read">לכל פריט ברשימה: למה הוא חשוב בקילימנג׳רו, על מה להקפיד כשקונים אותו, ואילו חברות אנחנו ממליצים. לחצו על תמונה כדי לראות אותה בגדול ולעבור בין הפריטים.</p>
+              <p className="gg-read">לכל פריט ברשימה: למה הוא חשוב {a.where}, על מה להקפיד כשקונים אותו, ואילו חברות אנחנו ממליצים. לחצו על תמונה כדי לראות אותה בגדול ולעבור בין הפריטים.</p>
               {DATA.guide.map((b, i) => {
                 if (b.h) return b.newpage ? null : <h3 key={i} className="gg-h3">{b.h}</h3>;
                 if (!b.product) return null;
                 const photo = DATA.photos[b.product];
-                const badge = badgeOf(b.badge);
+                const badge = badgeOf(b.badge, a.place);
                 return (
                   <div key={i} className="gg-prod">
                     {photo
@@ -281,9 +283,9 @@ function Article() {
 
           <section className="gg-band gg-end">
             <div className="gg-wrap gg-endin">
-              <h2>מתכננים לטפס על הקילימנג׳רו?</h2>
-              <p>הרשימה הזו היא רק ההתחלה. במשלחות של HighAir מקבלים באפליקציה גם תכנית אימונים, מפגש ציוד לפני הטיסה ואפשרות לשכור חלק מהציוד ולקבל אותו בטנזניה.</p>
-              <Link to="/expedition/kilimanjaro" className="gg-btn">לטיפוס לקילימנג׳רו</Link>
+              <h2>{a.endTitle}</h2>
+              <p>{a.endText}</p>
+              <Link to={a.trip} className="gg-btn">{a.tripLabel}</Link>
             </div>
           </section>
         </article>
@@ -294,7 +296,8 @@ function Article() {
   );
 }
 
-export default function GearArticle() {
+export default function GearArticle({ dest = 'kilimanjaro' }) {
   const { i18n } = useTranslation();
-  return blogLang(i18n.language) === 'he' ? <Article /> : <BlogPost slug={GEAR_SLUG} />;
+  const a = GEAR_ARTICLES[dest];
+  return blogLang(i18n.language) === 'he' ? <Article a={a} /> : <BlogPost slug={a.slug} />;
 }

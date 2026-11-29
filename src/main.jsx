@@ -267,7 +267,9 @@ Promise.all([preHeroOnScreen(), foreignTexts()]).then(() => createRoot(document.
           <Route path="/about"             element={<AboutUs />} />
           <Route path="/blog"              element={<Blog />} />
           <Route path="/blog/trek-training-guide" element={<TrekTrainingGuide />} />
-          <Route path="/blog/kilimanjaro-gear-list" element={<GearArticle />} />
+          <Route path="/blog/kilimanjaro-gear-list" element={<GearArticle dest="kilimanjaro" />} />
+          <Route path="/blog/everest-base-camp-gear-list" element={<GearArticle dest="ebc" />} />
+          <Route path="/blog/aconcagua-gear-list" element={<GearArticle dest="aconcagua" />} />
           <Route path="/blog/peaks-of-the-balkans-diary" element={<BalkanDiary />} />
           <Route path="/blog/everest-base-camp-gokyo-diary" element={<EverestDiary />} />
           <Route path="/blog/:slug"        element={<BlogPost />} />

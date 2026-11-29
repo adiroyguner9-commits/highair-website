@@ -27,7 +27,7 @@ describe('blog split', () => {
     const index = await evalModule(src);
     expect(index.POSTS.map(p => p.slug)).toEqual(POSTS.map(p => p.slug));
     expect(index.POSTS.some(p => 'content' in p || 'contentEn' in p)).toBe(false);
-    expect(src.length).toBeLessThan(64 * 1024);   // 60 KB until 23 Nov 2026; two own-page posts (training guide, Balkan diary) took it past
+    expect(src.length).toBeLessThan(68 * 1024);   // 60 KB until 23 Nov 2026 (training guide, Balkan diary), 64 KB until 29 Nov 2026 (three gear articles)
     expect(Object.keys(index.CONTENT)).toEqual(POSTS.map(p => p.slug));
     expect(index.isNewsPost({ category: 'חדשות' })).toBe(true);
     expect(index.isNewsPost({ category: 'מדריכים', categoryEn: 'Guides' })).toBe(false);

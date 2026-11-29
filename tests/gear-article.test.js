@@ -1,38 +1,71 @@
-/* The Kilimanjaro gear article (owner, 29 Nov 2026: "להעלות כמאמר את הרשימת ציוד אינטרקטיבי
-   ומדריך ציוד אינטרקטיבי לאתר", "כן עם התמונות זה בסדר"): the page, its post and its text all
-   come from the app's own data, and say the same thing. */
+/* The gear articles (owner, 29 Nov 2026: "להעלות כמאמר את הרשימת ציוד אינטרקטיבי ומדריך ציוד
+   אינטרקטיבי לאתר", "כן עם התמונות זה בסדר", then "כן תעשה את שתיהם": links to them and the
+   same article for Everest Base Camp and Aconcagua). Every page, post and text comes from the
+   app's own data, and they all say the same thing. */
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
-import KILI from '../src/data/gear/kilimanjaro.js';
+import { GEAR_ARTICLES } from '../src/data/gear/gearArticles.js';
+import { GEAR_ARTICLE_FOR_TRIP, GEAR_LINE } from '../src/data/gear/gearLinks.js';
 import { POSTS } from '../src/data/blogData.js';
 import { gearContent } from '../src/data/gear/gearPost.js';
+import { HEBREW_ONLY_POSTS } from '../scripts/lib/vite-blog-split.mjs';
+import { EXPS } from '../src/data/mockData.js';
 
-const page = readFileSync(new URL('../src/components/web_v2/GearArticle.jsx', import.meta.url), 'utf8');
-const main = readFileSync(new URL('../src/main.jsx', import.meta.url), 'utf8');
-const post = POSTS.find(p => p.slug === 'kilimanjaro-gear-list');
+const read = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
+const page = read('src/components/web_v2/GearArticle.jsx');
+const main = read('src/main.jsx');
+const trip = read('src/components/web_v2/ExpeditionDetail.jsx');
 
-describe('the gear article', () => {
-  it('has its own page at its own address, above /blog/:slug', () => {
-    expect(post.customPage).toBe(true);
-    const own = main.indexOf('path="/blog/kilimanjaro-gear-list"'), any = main.indexOf('path="/blog/:slug"');
-    expect(own).toBeGreaterThan(-1);
-    expect(own).toBeLessThan(any);
+describe('the gear articles', () => {
+  for (const [dest, a] of Object.entries(GEAR_ARTICLES)) {
+    const post = POSTS.find(p => p.slug === a.slug);
+    it(`${dest}: its own page at its own address, above /blog/:slug`, () => {
+      expect(post?.customPage).toBe(true);
+      const own = main.indexOf(`path="/blog/${a.slug}" element={<GearArticle dest="${dest}" />}`), any = main.indexOf('path="/blog/:slug"');
+      expect(own).toBeGreaterThan(-1);
+      expect(own).toBeLessThan(any);
+    });
+    it(`${dest}: the app's list, its photos and its PDF`, () => {
+      expect(a.data.dest).toBe(dest);
+      expect(a.data.sections.map(s => s.key)).toEqual(['clothing', 'gear', 'documents', 'personal', 'meds']);
+      expect(Object.values(a.data.photos).every(u => u.startsWith('https://res.cloudinary.com/'))).toBe(true);
+      expect(a.data.pdf).toBe(`/docs/gear/${dest}.pdf`);
+    });
+    it(`${dest}: the static page carries every item of the list as text, with no dash`, () => {
+      const text = JSON.stringify(gearContent(dest));
+      for (const s of a.data.sections) for (const i of s.items) expect(text).toContain(i.t);
+      expect(text).not.toContain('דרך האפליקציה');
+      for (const t of [post.title, post.headline, post.excerpt, ...a.summary, a.endText]) expect(t).not.toMatch(/[—–־]/);
+    });
+  }
+  it('Everest Base Camp and Aconcagua stay on the Hebrew site until the app has their lists in English', () => {
+    expect(HEBREW_ONLY_POSTS.has('everest-base-camp-gear-list')).toBe(true);
+    expect(HEBREW_ONLY_POSTS.has('aconcagua-gear-list')).toBe(true);
+    expect(HEBREW_ONLY_POSTS.has('kilimanjaro-gear-list')).toBe(false);
   });
-  it("is the app's list: every section, every item, the photos and the PDF", () => {
-    expect(KILI.sections.map(s => s.key)).toEqual(['clothing', 'gear', 'documents', 'personal', 'meds']);
-    expect(KILI.sections.reduce((n, s) => n + s.items.length, 0)).toBeGreaterThan(60);
-    expect(Object.values(KILI.photos).every(u => u.startsWith('https://res.cloudinary.com/'))).toBe(true);
-    expect(KILI.pdf).toBe('/docs/gear/kilimanjaro.pdf');
+  it("a reader of the site is not a customer: the app's rent and gift words are said for HighAir customers", () => {
+    expect(page).toContain('ללקוחות HighAir: אפשר לשכור ולקבל בהגעה ל${place}');
+    expect(page).toContain("'מקבלים במתנה': 'מתנה ללקוחות HighAir'");
   });
-  it('the static page carries every item of the list as text', () => {
-    const text = JSON.stringify(gearContent());
-    for (const s of KILI.sections) for (const i of s.items) expect(text).toContain(i.t);
+});
+
+describe('the links to them', () => {
+  it('each trip page links its "רשימת ציוד מפורטת" line, and every such trip has that line', () => {
+    expect(trip).toContain('GEAR_ARTICLE_FOR_TRIP[exp.slug] && GEAR_LINE.test(item)');
+    for (const [slug, article] of Object.entries(GEAR_ARTICLE_FOR_TRIP)) {
+      const exp = EXPS.find(e => e.slug === slug);
+      expect((exp.included || []).some(l => GEAR_LINE.test(l)), slug).toBe(true);
+      expect(Object.values(GEAR_ARTICLES).some(a => a.slug === article)).toBe(true);
+    }
   });
-  it('a reader of the site is not a customer: the app\'s "rent it in the app" is said for HighAir customers', () => {
-    expect(page).toContain("RENT_NOTE = 'ללקוחות HighAir: אפשר לשכור ולקבל בהגעה לטנזניה'");
-    expect(JSON.stringify(gearContent())).not.toContain('דרך האפליקציה');
+  it('the trip page does not carry the articles themselves', () => {
+    expect(trip).not.toMatch(/gearArticles|gear\/(kilimanjaro|ebc|aconcagua)\.js/);
   });
-  it('no dash in the article\'s own words', () => {
-    for (const t of [post.title, post.headline, post.excerpt, JSON.stringify(gearContent().slice(0, 2))]) expect(t).not.toMatch(/[—–־]/);
+  it('the guides on the same trips point to them', () => {
+    const links = slug => POSTS.find(p => p.slug === slug).content.filter(b => b.type === 'cta').map(b => b.href);
+    expect(links('kilimanjaro-climbing-guide')).toContain('/blog/kilimanjaro-gear-list');
+    expect(links('kilimanjaro-climb-cost-guide')).toContain('/blog/kilimanjaro-gear-list');
+    expect(links('everest-base-camp-trek-guide')).toContain('/blog/everest-base-camp-gear-list');
+    expect(links('aconcagua-climbing-guide')).toContain('/blog/aconcagua-gear-list');
   });
 });

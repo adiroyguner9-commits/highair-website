@@ -7,7 +7,7 @@
  * (main.jsx routes its address to it); its entry here still lists it in the magazine and
  * the sitemap and builds its static page (scripts/generate-html-shells.mjs).
  */
-import { gearContent, gearContentEn, GEAR_ITEMS } from './gear/gearPost.js';
+import { gearContent, gearContentEn, GEAR_ITEMS, gearItems } from './gear/gearPost.js';
 import { DIARY, diaryBlocks, photoPos, HERO_PHOTO } from './balkanDiary.js';
 import { EVEREST, everestBlocks, everestImg, photoPos as everestPos, HERO_PHOTO as EVEREST_HERO } from './everestDiary.js';
 
@@ -60,8 +60,66 @@ export const POSTS = [
       imgCredit:       '',
       excerpt:         `מה לארוז לקילימנג׳רו: ${GEAR_ITEMS} פריטים ברשימה אינטראקטיבית שאפשר לסמן, ומדריך לכל פריט עם תמונה, מה לחפש וחברות מומלצות. הרשימה שהמטפסים שלנו מקבלים.`,
       excerptEn:       `What to pack for Kilimanjaro: the ${GEAR_ITEMS}-item list our climbers get, from boots to the first aid kit.`,
-      content:         gearContent(),
-      contentEn:       gearContentEn(),
+      content:         gearContent('kilimanjaro'),
+      contentEn:       gearContentEn('kilimanjaro'),
+  },
+
+  /* id:44 and id:45: the same article for Everest Base Camp and Aconcagua (owner, 29 Nov 2026:
+     "כן תעשה את שתיהם"). Hebrew only (scripts/lib/vite-blog-split.mjs HEBREW_ONLY_POSTS): the app
+     has no English list for them yet. */
+  {
+      id:              44,
+      slug:            'everest-base-camp-gear-list',
+      customPage:      true,
+      title:           'רשימת ציוד לבסיס האוורסט',
+      titleEn:         'Everest Base Camp Packing List',
+      headline:        'רשימת ציוד לטרק לבסיס האוורסט: הרשימה המלאה ומדריך לכל פריט',
+      headlineEn:      'Everest Base Camp Packing List',
+      seoTitle:        'רשימת ציוד לטרק לבסיס האוורסט: הרשימה המלאה ומדריך לכל פריט',
+      seoTitleEn:      'Everest Base Camp Packing List',
+      author:          'חן שקד',
+      authorId:        'chen-shaked',
+      dateIso:         '2026-11-29',
+      dateModified:    '2026-11-29',
+      dateHe:          '29 בנובמבר 2026',
+      dateEn:          'November 29, 2026',
+      category:        'מדריכים',
+      categoryEn:      'Guides',
+      img:             '/images/gallery/everest-base-camp/15.webp',
+      imgPosition:     'center 55%',
+      imgPositionCard: 'center 55%',
+      imgCredit:       '',
+      excerpt:         `מה לארוז לטרק לבסיס האוורסט: ${gearItems('ebc')} פריטים ברשימה אינטראקטיבית שאפשר לסמן, ומדריך לכל פריט עם תמונה, מה לחפש וחברות מומלצות. הרשימה של המטיילים שלנו.`,
+      excerptEn:       `What to pack for the Everest Base Camp trek: the ${gearItems('ebc')}-item list our trekkers get.`,
+      content:         gearContent('ebc'),
+      contentEn:       gearContentEn('ebc'),
+  },
+  {
+      id:              45,
+      slug:            'aconcagua-gear-list',
+      customPage:      true,
+      title:           'רשימת ציוד לאקונקגואה',
+      titleEn:         'Aconcagua Packing List',
+      headline:        'רשימת ציוד לאקונקגואה: הרשימה המלאה ומדריך לכל פריט',
+      headlineEn:      'Aconcagua Packing List',
+      seoTitle:        'רשימת ציוד לאקונקגואה: הרשימה המלאה ומדריך לכל פריט',
+      seoTitleEn:      'Aconcagua Packing List',
+      author:          'חן שקד',
+      authorId:        'chen-shaked',
+      dateIso:         '2026-11-29',
+      dateModified:    '2026-11-29',
+      dateHe:          '29 בנובמבר 2026',
+      dateEn:          'November 29, 2026',
+      category:        'מדריכים',
+      categoryEn:      'Guides',
+      img:             '/images/gallery/aconcagua/3.webp',
+      imgPosition:     'center 45%',
+      imgPositionCard: 'center 45%',
+      imgCredit:       '',
+      excerpt:         `מה לארוז לאקונקגואה: ${gearItems('aconcagua')} פריטים ברשימה אינטראקטיבית, מנעלי הטיפוס ועד הקרמפונים, ומדריך לכל פריט עם תמונה וחברות מומלצות. הרשימה של המטפסים שלנו.`,
+      excerptEn:       `What to pack for Aconcagua: the ${gearItems('aconcagua')}-item list our climbers get.`,
+      content:         gearContent('aconcagua'),
+      contentEn:       gearContentEn('aconcagua'),
   },
 
   /* ═══════════════════════════════════════════════════════════════════
@@ -1433,6 +1491,7 @@ export const POSTS = [
         { type: 'text', value: 'זו ההוצאה שהכי קל לחסוך בה, והכי מסוכן. לפני שקונים פוליסה, צריך לוודא שהיא מכסה טיפוס לגובה 5,895 מ׳ וחילוץ מההר, ולא רק טיול רגיל. כמו לפני כל נסיעה לחו״ל, כדאי לבדוק את המלצות המסע העדכניות לישראלים ולוודא שביטוח הנסיעות מכסה את המסע. את הביטוח אפשר לסדר דרך סוכן הביטוח שעובד איתנו.' },
         { type: 'subheading', value: 'חיסונים, ציוד והוצאות אישיות' },
         { type: 'text', value: 'ביקור במרפאת מטיילים 4 עד 6 שבועות לפני הטיסה אינו כלול במחיר, וכך גם הציוד האישי: מעיל חם, שק שינה לטמפרטורות נמוכות, נעלי הליכה ושכבות ביגוד. מי שכבר טייל בחורף בהרים יגלה שחלק גדול מהציוד כבר אצלו. במלון במושי ארוחת הבוקר כלולה, וארוחות הצהריים והערב על חשבונכם.' },
+        { type: 'cta', text: 'לרשימת הציוד המלאה לקילימנג׳רו', textEn: 'Kilimanjaro packing list', href: '/blog/kilimanjaro-gear-list' },   // the gear article (29 Nov 2026)
         { type: 'image', src: '/images/gallery/kilimanjaro/7.webp', alt: 'מטפס בבגדים חמים פורש ידיים על מדרון מכוסה כפור בזריחה, ומאחוריו פסגת מוונזי בולטת מעל ים של עננים', caption: 'זריחה מעל העננים בדרך לפסגה, ומאחור פסגת מוונזי' },
 
         { type: 'section', value: 'תוספות לפי בחירה' },
@@ -1932,6 +1991,7 @@ export const POSTS = [
         { type: 'text', value: 'הצוות המקומי הוא חלק מהחוויה. בבוקר היציאה לשער פוגשים אותו בחגיגה עם ריקודים, ובשער מוואקה, בסוף הירידה, מצטלמים כולם יחד, מרימים כוסית ומודים לצוות על העבודה הקשה לאורך כל המסע.' },
         { type: 'image', src: '/images/gallery/kilimanjaro/2.webp', alt: 'חברי קבוצה בבגדים חמים ובכובעי צמר יושבים סביב שולחן ארוך באוהל אוכל כחול, עם ספלים, צלחות מתכת ותרמוסים', caption: 'ארוחה משותפת באוהל האוכל, באחד המחנות על ההר' },
 
+        { type: 'cta', text: 'לרשימת הציוד המלאה לקילימנג׳רו', textEn: 'Kilimanjaro packing list', href: '/blog/kilimanjaro-gear-list' },   // the gear article (29 Nov 2026)
         { type: 'section', value: 'כמה זה עולה ומה כלול' },
         { type: 'text', value: 'המחיר של משלחת הקילימנג׳רו הוא 2,900 דולר לאדם. הוא כולל העברות משדה התעופה למושי וחזרה ואת ההעברות לשמורה, 2 לילות במלון 4 כוכבים במושי על בסיס ארוחת בוקר, 6 לילות באוהלים זוגיים עם מזרנים, 3 ארוחות מלאות ביום לאורך הטיפוס, מדריכים מקומיים מקצועיים דוברי אנגלית, פורטרים לציוד האישי, עד 15 ק״ג לאדם, ולציוד הלוגיסטי, צוות מטבח ומלצרים, שירותים ניידים פרטיים לקבוצה, אישורי כניסה וטיפוס לשמורה, ערכת עזרה ראשונה עם בלוני חמצן לחירום, עדכונים בווטסאפ למשפחות, אזור אישי באפליקציה של HighAir, מפגש הכנה על ציוד, טרק הכנה בארץ, דמי הטיפול של סוכני הנסיעות והביטוח, וקיט מתנה עם כובע וחולצת דרייפיט.' },
         { type: 'text', value: 'לא כלולים: טיסות בינלאומיות, ביטוח נסיעות ורפואי, ארוחות צהריים וערב במלון במושי, ציוד אישי, ויזה לטנזניה (50 דולר לאדם), הביטוח הממשלתי המקומי, טיפים לצוות הטיפוס, וחיסונים וייעוץ במרפאת מטיילים. לילה נוסף במלון, אם יידרש, אינו כלול. אפשר להוסיף חדר יחיד במלון ב-90 דולר ללילה, אוהל יחיד ב-100 דולר לכל תקופת הטיפוס, או אוהל שלישייה מרווח, שאפשר לעמוד בו, ב-150 דולר לכל תקופת הטיפוס.' },
@@ -4856,6 +4916,7 @@ export const POSTS = [
         { type: 'text', value: 'אקונקגואה אינו הר ראשון. אנחנו דורשים ניסיון קודם בגובה של 5,000 מ׳ לפחות, למשל טיפוס לקילימנג׳רו (5,895 מ׳) או טרק לאוורסט בייס קמפ, שבו עולים עד קאלה פטאר (5,545 מ׳). מעבר לגובה עצמו, ניסיון כזה מלמד איך הגוף שלכם מגיב לחוסר חמצן, לקור ולימים ארוכים. מבחינת כושר, מי שמסוגל ללכת כ-20 ק״מ ביום, אוהב אתגרים ובעל מוטיבציה גבוהה נמצא בנקודת פתיחה טובה, ואת השאר בונים בתוכנית אימונים מסודרת לפני היציאה. על הסדר שבו מטפסים מתקדמים בדרך כלל מהר להר כתבנו במדריך לשבע הפסגות.' },
         { type: 'cta', text: 'למדריך המלא לשבע הפסגות', textEn: 'The complete Seven Summits guide', href: '/blog/seven-summits-guide' },
         { type: 'text', value: 'הציוד האישי הוא חלק מהבטיחות. נעלי הרים לגובה רב וביגוד פוך חם הם חובה, ואצלנו נדרש גם שק שינה שמתאים ל-25 מעלות מתחת לאפס. לכל נרשם אנחנו שולחים רשימת ציוד מפורטת ותוכנית אימונים לטיפוס, ומקיימים מפגש הכנה על ציוד בחנות ציוד טיולים וטרק הכנה של יום אחד בארץ עם חברי הקבוצה.' },
+        { type: 'cta', text: 'לרשימת הציוד המלאה לאקונקגואה', textEn: 'Aconcagua packing list', href: '/blog/aconcagua-gear-list' },   // the gear article (29 Nov 2026)
         { type: 'text', value: 'חשוב לדעת: את הטיפוס מובילים מדריכים מקומיים מקצועיים, דוברי אנגלית וספרדית, עם ניסיון רב בהובלת קבוצות בהר. אין הדרכה בעברית, ואין מדריך או מלווה ישראלי במשלחת, ולכן כדאי להגיע עם אנגלית בסיסית שמאפשרת להבין את ההנחיות בשטח. חובה להישמע להוראות הצוות, והמסלול עשוי להשתנות לפי מזג האוויר ולפי שיקול הדעת של המדריכים. בהרים אין הבטחה לפסגה, יש התחייבות לבטיחות.' },
 
         { type: 'section', value: 'אקונקגואה עם HighAir' },
@@ -5071,6 +5132,7 @@ export const POSTS = [
         { type: 'text', value: 'חשוב לדעת: את הטרק מובילים מדריכים מקומיים מקצועיים מנפאל, דוברי אנגלית, עם ניסיון רב בהובלת קבוצות בהרים. אין הדרכה בעברית ואין מדריך או מלווה ישראלי, ולכן כדאי להגיע עם אנגלית בסיסית שמאפשרת להבין את ההנחיות בשטח.' },
 
         { type: 'cta', text: 'למדריך האימונים לטרק ולטיפוס הרים', textEn: 'Training guide for treks and climbs', href: '/blog/trek-training-guide' },
+        { type: 'cta', text: 'לרשימת הציוד המלאה לטרק', textEn: 'Everest Base Camp packing list', href: '/blog/everest-base-camp-gear-list' },   // the gear article (29 Nov 2026)
         { type: 'section', value: 'כמה זה עולה ומה כלול' },
         { type: 'text', value: 'המחיר של טרק אוורסט בייס קמפ וגוקיו הוא 3,900 דולר לאדם. הוא כולל העברות בין שדה התעופה למלון בקטמנדו, ארוחות ערב במסעדה לפני הטרק ואחריו, 3 לילות במלון 5 כוכבים בקטמנדו בחדר יחיד על בסיס ארוחת בוקר, טיסות פנים במסוק ללוקלה וחזרה, לינה בבקתות בחדרים משותפים לאורך כל הטרק, כל אישורי הכניסה לטרק ולפארק הלאומי סגרמטה, שלוש ארוחות ביום מתוך התפריט, 2 ליטר מים חמים ביום, מקלחת ושירותים צמודים לפי הזמינות במסלול, מדריכים מקומיים מקצועיים דוברי אנגלית, פורטרים לציוד האישי עד 15 ק״ג לאדם, ערכת עזרה ראשונה אצל המדריכים, מד סטורציה לקבוצה, עדכונים לייב למשפחות בווטסאפ במהלך הטרק, אזור אישי באפליקציה של HighAir, מפגש הכנה על ציוד וטרק הכנה בארץ, וקיט מתנה עם כובע, חולצת דרייפיט ודאפל באג של 100 ליטר.' },
         { type: 'text', value: 'לא כלולים: טיסות בינלאומיות, ביטוח נסיעות ורפואי, ארוחות צהריים וערב במלון בקטמנדו, ציוד אישי, טיפים למדריכים ולפורטרים (250 דולר לאדם), ויזה לנפאל (50 דולר לאדם), חיסונים וייעוץ במרפאת מטיילים, והתוספות שהבקתות גובות עליהן בנפרד, כמו אינטרנט, כביסה, אלכוהול וארוחות נוספות. לילה רביעי במלון בקטמנדו, אם יידרש, אינו כלול. חדר יחיד בבקתות עולה 20 דולר ללילה.' },

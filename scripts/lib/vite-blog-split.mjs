@@ -51,7 +51,10 @@ export function readIntl(root = process.cwd()) {
 }
 
 /* Posts about Israel stay on the Hebrew site only (owner, 6 Nov 2026). */
-export const HEBREW_ONLY_POSTS = new Set(['sinai-high-mountain-trek-guide', 'tomer-bassan-mera-peak', 'elbrus-climbing-guide']);
+/* The Everest Base Camp and Aconcagua gear articles too, until the app has their lists in English
+   (29 Nov 2026). */
+export const HEBREW_ONLY_POSTS = new Set(['sinai-high-mountain-trek-guide', 'tomer-bassan-mera-peak', 'elbrus-climbing-guide',
+  'everest-base-camp-gear-list', 'aconcagua-gear-list']);
 
 /** Which languages a post is published in. */
 /* One post's texts in one foreign language, or null when it has none there.

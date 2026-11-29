@@ -4,6 +4,12 @@ export const BLOG_LANGS = {
   "he",
   "en"
  ],
+ "everest-base-camp-gear-list": [
+  "he"
+ ],
+ "aconcagua-gear-list": [
+  "he"
+ ],
  "tanzania-day-trips": [
   "he",
   "en"

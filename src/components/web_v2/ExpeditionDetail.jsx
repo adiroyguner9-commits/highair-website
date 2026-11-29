@@ -16,7 +16,8 @@ import BookWithConfidence from './BookWithConfidence.jsx';
 import { Fragment, useState, useRef, useEffect, useMemo } from 'react';
 import { getAttribution } from '../../utils/attribution.js';
 import { fetchDepartures } from '../../utils/departures.js';
-import { useParams, useNavigate, useSearchParams, Navigate } from 'react-router-dom';
+import { useParams, useNavigate, useSearchParams, Navigate, Link } from 'react-router-dom';
+import { GEAR_ARTICLE_FOR_TRIP, GEAR_LINE } from '../../data/gear/gearLinks.js';
 import { useTranslation } from 'react-i18next';
 import { EXPS } from '../../data/trips.js';
 import { usePageMeta, tourSchema, breadcrumbList, faqPage } from '../../website/usePageMeta.js';
@@ -1233,7 +1234,12 @@ export default function ExpeditionDetail() {
                     }}>
                       <span style={{ color: 'white', fontSize: '12px', fontWeight: 700 }}>✓</span>
                     </div>
-                    <span style={{ fontFamily: "'Ploni', sans-serif", fontSize: '15px', color: '#3D3B5A', lineHeight: 1.6 }}>{item}</span>
+                    <span style={{ fontFamily: "'Ploni', sans-serif", fontSize: '15px', color: '#3D3B5A', lineHeight: 1.6 }}>{
+                      /* "רשימת ציוד מפורטת" opens the trip's gear article, where there is one (owner, 29 Nov 2026) */
+                      isRtl && GEAR_ARTICLE_FOR_TRIP[exp.slug] && GEAR_LINE.test(item)
+                        ? <><Link to={`/blog/${GEAR_ARTICLE_FOR_TRIP[exp.slug]}`} style={{ color: '#6D28D9', fontWeight: 700, textDecoration: 'underline', textUnderlineOffset: '3px' }}>{item.match(GEAR_LINE)[0]}</Link>{item.replace(GEAR_LINE, '')}</>
+                        : item
+                    }</span>
                   </div>
                 );
               })()}</div>)}
@@ -1293,7 +1299,12 @@ export default function ExpeditionDetail() {
                       }}>
                         <span style={{ color: 'white', fontSize: '11px', fontWeight: 700 }}>✕</span>
                       </div>
-                      <span style={{ fontFamily: "'Ploni', sans-serif", fontSize: '15px', color: '#3D3B5A', lineHeight: 1.6 }}>{item}</span>
+                      <span style={{ fontFamily: "'Ploni', sans-serif", fontSize: '15px', color: '#3D3B5A', lineHeight: 1.6 }}>{
+                      /* "רשימת ציוד מפורטת" opens the trip's gear article, where there is one (owner, 29 Nov 2026) */
+                      isRtl && GEAR_ARTICLE_FOR_TRIP[exp.slug] && GEAR_LINE.test(item)
+                        ? <><Link to={`/blog/${GEAR_ARTICLE_FOR_TRIP[exp.slug]}`} style={{ color: '#6D28D9', fontWeight: 700, textDecoration: 'underline', textUnderlineOffset: '3px' }}>{item.match(GEAR_LINE)[0]}</Link>{item.replace(GEAR_LINE, '')}</>
+                        : item
+                    }</span>
                     </div>
                   );
                 })()}</div>)}
@@ -1327,7 +1338,12 @@ export default function ExpeditionDetail() {
                       }}>
                         <span style={{ color: 'white', fontSize: '11px', fontWeight: 700, lineHeight: 1, display: 'flex' }}>+</span>
                       </div>
-                      <span style={{ fontFamily: "'Ploni', sans-serif", fontSize: '15px', color: '#3D3B5A', lineHeight: 1.6 }}>{item}</span>
+                      <span style={{ fontFamily: "'Ploni', sans-serif", fontSize: '15px', color: '#3D3B5A', lineHeight: 1.6 }}>{
+                      /* "רשימת ציוד מפורטת" opens the trip's gear article, where there is one (owner, 29 Nov 2026) */
+                      isRtl && GEAR_ARTICLE_FOR_TRIP[exp.slug] && GEAR_LINE.test(item)
+                        ? <><Link to={`/blog/${GEAR_ARTICLE_FOR_TRIP[exp.slug]}`} style={{ color: '#6D28D9', fontWeight: 700, textDecoration: 'underline', textUnderlineOffset: '3px' }}>{item.match(GEAR_LINE)[0]}</Link>{item.replace(GEAR_LINE, '')}</>
+                        : item
+                    }</span>
                     </div>
                   ))}
                 </div>

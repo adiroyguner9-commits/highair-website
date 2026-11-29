@@ -30,7 +30,7 @@ describe('the Everest diary: route and post', () => {
     expect(own).toBeLessThan(main.indexOf('<Route path="/blog/:slug"'));
   });
   it('is one of the newest posts, a news story with its own page and text, in Hebrew and English', () => {
-    expect(POSTS.indexOf(post)).toBeLessThan(3);   // among the newest (the day trips guide came after it)
+    expect(POSTS.indexOf(post)).toBeLessThan(5);   // among the newest (the day trips guide and the three gear lists came after it)
     expect(post).toMatchObject({ customPage: true, ownText: true, heroKind: 'diary-ev', category: 'חדשות' });
     expect(BLOG_LANGS[EVEREST_SLUG]).toEqual(['he', 'en']);
   });
