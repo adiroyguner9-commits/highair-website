@@ -2650,7 +2650,7 @@ The reward: standing on the highest point in the Americas, with the Andes stretc
     importantToNoteEn: [
       'Aconcagua (6962m) is the highest peak outside Asia. The expedition runs 20 days, 17 of them on the mountain, with acclimatization rotations to altitude.',
       'The Aconcagua Provincial Park permit is not included: about $1,000 to $1,300 per person depending on the season, and we help you obtain it.',
-      'Camping is on the mountain itself, sleeping in tents at the camps at 5050m, 5550m and 5970m. Full warm camping gear and a sleeping bag rated to -25°C are mandatory.',
+      'Camping is on the mountain itself, sleeping in tents at the camps at 5050m, 5550m and 5970m. Full warm camping gear and a sleeping bag with a comfort rating of -20°C are mandatory.',
       'Visa rules depend on your passport. Many nationalities enter Argentina visa-free; check before you travel.',
       'Extended medical clearance required  -  ECG, blood tests and doctor\'s approval for climbing to 7000m.',
       'Prior experience at altitude (minimum 5000m) is required  -  Aconcagua is not suitable for beginners.',

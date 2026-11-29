@@ -129,3 +129,16 @@ describe('the three buttons under the opening (owner, 29 Nov 2026: "שכולם �
     expect(phone).toContain('white-space:nowrap');
   });
 });
+
+describe('one sleeping bag for Aconcagua (owner, 29 Nov 2026: "מה שרשום ברשימת ציוד")', () => {
+  it('the guide, its translations and the trip page say what the gear list says, Comfort -20°C', async () => {
+    const { GEAR_ARTICLES: A } = await import('../src/data/gear/gearArticles.js');
+    expect(A.aconcagua.data.sections.find(s => s.key === 'gear').items.map(i => i.t)).toContain('שק שינה (Comfort -20°C)');
+    const read = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
+    expect(read('src/data/blogData.js')).toContain('שק שינה עם טמפרטורת נוחות של מינוס 20 מעלות');
+    for (const f of ['src/data/blog-intl/de/aconcagua-climbing-guide.json', 'src/data/blog-intl/es/aconcagua-climbing-guide.json', 'src/data/blog-intl/en/aconcagua-climbing-guide.json']) {
+      expect(read(f)).not.toMatch(/25 ?°C/);
+    }
+    expect(read('src/data/mockData.js')).toContain('a sleeping bag with a comfort rating of -20°C');
+  });
+});
