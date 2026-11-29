@@ -102,3 +102,12 @@ describe('the PDF card (owner, 29 Nov 2026: "אפשר לייצר משהו דומ
     }
   });
 });
+
+describe('one PDF button, at the list (owner, 29 Nov 2026: "לא נראלי שצריך את הכפתור בהתחלה")', () => {
+  it('the opening has no PDF button; the card after the list does', () => {
+    const src = readFileSync(new URL('../src/components/web_v2/GearArticle.jsx', import.meta.url), 'utf8');
+    const nav = src.slice(src.indexOf('<nav className="gg-jump"'), src.indexOf('</nav>'));
+    expect(nav).not.toContain('DATA.pdf');
+    expect(src.match(/className="gg-pdfbtn"/g)).toHaveLength(1);
+  });
+});

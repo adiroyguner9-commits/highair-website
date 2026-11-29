@@ -171,7 +171,6 @@ function Article({ a }) {
                 <a href="#list">רשימת הציוד</a>
                 <a href="#guide">מדריך הציוד</a>
                 <a href="#layers">שיטת השכבות</a>
-                <a href={DATA.pdf} className="gg-pdf" target="_blank" rel="noopener">הורדת הרשימה כ-PDF</a>
               </nav>
               <figure className="gg-photo gg-heroimg">
                 <img src={post.img} alt={a.heroAlt} style={{ objectPosition: post.imgPosition || 'center' }} />

@@ -18,8 +18,6 @@
 .gg-jump{display:flex;flex-wrap:wrap;gap:10px;margin:22px 0 0}
 .gg-jump a{display:inline-flex;align-items:center;min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:#fff;color:var(--ink);font-weight:700;font-size:15px;text-decoration:none}
 .gg-jump a:hover{border-color:var(--p);color:var(--p)}
-.gg-jump .gg-pdf{background:var(--p);border-color:var(--p);color:#fff}
-.gg-jump .gg-pdf:hover{color:#fff;filter:brightness(1.08)}
 .gg-photo{position:relative;margin:0;border-radius:20px;overflow:hidden;background:#eee}
 .gg-photo img{display:block;width:100%;height:100%;object-fit:cover}
 .gg-heroimg{height:clamp(240px,40vw,480px);margin-top:28px}
