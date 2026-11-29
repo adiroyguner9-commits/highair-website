@@ -1519,7 +1519,7 @@ This is a non-technical climb requiring crampons and ice axes, but no prior moun
     diff: 'Moderate', diffHe: 'בינוני', price: 2900, priceStr: '$2900', continent: 'africa',
     img: '/images/cards/kilimanjaro.webp',
     ogImage: '/images/og/kilimanjaro.jpg',
-    seoTitle:       'טיפוס לקילימנג׳רו (5,895 מ׳): מסלול מצ׳אמה, 9 ימים | HighAir',
+    seoTitle:       'HighAir Expeditions | טיפוס לקילימנג׳רו',
     seoTitleEn:     'Climb Kilimanjaro: Machame Route, 94% Summit Success | HighAir',
     seoDescription: 'טיפוס לקילימנג׳רו, ההר הגבוה באפריקה, 5,895 מ׳: 9 ימים, 7 מהם על ההר במסלול מצ׳אמה, יציאה לפסגה בחצות ושיעור הצלחה 94%. מ-2,900 דולר, ספארי אופציונלי.',
     seoDescriptionEn: 'Climb Kilimanjaro (5895m) on the Machame Route: 9 days, 7 on the mountain, small guided groups, 94% summit success. From $2,900, add a 3-day safari.',
