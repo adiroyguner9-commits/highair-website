@@ -122,30 +122,30 @@ One row per query we want to rank for; `GSC` = average position and clicks in th
 
 | Query | Page that should rank | GSC (date) | Next step |
 |-------|-----------------------|------------|-----------|
-| קלימנגרו | /expedition/kilimanjaro, /blog/kilimanjaro-climbing-guide | 15.7 (13.3 a week before), 0 clicks, 125 impr (29/11) | still the biggest generic query, falling; season guide (#7) uses the spelling naturally; approve seo-fix-kili-trip |
-| קילימנג'רו | /expedition/kilimanjaro, /blog/kilimanjaro-climbing-guide | 18.5 (12.5), 1 click, 46 impr (29/11) | falling; season guide (#7) links the trip page twice; approve seo-fix-kili-trip |
+| קלימנגרו | /expedition/kilimanjaro, /blog/kilimanjaro-climbing-guide | 15.7 (13.3 a week before), 0 clicks, 125 impr (29/11) | still the biggest generic query, falling; season guide (#7) uses the spelling naturally; seo-fix-kili-trip published 29/11, watch |
+| קילימנג'רו | /expedition/kilimanjaro, /blog/kilimanjaro-climbing-guide | 18.5 (12.5), 1 click, 46 impr (29/11) | falling; season guide (#7) links the trip page twice; seo-fix-kili-trip published 29/11, watch |
 | קילימנג'רו טרק | /expedition/kilimanjaro, /blog/kilimanjaro-climbing-guide | 18.8 (13.6), 0 clicks, 24 impr (29/11) | new in the table; same work as above |
 | קילימנגרו | /expedition/kilimanjaro | 14.0 (14.2), 0 clicks, 22 impr (29/11) | same spelling work as above |
-| קילימנג'רו גובה | /blog/kilimanjaro-climbing-guide | 9.9 (10.7), 0 clicks, 39 impr (22/11) | not in the 29/11 table; next quick-win fix once the waiting branches clear: the guide's first sentence gives the height |
+| קילימנג'רו גובה | /blog/kilimanjaro-climbing-guide | 9.9 (10.7), 0 clicks, 39 impr (22/11) | not in the 29/11 table; next quick-win fix now that the queue is clear: the guide's first sentence gives the height |
 | טיפוס לקילימנג'רו | /expedition/kilimanjaro, /blog/kilimanjaro-climbing-guide | 9.7 (7.5), 0 clicks, 20 impr (22/11) | not in the 29/11 table; guide 11.3, 1 click, 70 impr (29/11); guide still shows two URLs in GSC (9.0 at 118 impr, 45.7 at 94 impr): check the URL variant |
-| טיפוס קילימנג'רו | /expedition/kilimanjaro | 4.1 (5.6), 1 click, 21 impr (22/11) | not in the 29/11 table; fix waits for approval since 15/11: branch seo-fix-kili-trip |
-| טיפוס על הקילימנג'רו | /expedition/kilimanjaro | 4.0 (5.8), 0 clicks, 20 impr (22/11) | same branch seo-fix-kili-trip |
-| קילימנג'רו טיפוס | /expedition/kilimanjaro | 3.9, 1 click, 10 impr (22/11) | new in the table; same branch |
+| טיפוס קילימנג'רו | /expedition/kilimanjaro | 4.1 (5.6), 1 click, 21 impr (22/11) | not in the 29/11 table; seo-fix-kili-trip published 29/11, watch |
+| טיפוס על הקילימנג'רו | /expedition/kilimanjaro | 4.0 (5.8), 0 clicks, 20 impr (22/11) | seo-fix-kili-trip published 29/11 |
+| קילימנג'רו טיפוס | /expedition/kilimanjaro | 3.9, 1 click, 10 impr (22/11) | new in the table; seo-fix-kili-trip published 29/11 |
 | ויזה לזנזיבר | /blog/tanzania-visa-guide | 8.6 (9.2), 0 clicks, 87 impr (29/11) | the Zanzibar fix (seo-fix-tz-visa) is live; impressions up, still 0 clicks: check in GSC which title Google shows |
 | זנזיבר ויזה | /blog/tanzania-visa-guide | 9.1, 0 clicks, 15 impr (29/11) | new in the table; same page |
 | ויזה זנזיבר | /blog/tanzania-visa-guide | 10.1 (8.7), 0 clicks, 20 impr (22/11) | same fix |
 | ויזה לטנזניה | /blog/tanzania-visa-guide | 6.3, 1 click, 8 impr (29/11) | watch; guide 7.9, 5 clicks, 344 impr (29/11) |
 | ויזה לטנזניה לישראלים | /blog/tanzania-visa-guide | 11.0, 0 clicks, 7 impr (15/11) | not in the 22/11 table; watch |
 | מטבע טנזניה | /blog/tanzania-currency-money-guide | 6.9, 1 click, 7 impr (22/11) | not in the 29/11 table; "כסף טנזניה" 11.8, 1 click, 4 impr (29/11); Nepal money guide (#35) queued |
-| אוורסט | /expedition/everest-base-camp, /blog/everest-base-camp-trek-guide | 12.1 (12.4), 0 clicks, 71 impr (29/11) | branch seo-fix-ebc waits since 15/11; comparison #4 second, Nepal season guide #37 queued |
-| אוורסט בייס קמפ | /expedition/everest-base-camp, /blog/everest-base-camp-trek-guide | 6.2 (6.2), 0 clicks, 31 impr (29/11) | fix waits for approval: branch seo-fix-ebc |
-| טרק האוורסט בייס קמפ | /blog/everest-base-camp-trek-guide | 7.1, 1 click, 11 impr (08/11) | branch seo-fix-ebc |
-| בייס קמפ אוורסט | /blog/everest-base-camp-trek-guide | 6.0, 0 clicks, 11 impr (08/11) | branch seo-fix-ebc |
+| אוורסט | /expedition/everest-base-camp, /blog/everest-base-camp-trek-guide | 12.1 (12.4), 0 clicks, 71 impr (29/11) | seo-fix-ebc published 29/11; comparison #4 second, Nepal season guide #37 queued |
+| אוורסט בייס קמפ | /expedition/everest-base-camp, /blog/everest-base-camp-trek-guide | 6.2 (6.2), 0 clicks, 31 impr (29/11) | seo-fix-ebc published 29/11, watch |
+| טרק האוורסט בייס קמפ | /blog/everest-base-camp-trek-guide | 7.1, 1 click, 11 impr (08/11) | seo-fix-ebc published 29/11 |
+| בייס קמפ אוורסט | /blog/everest-base-camp-trek-guide | 6.0, 0 clicks, 11 impr (08/11) | seo-fix-ebc published 29/11 |
 | הר אלברוס | /expedition/elbrus, /blog/elbrus-climbing-guide | 7.4, 1 click, 14 impr (29/11) | rising; comparison #15 and cost guide #38 queued |
 | אלברוס | /expedition/elbrus, /blog/elbrus-climbing-guide | 10.2 (10.6), 0 clicks, 22 impr (29/11) | new in the table; same work |
 | טיפוס הרים | /climbs | 7.0 (8.1), 0 clicks, 34 impr (29/11) | which URL ranks is not in the email; check in GSC; first-trek guide (#17) |
 | מנסלו | /expedition/manaslu, /blog/manaslu-expedition-guide | 9.2 (8.6), 0 clicks, 19 impr (29/11) | strengthen the guide's opening |
-| הר לנין | /blog/lenin-peak-climbing-guide, /expedition/lenin-peak | 7.4, 0 clicks, 46 impr (15/11) | not in the 22/11 table; fix waits: branch seo-fix-lenin |
+| הר לנין | /blog/lenin-peak-climbing-guide, /expedition/lenin-peak | 7.4, 0 clicks, 46 impr (15/11) | not in the 22/11 table; seo-fix-lenin published 29/11 |
 | אנאפורנה טרק | /blog/annapurna-circuit-trek-guide | 19.1, 0 clicks, 9 impr (15/11) | not in the 22/11 table (guide: 9.3, 1 click, 89 impr); opening should use "טרק אנאפורנה" |
 | סובב אנאפורנה | /blog/annapurna-circuit-trek-guide | 6.5, 0 clicks, 13 impr (08/11) | watch |
 | אנאפורנה | /blog/annapurna-circuit-trek-guide, /expedition/annapurna | 9.4 (20.8), 0 clicks, 15 impr (29/11) | new in the table, rising; guide 7.5, 2 clicks, 122 impr (29/11) |
