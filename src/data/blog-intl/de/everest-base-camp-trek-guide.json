@@ -1,5 +1,5 @@
 {
- "title": "Everest Base Camp Trekking: der komplette Guide",
+ "title": "Wie kommt man zum Everest Base Camp?",
  "excerpt": "Der komplette Guide zum Everest Base Camp Trekking: die Route Tag für Tag, Akklimatisierung, der Flug nach Lukla, Genehmigungen, Reisezeit, Kondition und Kosten.",
  "category": "Ratgeber",
  "seoTitle": "Everest Base Camp Trekking: Route, Kosten und beste Reisezeit",
@@ -51,7 +51,7 @@
   {
    "type": "list",
    "items": [
-    "Tag 1: Ankunft in Kathmandu und Transfer zum Hotel.",
+    "Tag 1: Ankunft in Kathmandu, Transfer zum Hotel und ein Begrüßungsabendessen.",
     "Tag 2: Vorbereitungstag in Kathmandu, Briefing mit den lokalen Guides und Ausrüstungscheck.",
     "Tag 3: Hubschrauberflug nach Lukla (2.860 m) und Wanderung nach Phakding (2.610 m).",
     "Tag 4: hinauf nach Namche Bazaar (3.440 m), über die Hillary-Hängebrücke hoch über dem Dudh Koshi.",
@@ -66,10 +66,10 @@
     "Tag 13: Aufstieg auf den Gokyo Ri (5.360 m) und Übernachtung im Dorf Gokyo (4.750 m).",
     "Tag 14: Abstieg nach Machhermo (4.470 m).",
     "Tag 15: langer Abstieg nach Namche Bazaar (3.440 m).",
-    "Tag 16: der letzte Gehtag nach Lukla und ein Abschiedsessen mit Guides und Trägern.",
-    "Tag 17: Hubschrauberflug zurück nach Kathmandu.",
-    "Tag 18: Reservetag bei schlechtem Wetter oder freier Tag in Kathmandu.",
-    "Tag 19: Transfer zum Flughafen und Heimflug."
+    "Tag 16: der letzte Gehtag nach Lukla, am Abend der Abschied von den Trägern.",
+    "Tag 17: Hubschrauberflug zurück nach Kathmandu, am Abend ein Abschiedsessen im Restaurant.",
+    "Tag 18: Reservetag bei schlechtem Wetter oder freier Tag in Kathmandu, am Abend Transfer zum Flughafen für den Nachtflug nach Hause.",
+    "Tag 19: Ankunft zu Hause."
    ]
   },
   {
@@ -113,11 +113,11 @@
   },
   {
    "type": "text",
-   "value": "Während des ganzen Trekkings schlafen Sie in Teehäusern, den einfachen Lodges Nepals: Schlafräume und ein gemeinsamer Speisesaal, abends das Herz des Hauses. Bei uns schlafen Sie im Doppelzimmer, und drei Mahlzeiten am Tag nach Karte sind im Preis enthalten. Die große Tasche bis 15 kg pro Person tragen die Träger, Sie selbst gehen nur mit Tagesrucksack."
+   "value": "Während des ganzen Trekkings schlafen Sie in Teehäusern, den einfachen Lodges Nepals: Schlafräume und ein gemeinsamer Speisesaal, abends das Herz des Hauses. Bei uns schlafen Sie in geteilten Zimmern, und drei Mahlzeiten am Tag nach Karte sind im Preis enthalten. Die große Tasche bis 15 kg pro Person tragen die Träger, Sie selbst gehen nur mit Tagesrucksack."
   },
   {
    "type": "text",
-   "value": "Nicht enthalten sind die Extras, die die Teehäuser gesondert berechnen: Duschen, Internet, Wäsche und zusätzliche Mahlzeiten. Nehmen Sie dafür Bargeld mit. Wer im Teehaus lieber ein Einzelzimmer möchte, zahlt 20 Dollar pro Nacht."
+   "value": "Duschen und Toiletten sind enthalten, soweit auf der Route vorhanden. Nicht enthalten sind die Extras, die die Teehäuser gesondert berechnen: Internet, Wäsche, Alkohol, zusätzliche Mahlzeiten und Snacks. Nehmen Sie dafür Bargeld mit. Wer im Teehaus lieber ein Einzelzimmer möchte, zahlt 20 Dollar pro Nacht."
   },
   {
    "type": "image",
@@ -191,7 +191,7 @@
   },
   {
    "type": "text",
-   "value": "Nepal hat zwei Haupttrekkingzeiten: das Frühjahr vor dem Monsun und den Herbst danach. Der Monsun dauert meist von Juni bis Ende September und zieht sich manchmal bis Anfang Oktober."
+   "value": "Nepal hat zwei Haupttrekkingzeiten: das Frühjahr vor dem Monsun und den Herbst danach. Der Monsun dauert meist von Juni bis Mitte September."
   },
   {
    "type": "text",
@@ -287,7 +287,7 @@
   },
   {
    "type": "text",
-   "value": "Frühjahr und Herbst, vor und nach dem Monsun. Der Monsun dauert meist von Juni bis September, in diesen Monaten kommen nur wenige Trekker in die Region. Unsere Expeditionen starten im Frühjahr und im Herbst."
+   "value": "Frühjahr und Herbst, vor und nach dem Monsun. Der Monsun dauert meist von Juni bis Mitte September, in diesen Monaten kommen nur wenige Trekker in die Region. Unsere Expeditionen starten im Frühjahr und im Herbst."
   },
   {
    "type": "heading",

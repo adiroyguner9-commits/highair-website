@@ -40,6 +40,9 @@ export const POST_DEST = {
   'tanzania-day-trips': 'kilimanjaro',
   /* Nepal: the treks, the peaks, the expeditions, the visa, Everest */
   'everest-base-camp-trek-guide': 'nepal',
+  'everest-base-camp-or-annapurna': 'nepal',
+  'everest-base-camp-trek-cost': 'nepal',
+  'nepal-best-time-to-trek': 'nepal',
   'everest-base-camp-gear-list': 'nepal',
   'annapurna-circuit-trek-guide': 'nepal',
   'manaslu-circuit-trek-guide': 'nepal',

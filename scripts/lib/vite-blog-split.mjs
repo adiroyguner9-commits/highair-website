@@ -56,7 +56,7 @@ export function readIntl(root = process.cwd()) {
 export const HEBREW_ONLY_POSTS = new Set(['sinai-high-mountain-trek-guide', 'tomer-bassan-mera-peak', 'elbrus-climbing-guide',
   'everest-base-camp-gear-list', 'aconcagua-gear-list',
   /* written around the Israeli calendar (holidays, school breaks) */
-  'kilimanjaro-best-time-to-climb']);
+  'kilimanjaro-best-time-to-climb', 'nepal-best-time-to-trek']);
 
 /** Which languages a post is published in. */
 /* One post's texts in one foreign language, or null when it has none there.

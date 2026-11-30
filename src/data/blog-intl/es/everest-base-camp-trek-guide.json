@@ -1,5 +1,5 @@
 {
- "title": "Trekking al campo base del Everest: la guía completa",
+ "title": "¿Cómo se llega al campo base del Everest?",
  "excerpt": "La guía completa del trekking al campo base del Everest: la ruta día a día, la aclimatación, el vuelo a Lukla, los permisos, las temporadas, la forma física y el precio.",
  "category": "Guías",
  "seoTitle": "Trekking al campo base del Everest: ruta, precio y mejor época",
@@ -51,7 +51,7 @@
   {
    "type": "list",
    "items": [
-    "Día 1: llegada a Katmandú y traslado al hotel.",
+    "Día 1: llegada a Katmandú, traslado al hotel y cena de bienvenida.",
     "Día 2: día de preparación en Katmandú, reunión informativa con los guías locales y revisión del equipo.",
     "Día 3: vuelo en helicóptero a Lukla (2.860 m) y caminata a Phakding (2.610 m).",
     "Día 4: subida a Namche Bazaar (3.440 m), por el puente colgante Hillary sobre el río Dudh Koshi.",
@@ -66,10 +66,10 @@
     "Día 13: subida al Gokyo Ri (5.360 m) y noche en el pueblo de Gokyo (4.750 m).",
     "Día 14: bajada a Machhermo (4.470 m).",
     "Día 15: un largo descenso a Namche Bazaar (3.440 m).",
-    "Día 16: el último día de caminata, hasta Lukla, y cena de despedida con guías y porteadores.",
-    "Día 17: vuelo en helicóptero de vuelta a Katmandú.",
-    "Día 18: día de reserva por si hace mal tiempo, o día libre en Katmandú.",
-    "Día 19: traslado al aeropuerto y vuelo de vuelta."
+    "Día 16: el último día de caminata, hasta Lukla, y por la tarde la despedida de los porteadores.",
+    "Día 17: vuelo en helicóptero de vuelta a Katmandú y, por la noche, cena de despedida en un restaurante.",
+    "Día 18: día de reserva por si hace mal tiempo, o día libre en Katmandú, y por la noche traslado al aeropuerto para el vuelo nocturno de vuelta.",
+    "Día 19: llegada a casa."
    ]
   },
   {
@@ -113,11 +113,11 @@
   },
   {
    "type": "text",
-   "value": "Durante todo el trekking se duerme en teahouses, los albergues sencillos de Nepal: habitaciones y un comedor común, que por la noche es el corazón de la casa. Con nosotros duermes en habitación doble, y las tres comidas del día, a elegir de la carta, están incluidas en el precio. Los porteadores llevan la bolsa grande, hasta 15 kg por persona, y tú caminas solo con una mochila de día."
+   "value": "Durante todo el trekking se duerme en teahouses, los albergues sencillos de Nepal: habitaciones y un comedor común, que por la noche es el corazón de la casa. Con nosotros duermes en habitación compartida, y las tres comidas del día, a elegir de la carta, están incluidas en el precio. Los porteadores llevan la bolsa grande, hasta 15 kg por persona, y tú caminas solo con una mochila de día."
   },
   {
    "type": "text",
-   "value": "No se incluyen los extras que los teahouses cobran aparte: duchas, internet, lavandería y comidas adicionales. Lleva efectivo para ellos. Quien prefiera habitación individual en los teahouses puede añadirla por 20 dólares la noche."
+   "value": "Las duchas y los baños están incluidos según disponibilidad en la ruta. No se incluyen los extras que los teahouses cobran aparte: internet, lavandería, alcohol, comidas adicionales y snacks. Lleva efectivo para ellos. Quien prefiera habitación individual en los teahouses puede añadirla por 20 dólares la noche."
   },
   {
    "type": "image",
@@ -191,7 +191,7 @@
   },
   {
    "type": "text",
-   "value": "Nepal tiene dos temporadas principales de trekking: la primavera, antes del monzón, y el otoño, después. El monzón suele ir de junio a finales de septiembre y a veces se alarga hasta principios de octubre."
+   "value": "Nepal tiene dos temporadas principales de trekking: la primavera, antes del monzón, y el otoño, después. El monzón suele ir de junio a mediados de septiembre."
   },
   {
    "type": "text",
@@ -287,7 +287,7 @@
   },
   {
    "type": "text",
-   "value": "La primavera y el otoño, antes y después del monzón. El monzón suele ir de junio a septiembre, y en esos meses llegan muy pocos senderistas a la zona. Nuestras expediciones salen en primavera y en otoño."
+   "value": "La primavera y el otoño, antes y después del monzón. El monzón suele ir de junio a mediados de septiembre, y en esos meses llegan muy pocos senderistas a la zona. Nuestras expediciones salen en primavera y en otoño."
   },
   {
    "type": "heading",

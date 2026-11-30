@@ -300,10 +300,10 @@ export const MAP_LABELS = [
 const HE_DAYS = [
   {
     d: 1, date: 'שלישי, 7 באוקטובר', loc: 'KTM', sleep: 1400, max: 1400,
-    title: 'מנתב״ג, דרך דובאי, אל קטמנדו',
-    facts: [['plane', 'שתי טיסות, עצירה בדובאי'], ['users', 'סבב היכרות ראשון'], ['bed', 'מלון ברהי, קטמנדו']],
+    title: 'מנתב״ג, בטיסת לילה, אל קטמנדו',
+    facts: [['plane', 'שתי טיסות, עצירת ביניים'], ['users', 'סבב היכרות ראשון'], ['bed', 'מלון ברהי, קטמנדו']],
     body: [
-      'ב-21:30 נפגשים בנתב״ג. תדרוך קצר של אדיר, חולצה וכובע של HighAir, צ׳ק אין וטיסה לילית לדובאי. בטרמינל הענק מתחילים להכיר: נוף, רוזוויטה, אודי, סער, מריה, אולג ואלי. גלית הקדימה ומחכה בקטמנדו.',
+      'ב-21:30 נפגשים בנתב״ג. תדרוך קצר של אדיר, חולצה וכובע של HighAir, צ׳ק אין וטיסת לילה עם עצירת ביניים. בטרמינל הענק מתחילים להכיר: נוף, רוזוויטה, אודי, סער, מריה, אולג ואלי. גלית הקדימה ומחכה בקטמנדו.',
       'מעל קטמנדו עננים, והמטוס מקיף את העיר כמה סיבובים לפני הנחיתה. ביציאה מחכים חן מ-HighAir והצוות המקומי, עם כובע ושרשרת פרחים כתומים לכל אחד. תמונה קבוצתית ראשונה, ונוסעים למלון קרוב למרכז העיר.',
       'בערב סיור רגלי ראשון: אורות צבעוניים, תיירים, ואופנועים שחולפים ברחובות צרים בלי מדרכות. בארוחה במסעדת ניו אורלינס עושים סבב היכרות, ושמונה אנשים מתחילים להפוך לקבוצה.',
     ],
@@ -359,7 +359,7 @@ const HE_DAYS = [
       ['039', 'פרד עמוס על גשר תלוי'],
       ['040', 'פרד בשביל בין העצים'],
     ],
-    know: 'שני מסלולים יוצאים מכאן: הקלאסי, הלוך וחזור למחנה הבסיס, נמשך כ-10 עד 11 ימים. המעגלי, דרך מעבר צ׳ו לה ואגמי גוקיו, נמשך כ-15 עד 16 ימים. הקבוצה הלכה בארוך.',
+    know: 'שני מסלולים יוצאים מכאן: הקלאסי, הלוך וחזור למחנה הבסיס, נמשך כ-10 עד 11 ימים. המעגלי, דרך מעבר צ׳ו לה ואגמי גוקיו, נמשך אצלנו 19 ימים, מהם 14 ימי הליכה. הקבוצה הלכה בארוך.',
   },
   {
     d: 5, date: 'שבת, 11 באוקטובר', loc: 'NAMCHE', sleep: 3440, max: 3880,
@@ -472,8 +472,8 @@ const HE_DAYS = [
   },
   {
     d: 12, date: 'שבת, 18 באוקטובר', loc: 'DRAGNAG', sleep: 4700, max: 5400, star: true,
-    title: 'מעבר צ׳ו לה, השיא הגבוה ביותר במסע',
-    facts: [['peak', "צ׳ו לה כ-5,400 מ'"], ['clock', '8.5 שעות'], ['therm', 'מינוס 8 ביציאה']],
+    title: 'מעבר צ׳ו לה, 5,420 מטר',
+    facts: [['peak', "צ׳ו לה 5,420 מ'"], ['clock', '8.5 שעות'], ['therm', 'מינוס 8 ביציאה']],
     body: [
       'יציאה בחמש בבוקר, אחרי כוס תה בלבד. המים בברז קפאו, אז מצחצחים שיניים עם מים מינרליים. בהתחלה גיא צר של בולדרים ענקיים, בלי שביל מסומן, מסלע לסלע. ואז מתגלה שזו רק הפתיחה.',
       'העלייה הראשית תלולה, בוצית ומושלגת, ובחלק האחרון אוחזים בכבלי ברזל כדי להתקדם. בתשע וחצי, אחרי ארבע שעות, מגיעים לראש המעבר: דגלי תפילה, ארוחת בוקר בשלג ונוף לכל הכיוונים.',
@@ -612,11 +612,11 @@ const HE = {
     title:   'שלושה שיאים, מסע אחד',
     triAria: 'שלושת השיאים: מעבר צ׳ו לה, מחנה הבסיס ואגמי גוקיו',
     /* x, name, altitude, y of the point */
-    peaks: [[80, 'צ׳ו לה', '5,400', 58], [210, 'מחנה הבסיס', '5,364', 64], [340, 'גוקיו', '4,790', 98]],
+    peaks: [[80, 'צ׳ו לה', '5,420', 58], [210, 'מחנה הבסיס', '5,364', 64], [340, 'גוקיו', '4,790', 98]],
     tiles: [
       ['cal', '19', 'ימים', 'מתוכם 14 ימי הליכה'],
       ['peak', '5,364', "מ'", 'מחנה הבסיס של האוורסט'],
-      ['up', '5,400', "מ'", 'מעבר צ׳ו לה, השיא הגבוה'],
+      ['up', '5,545', "מ'", 'קאלה פטאר, השיא הגבוה'],
       ['route', '20', 'ק"מ', 'ביום הארוך ביותר'],
     ],
   },
@@ -624,7 +624,7 @@ const HE = {
   intro: {
     h2:    'שמונה אנשים, שבועיים וחצי, ושביל אחד אל גג העולם',
     paras: [
-      'באוקטובר 2025 יצאה קבוצת HighAir למסלול המעגלי של האוורסט: מחנה הבסיס, מעבר צ׳ו לה בגובה של כ-5,400 מטר, ואגמי גוקיו. אחד המטיילים, אלי יצחק, כתב כל ערב כמה דקות ביומן, ואחר כך הפך אותו לספר של 81 עמודים.',
+      'באוקטובר 2025 יצאה קבוצת HighAir למסלול המעגלי של האוורסט: מחנה הבסיס, מעבר צ׳ו לה בגובה 5,420 מטר, ואגמי גוקיו. אחד המטיילים, אלי יצחק, כתב כל ערב כמה דקות ביומן, ואחר כך הפך אותו לספר של 81 עמודים.',
       'ליקטנו ממנו את הרגעים הכי טובים, יום אחרי יום: המנזרים והגשרים, הקור של הבקרים מעל 5,000 מטר, ההתרגשות ליד הסלע של מחנה הבסיס, והעוגה שחיכתה בסוף.',
     ],
     quote: 'בהרים הגבוהים אין קיצורי דרך אמיתיים. צריך ללכת לאט, להקשיב לגוף, להקשיב למזג האוויר, להקשיב לשביל.',
@@ -676,7 +676,7 @@ const HE = {
       /* title, what, ours */
       routes: [
         ['המסלול הקלאסי', 'הלוך וחזור למחנה הבסיס, כ-10 עד 11 ימים. כ-65 ק"מ לכל כיוון.', false],
-        ['המסלול שלנו', 'מעגלי דרך מעבר צ׳ו לה ואגמי גוקיו, כ-15 עד 16 ימים. פחות צפוף, יותר מאתגר.', true],
+        ['המסלול שלנו', 'מעגלי דרך מעבר צ׳ו לה ואגמי גוקיו, 19 ימים, מהם 14 ימי הליכה. פחות צפוף, יותר מאתגר.', true],
       ],
     },
     prep: {
@@ -703,7 +703,7 @@ const HE = {
           'אימוני מדרגות',
           'כשלא היה אפשר להגיע לחדר הכושר: 25 קומות, מהחניון ועד הגג, שוב ושוב.',
         ],
-        ['plane', '7.10, 21:30', 'נתב״ג', 'תדרוך של אדיר, חולצה וכובע של HighAir, וטיסה לילית לדובאי.'],
+        ['plane', '7.10, 21:30', 'נתב״ג', 'תדרוך של אדיר, חולצה וכובע של HighAir, וטיסת לילה עם עצירת ביניים.'],
         [
           'bed',
           '8.10, קטמנדו',
@@ -720,7 +720,7 @@ const HE = {
     svgAria:  'גרף גובה הלינה והשיא היומי לאורך 18 ימי המסע',
     line5000: '5,000 מטר',
     /* day index, altitude, label */
-    marks:    [[7, 5000, '5,000'], [9, 5364, 'EBC 5,364'], [11, 5400, 'צ׳ו לה 5,400'], [4, 3880, '3,880']],
+    marks:    [[7, 5000, '5,000'], [9, 5364, 'EBC 5,364'], [11, 5420, 'צ׳ו לה 5,420'], [4, 3880, '3,880']],
     sleep:    'גובה הלינה',
     high:     'השיא באותו יום',
   },
@@ -735,7 +735,7 @@ const HE = {
     title:    'המסלול שלנו',
     hint:     'לפי נקודות ה-GPS של אלי',
     svgAria:  'מפת המסלול מלוקלה למחנה הבסיס, דרך צ׳ו לה וגוקיו',
-    labels:   { EBC: 'מחנה הבסיס 5,364', CHOLA: 'צ׳ו לה 5,400', EVEREST: 'אוורסט 8,848', AMA: 'אמה דבלם', KALA: 'קאלה פטאר' },
+    labels:   { EBC: 'מחנה הבסיס 5,364', CHOLA: 'צ׳ו לה 5,420', EVEREST: 'אוורסט 8,848', AMA: 'אמה דבלם', KALA: 'קאלה פטאר' },
     glaciers: ['קרחון נגוזומפה', 'קרחון ח׳ומבו'],
     ktm:      ['קטמנדו', '45 דקות במסוק מלוקלה'],
     stopDays: ', ימים ',
@@ -849,10 +849,10 @@ const HE = {
 const EN_DAYS = [
   {
     d: 1, date: 'Tuesday, October 7', loc: 'KTM', sleep: 1400, max: 1400,
-    title: 'From Ben Gurion, via Dubai, to Kathmandu',
-    facts: [['plane', 'Two flights, a stop in Dubai'], ['users', 'A first round of introductions'], ['bed', 'Hotel Barahi, Kathmandu']],
+    title: 'From Ben Gurion, on a night flight, to Kathmandu',
+    facts: [['plane', 'Two flights, a stopover'], ['users', 'A first round of introductions'], ['bed', 'Hotel Barahi, Kathmandu']],
     body: [
-      'At 21:30 we meet at Ben Gurion Airport. A short briefing from Adir, a HighAir shirt and hat, check-in and a night flight to Dubai. In the huge terminal we start getting to know each other: Nof, Roswitha, Udi, Saar, Maria, Oleg and Eli. Galit went ahead and is waiting in Kathmandu.',
+      'At 21:30 we meet at Ben Gurion Airport. A short briefing from Adir, a HighAir shirt and hat, check-in and a night flight with a stopover. In the huge terminal we start getting to know each other: Nof, Roswitha, Udi, Saar, Maria, Oleg and Eli. Galit went ahead and is waiting in Kathmandu.',
       'There are clouds over Kathmandu, and the plane circles the city a few times before landing. At the exit Chen from HighAir and the local team are waiting, with a hat and a garland of orange flowers for each of us. A first group photo, and we drive to a hotel close to the city center.',
       'In the evening, a first walk around town: colorful lights, tourists, and motorbikes rushing through narrow streets with no sidewalks. Over dinner at the New Orleans restaurant we go around the table introducing ourselves, and eight people begin to become a group.',
     ],
@@ -903,7 +903,7 @@ const EN_DAYS = [
       ['039', 'A loaded mule on a suspension bridge'],
       ['040', 'A mule on the trail among the trees'],
     ],
-    know: 'Two routes set out from here: the classic one, to Base Camp and back, takes about 10 to 11 days. The circular one, over the Cho La pass and past the Gokyo Lakes, takes about 15 to 16 days. The group walked the long one.',
+    know: 'Two routes set out from here: the classic one, to Base Camp and back, takes about 10 to 11 days. The circular one, over the Cho La pass and past the Gokyo Lakes, takes 19 days with us, 14 of them walking days. The group walked the long one.',
   },
   {
     d: 5, date: 'Saturday, October 11', loc: 'NAMCHE', sleep: 3440, max: 3880,
@@ -1016,8 +1016,8 @@ const EN_DAYS = [
   },
   {
     d: 12, date: 'Saturday, October 18', loc: 'DRAGNAG', sleep: 4700, max: 5400, star: true,
-    title: 'The Cho La pass, the highest point of the trek',
-    facts: [['peak', 'Cho La, about 5,400 m'], ['clock', '8.5 hours'], ['therm', 'Minus 8 at the start']],
+    title: 'The Cho La pass, 5,420 meters',
+    facts: [['peak', 'Cho La, 5,420 m'], ['clock', '8.5 hours'], ['therm', 'Minus 8 at the start']],
     body: [
       'We set off at five in the morning, after just a cup of tea. The water in the tap has frozen, so we brush our teeth with mineral water. At first a narrow gully of huge boulders, with no marked trail, from rock to rock. And then it turns out that this was only the opening.',
       'The main climb is steep, muddy and snowy, and in the last part we hold on to steel cables to move up. At half past nine, after four hours, we reach the top of the pass: prayer flags, breakfast in the snow and a view in every direction.',
@@ -1152,11 +1152,11 @@ const EN = {
     aria:    'The trek at a glance',
     title:   'Three high points, one journey',
     triAria: 'The three high points: the Cho La pass, Base Camp and the Gokyo Lakes',
-    peaks:   [[80, 'Cho La', '5,400', 58], [210, 'Base Camp', '5,364', 64], [340, 'Gokyo', '4,790', 98]],
+    peaks:   [[80, 'Cho La', '5,420', 58], [210, 'Base Camp', '5,364', 64], [340, 'Gokyo', '4,790', 98]],
     tiles: [
       ['cal', '19', 'days', '14 of them walking days'],
       ['peak', '5,364', 'm', 'Everest Base Camp'],
-      ['up', '5,400', 'm', 'The Cho La pass, the high point'],
+      ['up', '5,545', 'm', 'Kala Patthar, the high point'],
       ['route', '20', 'km', 'On the longest day'],
     ],
   },
@@ -1164,7 +1164,7 @@ const EN = {
   intro: {
     h2:    'Eight people, two and a half weeks, and one trail to the roof of the world',
     paras: [
-      'In October 2025 a HighAir group set out on the Everest circuit: Base Camp, the Cho La pass at about 5,400 meters, and the Gokyo Lakes. One of the trekkers, Eli Yitzhak, wrote a few minutes in his diary every evening, and later turned it into an 81-page book.',
+      'In October 2025 a HighAir group set out on the Everest circuit: Base Camp, the Cho La pass at 5,420 meters, and the Gokyo Lakes. One of the trekkers, Eli Yitzhak, wrote a few minutes in his diary every evening, and later turned it into an 81-page book.',
       'We gathered its best moments, day by day: the monasteries and the bridges, the cold of the mornings above 5,000 meters, the excitement by the Base Camp rock, and the cake that was waiting at the end.',
     ],
     quote: 'In the high mountains there are no real shortcuts. You have to walk slowly, listen to your body, listen to the weather, listen to the trail.',
@@ -1211,7 +1211,7 @@ const EN = {
       ],
       routes: [
         ['The classic route', 'To Base Camp and back, about 10 to 11 days. About 65 km each way.', false],
-        ['Our route', 'A circuit over the Cho La pass and past the Gokyo Lakes, about 15 to 16 days. Less crowded, more challenging.', true],
+        ['Our route', 'A circuit over the Cho La pass and past the Gokyo Lakes, 19 days, 14 of them walking days. Less crowded, more challenging.', true],
       ],
     },
     prep: {
@@ -1222,7 +1222,7 @@ const EN = {
         ['cal', 'A year before', 'Starting to prepare', 'Eli\'s preparation began a year ahead, and in the last six months at a high pace.'],
         ['peak', 'Every month', 'HighAir\'s preparation treks', 'A monthly preparation trek with Roi Carmel, alongside the gym and leg strengthening.'],
         ['up', '1,000 steps', 'Stair training', 'When the gym was out of reach: 25 floors, from the parking garage to the roof, again and again.'],
-        ['plane', 'October 7, 21:30', 'Ben Gurion Airport', 'A briefing from Adir, a HighAir shirt and hat, and a night flight to Dubai.'],
+        ['plane', 'October 7, 21:30', 'Ben Gurion Airport', 'A briefing from Adir, a HighAir shirt and hat, and a night flight with a stopover.'],
         ['bed', 'October 8, Kathmandu', 'Gear check', 'Chen and the team go from room to room. All the gear goes into one bag, up to 15 kg.'],
       ],
     },
@@ -1233,7 +1233,7 @@ const EN = {
     lead:     'At what altitude we slept each night, and the highest point we reached that day. Click a day to jump to it.',
     svgAria:  'A chart of the sleeping altitude and the daily high point over the 18 days of the trek',
     line5000: '5,000 meters',
-    marks:    [[7, 5000, '5,000'], [9, 5364, 'EBC 5,364'], [11, 5400, 'Cho La 5,400'], [4, 3880, '3,880']],
+    marks:    [[7, 5000, '5,000'], [9, 5364, 'EBC 5,364'], [11, 5420, 'Cho La 5,420'], [4, 3880, '3,880']],
     sleep:    'Sleeping altitude',
     high:     'The high point that day',
   },
@@ -1248,7 +1248,7 @@ const EN = {
     title:    'Our route',
     hint:     'From Eli\'s GPS points',
     svgAria:  'A map of the route from Lukla to Base Camp, over Cho La and through Gokyo',
-    labels:   { EBC: 'Base Camp 5,364', CHOLA: 'Cho La 5,400', EVEREST: 'Everest 8,848', AMA: 'Ama Dablam', KALA: 'Kala Patthar' },
+    labels:   { EBC: 'Base Camp 5,364', CHOLA: 'Cho La 5,420', EVEREST: 'Everest 8,848', AMA: 'Ama Dablam', KALA: 'Kala Patthar' },
     glaciers: ['Ngozumpa Glacier', 'Khumbu Glacier'],
     ktm:      ['Kathmandu', '45 min by helicopter'],
     stopDays: ', days ',
