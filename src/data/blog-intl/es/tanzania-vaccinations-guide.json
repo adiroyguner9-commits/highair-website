@@ -47,7 +47,7 @@
   },
   {
    "type": "text",
-   "value": "El médico revisará qué vacunas son relevantes para ti según el destino y los países por los que pases. Hay un punto que conviene saber de antemano sobre la fiebre amarilla: que se exija el certificado depende a veces de la ruta de vuelo y de los países de escala, no solo del destino final. Una escala corta en un país puede no requerir vacuna y una estancia más larga sí. Es justo el tipo de detalle que el médico aclarará a partir de tu billete concreto."
+   "value": "El médico revisará qué vacunas son relevantes para ti. Sobre la fiebre amarilla la regla es clara: Tanzania exige el certificado solo a quien llega desde un país con riesgo de la enfermedad, o ha pasado más de 12 horas en uno durante el viaje, como Etiopía o Kenia. Una escala de menos de 12 horas no requiere vacuna. Suelen salir también la hepatitis A, la fiebre tifoidea y un refuerzo del tétanos, y el médico decide sobre la prevención de la malaria para las zonas bajas, el safari y Zanzíbar."
   },
   {
    "type": "heading",
@@ -137,7 +137,7 @@
   },
   {
    "type": "text",
-   "value": "Depende de tu ruta de vuelo y de los países de escala, no solo del destino. El médico revisará tu billete concreto y te aconsejará en consecuencia."
+   "value": "Solo si llegas desde un país con riesgo de fiebre amarilla, o has pasado más de 12 horas en uno durante el viaje, como Etiopía o Kenia. Una escala de menos de 12 horas no requiere vacuna."
   },
   {
    "type": "heading",

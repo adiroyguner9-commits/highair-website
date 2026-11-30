@@ -47,7 +47,7 @@
   },
   {
    "type": "text",
-   "value": "The travel clinic doctor will review which vaccinations are relevant for you based on your destination and any countries you pass through on the way. One point worth knowing in advance concerns yellow fever: the requirement for this vaccination sometimes depends on your flight route and transit countries, not only on the final destination. A brief layover in a certain country may not require vaccination, while a longer stay might. This is exactly the kind of detail your doctor will clarify based on your specific ticket."
+   "value": "The travel clinic doctor will review which vaccinations are relevant for you. On yellow fever the rule is clear: Tanzania asks for a yellow fever certificate only from travellers arriving from a country with a risk of the disease, or who spent more than 12 hours in one on the way, such as Ethiopia or Kenya. A connection shorter than 12 hours in such a country needs no vaccine. Hepatitis A, typhoid and a tetanus booster usually come up as well, and the doctor decides on malaria prevention for the low areas, the safari and Zanzibar."
   },
   {
    "type": "heading",
@@ -137,7 +137,7 @@
   },
   {
    "type": "text",
-   "value": "The requirement depends on your flight route and transit countries, not only your destination. Your travel clinic doctor will review your specific ticket and advise accordingly."
+   "value": "Only if you arrive from a country with a risk of yellow fever, or spent more than 12 hours in one on the way, such as Ethiopia or Kenya. A connection shorter than 12 hours needs no vaccine."
   },
   {
    "type": "heading",

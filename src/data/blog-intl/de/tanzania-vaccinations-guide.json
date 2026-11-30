@@ -47,7 +47,7 @@
   },
   {
    "type": "text",
-   "value": "In der Beratung wird geprüft, welche Impfungen für Sie relevant sind, je nach Reiseziel und Ländern, durch die Sie unterwegs reisen. Ein Punkt, den Sie vorher kennen sollten, betrifft Gelbfieber: Ob ein Nachweis verlangt wird, hängt manchmal von Ihrer Flugroute und den Transitländern ab, nicht nur vom Zielland. Ein kurzer Umstieg in einem bestimmten Land erfordert vielleicht keine Impfung, ein längerer Aufenthalt schon. Genau solche Details klärt die Ärztin oder der Arzt anhand Ihres konkreten Tickets."
+   "value": "In der reisemedizinischen Beratung wird geprüft, welche Impfungen für Sie relevant sind. Bei Gelbfieber ist die Regel klar: Tansania verlangt einen Impfnachweis nur von Reisenden, die aus einem Land mit Gelbfieberrisiko kommen oder sich unterwegs länger als 12 Stunden in einem solchen Land aufgehalten haben, etwa in Äthiopien oder Kenia. Ein Umstieg von weniger als 12 Stunden erfordert keine Impfung. Meist kommen außerdem Hepatitis A, Typhus und eine Tetanus-Auffrischung zur Sprache, und die Ärztin oder der Arzt entscheidet über eine Malariaprophylaxe für die tiefer gelegenen Gebiete, die Safari und Sansibar."
   },
   {
    "type": "heading",
@@ -137,7 +137,7 @@
   },
   {
    "type": "text",
-   "value": "Das hängt von Ihrer Flugroute und den Transitländern ab, nicht nur vom Zielland. In der reisemedizinischen Beratung wird Ihr konkretes Ticket geprüft und entsprechend beraten."
+   "value": "Nur wenn Sie aus einem Land mit Gelbfieberrisiko kommen oder sich unterwegs länger als 12 Stunden in einem solchen Land aufgehalten haben, etwa in Äthiopien oder Kenia. Ein Umstieg von weniger als 12 Stunden erfordert keine Impfung."
   },
   {
    "type": "heading",
