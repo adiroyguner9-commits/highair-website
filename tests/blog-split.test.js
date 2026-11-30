@@ -22,6 +22,13 @@ const files = dir => readdirSync(dir).flatMap(f => {
 });
 
 describe('blog split', () => {
+  it('the dev server watches files only, never a folder (a folder broke the homepage in dev, 30 Nov 2026)', async () => {
+    const watched = [];
+    await plugin.load.call({ ...ctx, addWatchFile: f => watched.push(f) }, plugin.resolveId('virtual:blog-index'));
+    expect(watched.length).toBeGreaterThan(10);
+    expect(watched.filter(f => statSync(f).isDirectory())).toEqual([]);
+    expect(watched.some(f => /blog-intl\/de\/.+\.json$/.test(f))).toBe(true);
+  });
   it('the index has every post, without its text', async () => {
     const src = await load('virtual:blog-index');
     const index = await evalModule(src);

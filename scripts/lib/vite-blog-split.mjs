@@ -82,6 +82,13 @@ export function postLangs(slug, intl) {
   return ['he', 'en', ...['de', 'es'].filter(l => intl[l]?.[slug])];
 }
 
+/* Every src/data/blog-intl/<lang>/<slug>.json file, for the dev server to watch. */
+export function intlFiles(intlDir) {
+  if (!fs.existsSync(intlDir)) return [];
+  return fs.readdirSync(intlDir, { withFileTypes: true }).filter(d => d.isDirectory())
+    .flatMap(d => fs.readdirSync(path.join(intlDir, d.name)).filter(f => f.endsWith('.json')).map(f => path.join(intlDir, d.name, f)));
+}
+
 export default function blogSplit({ root = process.cwd() } = {}) {
   const file = path.resolve(root, 'src/data/blogData.js');
   const intlDir = path.resolve(root, 'src/data/blog-intl');
@@ -96,7 +103,10 @@ export default function blogSplit({ root = process.cwd() } = {}) {
     async load(id) {
       if (!id.startsWith('\0virtual:blog-')) return null;
       this.addWatchFile(file);
-      if (fs.existsSync(intlDir)) this.addWatchFile(intlDir);
+      /* Each international file, never the folder: the dev server resolves every watched
+         path as an import of the virtual module, and a folder does not resolve, so the
+         homepage's magazine row failed with a 500 in dev (30 Nov 2026). The build ignored it. */
+      for (const f of intlFiles(intlDir)) this.addWatchFile(f);
       const { POSTS, isNewsPost } = await data();
       const intl = readIntl(root);
       if (id === '\0' + INDEX) {
