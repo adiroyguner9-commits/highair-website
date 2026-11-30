@@ -29,6 +29,7 @@ export const PREP = { key: 'prep', he: 'הכנה למסע', en: 'Preparation', d
 export const POST_DEST = {
   /* Kilimanjaro and Tanzania */
   'kilimanjaro-climbing-guide': 'kilimanjaro',
+  'kilimanjaro-best-time-to-climb': 'kilimanjaro',
   'kilimanjaro-routes-compared': 'kilimanjaro',
   'kilimanjaro-climb-cost-guide': 'kilimanjaro',
   'kilimanjaro-gear-list': 'kilimanjaro',

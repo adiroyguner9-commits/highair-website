@@ -28,7 +28,7 @@ describe('the magazine by destination', () => {
 
   it('Kilimanjaro holds everything about it, and News stays whole', () => {
     const kili = posts.filter(p => inSection(p, 'kilimanjaro')).map(p => p.slug).sort();
-    expect(kili).toEqual(['kilimanjaro-climb-cost-guide', 'kilimanjaro-climbing-guide', 'kilimanjaro-gear-list', 'kilimanjaro-routes-compared',
+    expect(kili).toEqual(['kilimanjaro-best-time-to-climb', 'kilimanjaro-climb-cost-guide', 'kilimanjaro-climbing-guide', 'kilimanjaro-gear-list', 'kilimanjaro-routes-compared',
       'kosher-kilimanjaro-shabbat-guide', 'tanzania-currency-money-guide', 'tanzania-day-trips', 'tanzania-vaccinations-guide', 'tanzania-visa-guide']);
     /* a Nepal news post and the Everest diary are under Nepal AND under their own category */
     for (const slug of ['tali-varshavsky-ama-dablam-second-israeli-woman', 'everest-base-camp-gokyo-diary']) {

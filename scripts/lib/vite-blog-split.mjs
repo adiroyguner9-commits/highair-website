@@ -54,7 +54,9 @@ export function readIntl(root = process.cwd()) {
 /* The Everest Base Camp and Aconcagua gear articles too, until the app has their lists in English
    (29 Nov 2026). */
 export const HEBREW_ONLY_POSTS = new Set(['sinai-high-mountain-trek-guide', 'tomer-bassan-mera-peak', 'elbrus-climbing-guide',
-  'everest-base-camp-gear-list', 'aconcagua-gear-list']);
+  'everest-base-camp-gear-list', 'aconcagua-gear-list',
+  /* written around the Israeli calendar (holidays, school breaks) */
+  'kilimanjaro-best-time-to-climb']);
 
 /** Which languages a post is published in. */
 /* One post's texts in one foreign language, or null when it has none there.
