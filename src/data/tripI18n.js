@@ -143,7 +143,7 @@ const L = {
   },
 };
 
-function lists(lang, { town, hotelNights, meals, shabbat, tips, extraNight, singleRoom, lunchDinner }) {
+function lists(lang, { town, hotelNights, meals, tips, extraNight, singleRoom, lunchDinner }) {
   const t = L[lang];
   return {
     included: [
@@ -151,7 +151,7 @@ function lists(lang, { town, hotelNights, meals, shabbat, tips, extraNight, sing
       lang === 'de' ? `Flughafentransfers zum Hotel in ${town} und zurück` : `Traslados del aeropuerto al hotel en ${town} y de vuelta`,
       lang === 'de' ? 'Interne Transfers zum Start der Route und zurück' : 'Traslados internos al inicio de la ruta y de vuelta',
       lang === 'de' ? `${hotelNights} Nächte in einem 4-Sterne-Hotel mit Frühstück in ${town}` : `${hotelNights} noches en un hotel de 4 estrellas con desayuno en ${town}`,
-      t.tents, meals, ...(shabbat ? [shabbat] : []), t.guides, t.porters, t.portersLog, t.toilets, t.wa, t.permits, t.firstAid,
+      t.tents, meals, t.guides, t.porters, t.portersLog, t.toilets, t.wa, t.permits, t.firstAid,
       t.gearList, t.gear, t.prep, t.support, t.donation,
       t.safari, t.jeep, t.fridge, t.safariGuide, t.lodge, t.safariMeals, t.safariPermits,
     ],
@@ -301,8 +301,8 @@ const LIST_ARGS = {
     es: { town: 'Moshi', hotelNights: 2, meals: '3 comidas completas al día (desayuno, comida y cena) durante el ascenso', tips: 350, lunchDinner: 'Comida y cena en el hotel de Moshi', extraNight: 'Una noche extra de hotel (si hace falta)', singleRoom: 'Habitación individual en el hotel de Moshi: 90 $ por noche' },
   },
   'kilimanjaro-kosher': {
-    de: { town: 'Arusha', hotelNights: 4, meals: '3 volle Mahlzeiten pro Tag während der Besteigung (in Abstimmung mit Chabad Arusha)', shabbat: 'Die Schabbatmahlzeiten bei Chabad Arusha', tips: 300, lunchDinner: 'Mittag- und Abendessen im Hotel in Arusha', extraNight: 'Eine zusätzliche Hotelnacht (falls nötig)', singleRoom: 'Einzelzimmer im Hotel in Arusha: 90 $ pro Nacht' },
-    es: { town: 'Arusha', hotelNights: 4, meals: '3 comidas completas al día durante el ascenso (en coordinación con Jabad Arusha)', shabbat: 'Las comidas de Shabat en Jabad Arusha', tips: 300, lunchDinner: 'Comida y cena en el hotel de Arusha', extraNight: 'Una noche extra de hotel (si hace falta)', singleRoom: 'Habitación individual en el hotel de Arusha: 90 $ por noche' },
+    de: { town: 'Arusha', hotelNights: 4, meals: '3 volle Mahlzeiten pro Tag während der Besteigung (in Abstimmung mit Chabad Arusha)', tips: 300, lunchDinner: 'Mittag- und Abendessen im Hotel in Arusha', extraNight: 'Eine zusätzliche Hotelnacht (falls nötig)', singleRoom: 'Einzelzimmer im Hotel in Arusha: 90 $ pro Nacht' },
+    es: { town: 'Arusha', hotelNights: 4, meals: '3 comidas completas al día durante el ascenso (en coordinación con Jabad Arusha)', tips: 300, lunchDinner: 'Comida y cena en el hotel de Arusha', extraNight: 'Una noche extra de hotel (si hace falta)', singleRoom: 'Habitación individual en el hotel de Arusha: 90 $ por noche' },
   },
 };
 

@@ -1061,12 +1061,6 @@
  ],
  "kilimanjaro-kosher": [
   {
-   "src": "/images/gallery/kilimanjaro-kosher/6.webp",
-   "thumb": "/images/gallery/kilimanjaro-kosher/thumbs/6.webp",
-   "w": 1400,
-   "h": 1050
-  },
-  {
    "src": "/images/gallery/kilimanjaro-kosher/9.webp",
    "thumb": "/images/gallery/kilimanjaro-kosher/thumbs/9.webp",
    "w": 1400,
@@ -1105,6 +1099,12 @@
   {
    "src": "/images/gallery/kilimanjaro-kosher/5.webp",
    "thumb": "/images/gallery/kilimanjaro-kosher/thumbs/5.webp",
+   "w": 1050,
+   "h": 1400
+  },
+  {
+   "src": "/images/gallery/kilimanjaro-kosher/6.webp",
+   "thumb": "/images/gallery/kilimanjaro-kosher/thumbs/6.webp",
    "w": 1050,
    "h": 1400
   },
