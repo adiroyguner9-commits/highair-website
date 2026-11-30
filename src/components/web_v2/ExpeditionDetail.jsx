@@ -1728,8 +1728,11 @@ export default function ExpeditionDetail() {
             </div>
           ) : liveGroups.length > 0 ? (
             <>
-              {/* Year filter — segmented control */}
-              {!isMobile && (years.length > 1 || years[0] !== new Date().getFullYear()) && (
+              {/* Year filter — segmented control, only when the dates run into a second year (owner,
+                  30 Nov 2026: "כרגע לדעתי אפשר להסיר את השנה כי יש רק שנה אחת"). One year alone, even a
+                  coming one, showed a lone "2027" above the months; the phone has had no picker since
+                  17 Nov. When a second year opens, the picker comes back by itself. */}
+              {!isMobile && years.length > 1 && (
                 <div style={{ marginBottom: '16px' }}>
                   <div style={{
                     display: 'inline-flex',
