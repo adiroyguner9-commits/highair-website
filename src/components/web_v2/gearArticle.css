@@ -144,3 +144,7 @@
 .gpd-btn:hover{filter:brightness(1.08);color:#fff}
 .gpd-btn:disabled{opacity:.7;cursor:default}
 .gpd-done{text-align:center}
+.gg-faq{padding:18px 0;border-top:1px solid var(--line)}
+.gg-faq:first-of-type{border-top:none}
+.gg-faq h3{font-size:20px;font-weight:700}
+.gg-faq p{margin:0}

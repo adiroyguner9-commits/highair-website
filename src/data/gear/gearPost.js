@@ -34,6 +34,10 @@ export function gearContent(dest = 'kilimanjaro') {
     out.push({ type: 'list', items: b.items.map(([name, t, , role]) => `${role}, ${name}: ${t}`) });
   }
   out.push({ type: 'cta', text: a.tripLabel, textEn: `${a.nameEn} with HighAir`, href: a.trip });
+  if (a.faq) {
+    out.push({ type: 'section', value: 'שאלות נפוצות' });
+    for (const [q, ans] of a.faq) out.push({ type: 'heading', value: q }, { type: 'text', value: ans });
+  }
   return out;
 }
 

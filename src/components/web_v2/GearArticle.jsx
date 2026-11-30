@@ -304,6 +304,20 @@ function Article({ a }) {
             </div>
           </section>
 
+          {a.faq && (
+            <section id="faq" className="gg-band">
+              <div className="gg-wrap">
+                <h2>שאלות נפוצות</h2>
+                {a.faq.map(([q, ans]) => (
+                  <div key={q} className="gg-faq">
+                    <h3>{q}</h3>
+                    <p className="gg-read">{ans}</p>
+                  </div>
+                ))}
+              </div>
+            </section>
+          )}
+
           <section className="gg-band gg-end">
             <div className="gg-wrap gg-endin">
               <h2>{a.endTitle}</h2>
