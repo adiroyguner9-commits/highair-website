@@ -530,8 +530,13 @@ for (const post of POSTS) {
   const jsonLd = { '@context': 'https://schema.org', '@graph': graph };
 
   const postTitle = post.title || post.titleEn || '';
+  /* The same <title> the page sets when it loads (BlogPost.jsx: the post's seoTitle, else its title,
+     then the brand). The shell put the brand first and the short card title after it, so Google,
+     link previews and the AI crawlers read "HighAir Expeditions | ויזה לטנזניה: המדריך המלא" where
+     the page says "ויזה לטנזניה ולזנזיבר לישראלים: מחיר, אתר רשמי ושלבים" (30 Nov 2026). */
+  const shellTitle = post.seoTitle || postTitle;
   writeShell(`blog/${post.slug}`, {
-    title:         postTitle ? `HighAir Expeditions | ${postTitle}` : 'HighAir Expeditions | מגזין',
+    title:         shellTitle ? `${shellTitle} | HighAir Expeditions` : 'HighAir Expeditions | מגזין',
     description:   post.seoDescription || post.excerpt || post.excerptEn || '',
     canonicalPath: `/blog/${post.slug}`,
     /* hreflang back to its translations: Google trusts the pair only when both
