@@ -11,6 +11,7 @@ import { useBreakpoint } from '../../website/useBreakpoint.js';
 import { useInView } from '../../website/useInView.js';
 import { POSTS, isNewsPost } from 'virtual:blog-index';   // titles and covers only (scripts/lib/vite-blog-split.mjs)
 import { blogLang, postField, postInLang, postDate } from '../../data/blogLang.js';
+import { postBadge } from '../../data/blogSections.js';
 import { tx } from '../../website/lang.js';
 import { openPost } from '../../data/blogContent.js';
 import { srcSetOf } from '../../website/imageVariants.js';
@@ -26,7 +27,7 @@ function BlogCard({ post, isEn, dir }) {
   const title    = postField(post, 'title', lang);
   const excerpt  = postField(post, 'excerpt', lang);
   const date     = !isNewsPost(post) ? null : postDate(post, lang);
-  const category = postField(post, 'category', lang);
+  const category = postBadge(post, lang);   // a guide shows its destination, as in the magazine
 
   const handleClick = () => openPost(navigate, post.slug, lang);
 

@@ -8,8 +8,9 @@ import { useTranslation } from 'react-i18next';
 import { COLOR, RADIUS, EASING, FS } from '../../website/theme.js';
 import { useBreakpoint } from '../../website/useBreakpoint.js';
 import { usePageMeta } from '../../website/usePageMeta.js';
-import { POSTS, CATEGORIES, isNewsPost } from 'virtual:blog-index';   // titles and covers only (scripts/lib/vite-blog-split.mjs)
+import { POSTS, isNewsPost } from 'virtual:blog-index';   // titles and covers only (scripts/lib/vite-blog-split.mjs)
 import { blogLang, postField, postInLang } from '../../data/blogLang.js';
+import { magazineSections, inSection, postBadge } from '../../data/blogSections.js';
 import { tx } from '../../website/lang.js';
 import { openPost } from '../../data/blogContent.js';
 import { smallOf } from '../../website/imageVariants.js';
@@ -38,7 +39,7 @@ function PostCard({ post }) {
   const lang     = blogLang(i18n.language);
   const title    = postField(post, 'title', lang);
   const excerpt  = postField(post, 'excerpt', lang);
-  const category = postField(post, 'category', lang);
+  const category = postBadge(post, lang);   // a guide shows its destination (blogSections.js)
 
   function handleNav() { openPost(navigate, post.slug, lang); }
 
@@ -166,7 +167,7 @@ export default function Blog() {
   const { t, i18n } = useTranslation();
   const isEn = i18n.language !== 'he';
   const dir  = isEn ? 'ltr' : 'rtl';
-  /* Use a stable key ('all' or the category string) rather than a
+  /* Use a stable key ('all', a destination, or the category string) rather than a
      translated label so the filter survives language switches. */
   const [activeCategory, setActiveCategory] = useState('all');
   usePageMeta({
@@ -181,21 +182,14 @@ export default function Blog() {
 
   const allLabel = t('blog.all');
 
-  // Derive unique category keys (raw strings) from live data
   const lang  = blogLang(i18n.language);
   /* German and Spanish list only the posts written for them (blogLang.js). */
   const posts = SORTED_POSTS.filter(p => postInLang(p, lang));
-  const derivedCats = [...new Set(posts.map(p => p.category).filter(Boolean))];
-  const catKeys     = derivedCats.length ? derivedCats : CATEGORIES;
-  // Prepend 'all' sentinel — label is translated, key stays 'all'
-  const categories  = [{ key: 'all', label: allLabel }, ...catKeys.map(k => ({
-    key:   k,
-    label: postField(posts.find(p => p.category === k), 'category', lang) || k,
-  }))];
+  /* A chip per destination in place of "Guides" (owner, 30 Nov 2026), then News and the diaries.
+     A news post or a diary about a destination shows under both (blogSections.js). */
+  const categories = magazineSections(posts, lang, allLabel);
 
-  const filtered = activeCategory === 'all'
-    ? posts
-    : posts.filter(p => p.category === activeCategory);
+  const filtered = posts.filter(p => inSection(p, activeCategory));
 
   const cols = isMobile ? 1 : isTablet ? 2 : 3;
 
@@ -238,8 +232,12 @@ export default function Blog() {
         <div style={{ maxWidth: '1280px', margin: '0 auto', padding: isMobile ? '32px 5%' : '48px 5%' }}>
 
           {/* Category filter */}
+          {/* On a phone one row that scrolls sideways, as the trip pages' months: a chip per
+              destination ran to five rows and pushed the articles off the first screen. */}
           {categories.length > 1 && (
-            <div style={{ display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '36px' }}>
+            <div style={isMobile
+              ? { display: 'flex', gap: '8px', flexWrap: 'nowrap', overflowX: 'auto', scrollbarWidth: 'none', msOverflowStyle: 'none', margin: '0 0 28px', paddingBottom: '4px' }
+              : { display: 'flex', gap: '8px', flexWrap: 'wrap', marginBottom: '36px' }}>
               {categories.map(({ key, label }) => {
                 const active = key === activeCategory;
                 return (
@@ -258,6 +256,7 @@ export default function Blog() {
                       fontWeight:   700,
                       cursor:       'pointer',
                       whiteSpace:   'nowrap',
+                      flexShrink:   0,
                       transition:   `all 0.2s ${EASING.out}`,
                     }}
                   >

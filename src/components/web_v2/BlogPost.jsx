@@ -14,6 +14,7 @@ import { srcSetOf, smallOf } from '../../website/imageVariants.js';
 import { usePageMeta } from '../../website/usePageMeta.js';
 import { POSTS, isNewsPost } from 'virtual:blog-index';   // titles and covers only (scripts/lib/vite-blog-split.mjs)
 import { blogLang, postField, postInLang, postShare } from '../../data/blogLang.js';
+import { postBadge, relatedPosts } from '../../data/blogSections.js';
 import { tx } from '../../website/lang.js';
 import { readPostContent, preloadPostContent, openPost } from '../../data/blogContent.js';
 import { authorOf } from '../../data/authors.js';
@@ -259,7 +260,7 @@ export default function BlogPost({ slug: fixedSlug }) {
   /* The related posts' text, once the browser is idle, so opening one is instant. */
   useEffect(() => {
     if (!post) return undefined;
-    const go = () => POSTS.filter(p => p.slug !== post.slug && p.category === post.category && postInLang(p, lang)).slice(0, 3)
+    const go = () => relatedPosts(post, POSTS, lang)
       .forEach(p => preloadPostContent(p.slug, lang));
     const id = 'requestIdleCallback' in window ? requestIdleCallback(go, { timeout: 4000 }) : setTimeout(go, 2000);
     return () => ('cancelIdleCallback' in window ? cancelIdleCallback(id) : clearTimeout(id));
@@ -278,7 +279,7 @@ export default function BlogPost({ slug: fixedSlug }) {
   const postHeadline = (lang === 'he' ? post?.headline : lang === 'en' ? post?.headlineEn : '') || postTitle;
   const postExcerpt  = postField(post, 'excerpt', lang);
   const postContent  = post ? readPostContent(post.slug, lang) : [];   // waits (Suspense) for the text
-  const postCategory = postField(post, 'category', lang);
+  const postCategory = postBadge(post, lang);   // a guide shows its destination, as in the magazine
   const author       = authorOf(post);
 
   /* seoTitle — optional shorter version for <title> / og:title (H1 still uses postTitle) */
@@ -977,8 +978,8 @@ export default function BlogPost({ slug: fixedSlug }) {
 
         {/* ── Related Posts ── */}
         {(() => {
-          /* Related = same category only (e.g. News shows News), newest first */
-          const related = POSTS.filter(p => p.slug !== post.slug && p.category === post.category && postInLang(p, lang)).slice(0, 3);
+          /* Related = same category only (e.g. News shows News); a guide's own destination first (blogSections.js) */
+          const related = relatedPosts(post, POSTS, lang);
           if (!related.length) return null;
           return (
             <div style={{ marginBottom: '56px' }}>
