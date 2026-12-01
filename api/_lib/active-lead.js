@@ -173,9 +173,9 @@ export async function bookingAgent({ base, token, lead = '', phone = '' }) {
 
 /* Is this the same trip? Compares the Expedition as written on a lead card,
    ignoring case, spacing, punctuation and the Hebrew/English spelling of the
-   same destination. Deliberately treats "Kilimanjaro" and "Kilimanjaro
-   (Religious)" as DIFFERENT: they are different departures with different
-   agents, and merging an enquiry across them loses the one that came second.
+   same destination. "Kilimanjaro" and "Kilimanjaro (Religious)" are the SAME
+   trip here (owner, 1 Dec 2026: one card for a person who asks about both);
+   other religious departures (Ethiopia) keep their own key.
 
    Returns '' for a blank or unrecognised value, and callers must treat '' as
    "not the same trip" — an enquiry we cannot classify is one to keep, not one
@@ -196,16 +196,20 @@ export function tripKey(expedition) {
   if (!raw) return '';
   const plain = v => v.toLowerCase().replace(/[^a-z0-9]/g, '');
   let key = destKey(raw);
-  /* A religious departure keeps its own identity, whichever language named it
-     and however it is spelled: "Kilimanjaro Kosher" (the site), "Kilimanjaro
-     (Religious)" (the Lead Center), "קילימנג׳רו לשומרי מסורת" (the page). */
+  /* A religious departure is recognised whichever language named it and
+     however it is spelled: "Kilimanjaro Kosher" (the site), "Kilimanjaro
+     (Religious)" (the Lead Center), "קילימנג׳רו לשומרי מסורת" (the page).
+     KILIMANJARO IS ONE TRIP for a card, the regular and the kosher climb alike
+     (owner, 1 Dec 2026: "שיהיה אחד", after אושר דוד filled in both pages' forms
+     and got two cards). This replaces the 12 Nov 2026 audit's separate kosher
+     card. Ethiopia's religious departure keeps a key of its own. */
   const religious = key === 'Kilimanjaro Kosher' || /religious|kosher|דתי|שומרי מסורת|חרדי/i.test(raw);
   if (key === 'Kilimanjaro Kosher') key = 'Kilimanjaro';
   /* The climb and the circuit share a mountain and nothing else. A loose
      spelling of the climb ("טיפוס מנסלו", "Manaslu expedition") lands on the
      circuit's keyword in ./dest.js, so it is told apart here. */
   if (key === 'Manaslu' && /טיפוס|climb|expedition|8[.,]?163/i.test(raw) && !/סובב|circuit|טרק|trek/i.test(raw)) key = 'Manaslu Climb';
-  if (key) return plain(key) + (religious ? 'religious' : '');
+  if (key) return plain(key) + (religious && key !== 'Kilimanjaro' ? 'religious' : '');
   /* A name ./dest.js does not know: an English one is its own key, a Hebrew one is ''. */
   return plain(raw);
 }

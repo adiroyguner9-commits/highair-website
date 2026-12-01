@@ -23,7 +23,7 @@ describe('every matcher reads the kosher trip as the kosher trip', () => {
       expect(destKey(n)).toBe('Kilimanjaro Kosher');                 // what submit-lead stores
       expect(destInfo(n).slug).toBe('kilimanjaro-kosher');           // the nudge's /book link
       expect(destHe(n)).toBe(destHe('Kilimanjaro Kosher'));         // the name in the messages
-      expect(tripKey(n)).toBe('kilimanjaroreligious');               // same trip, or a card of its own
+      expect(tripKey(n)).toBe('kilimanjaro');                        // ONE card with the regular climb (owner, 1 Dec 2026)
       expect(tripHasDeparture(n, ['Kilimanjaro_Kosher'])).toBe(true);
       expect(tripHasDeparture(n, ['Kilimanjaro', 'Kilimanjaro_with_Safari'])).toBe(false);
       /* the agents are the regular trip's, by the owner's rule (1 Sep 2026) */

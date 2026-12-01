@@ -120,15 +120,17 @@ describe('the booking page sends the name the server knows, for every trip on ev
     }
   });
   it('the call is matched to the trip\'s own card and to the agents who cover the trip', () => {
+    const sentFor0 = slug => savedTripName(NAV_EXPS.find(e => e.slug === slug));
     for (const e of listed) {
       const sent = savedTripName(e);
       expect(tripKey(sent), e.slug).toBe(tripKey(serverKey(e.slug)));
       expect(coversFor(agents, sent), e.slug).toEqual(coversFor(agents, serverKey(e.slug)));
       expect(coversFor(agents, sent).length, e.slug).toBeGreaterThan(0);
     }
-    /* no two trips share a card */
-    const keys = listed.map(e => tripKey(savedTripName(e)));
+    /* no two trips share a card, except Kilimanjaro and its kosher climb (owner, 1 Dec 2026) */
+    const keys = listed.filter(e => e.slug !== 'kilimanjaro-kosher').map(e => tripKey(savedTripName(e)));
     expect(new Set(keys).size).toBe(keys.length);
+    expect(tripKey(sentFor0('kilimanjaro-kosher'))).toBe(tripKey(sentFor0('kilimanjaro')));
     /* the climb of Manaslu is the climb, not the circuit */
     const sentFor = slug => savedTripName(NAV_EXPS.find(e => e.slug === slug));
     expect(destKey(sentFor('manaslu'))).toBe('Manaslu Climb');

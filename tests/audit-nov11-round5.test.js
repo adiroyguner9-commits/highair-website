@@ -74,16 +74,17 @@ describe('W13: one key for a trip, whichever language named it', () => {
       expect(tripKey(v.he), `${key} / ${v.he}`).toBe(tripKey(key));
     }
   });
-  it('no two different trips share a key', () => {
+  it('no two different trips share a key, except Kilimanjaro and its kosher climb: one card (owner, 1 Dec 2026)', () => {
     const seen = {};
     for (const key of Object.keys(DEST)) (seen[tripKey(key)] ||= []).push(key);
-    expect(Object.values(seen).filter(v => v.length > 1)).toEqual([]);
+    expect(Object.values(seen).filter(v => v.length > 1)).toEqual([['Kilimanjaro', 'Kilimanjaro Kosher']]);
   });
-  it('the religious Kilimanjaro is one trip in all three spellings, and not the regular one', () => {
+  it('the religious Kilimanjaro is one trip in all three spellings, and the same card as the regular one (owner, 1 Dec 2026)', () => {
     const k = tripKey('Kilimanjaro (Religious)');
     expect(tripKey('Kilimanjaro Kosher')).toBe(k);
     expect(tripKey('קילימנג׳רו לשומרי מסורת')).toBe(k);
-    expect(tripKey('Kilimanjaro')).not.toBe(k);
+    expect(tripKey('Kilimanjaro')).toBe(k);
+    expect(tripKey('Ethiopia (Religious)')).not.toBe(tripKey('Ethiopia'));   // Ethiopia's religious departure stays its own
   });
   it('the Manaslu climb is not the Manaslu circuit', () => {
     expect(tripKey('טיפוס למנסלו')).toBe(tripKey('Manaslu Climb'));
