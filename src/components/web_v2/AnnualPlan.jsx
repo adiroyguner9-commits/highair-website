@@ -329,7 +329,7 @@ export default function AnnualPlan() {
     description:   isRtl
       ? 'כל המשלחות והטרקים המתוכננים של HighAir Expeditions לשנה הקרובה: קילימנג׳רו, אוורסט בייס קמפ, אלברוס, אנאפורנה ועוד. בחרו תאריך והצטרפו אלינו!'
       : tx(
-      "Upcoming international HighAir Expeditions departures, run in English with climbers from around the world. Pick a date and join us."
+      "Upcoming HighAir Expeditions departures, guided in English. Pick a date and join us."
     ),
     canonicalPath: '/annual-plan',
   });

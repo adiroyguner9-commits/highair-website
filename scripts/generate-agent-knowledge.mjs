@@ -55,7 +55,8 @@ const policies = {
   payment: 'A deposit secures your place in the group. An additional payment is due 45 days before departure, and the balance is paid to the local supplier on arrival at the destination, by bank transfer to the account details a HighAir representative provides. Paying by credit card adds a 2% processing fee.',
   cancellation: 'Cancellation is by written notice by email. An order cancelled within 14 days of placing it, and not within 7 business days of departure, has no cancellation fee. Otherwise: 60 days or more before departure, the deposit is refunded minus 15% of the total trip cost; 1–59 days before departure, the deposit is not refunded. You may always keep your deposit as credit for a future trip, with no cancellation fee.',
   cancelledByHighAir: 'If a trip is cancelled by force majeure, it is moved to another date and all payments carry over in full to the new date or another destination of your choice. If HighAir cancels for any other reason, the deposit is refunded in full.',
-  language: 'International groups run in English, led by our local guides, with climbers from around the world.',
+  /* There are no international groups: a climber from abroad joins one of our Israeli groups (owner, 2 Dec 2026). */
+  language: 'The trip is led in English by our local guides. Climbers from abroad join our groups of Israeli climbers.',
 };
 
 const company = {
@@ -66,4 +67,4 @@ const company = {
 };
 
 writeFileSync('public/agent-knowledge.json', JSON.stringify({ generated: new Date().toISOString().slice(0, 10), company, policies, trips }, null, 1));
-console.log(`✅ agent knowledge: ${trips.length} trips, ${trips.filter(t => t.internationalGroups.length).length} with international groups`);
+console.log(`✅ agent knowledge: ${trips.length} trips, ${trips.filter(t => t.internationalGroups.length).length} with groups to quote dates from`);

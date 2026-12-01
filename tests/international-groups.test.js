@@ -66,3 +66,40 @@ describe('which groups a site lists', () => {
     expect(fs.readFileSync('scripts/generate-agent-knowledge.mjs', 'utf8')).toContain("internationalGroups: groupEventsOf(e, 'en'),");
   });
 });
+
+/* Climbers from abroad join the Israeli groups (owner, 2 Dec 2026: "כולם יצטרפו לקבוצות של הישראלים"),
+   so no page may promise an international group with climbers from around the world. He approved
+   the line: "The trip is led in English by our local guides. You will be joining a group of Israeli climbers." */
+describe('the foreign sites do not promise an international group', () => {
+  const LINE = 'The trip is led in English by our local guides. You will be joining a group of Israeli climbers.';
+  const CLAIM = /international (jewish )?group|from around the world|aus aller Welt|internationale (jüdische )?Gruppe|grupo (judío )?internacional|(personas|montañeros|viajeros) de todo el mundo|salidas internacionales de HighAir|internationale Abreisen von HighAir/i;
+  it('Kilimanjaro and Kilimanjaro Kosher say who you will be climbing with, in three languages', () => {
+    for (const slug of ['kilimanjaro', 'kilimanjaro-kosher']) {
+      const e = EXPS.find(x => x.slug === slug);
+      expect(e.importantToNoteEn, slug).toContain(LINE);
+    }
+    const i18n = fs.readFileSync('src/data/tripI18n.js', 'utf8');
+    expect(i18n.split('Sie schließen sich einer Gruppe israelischer Bergsteiger an.').length - 1).toBe(2);
+    expect(i18n.split('Te unirás a un grupo de montañeros israelíes.').length - 1).toBe(2);
+  });
+  it('nowhere in the trips\u2019 copy, the pages\u2019 strings or the agents\u2019 knowledge', () => {
+    for (const e of EXPS) {
+      const text = JSON.stringify([e.descEn, e.includedEn, e.notIncludedEn, e.importantToNoteEn, e.itineraryEn]);
+      expect(text.match(CLAIM)?.[0], e.slug).toBeUndefined();
+    }
+    for (const f of ['src/data/tripI18n.js', 'src/i18n/ui-de.json', 'src/i18n/ui-es.json', 'src/components/web_v2/BookWithConfidence.jsx']) {
+      expect(fs.readFileSync(f, 'utf8').match(CLAIM)?.[0], f).toBeUndefined();
+    }
+    const strings = f => (fs.readFileSync(f, 'utf8').match(/(['"`])(?:\\.|(?!\1).)*\1/g) || []).join('\n');
+    for (const f of ['src/components/web_v2/AnnualPlan.jsx', 'scripts/generate-agent-knowledge.mjs', 'scripts/generate-html-shells.mjs']) {
+      expect(strings(f).match(CLAIM)?.[0], f).toBeUndefined();
+    }
+  });
+  it('the translated strings follow the English ones', () => {
+    for (const l of ['de', 'es']) {
+      const d = JSON.parse(fs.readFileSync(`src/i18n/ui-${l}.json`, 'utf8'));
+      expect(d['At most {0} climbers per group, guided in English.'], l).toBeTruthy();
+      expect(d['Upcoming HighAir Expeditions departures, guided in English. Pick a date and join us.'], l).toBeTruthy();
+    }
+  });
+});

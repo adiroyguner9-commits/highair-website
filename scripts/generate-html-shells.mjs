@@ -1003,7 +1003,7 @@ const EN_STATIC = [
     description: 'Reach the HighAir Expeditions team by WhatsApp, email or phone. We respond within 24 hours.' },
   { path: 'app',         title: APP.APP_PAGE.en.metaTitle, description: APP.APP_PAGE.en.metaDesc },
   { path: 'annual-plan', title: 'International Expedition Schedule | HighAir Expeditions',
-    description: 'Upcoming international HighAir Expeditions departures, run in English with climbers from around the world. Pick a date and join us.' },
+    description: 'Upcoming HighAir Expeditions departures, guided in English. Pick a date and join us.' },
   { path: 'treks',       title: 'World Treks | HighAir Expeditions',
     description: "All of HighAir's world treks - from the Balkans and Ethiopia to the Himalayas in Nepal. Professional guides, small groups, supporting the fight against cancer. Choose your next trek." },
   { path: 'climbs',      title: 'Mountain Climbing Expeditions | HighAir Expeditions',

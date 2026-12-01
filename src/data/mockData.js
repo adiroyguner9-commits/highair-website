@@ -1543,7 +1543,7 @@ No technical climbing, no ropes, no crampons. If you can hike six to eight hours
 
 We climb the Machame Route over seven days, with a built-in acclimatization day so your body adjusts before summit night. Experienced local guides check every climber's health each morning, the group carries emergency oxygen and satellite communication, and a crew of cooks and porters handles everything except the walking.
 
-Small groups of up to 15 climbers from around the world, guided in English. Part of the proceeds from every expedition supports cancer patients, because for us, the mountains are also a way to give back.`,
+Small groups of up to 15 climbers, guided in English. Part of the proceeds from every expedition supports cancer patients, because for us, the mountains are also a way to give back.`,
     highlightsEn: ['Uhuru Peak 5895m', "Africa's highest mountain", 'Machame Scenic Route', 'Five climate zones'],
     included: [
       'טיפוס לקילימנג׳רו:',
@@ -1667,7 +1667,7 @@ Small groups of up to 15 climbers from around the world, guided in English. Part
 
     ],
     importantToNoteEn: [
-      'An international group: the whole trip runs in English, led by our local guides, with climbers from around the world.',
+      'The trip is led in English by our local guides. You will be joining a group of Israeli climbers.',
       'Tanzania visa costs $50 per person  -  we recommend applying online in advance (eVisa) and not relying on airport issuance. Valid for 90 days.',
       'The Machame Route (7 days) has the highest success rate on Kilimanjaro, with built-in acclimatization days. Our success rate stands at 94%.',
       'Summit day starts at midnight (00:00) and lasts approximately 13 to 15 hours. Full winter gear is required for conditions of -15°C and strong winds at the summit.',
@@ -1882,7 +1882,7 @@ Glatt kosher meals throughout · Shabbat-aware scheduling · Professional Englis
       'במקרה של ירידה מוקדמת מההר, מכל סיבה שהיא, כל ההוצאות הנוספות הכרוכות בכך חלות על המטייל, כגון לינה נוספת בבית מלון, ארוחות, וכל שינוי הנדרש בטיסות.',
     ],
     importantToNoteEn: [
-      'An international Jewish group: the whole trip runs in English, led by our local guides, with climbers from around the world.',
+      'The trip is led in English by our local guides. You will be joining a group of Israeli climbers.',
       'Tanzania visa costs $50 per person  -  we recommend applying online in advance (eVisa). Valid for 90 days.',
       'Glatt kosher (mehadrin) food throughout the climb: 3 full meals a day, coordinated with Chabad House Arusha. Shabbat is kept throughout the trip.',
       'Summit day starts at midnight (00:00)  -  full winter gear required for -15°C conditions and summit winds.',
