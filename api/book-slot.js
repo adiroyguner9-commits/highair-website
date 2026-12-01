@@ -195,7 +195,7 @@ import { fetchCallAgents, busyByTime, someoneFreeAt, freeCoversAt, coversFor, ag
 import { whatsappVerdict, isEnglishLead, siteLanguageOf, ENGLISH_LEAD_AGENT, CHANNEL_FIELDS } from './_lib/lead-channel.js';
 import { msgBookedEn, formatDateEn } from './_lib/lead-en.js';
 import { KILI_ROTA_FIELD, nextKiliAgent, kiliRotaStamp, callsAgentFor } from './_lib/kiliRota.js';
-import { normalizePhone, phoneIsValid, phoneError } from './_lib/phone.js';
+import { normalizePhone, phoneIsValid, phoneError, fieldPhone } from './_lib/phone.js';
 import { destHe, destInfo, destEn } from './_lib/dest.js';
 import { withFlag } from './_lib/dest-flag.js';
 import { firstName } from './_lib/name.js';   // WhatsApp greeting — first name only
@@ -214,28 +214,10 @@ export function safeTopic(v) {
   return t;
 }
 
-/* The number a booking stores. A visitor abroad types the national number
-   beside a country picker, the way it is written at home: "0151 23456789" next
-   to +49. Two things went wrong with it (11 Nov 2026): the trip page's widget
-   sent the national part alone, so it was read as an Israeli number and saved
-   or refused as one; and where the country did arrive, the 0 in front of the
-   national part was kept after the code (+49 0151…), a number that cannot be
-   dialled or opened in WhatsApp. The page now sends the country, and here the
-   two are joined the way the number is dialled from abroad: without that 0.
-   Italy is the one country whose numbers keep it. Israeli numbers go through
-   the shared normaliser unchanged (it already repairs "+972 050…"). */
-const KEEPS_TRUNK_ZERO = new Set(['39']);
-export function bookingPhone(phone, dial = '') {
-  const raw = String(phone ?? '').trim();
-  let code = String(dial ?? '').replace(/\D/g, '');
-  let national = raw;
-  const joined = /^\+(\d{1,4})[\s-]+(\S.*)$/.exec(raw);     // "+49 0151 23456789", as the phone field sends it
-  if (joined) { code = joined[1]; national = joined[2]; }
-  else if (raw.startsWith('+') || raw.replace(/\D/g, '').startsWith('00')) return normalizePhone(raw);   // one piece, code included: as typed
-  if (!code || code === '972') return normalizePhone(raw);
-  const digits = national.replace(/\D/g, '');
-  return normalizePhone(`+${code}${KEEPS_TRUNK_ZERO.has(code) ? digits : digits.replace(/^0+/, '')}`);
-}
+/* The number a booking stores: the phone field's country and national number,
+   joined the way the number is dialled from abroad (./_lib/phone.js fieldPhone,
+   the one rule the lead forms use too). */
+export const bookingPhone = fieldPhone;
 
 /* The calls a new booking replaces: the same phone's OTHER confirmed calls for
    the same trip that are still ahead. Booking again used to leave the first

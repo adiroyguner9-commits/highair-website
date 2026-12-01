@@ -109,11 +109,31 @@ export function returningAgentOf(cards, active, covers) {
   return agent && covers(agent) ? agent : '';
 }
 
-/** Every card on a phone number (up to ten), with what the returning rule reads. */
-export async function cardsOnPhone({ base, token, phone }) {
+/**
+ * The card a new enquiry from the site is ADDED to, or null when it gets a card
+ * of its own (./submit-lead.js). Three things must all hold:
+ *   the same person: the same first name on the number (samePerson). A second
+ *     person on a shared number is not a note on the first one's card;
+ *   the same trip (tripKey), and a trip the key can name;
+ *   a card still being worked (OPEN_STAGES; a blank stage is a new lead).
+ * Among several, the newest. When in doubt it is null: a duplicate card is
+ * visible and merged in a second, a swallowed enquiry is invisible for ever.
+ */
+export function cardToAppend(cards, { name, expedition } = {}) {
+  const key = tripKey(expedition);
+  if (!key) return null;
+  return pickActive((cards || []).filter(c => c
+    && samePerson(c.fields?.Name, name)
+    && tripKey(c.fields?.Expedition) === key
+    && OPEN_STAGES.includes(c.fields?.Stage || 'New Lead'))) || null;
+}
+
+/** Every card on a phone number (up to ten), with what the returning rule reads
+    (and any more `fields` the caller needs). */
+export async function cardsOnPhone({ base, token, phone, fields = [] }) {
   const key = last9(phone);
   if (!base || !token || key.length !== 9) return [];
-  const want = ['Name', 'Assigned Agent', 'Stage', 'Stage Changed At', 'Created Time', 'Expedition', ...CHANNEL_FIELDS];
+  const want = [...new Set(['Name', 'Assigned Agent', 'Stage', 'Stage Changed At', 'Created Time', 'Expedition', ...CHANNEL_FIELDS, ...fields])];
   const proj = want.map(f => `fields[]=${encodeURIComponent(f)}`).join('&');
   const f = encodeURIComponent(`RIGHT(REGEX_REPLACE({Phone}&"","[^0-9]",""),9)="${key}"`);
   try {

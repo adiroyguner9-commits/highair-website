@@ -14,10 +14,10 @@ import {
   checkRateLimit,
   setSecurityHeaders,
 } from './_security.js';
-import { fetchActiveLead, tripKey, OPEN_STAGES } from './_lib/active-lead.js';
+import { cardsOnPhone, cardToAppend, samePerson, tripKey } from './_lib/active-lead.js';
 import { siteLanguageOf } from './_lib/lead-channel.js';
 import { destKey, destEn, DEST } from './_lib/dest.js';
-import { normalizePhone, phoneIsValid, phoneError } from './_lib/phone.js';
+import { normalizePhone, fieldPhone, phoneIsValid, phoneError } from './_lib/phone.js';
 import { googleCampaignName } from './_lib/googleCampaigns.js';
 import { emailShell, p, heading, details } from './_lib/email-shell.js';
 import { withFlag } from './_lib/dest-flag.js';
@@ -64,8 +64,14 @@ export function leadLanguage(headers = {}) {
    This used to normalise to the LOCAL "0XXXXXXXXX" form, the exact opposite of
    what the rest of the system stores, so every website lead re-dirtied the base
    the moment it arrived (Aug 2 2026). Everything downstream here matches on the
-   last 9 digits, so the switch is invisible to dedupe and to the blocklist. */
-const canonPhone = normalizePhone;
+   last 9 digits, so the switch is invisible to dedupe and to the blocklist.
+
+   The forms send the country picker and the national number together
+   ("+49 0151 23456789"); fieldPhone joins them the way the number is dialled
+   from abroad, without the 0 in front of the national part, as the call
+   booking already did (review, 1 Dec 2026: a lead from abroad was stored as
+   +49 0151…, a number WhatsApp cannot open). An Israeli number is unchanged. */
+export const canonPhone = raw => fieldPhone(raw) || normalizePhone(raw);
 
 /* Internal numbers that must NEVER become leads — every employee/agent plus any
    number the owner lists. Built from: every Agents-table Phone (staff) + the
@@ -232,12 +238,18 @@ export default async function handler(req, res) {
 
   if (last9.length === 9) {
     try {
-      /* The ACTIVE card. A follow-up enquiry used to be appended to whichever
-         row came back first, so a new Aconcagua enquiry could be filed on a
-         returning customer's closed Kazbek card (Aug 13 2026). */
-      const rec = await fetchActiveLead({
-        base: BASE, token: TOKEN, phone: sanitised['Phone'], fields: ['Experience', 'Expedition'],
-      });
+      /* The cards on this number, and among them THIS PERSON's open card for the
+         same trip (./_lib/active-lead.js cardToAppend). A follow-up enquiry used
+         to be appended to whichever row came back first, so a new Aconcagua
+         enquiry could be filed on a returning customer's closed Kazbek card
+         (Aug 13 2026). And the name was never read: a second person on a shared
+         number (a spouse, a parent booking for a child) asking about the same
+         trip became a line of text on the first person's card, with no card, no
+         agent and no alert of their own (review, 1 Dec 2026). The same person =
+         the same first name on the number (owner, 24 Nov 2026), the rule the
+         webapp's returning check uses a minute later. */
+      const cards = await cardsOnPhone({ base: BASE, token: TOKEN, phone: sanitised['Phone'], fields: ['Experience'] });
+      const rec = cardToAppend(cards, { name: sanitised['Name'], expedition: sanitised['Expedition'] });
       /* Append ONLY when it is the same trip. A returning climber asking about
          somewhere new is a new deal and needs its own card: Michael Schechter
          walked Peaks of Balkan in June and asked about Ethiopia on 28 Aug 2026,
@@ -255,15 +267,12 @@ export default async function handler(req, res) {
 
          When in doubt, CREATE. A duplicate card is visible and an agent can
          merge it in a second; a swallowed lead is invisible for ever. */
-      const sameTrip = rec && tripKey(rec.fields?.Expedition) === tripKey(sanitised['Expedition'])
-                           && !!tripKey(sanitised['Expedition']);
       /* And only onto a card that is still being worked. A closed deal is
          locked in the Lead Center (owner, 22 Oct 2026: it moves only to
          Cancelled), and a "Not Relevant" card is never opened, so a line of
          text there is a lost enquiry: the same trip again is a new deal and
-         gets its own card. */
-      const stillOpen = rec && OPEN_STAGES.includes(rec.fields?.Stage || 'New Lead');
-      if (rec && sameTrip && stillOpen) {
+         gets its own card. cardToAppend returns none of those. */
+      if (rec) {
         {
           const note = `\n---\n[פנייה נוספת ${israelTime.slice(0, 10)}] ${sanitised['Expedition'] || sanitised['Source'] || ''}${sanitised['Experience'] ? ': ' + sanitised['Experience'] : ''}${departure ? ` | יציאה שנבחרה: ${departureText(departure)}` : ''}`;
           const linked = await fetch(`${LEADS_URL}/${rec.id}`, {
@@ -281,8 +290,13 @@ export default async function handler(req, res) {
           console.warn(`[submit-lead] could not add to the existing lead (${linked.status}) → new card`);
         }
       }
-      if (rec && sameTrip) console.log(`[submit-lead] returning contact, same trip on a ${rec.fields?.Stage || '?'} card → new card`);
-      else if (rec) console.log(`[submit-lead] returning contact, DIFFERENT trip (${rec.fields?.Expedition || '—'} → ${sanitised['Expedition'] || '—'}) → new card`);
+      if (!rec && cards.length) {
+        const mine = cards.filter(c => samePerson(c.fields?.Name, sanitised['Name']));
+        const key = tripKey(sanitised['Expedition']);
+        if (!mine.length) console.log('[submit-lead] another person on a number already on file → new card');
+        else if (key && mine.some(c => tripKey(c.fields?.Expedition) === key)) console.log('[submit-lead] returning contact, same trip on a closed card → new card');
+        else console.log(`[submit-lead] returning contact, DIFFERENT trip (→ ${sanitised['Expedition'] || '—'}) → new card`);
+      }
     } catch (e) { console.warn('[submit-lead] dedupe check non-fatal:', e.message); }
   }
 

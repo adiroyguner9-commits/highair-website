@@ -59,6 +59,30 @@ export function normalizePhone(raw) {
   return d.length >= 9 ? `+${d}` : '';
 }
 
+/* The number a form of the site stores. A visitor abroad types the national
+   number beside a country picker, the way it is written at home: "0151 23456789"
+   next to +49, and the field sends "+49 0151 23456789". Joined as it stands, the 0
+   in front of the national part stays after the code (+49 0151…): a number that
+   cannot be dialled or opened in WhatsApp. So the two are joined the way the
+   number is dialled from abroad, without that 0. Italy is the one country whose
+   numbers keep it. Israeli numbers go through normalizePhone unchanged (it
+   already repairs "+972 050…").
+   One rule for the call booking (11 Nov 2026) and the lead forms (1 Dec 2026:
+   the forms still stored the 0; the booking did not). `dial` is the country
+   when it is sent apart from the number. */
+const KEEPS_TRUNK_ZERO = new Set(['39']);
+export function fieldPhone(phone, dial = '') {
+  const raw = String(phone ?? '').replace(BIDI, '').trim();
+  let code = String(dial ?? '').replace(/\D/g, '');
+  let national = raw;
+  const joined = /^\+(\d{1,4})[\s-]+(\S.*)$/.exec(raw);     // "+49 0151 23456789", as the phone field sends it
+  if (joined) { code = joined[1]; national = joined[2]; }
+  else if (raw.startsWith('+') || raw.replace(/\D/g, '').startsWith('00')) return normalizePhone(raw);   // one piece, code included: as typed
+  if (!code || code === IL) return normalizePhone(raw);
+  const digits = national.replace(/\D/g, '');
+  return normalizePhone(`+${code}${KEEPS_TRUNK_ZERO.has(code) ? digits : digits.replace(/^0+/, '')}`);
+}
+
 /** Digits only — the key every lookup and comparison should use. */
 export function phoneDigits(raw) {
   return normalizePhone(raw).replace(/\D/g, '');
