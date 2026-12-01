@@ -49,6 +49,26 @@ function isAuthorizedCron(req) {
   return diff === 0;
 }
 
+/* How long before a call its reminder may go (minutes), and how fresh a booking gets none. */
+export const REMIND_FROM_MIN = 75;
+export const REMIND_UNTIL_MIN = 130;
+export const JUST_BOOKED_MS = 30 * 60 * 1000;
+export const bookedJustNow = (createdTime, nowMs) => {
+  const t = Date.parse(createdTime || '');
+  return Number.isFinite(t) && nowMs - t < JUST_BOOKED_MS;
+};
+/** {ReminderSent} on one call ('true' = claimed, '' = free again). True when Airtable stored it. */
+async function markReminder(base, token, id, value) {
+  try {
+    const r = await fetch(`https://api.airtable.com/v0/${base}/Appointments/${id}`, {
+      method:  'PATCH',
+      headers: { Authorization: `Bearer ${token}`, 'Content-Type': 'application/json' },
+      body:    JSON.stringify({ fields: { ReminderSent: value } }),
+    });
+    return r.ok;
+  } catch { return false; }
+}
+
 export default async function handler(req, res) {
   setSecurityHeaders(req, res);
   if (req.method !== 'GET') return res.status(405).end();
@@ -72,9 +92,13 @@ export default async function handler(req, res) {
      those two days reminders went out an hour late (22 Oct 2026). */
   const { ymd: ilYmd, minutes: nowMinutes } = israelNow();
 
-  // Window: appointments starting between 110–130 min from now (centred on 2h)
-  const windowStart = nowMinutes + 110;
-  const windowEnd   = nowMinutes + 130;
+  /* Window: calls starting 75 to 130 minutes from now. The reminder still goes about two hours
+     ahead, at the first run that sees the call. It used to be 110 to 130, and with a run every
+     15 minutes a call on the half-hour grid was inside the window in exactly ONE run: if that
+     run failed (Green did not answer, Airtable was busy), there was no second try and no
+     reminder (review, 1 Dec 2026). Now four runs see it, and {ReminderSent} keeps it to one. */
+  const windowStart = nowMinutes + REMIND_FROM_MIN;
+  const windowEnd   = nowMinutes + REMIND_UNTIL_MIN;
 
   // Today's date in Israel time
   const dateStr = ilYmd;
@@ -115,6 +139,9 @@ export default async function handler(req, res) {
     const slotMinutes = h * 60 + m;
 
     if (slotMinutes < windowStart || slotMinutes > windowEnd) continue;
+    /* Booked in the last half hour (the team may book a call for 90 minutes from now): the
+       confirmation they just received is the reminder. A later run still sees an earlier booking. */
+    if (bookedJustNow(record.createdTime, Date.now())) continue;
 
     // Send WhatsApp reminder
     const clientNum = toIntlIL(Phone);
@@ -141,6 +168,13 @@ export default async function handler(req, res) {
     /* The English site's lead reads it in English, the hour said to be Israel's (17 Nov 2026). */
     const message   = isEnglishLead(lead?.fields || {}) ? msgReminderEn(greetName, Expedition, Time) : `היי ${firstName(greetName)}, מה שלומך?\n\nתזכורת קטנה לשיחה שלנו היום בשעה ${Time}${Expedition ? ` לגבי ${destHe(Expedition)} 🏔️` : ''}\n\nנשמח לאישור שלך ב- 👍🏼`;
 
+    /* Claimed BEFORE it goes, like every once-only message: with four runs seeing the call, a
+       flag written after the send and refused by Airtable would mean a reminder in each of them.
+       A claim that is not stored sends nothing; a send that fails gives the claim back, so the
+       next run tries again. */
+    const claim = await markReminder(BASE, TOKEN, record.id, 'true');
+    if (!claim) { results.push({ name: Name, time: Time, status: 'error', error: 'the reminder could not be claimed' }); continue; }
+
     try {
       const waRes  = await greenFetch(
         'sendMessage',
@@ -154,23 +188,17 @@ export default async function handler(req, res) {
       const waData = await waRes.json().catch(() => ({}));
       console.log(`[reminders] Sent to ${clientNum}:`, waData?.idMessage);
       /* Green answers 200 with no idMessage when it did not take the message.
-         Then the flag stays unset, so the next run (15 minutes on, still inside
+         Then the claim is given back, so the next run (15 minutes on, still inside
          the window) tries again, and it is reported as failed, not "sent". */
       if (!waRes.ok || !waData?.idMessage) {
+        await markReminder(BASE, TOKEN, record.id, '');
         results.push({ name: Name, time: Time, status: 'error', error: `Green did not accept the message (${waRes.status})` });
         continue;
       }
-
-      // Mark ReminderSent = true in Airtable so we don't send twice
-      await fetch(`https://api.airtable.com/v0/${BASE}/Appointments/${record.id}`, {
-        method:  'PATCH',
-        headers: { Authorization: `Bearer ${TOKEN}`, 'Content-Type': 'application/json' },
-        body:    JSON.stringify({ fields: { ReminderSent: 'true' } }),
-      });
-
       results.push({ name: Name, time: Time, status: 'sent' });
     } catch (e) {
       console.warn('[reminders] WhatsApp error:', e.message);
+      await markReminder(BASE, TOKEN, record.id, '');
       results.push({ name: Name, time: Time, status: 'error', error: e.message });
     }
   }

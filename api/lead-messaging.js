@@ -201,6 +201,9 @@ export function followUpDue(f, nowMs) {
   return !!stamped && nowMs - stamped >= FOLLOW_UP_AFTER_MS;
 }
 
+/* How many pages of 100 leads one query may read. */
+export const QUERY_PAGES = 10;
+
 export default async function handler(req, res) {
   setSecurityHeaders(req, res);
   if (req.method !== 'GET') return res.status(405).end();
@@ -269,10 +272,21 @@ export default async function handler(req, res) {
     method: 'PATCH', headers: { ...authHeaders, 'Content-Type': 'application/json' },
     body: JSON.stringify({ fields }),
   });
+  /* Every page, up to ten. This read the first 100 rows only. A lead the code skips for good (no
+     reachable phone, from abroad, on the block list) is never stamped, so it stays in the answer
+     for ever; once a hundred of those gather, a lead that is due sits on page two and is never
+     written to (review, 1 Dec 2026). */
   const queryLeads = async (formula) => {
-    const r = await fetch(`${LEADS}?filterByFormula=${encodeURIComponent(formula)}&pageSize=100`, { headers: authHeaders });
-    const j = await r.json().catch(() => ({}));
-    return j.records || [];
+    const out = [];
+    let offset = '';
+    for (let page = 0; page < QUERY_PAGES; page += 1) {
+      const r = await fetch(`${LEADS}?filterByFormula=${encodeURIComponent(formula)}&pageSize=100${offset ? `&offset=${encodeURIComponent(offset)}` : ''}`, { headers: authHeaders });
+      const j = await r.json().catch(() => ({}));
+      out.push(...(j.records || []));
+      offset = j.offset || '';
+      if (!offset) break;
+    }
+    return out;
   };
   // Has this phone already booked a call FOR THIS TRIP? (last-9-digit match on
   // Appointments, then a same-trip check on the Expedition). Destination-aware on

@@ -26,9 +26,16 @@ describe('en. host routing', () => {
       '/blog/:slug', '/terms', '/privacy', '/cancellation', '/accessibility', '/shop', '/safari', '/book', '/book/:path*',
       '/sitemap.xml', '/robots.txt']);
     /* a translated post has its own page now (de-es-sites.test.js); an unknown one still gets the app shell */
-    for (const p of ['/blog/no-such-post', '/terms', '/book/kilimanjaro', '/book/kilimanjaro/ABC123']) {
+    for (const p of ['/blog/no-such-post', '/book/kilimanjaro', '/book/kilimanjaro/ABC123']) {
       expect(englishShellPath('en.highair-expeditions.com', p), p).toBe('/en/spa.html');
       expect(englishShellPath('de.highair-expeditions.com', p), p).toBe('/de/spa.html');
+      expect(englishShellPath('www.highair-expeditions.com', p), p).toBeNull();
+    }
+    /* The legal pages have a page of their own on every foreign site. They were the bare app shell,
+       whose canonical is the homepage, while the sitemaps listed them (review, 1 Dec 2026). */
+    for (const p of ['/terms', '/privacy', '/cancellation', '/accessibility', '/privacy/']) {
+      const page = p.replace(/\//g, '');
+      for (const l of ['en', 'de', 'es']) expect(englishShellPath(`${l}.highair-expeditions.com`, p), `${l} ${p}`).toBe(`/${l}/${page}/index.html`);
       expect(englishShellPath('www.highair-expeditions.com', p), p).toBeNull();
     }
     expect(englishShellPath('en.highair-expeditions.com', '/about')).toBe('/en/about/index.html');

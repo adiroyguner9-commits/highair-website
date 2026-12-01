@@ -19,7 +19,7 @@
 import fs from 'fs';
 import path from 'path';
 import { fileURLToPath } from 'url';
-import { wrapText, expeditionText, expeditionTextEn, blogText, listingText, blogListText, aboutText, homeText, appText } from './lib/text-layer.mjs';
+import { wrapText, expeditionText, expeditionTextEn, blogText, listingText, blogListText, aboutText, homeText, appText, plainText } from './lib/text-layer.mjs';
 
 const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const ROOT      = path.resolve(__dirname, '..');
@@ -912,11 +912,16 @@ const staticPages = [
   })),
 ];
 
+/* The Hebrew pages that exist on the other sites too name them (hreflang). The foreign pages
+   already pointed here, and Google trusts the pair only when both sides say it; the Hebrew side
+   was silent (review, 1 Dec 2026). */
+const HE_HAS_TRANSLATIONS = new Set(['about', 'contact', 'annual-plan', 'treks', 'climbs', 'app', 'blog']);
 for (const page of staticPages) {
   writeShell(page.path, {
     title:         page.title,
     description:   page.desc,
     canonicalPath: `/${page.path}`,
+    ...(HE_HAS_TRANSLATIONS.has(page.path) ? { alternatesPath: `/${page.path}` } : {}),
     image:         '',
     heroImage:     page.heroImage || '',
     heroKind:      'list',
@@ -1004,8 +1009,37 @@ const EN_STATIC = [
   { path: 'climbs',      title: 'Mountain Climbing Expeditions | HighAir Expeditions',
     description: "All of HighAir's mountain climbing expeditions - Kilimanjaro, Elbrus, Aconcagua, Ama Dablam and more. Certified guides, full support, supporting the fight against cancer." },
 ];
+/* What a reader without JavaScript gets on a foreign page: its heading (the title without the
+   company's name), what the page is, and on the two listing pages the trips that site offers by
+   the names it shows. These pages had a title and a description and nothing in the body: no h1,
+   no text (review, 1 Dec 2026). The Hebrew pages have had theirs since October. */
+const headingOf = title => String(title).replace(/\s*\|\s*HighAir Expeditions\s*$/, '').replace(/^HighAir Expeditions\s*\|\s*/, '').trim() || 'HighAir Expeditions';
+const tripName = (e, lng) => String((lng === 'de' ? e.nameDe : lng === 'es' ? e.nameEs : '') || e.nameEn || e.name || '');
+const tripsFor = lng => (lng === 'en' ? liveExps.filter(hasEnglish) : liveExps.filter(e => SITES.CORE_TRIPS.includes(e.slug)));
+const listOn = (lng, kind) => tripsFor(lng).filter(e => kind.test(e.type || '')).map(e => ({ href: `/expedition/${e.slug}`, name: tripName(e, lng) }));
+const foreignText = (lng, pg) => wrapText(plainText({
+  h1: headingOf(pg.title), sub: pg.description,
+  items: pg.path === 'treks' ? listOn(lng, /trek/i) : pg.path === 'climbs' ? listOn(lng, /climb/i) : [],
+}));
 for (const pg of EN_STATIC) {
-  writeShell(pg.path, { en: true, title: pg.title, description: pg.description, canonicalPath: `/${pg.path}`, alternatesPath: `/${pg.path}` }, EN_DIST);
+  writeShell(pg.path, { en: true, title: pg.title, description: pg.description, canonicalPath: `/${pg.path}`, alternatesPath: `/${pg.path}`, text: foreignText('en', pg) }, EN_DIST);
+}
+
+/* The legal pages of the foreign sites. They were served as the bare app shell, whose canonical is
+   the homepage, while each site's sitemap listed them: an address that says "I am really the
+   homepage" (review, 1 Dec 2026). Each now has a page of its own, with its own address as the
+   canonical, the title LegalPageLayout.jsx sets once React loads, and a heading. middleware.js
+   serves it (LEGAL in englishShellPath). */
+const LEGAL_EN = [['terms', 'Terms & Conditions'], ['privacy', 'Privacy Policy'], ['cancellation', 'Cancellation Policy'], ['accessibility', 'Accessibility Statement']];
+for (const lng of ['en', ...SITES.PARTIAL_LANGS]) {
+  for (const [slug, english] of LEGAL_EN) {
+    const title = uiTx(lng, english);
+    const description = uiTx(lng, '{0} - HighAir Expeditions. Trekking and climbing expeditions worldwide.').replace('{0}', title);
+    writeShell(slug, {
+      en: lng === 'en' ? true : lng, title: `${title} | HighAir Expeditions`, description, canonicalPath: `/${slug}`,
+      text: wrapText(plainText({ h1: title, sub: description })),
+    }, path.join(DIST, lng));
+  }
 }
 
 // ── German and Spanish static pages and homepages (dist/de, dist/es) ──
@@ -1019,9 +1053,11 @@ for (const pg of EN_STATIC) {
   ];
   for (const lng of SITES.PARTIAL_LANGS) {
     for (const pg of pages) {
-      writeShell(pg.path, { en: lng, title: uiTx(lng, pg.title), description: uiTx(lng, pg.description), canonicalPath: `/${pg.path}`, alternatesPath: `/${pg.path}` }, path.join(DIST, lng));
+      const local = { path: pg.path, title: uiTx(lng, pg.title), description: uiTx(lng, pg.description) };
+      writeShell(pg.path, { en: lng, title: local.title, description: local.description, canonicalPath: `/${pg.path}`, alternatesPath: `/${pg.path}`, text: foreignText(lng, local) }, path.join(DIST, lng));
     }
-    writeShell('app', { en: lng, title: APP.APP_PAGE[lng].metaTitle, description: APP.APP_PAGE[lng].metaDesc, canonicalPath: '/app', alternatesPath: '/app' }, path.join(DIST, lng));
+    const appPage = { path: 'app', title: APP.APP_PAGE[lng].metaTitle, description: APP.APP_PAGE[lng].metaDesc };
+    writeShell('app', { en: lng, title: appPage.title, description: appPage.description, canonicalPath: '/app', alternatesPath: '/app', text: foreignText(lng, appPage) }, path.join(DIST, lng));
     const S = lng === 'de' ? 'De' : 'Es';
     const trips = liveExps.filter(e => SITES.CORE_TRIPS.includes(e.slug));
     const homeText = `<article><h1>HighAir Expeditions</h1><p>${uiTx(lng, 'Guided trekking and climbing expeditions worldwide. Kilimanjaro, Everest, Elbrus, Aconcagua & more. Expert guides, 94% success rate. Every expedition supports cancer patients.').replace(/[<>&"]/g, '')}</p><ul>`

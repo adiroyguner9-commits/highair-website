@@ -306,6 +306,11 @@ export default async function handler(req, res) {
      their details from the form they filled, so look them up server-side and
      let the client go straight to the slot picker without re-entering. */
   const tok = String(raw.lead || '').trim();
+  /* The link's card is gone: the lookup answered, and there is no such card. A card is deleted
+     when it is merged into the person's other card (one person, one card per trip), and the link
+     already sent to the customer then opened a calendar on which every time answered "שגיאה
+     בתיאום": the link carries no name or phone of its own (review, 1 Dec 2026). */
+  let linkGone = false;
   if (tok) {
     try {
       const F = 'fields[]=Name&fields[]=Phone&fields[]=Email&fields[]=Expedition';
@@ -316,12 +321,13 @@ export default async function handler(req, res) {
           `https://api.airtable.com/v0/${BASE}/${encodeURIComponent('Website Leads')}/${tok}`,
           { headers: { Authorization: `Bearer ${TOKEN}` } });
         if (lr.ok) lf = (await lr.json()).fields || null;
+        else if (lr.status === 404 || lr.status === 403) linkGone = true;
       } else if (/^[a-z0-9]{4,12}$/.test(tok)) {        // short Book Code
         const f = encodeURIComponent(`{Book Code}="${tok}"`);
         const lr = await fetch(
           `https://api.airtable.com/v0/${BASE}/${encodeURIComponent('Website Leads')}?filterByFormula=${f}&maxRecords=1&${F}`,
           { headers: { Authorization: `Bearer ${TOKEN}` } });
-        if (lr.ok) lf = (await lr.json()).records?.[0]?.fields || null;
+        if (lr.ok) { lf = (await lr.json()).records?.[0]?.fields || null; if (!lf) linkGone = true; }
       }
       if (lf) {
         // The lead's Name (the Hebrew one, corrected in the Lead Center) WINS
@@ -343,6 +349,11 @@ export default async function handler(req, res) {
   }
 
   /* ── Input validation ── */
+  /* A link whose card is gone, and nothing else to book with: said as what it is, so the page can
+     ask for the name and the phone and book the call anyway (BookCall.jsx). */
+  if (linkGone && (!name || !phone)) {
+    return res.status(410).json({ error: 'link_expired' });
+  }
   if (!date || !time || !name || !phone) {
     return res.status(400).json({ error: 'Missing required fields' });
   }
@@ -467,9 +478,13 @@ export default async function handler(req, res) {
         }
       }
       const anyoneFree = someoneFreeAt({ time, expedition, agents: callAgents, busy: busyNow });
-      /* An English-site customer's call is their own agent's whatever the trip, so that
-         agent being free (checked just above) is enough. */
-      if (!isStaffBooking && !anyoneFree && !(englishSite && ownAgent)) {
+      /* A customer who has an agent talks to that agent whatever the trip (the call's agent is
+         the lead's agent, always), so that agent being free, checked just above, is enough.
+         This asked for it on the English site only. Everywhere else a time the calendar had
+         offered (/api/slots offers the own agent's free times) was refused here whenever every
+         agent who COVERS the trip was busy, although the customer's own agent was free: the list
+         reloaded, offered the same time, and refused it again (review, 1 Dec 2026). */
+      if (!isStaffBooking && !anyoneFree && !ownAgent) {
         return res.status(409).json({ error: 'slot_taken' });
       }
       /* A STAFF booking may take an occupied slot — that is what the Lead

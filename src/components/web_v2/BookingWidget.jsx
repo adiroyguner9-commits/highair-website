@@ -93,7 +93,7 @@ const NAV_BTN = {
   alignItems:  'center',
 };
 
-export default function BookingWidget({ name, phone, email, expedition, expeditionSlug, expeditionValue, leadToken, onSkip }) {
+export default function BookingWidget({ name, phone, email, expedition, expeditionSlug, expeditionValue, leadToken, onSkip, onLinkExpired }) {
   const { i18n } = useTranslation();
   const isRtl = i18n.language === 'he';
   const fLoc      = FOREIGN_LOCALE[i18n.language];
@@ -242,6 +242,11 @@ export default function BookingWidget({ name, phone, email, expedition, expediti
             .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
             .then(d => { setSlots(d.slots || []); setSelSlot(null); setSlotsLoad(false); })
             .catch(() => { setSlotsLoad(false); });
+        } else if (data.error === 'link_expired' && onLinkExpired) {
+          /* The personal link's card is gone (merged into the person's other card): the page asks
+             for the name and the phone instead of failing on every time (review, 1 Dec 2026). */
+          Analytics.bookingError('link_expired');
+          onLinkExpired();
         } else {
           Analytics.bookingError(data.error || `http_${res.status}`);
           setError(isRtl ? 'שגיאה בתיאום - נסו שוב' : tx("Booking error - please try again"));

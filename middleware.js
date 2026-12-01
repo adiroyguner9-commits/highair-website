@@ -23,6 +23,7 @@ export const config = {
 
 const SLUG = /^\/expedition\/[a-z0-9-]+\/?$/;
 const STATIC = new Set(['about', 'blog', 'contact', 'app', 'annual-plan', 'treks', 'climbs']);
+const LEGAL = new Set(LEGAL_PATHS.map(p => p.slice(1)));
 
 /* German and Spanish (de. / es.) carry the core pages (src/website/sites.js);
    their other pages fall back to the English shell, since the app shows them
@@ -46,9 +47,12 @@ export function englishShellPath(hostname, pathname) {
   const post = /^blog\/([a-z0-9-]+)$/.exec(page);
   if (post && (BLOG_LANGS[post[1]] || []).includes(sub)) return `/${sub}/blog/${post[1]}/index.html`;
   if (STATIC.has(page)) return `/${dir}/${page}/index.html`;
-  /* Pages without a static page of their own (magazine posts, legal pages,
-     booking, shop, safari): the app shell in the site's language, so the first
-     byte is never the Hebrew page (found 5 Nov 2026). */
+  /* The legal pages: each site's own page (scripts/generate-html-shells.mjs LEGAL_EN). They were
+     the bare app shell, whose canonical is the homepage, while the sitemap listed them. */
+  if (LEGAL.has(page)) return `/${sub}/${page}/index.html`;
+  /* Pages without a static page of their own (booking, shop, safari): the app
+     shell in the site's language, so the first byte is never the Hebrew page
+     (found 5 Nov 2026). */
   if (APP_SHELL.test(clean)) return `/${sub}/spa.html`;
   return null;
 }

@@ -156,6 +156,14 @@ export function listingText({ h1, sub, exps = [] }) {
   return `<article><h1>${esc(h1)}</h1>${p(sub)}${items ? `<ul>${items}</ul>` : ''}</article>`;
 }
 
+/* The same for a page of a foreign site: a heading, what the page is, and (on the listing pages) the
+   trips by the names that site shows. The Hebrew listing above carries Hebrew words, so it is not
+   reused. A page with no trips is the heading and the sentence alone. */
+export function plainText({ h1, sub, items = [] }) {
+  const list = items.map(x => `<li>${link(x.href, x.name)}</li>`).join('');
+  return `<article><h1>${esc(h1)}</h1>${p(sub)}${list ? `<ul>${list}</ul>` : ''}</article>`;
+}
+
 /* The blog index: what it is, then every post with its excerpt. */
 export function blogListText({ h1, sub, posts = [] }) {
   const items = posts.map(x => `<li>${link(`/blog/${x.slug}`, x.title)}${x.excerpt ? `: ${esc(x.excerpt)}` : ''}</li>`).join('');

@@ -79,6 +79,11 @@ export default function BookCall() {
   const [phoneError, setPhoneError] = useState('');
   const [emailError, setEmailError] = useState('');   // an address typed that is not one (the field is optional)
   const [step, setStep]           = useState(leadToken ? 'booking' : 'details'); // 'details' | 'booking'
+  /* The personal link's card is gone (merged into the person's other card): /api/book-slot says
+     link_expired, and the page asks for the details like the plain /book link instead of
+     failing on every time (review, 1 Dec 2026). From then on the dead code is not sent. */
+  const [linkGone, setLinkGone]   = useState(false);
+  const token = linkGone ? '' : leadToken;
   const [btnHov, setBtnHov]       = useState(false);
 
   usePageMeta({
@@ -124,7 +129,9 @@ export default function BookCall() {
     )
           : 'בחרו זמן שנוח לכם, נחזור אליכם בשיחה כדי לענות על כל שאלה ולעזור לתכנן.'),
     detailsTitle: isEn ? tx("Your details") : 'הפרטים שלכם',
-    detailsSub: isEn ? tx("First, who are we calling?") : 'קודם כל, למי אנחנו מתקשרים?',
+    detailsSub: linkGone
+      ? (isEn ? tx("This link is no longer active. Fill in your details and we'll book the call.") : 'הקישור הזה כבר לא פעיל. מלאו את הפרטים ונקבע את השיחה.')
+      : (isEn ? tx("First, who are we calling?") : 'קודם כל, למי אנחנו מתקשרים?'),
     name: isEn ? tx("Full name") : 'שם מלא',
     phone: isEn ? tx("Phone number") : 'מספר טלפון',
     email: isEn ? tx("Email address") : 'כתובת מייל',
@@ -221,7 +228,7 @@ export default function BookCall() {
           ) : (
             <div style={{ display: 'flex', flexDirection: 'column', gap: '14px' }}>
               {/* Tokenized links skip the details step, so there's nothing to go back to. */}
-              {!leadToken && (
+              {!token && (
                 <button
                   onClick={() => setStep('details')}
                   style={{
@@ -238,12 +245,13 @@ export default function BookCall() {
                 borderRadius: RADIUS.xl, padding: '28px 24px', border: '1px solid rgba(255,255,255,0.1)',
               }}>
                 <BookingWidget
-                  name={leadToken ? '' : form.name.trim()}
-                  phone={leadToken ? '' : formatFullPhone(form.dial, form.phone)}
-                  email={leadToken ? '' : form.email.trim()}
+                  name={token ? '' : form.name.trim()}
+                  phone={token ? '' : formatFullPhone(form.dial, form.phone)}
+                  email={token ? '' : form.email.trim()}
                   expedition={bookingExpedition}
                   expeditionSlug={exp?.slug}
-                  leadToken={leadToken}
+                  leadToken={token}
+                  onLinkExpired={() => { setLinkGone(true); setStep('details'); }}
                 />
               </div>
             </div>
