@@ -26,6 +26,23 @@ export const CORE_PATHS = [
   '/about', '/contact', '/annual-plan', '/app', ...LEGAL_PATHS_LIST(),
 ];
 
+/* Which Airtable groups a trip's page lists on a site.
+
+   The English site was built to sell separate international departures (5 Nov 2026): a trip
+   with airtableEventsEn (Kilimanjaro, Kilimanjaro Kosher) listed only those there, and every
+   other trip listed nothing. There are no international groups for now, so the foreign sites
+   show the dates of the Israeli groups, on every trip (owner, 2 Dec 2026: "כרגע שבאתר באנגלית
+   הבינלאומי יראה את התאריכים של הקבוצות הישראליות"). The international events stay on the trips
+   and the rows stay in Airtable: the day such groups open again, this switch goes back to true
+   and the trips that have them list only them abroad, as before.
+   One rule for the trip page, the annual plan and the agents' knowledge file. */
+export const INTERNATIONAL_GROUPS_OPEN = false;
+export function groupEventsOf(exp, lang) {
+  if (!exp) return [];
+  if (lang !== 'he' && INTERNATIONAL_GROUPS_OPEN && exp.airtableEventsEn?.length) return exp.airtableEventsEn;
+  return exp.airtableEvents || [];
+}
+
 const FOREIGN_HOSTS = ['en', 'de', 'es'];
 /* The language for a host (and a choice stored in this browser). Pure, so
    tests/de-es-sites.test.js can check every case. */

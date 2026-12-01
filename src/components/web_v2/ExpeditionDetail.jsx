@@ -39,6 +39,7 @@ import GALLERY from '../../website/galleryManifest.json';
 import { galleryFor } from '../../website/galleryAbroad.js';
 import VideoTestimonials from './VideoTestimonials.jsx';
 import { HIDDEN_ON_EN } from '../../data/expeditionGroups.js';
+import { groupEventsOf } from '../../website/sites.js';
 /* Safari-only blocks. Every one is rendered behind an isSafariExp gate, so a
    climb page renders exactly what it rendered before. */
 import {
@@ -555,12 +556,10 @@ export default function ExpeditionDetail() {
   const [resolvedGallery, setResolvedGallery] = useState(null); // null = still probing
 
   /* ── Live groups from Airtable ── */
-  /* Which Airtable groups this page lists. The English site sells separate
-     international groups (5 Nov 2026), so a trip with airtableEventsEn shows only
-     those there; the Hebrew site keeps its own groups and never sees them. */
-  const groupEvents = i18n.language !== 'he'
-    ? (loc(exp, "airtableEvents") || [])
-    : (exp?.airtableEvents || []);
+  /* Which Airtable groups this page lists (src/website/sites.js groupEventsOf): the Israeli
+     groups on every site for now, since there are no international departures (owner,
+     2 Dec 2026). The Hebrew site never lists the international ones. */
+  const groupEvents = groupEventsOf(exp, i18n.language);
   const hasAirtable = groupEvents.length > 0;
   const [liveGroups, setLiveGroups]         = useState([]);
   const [groupsLoading, setGroupsLoading]   = useState(hasAirtable);

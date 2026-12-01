@@ -11,7 +11,7 @@
 import { writeFileSync } from 'node:fs';
 import { EXPS } from '../src/data/mockData.js';
 import { FAQ_BY_SLUG } from '../src/data/faqData.js';
-import { CORE_TRIPS, BASE_URLS } from '../src/website/sites.js';
+import { CORE_TRIPS, BASE_URLS, groupEventsOf } from '../src/website/sites.js';
 import { tripPrice } from './lib/trip-price.mjs';
 
 const pick = (e, k) => ({ en: e[k + 'En'] || '', de: e[k + 'De'] || e[k + 'En'] || '', es: e[k + 'Es'] || e[k + 'En'] || '' });
@@ -41,7 +41,9 @@ const trips = CORE_TRIPS.map(slug => {
     goodToKnow: e.importantToNoteEn || [],
     itinerary: (e.itineraryEn || []).map(d => ({ day: d.day, title: d.title, stay: d.accommodation || '' })),
     safariItinerary: (e.safariItineraryEn || []).map(d => ({ day: d.day, title: d.title })),
-    internationalGroups: e.airtableEventsEn || [],
+    /* The groups the foreign sites list for this trip, so the agent quotes the dates a visitor
+       sees there: the Israeli groups for now (src/website/sites.js groupEventsOf; owner, 2 Dec 2026). */
+    internationalGroups: groupEventsOf(e, 'en'),
     faq: (FAQ_BY_SLUG[slug]?.en || []).map(f => ({ q: f.q, a: f.a })),
     url: Object.fromEntries(['en', 'de', 'es'].map(l => [l, `${BASE_URLS[l]}/expedition/${slug}`])),
   };

@@ -14,6 +14,8 @@ import i18n from '../../i18n.js';
 import { COLOR, RADIUS, EASING, FS } from '../../website/theme.js';
 import { useBreakpoint } from '../../website/useBreakpoint.js';
 import { EXPS } from '../../data/trips.js';
+import { groupEventsOf } from '../../website/sites.js';
+import { SITE_EXPS } from '../../data/expeditionGroups.js';
 import { ISRAEL_TRIPS } from '../../data/israelData.js';
 import { ISRAEL_TREKS_LIVE } from '../../data/israelFlag.js';
 import { fetchDepartures } from '../../utils/departures.js';
@@ -61,12 +63,13 @@ function eventTag(e, isRtl, exp) {
 function findExp(eventName) {
   if (!eventName) return null;
   const lower = eventName.toLowerCase();
-  /* The English site lists a trip's international groups (airtableEventsEn)
-     instead of the Hebrew ones; the Hebrew site never matches them. */
-  const isEn = i18n.language !== 'he';
+  /* Which groups a trip lists on this site (src/website/sites.js groupEventsOf): the Israeli
+     ones everywhere for now (owner, 2 Dec 2026). A foreign site lists only the trips it offers:
+     not Sinai or Elbrus on the English one, the core trips on the German and the Spanish. */
+  const abroad = i18n.language !== 'he';
   return EXPS.find(e => {
-    const events = isEn ? (loc(e, "airtableEvents") || []) : (e.airtableEvents || []);
-    return events.some(ev => ev.toLowerCase() === lower);
+    if (abroad && !SITE_EXPS.some(n => n.slug === e.slug)) return false;
+    return groupEventsOf(e, i18n.language).some(ev => ev.toLowerCase() === lower);
   }) || null;
 }
 
