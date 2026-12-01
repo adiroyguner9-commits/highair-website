@@ -12,5 +12,8 @@ export function firstNoteIsGroupSize(exp, isRtl) {
   if (isRtl) return true;
   const own = exp?.importantToNoteEn;
   if (!own?.length) return true;
-  return /up to \d+|groups? of|1:1/i.test(String(own[0]));
+  /* A group SIZE: "groups of up to 10", "a small group of up to 15", "1:1". Not every line with
+     the words "group of": "You will be joining a group of Israeli climbers" was taken for the
+     size line and dropped from the page the day it was written (2 Dec 2026). */
+  return /up to \d+|groups? of (up to |max(imum)? |at most )?\d+|1:1/i.test(String(own[0]));
 }

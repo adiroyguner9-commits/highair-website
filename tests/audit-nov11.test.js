@@ -214,6 +214,11 @@ describe('W7: the first "important to know" note is kept where it is real conten
   it('an English first note that is a warning is not the group-size line', () => {
     expect(firstNoteIsGroupSize({ importantToNoteEn: ['Yellow Fever vaccination is mandatory for entry to Ethiopia'] }, false)).toBe(false);
     expect(firstNoteIsGroupSize({ importantToNoteEn: ['An international group: the whole trip runs in English'] }, false)).toBe(false);
+    /* a line that only mentions a group is not the size line (2 Dec 2026: the new Kilimanjaro line was dropped) */
+    expect(firstNoteIsGroupSize({ importantToNoteEn: ['The trip is led in English by our local guides. You will be joining a group of Israeli climbers.'] }, false)).toBe(false);
+    expect(firstNoteIsGroupSize({ importantToNoteEn: ['Olympus runs in groups of up to 10  -  no more, that\'s part of the experience!'] }, false)).toBe(true);
+    expect(firstNoteIsGroupSize({ importantToNoteEn: ['The trek runs in a small group of up to 15 participants only!'] }, false)).toBe(true);
+    expect(firstNoteIsGroupSize({ importantToNoteEn: ['Groups of 12 at most'] }, false)).toBe(true);
     expect(firstNoteIsGroupSize({ importantToNoteEn: ['Olympus runs in groups of up to 10'] }, false)).toBe(true);
     expect(firstNoteIsGroupSize({ importantToNoteEn: ['The trek runs in a small group of up to 15 participants only!'] }, false)).toBe(true);
   });

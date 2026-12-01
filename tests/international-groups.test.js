@@ -82,6 +82,14 @@ describe('the foreign sites do not promise an international group', () => {
     expect(i18n.split('Sie schließen sich einer Gruppe israelischer Bergsteiger an.').length - 1).toBe(2);
     expect(i18n.split('Te unirás a un grupo de montañeros israelíes.').length - 1).toBe(2);
   });
+  it('and the page really shows that line: it is not taken for the group-size line and dropped', async () => {
+    const { firstNoteIsGroupSize } = await import('../src/website/tripNotes.js');
+    for (const slug of ['kilimanjaro', 'kilimanjaro-kosher']) {
+      const e = EXPS.find(x => x.slug === slug);
+      expect(e.importantToNoteEn[0], slug).toBe(LINE);
+      expect(firstNoteIsGroupSize(e, false), slug).toBe(false);
+    }
+  });
   it('nowhere in the trips\u2019 copy, the pages\u2019 strings or the agents\u2019 knowledge', () => {
     for (const e of EXPS) {
       const text = JSON.stringify([e.descEn, e.includedEn, e.notIncludedEn, e.importantToNoteEn, e.itineraryEn]);
