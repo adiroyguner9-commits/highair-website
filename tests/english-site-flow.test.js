@@ -83,6 +83,25 @@ describe('the texts, in English', () => {
   });
 });
 
+describe('"Maybe later" under the calendar', () => {
+  const page = readFileSync('src/components/web_v2/ExpeditionDetail.jsx', 'utf8');
+  it('does the same thing on the Hebrew and the English page: the thank-you takes the calendar\u2019s place', () => {
+    /* The Hebrew page set a state nothing read, so "אולי מאוחר יותר" did nothing (review, 1 Dec 2026). */
+    expect(page).toContain('onSkip={() => setCallSkipped(true)}');
+    expect(page).not.toMatch(/setShowBooking|\[showBooking,/);
+    expect(page).toContain('useEffect(() => { setCallSkipped(false); }, [slug]);');   // another trip starts with the calendar again
+  });
+  it('the Hebrew thank-you: the first name, and what happens next', () => {
+    expect(page).toContain("isRtl ? `תודה, ${String(form.name || '').split(' ')[0]}!`");
+    expect(page).toContain("'קיבלנו את הפרטים שלכם ונחזור אליכם בקרוב בוואטסאפ.'");
+  });
+  it('the button is drawn only where the page gives it something to do', () => {
+    const widget = readFileSync('src/components/web_v2/BookingWidget.jsx', 'utf8');
+    expect(widget).toContain('{onSkip && <button');
+    expect(widget).toContain("{isRtl ? 'אולי מאוחר יותר' : tx(\"Maybe later\")}");
+  });
+});
+
 describe('who and where', () => {
   it('Tomer Lan, and the site a request came from', () => {
     expect(ENGLISH_LEAD_AGENT).toBe('Tomer Lan');
@@ -95,7 +114,7 @@ describe('who and where', () => {
   });
   it('the trip page shows the calendar on the English site; German and Spanish keep the thank-you', () => {
     const page = readFileSync('src/components/web_v2/ExpeditionDetail.jsx', 'utf8');
-    expect(page).toContain("{!isRtl && (currentLang() !== 'en' || callSkipped) ? (");
+    expect(page).toContain("{callSkipped || (!isRtl && currentLang() !== 'en') ? (");
     const widget = readFileSync('src/components/web_v2/BookingWidget.jsx', 'utf8');
     expect(widget).toContain('`${tx("Choose a time")} (${tx("Israel time")})`');
     for (const l of ['de', 'es']) expect(JSON.parse(readFileSync(`src/i18n/ui-${l}.json`, 'utf8'))['Israel time']).toBeTruthy();

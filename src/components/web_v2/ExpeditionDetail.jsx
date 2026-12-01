@@ -494,7 +494,6 @@ export default function ExpeditionDetail() {
   }, []);
 
   useEffect(() => { window.scrollTo(0, 0); }, [slug]);
-  useEffect(() => { setShowBooking(false); }, [slug]);
 
   /* ── Scroll depth tracking — 25/50/75/90% per expedition page ── */
   useScrollDepth({ page: 'expedition', label: exp?.slug || slug });
@@ -804,8 +803,10 @@ export default function ExpeditionDetail() {
   const [errorMsg, setErrorMsg] = useState('');
   const [emailError, setEmailError] = useState('');
   const [phoneError, setPhoneError] = useState('');
-  const [showBooking, setShowBooking] = useState(true);
-  const [callSkipped, setCallSkipped] = useState(false);   // the English site's "Maybe later"
+  /* "אולי מאוחר יותר" / "Maybe later" under the calendar: the thank-you takes its place. The
+     Hebrew page kept a state of its own for it (showBooking) that nothing ever read, so the
+     button did nothing there since the day the calendar was added (review, 1 Dec 2026). */
+  const [callSkipped, setCallSkipped] = useState(false);
   useEffect(() => { setCallSkipped(false); }, [slug]);
   const [isWaitlist,  setIsWaitlist]  = useState(false);
   /* Tags a lead as coming from the women's-group card so the team can tell it
@@ -2725,18 +2726,21 @@ export default function ExpeditionDetail() {
                     WhatsApp (owner, 5 Nov 2026). A thank-you instead of the calendar.
                     The English site books a call like the Hebrew one since 17 Nov 2026
                     ("אני רוצה שבאתר באנגלית יהיה אותו מודל כמו באתר בעברית"); German and
-                    Spanish keep the thank-you, and so does an English visitor who chose
-                    "Maybe later" (a WhatsApp with the booking link follows). */}
-                {!isRtl && (currentLang() !== 'en' || callSkipped) ? (
+                    Spanish keep the thank-you, and so does a visitor of the Hebrew or the
+                    English site who chose "Maybe later" (a WhatsApp with the booking link
+                    follows). */}
+                {callSkipped || (!isRtl && currentLang() !== 'en') ? (
                   <div style={{ textAlign: 'center', color: 'white', padding: '8px 4px' }}>
                     <div style={{ fontSize: '40px', marginBottom: '8px' }}>✓</div>
                     <h3 style={{ fontFamily: "'Ploni', sans-serif", fontSize: '24px', fontWeight: 700, margin: '0 0 10px' }}>
-                      {tx("Thank you, {0}!", [String(form.name || '').split(' ')[0]])}
+                      {isRtl ? `תודה, ${String(form.name || '').split(' ')[0]}!` : tx("Thank you, {0}!", [String(form.name || '').split(' ')[0]])}
                     </h3>
                     <p style={{ fontFamily: "'Ploni', sans-serif", fontSize: '16px', lineHeight: 1.6, color: 'rgba(255,255,255,0.8)', margin: 0 }}>
-                      {currentLang() === 'en'
-                        ? "We've received your details. Our team will be in touch with you soon on WhatsApp."
-                        : tx("We've received your details. Our team will email you within a few hours with the dates, prices and everything you need to know.")}
+                      {isRtl
+                        ? 'קיבלנו את הפרטים שלכם ונחזור אליכם בקרוב בוואטסאפ.'
+                        : currentLang() === 'en'
+                          ? "We've received your details. Our team will be in touch with you soon on WhatsApp."
+                          : tx("We've received your details. Our team will email you within a few hours with the dates, prices and everything you need to know.")}
                     </p>
                   </div>
                 ) : (
@@ -2749,7 +2753,7 @@ export default function ExpeditionDetail() {
                   expedition={exp?.nameHe}
                   expeditionSlug={exp?.slug}
                   expeditionValue={exp?.price}
-                  onSkip={() => (isRtl ? setShowBooking(false) : setCallSkipped(true))}
+                  onSkip={() => setCallSkipped(true)}
                 />
                 )}
               </div>

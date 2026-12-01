@@ -401,7 +401,9 @@ describe('W11: the call picker', () => {
   it('"maybe later" is drawn only where it does something', () => {
     expect(widget).toMatch(/\{onSkip && <button\s+type="button"\s+onClick=\{onSkip\}/);
     expect(read('src/components/web_v2/BookCall.jsx')).not.toContain('onSkip=');
-    expect(read('src/components/web_v2/ExpeditionDetail.jsx')).toContain('onSkip={() => (isRtl ? setShowBooking(false) : setCallSkipped(true))}');
+    /* On the trip page it shows the thank-you, in Hebrew and in English alike. The Hebrew branch
+       used to set a state nothing read (review, 1 Dec 2026; tests/english-site-flow.test.js). */
+    expect(read('src/components/web_v2/ExpeditionDetail.jsx')).toContain('onSkip={() => setCallSkipped(true)}');
   });
 });
 
