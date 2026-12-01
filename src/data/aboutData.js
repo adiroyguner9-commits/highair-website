@@ -6,7 +6,7 @@
 
 /* ── Story text ── */
 export const STORY_HE = [
-  'נעים להכיר, אני חן שקד בן 30 מתל אביב. את עולם הטרקים וטיפוסי ההרים פגשתי לראשונה רק אחרי הצבא בנפאל, שם התאהבתי בנופים ובניתוק שרק ההרים יכולים לספק. מאז טיפסתי על הקזבק בגאורגיה, הקילימנג\'רו בטנזניה, גראן פרדיסו באיטליה, אמא דאבלם, לובוצ׳ה פיק ואיילנד פיק בהימלאיה, ובספטמבר 2025 העפלתי אל פסגת המנסלו, ההר השמיני בגובהו בעולם!',
+  'נעים להכיר, אני חן שקד בן 30 מתל אביב. את עולם הטרקים וטיפוסי ההרים פגשתי לראשונה רק אחרי הצבא בנפאל, שם התאהבתי בנופים ובניתוק שרק ההרים יכולים לספק. מאז טיפסתי על הקזבק בגאורגיה, האלברוס ברוסיה, הקילימנג\'רו בטנזניה, גראן פרדיסו באיטליה, אמא דאבלם, לובוצ׳ה פיק ואיילנד פיק בהימלאיה, ובספטמבר 2025 העפלתי אל פסגת המנסלו, ההר השמיני בגובהו בעולם!',
   'אבל המסע האמיתי שלי התחיל בבית. לפני חמש שנים אימי היקרה, קרול שקד ז״ל, נפטרה לאחר מאבק ממושך בסרטן ומאותו הרגע החלטתי להקדיש את חיי להנצחתה. בכל פסגה אני מניף את דגלה, ככל שאני עולה גבוה יותר, אני מרגיש קרוב אליה יותר. היא מלווה אותי והכוח שלי ברגעים הכי קשים!',
   'יחד עם אדיר אויגונר, חבר ילדותי, הקמנו את היי אייר. אנחנו עוזרים לאנשים לפרוץ גבולות ולהעפיל אל פסגות אישיות, אבל עבורנו זו שליחות. בהשראת הנתינה של אמא, אנחנו תורמים לחולי סרטן ולקהילה בכל מסע מחדש.',
   'כשאתם מצטרפים אלינו, אתם לא רק יוצאים למסע, אתם הופכים לחלק ממשהו גדול יותר.',
@@ -14,7 +14,7 @@ export const STORY_HE = [
 export const STORY_SIGN_HE = 'מצפים לראות אתכם בקרוב,\nחן ואדיר, צוות HighAir';
 
 export const STORY_EN = [
-  'Nice to meet you, I\'m Chen Shaked. I truly discovered open spaces and silence only after the army in Nepal, where I fell in love with the disconnection that only high mountains can provide. Since then I\'ve climbed Kazbek, Kilimanjaro, Ama Dablam, and in September 2025 I reached the summit of Manaslu, the eighth highest mountain in the world.',
+  'Nice to meet you, I\'m Chen Shaked. I truly discovered open spaces and silence only after the army in Nepal, where I fell in love with the disconnection that only high mountains can provide. Since then I\'ve climbed Kazbek, Elbrus, Kilimanjaro, Ama Dablam, and in September 2025 I reached the summit of Manaslu, the eighth highest mountain in the world.',
   'But my real journey started at home. Five years ago my dear mother, Carol Shaked, passed away after a long battle with cancer. From that moment I decided to dedicate my life to honouring her memory. At every summit I raise her flag, the higher I climb, the closer I feel to her. She is my strength in the hardest moments.',
   'Together with Adir Oyguner, my childhood friend, we founded HighAir. We help people break boundaries and ascend their own summits, but for us it\'s a mission. Inspired by my mother\'s spirit of giving, we contribute to cancer patients and the community with every expedition.',
   'When you join us, you\'re not just going into nature. You\'re becoming part of something much bigger.',
@@ -147,7 +147,7 @@ const teamFrom = rows => TEAM_EN.map((m, i) => ({ ...m, role: rows[i][0], bio: r
 export const ABOUT_I18N = {
   de: {
     story: [
-      'Schön, Sie kennenzulernen, ich bin Chen Shaked. Weite und Stille habe ich erst nach dem Militärdienst in Nepal wirklich entdeckt, wo ich mich in das Abschalten verliebt habe, das nur hohe Berge schenken. Seitdem habe ich den Kasbek, den Kilimandscharo und die Ama Dablam bestiegen, und im September 2025 stand ich auf dem Gipfel des Manaslu, des achthöchsten Bergs der Welt.',
+      'Schön, Sie kennenzulernen, ich bin Chen Shaked. Weite und Stille habe ich erst nach dem Militärdienst in Nepal wirklich entdeckt, wo ich mich in das Abschalten verliebt habe, das nur hohe Berge schenken. Seitdem habe ich den Kasbek, den Elbrus, den Kilimandscharo und die Ama Dablam bestiegen, und im September 2025 stand ich auf dem Gipfel des Manaslu, des achthöchsten Bergs der Welt.',
       'Doch meine eigentliche Reise begann zu Hause. Vor fünf Jahren starb meine geliebte Mutter, Carol Shaked, nach langem Kampf gegen den Krebs. Von diesem Moment an habe ich beschlossen, mein Leben ihrem Andenken zu widmen. Auf jedem Gipfel hisse ich ihre Flagge: Je höher ich steige, desto näher fühle ich mich ihr. Sie ist meine Kraft in den schwersten Momenten.',
       'Zusammen mit Adir Oyguner, meinem Freund aus Kindertagen, haben wir HighAir gegründet. Wir helfen Menschen, Grenzen zu überwinden und ihre eigenen Gipfel zu erreichen, aber für uns ist es eine Mission. Inspiriert von der Großzügigkeit meiner Mutter unterstützen wir mit jeder Expedition Krebspatienten und die Gemeinschaft.',
       'Wer mit uns reist, geht nicht einfach in die Natur. Er wird Teil von etwas viel Größerem.',
@@ -166,7 +166,7 @@ export const ABOUT_I18N = {
   },
   es: {
     story: [
-      'Encantado de conocerte, soy Chen Shaked. Descubrí de verdad los espacios abiertos y el silencio después del servicio militar, en Nepal, donde me enamoré de la desconexión que solo dan las grandes montañas. Desde entonces he subido el Kazbek, el Kilimanjaro y el Ama Dablam, y en septiembre de 2025 llegué a la cumbre del Manaslu, la octava montaña más alta del mundo.',
+      'Encantado de conocerte, soy Chen Shaked. Descubrí de verdad los espacios abiertos y el silencio después del servicio militar, en Nepal, donde me enamoré de la desconexión que solo dan las grandes montañas. Desde entonces he subido el Kazbek, el Elbrus, el Kilimanjaro y el Ama Dablam, y en septiembre de 2025 llegué a la cumbre del Manaslu, la octava montaña más alta del mundo.',
       'Pero mi verdadero viaje empezó en casa. Hace cinco años, mi querida madre, Carol Shaked, falleció tras una larga lucha contra el cáncer. Desde ese momento decidí dedicar mi vida a honrar su memoria. En cada cumbre levanto su bandera: cuanto más alto subo, más cerca me siento de ella. Es mi fuerza en los momentos más difíciles.',
       'Junto con Adir Oyguner, mi amigo de la infancia, fundamos HighAir. Ayudamos a las personas a superar sus límites y alcanzar sus propias cumbres, pero para nosotros es una misión. Inspirados por la generosidad de mi madre, en cada expedición contribuimos a pacientes con cáncer y a la comunidad.',
       'Cuando viajas con nosotros, no solo sales a la naturaleza. Te conviertes en parte de algo mucho más grande.',
