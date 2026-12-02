@@ -560,8 +560,8 @@ export const CARD_EXPS = [
     "typeHe": "טיפוס",
     "diff": "Hard",
     "diffHe": "קשה",
-    "price": 2300,
-    "priceStr": "€2300",
+    "price": 3000,
+    "priceStr": "€3000",
     "continent": "europe",
     "airtableEvents": [
       "Kazbek"
