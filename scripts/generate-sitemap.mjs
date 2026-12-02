@@ -19,7 +19,6 @@ const staticRoutes = [
   { path: '/israel',        priority: '0.9', changefreq: 'weekly'  },
   { path: '/treks',         priority: '0.9', changefreq: 'weekly'  },
   { path: '/climbs',        priority: '0.9', changefreq: 'weekly'  },
-  { path: '/nepal',         priority: '0.9', changefreq: 'weekly'  },   // the Nepal landing page (2 Dec 2026)
   { path: '/blog',          priority: '0.8', changefreq: 'weekly'  },
   { path: '/about',         priority: '0.7', changefreq: 'monthly' },
   { path: '/contact',       priority: '0.7', changefreq: 'monthly' },

@@ -889,7 +889,11 @@ const staticPages = [
     textExps: () => nepalExps,
     title: NEPAL.NEPAL_COPY.seoTitle,
     desc:  NEPAL.NEPAL_COPY.seoDesc,
-    jsonLd: NEPAL_JSONLD,
+    /* A hidden page for the ads (owner, 2 Dec 2026), like /trek-match: its own title, text and
+       photo for a link preview, but noindex, and no structured data while it is hidden. */
+    noIndex: NEPAL.NEPAL_COPY.hidden,
+    image:  NEPAL.NEPAL_COPY.heroImg,
+    jsonLd: NEPAL.NEPAL_COPY.hidden ? undefined : NEPAL_JSONLD,
   },
   {
     path:  'treks',
@@ -939,7 +943,8 @@ for (const page of staticPages) {
     description:   page.desc,
     canonicalPath: `/${page.path}`,
     ...(HE_HAS_TRANSLATIONS.has(page.path) ? { alternatesPath: `/${page.path}` } : {}),
-    image:         '',
+    noIndex:       !!page.noIndex,
+    image:         page.image || '',
     heroImage:     page.heroImage || '',
     heroKind:      'list',
     preHero:       preHeroHtml('list', page.heroImage),

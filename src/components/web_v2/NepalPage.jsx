@@ -14,7 +14,8 @@
  * trip page (utils/attribution.js keeps the first touch).
  *
  * Hebrew site only (the ads are in Hebrew): on the other sites the address opens
- * the treks page. Not in the menu; open to search (static page + sitemap).
+ * the treks page. A hidden page (owner, 2 Dec 2026), like /trek-match: not in the
+ * menu, not in the sitemap, noindex (NEPAL_COPY.hidden in src/website/nepalTrips.js).
  * A group can be linked to directly: /nepal#treks, /nepal#peaks, /nepal#expeditions.
  */
 
@@ -52,6 +53,7 @@ export default function NepalPage() {
     description:   C.seoDesc,
     canonicalPath: C.path,
     image:         C.heroImg,
+    noIndex:       C.hidden,      // a hidden page: by its link only, out of search
     jsonLd: [
       breadcrumbList([{ name: 'בית', url: '/' }, { name: C.h1, url: C.path }]),
       itemList(all.map(e => ({ name: e.nameHe || e.name, url: `/expedition/${e.slug}` }))),

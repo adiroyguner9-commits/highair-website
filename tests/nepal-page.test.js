@@ -1,6 +1,7 @@
 /* /nepal, the landing page of the Nepal ads (owner, 2 Dec 2026: "דף נחיתה למודעות שלנו בנפאל
    שישלב את כל הטרקים ואת כל הטיפוסים רק בנפאל בלבד"). Built from the site's own parts, fed by
-   the trip records, three groups by level. No form of its own, not in the menu, open to search. */
+   the trip records, three groups by level. No form of its own. A hidden page: not in the menu, not
+   in the sitemap, out of search. */
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import { EXPS } from '../src/data/mockData.js';
@@ -89,12 +90,21 @@ describe('where the Nepal page lives', () => {
   it('is not in the menu', () => {
     expect(read('src/components/web_v2/Header.jsx')).not.toMatch(/['"`]\/nepal['"`]/);
   });
-  it('is open to search: a static page with the trips, and a line in the sitemap', () => {
+  it('is a hidden page, like /trek-match: by its link only (owner, 2 Dec 2026: "שיהיה מוסתר באתר")', () => {
+    expect(NEPAL_COPY.hidden).toBe(true);
+    /* out of search three ways: the page, its static page, the answer's own header */
+    expect(page).toContain('noIndex:       C.hidden,');
     const shells = read('scripts/generate-html-shells.mjs');
     expect(shells).toContain("path:  'nepal',");
-    expect(shells).toContain('textExps: () => nepalExps,');
-    expect(shells).toContain('jsonLd: NEPAL_JSONLD,');
-    expect(read('scripts/generate-sitemap.mjs')).toContain("{ path: '/nepal',         priority: '0.9', changefreq: 'weekly'  },");
+    expect(shells).toContain('noIndex: NEPAL.NEPAL_COPY.hidden,');
+    expect(shells).toContain('noIndex:       !!page.noIndex,');
+    const vercel = JSON.parse(read('vercel.json'));
+    const header = vercel.headers.find(h => h.source === '/nepal');
+    expect(!!header).toBe(NEPAL_COPY.hidden);       // the flag and the header go together
+    expect(header.headers).toEqual([{ key: 'X-Robots-Tag', value: 'noindex, follow' }]);
+    /* and nowhere a visitor or a crawler would find it */
+    expect(read('scripts/generate-sitemap.mjs')).not.toMatch(/['"`]\/nepal['"`]/);
+    for (const f of ['Header.jsx', 'SiteFooter.jsx', 'HomeV2.jsx']) expect(read(`src/components/web_v2/${f}`), f).not.toMatch(/['"`]\/nepal['"`]/);
   });
   it('a phone gets its own slice of the hero photo', () => {
     const heroes = JSON.parse(read('src/website/phoneHeroes.json'));

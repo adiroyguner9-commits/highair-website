@@ -27,6 +27,13 @@ export function nepalGroups(trips = []) {
 
 /* The page's words, in one place for the page and for the text a reader without JavaScript gets. */
 export const NEPAL_COPY = {
+  /* A HIDDEN page (owner, 2 Dec 2026: "תפרוס אבל שיהיה מוסתר באתר"), like /trek-match: reached by
+     its link from the ads only. Not in the menu, not in the sitemap, and out of search: noindex on
+     the page (NepalPage.jsx), on its static page (generate-html-shells.mjs) and in the answer's
+     own header (vercel.json, X-Robots-Tag on /nepal). To open it to search one day: set this to
+     false, and take the /nepal header out of vercel.json (tests/nepal-page.test.js holds the two
+     together). */
+  hidden: true,
   path: '/nepal',
   heroImg: '/images/cards/EBC.webp',
   h1: 'טרקים וטיפוסים בנפאל',
