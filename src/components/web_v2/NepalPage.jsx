@@ -14,9 +14,11 @@
  * trip page (utils/attribution.js keeps the first touch).
  *
  * Hebrew site only (the ads are in Hebrew): on the other sites the address opens
- * the treks page. A hidden page (owner, 2 Dec 2026), like /trek-match: not in the
- * menu, not in the sitemap, noindex (NEPAL_COPY.hidden in src/website/nepalTrips.js).
- * A group can be linked to directly: /nepal#treks, /nepal#peaks, /nepal#expeditions.
+ * the treks page. Not in the menu; open to search (NEPAL_COPY.hidden in
+ * src/website/nepalTrips.js turns it into a hidden page like /trek-match).
+ * An ad can open the page at one group: /nepal?g=treks, ?g=peaks, ?g=expeditions.
+ * A query and not only a #fragment, because an ad platform adds its own campaign
+ * parameters to the address and may put them after a fragment, which breaks both.
  */
 
 import { lazy, Suspense, useEffect } from 'react';
@@ -27,7 +29,7 @@ import { useBreakpoint } from '../../website/useBreakpoint.js';
 import { usePhoneHero } from '../../website/phoneHero.js';
 import { usePageMeta, itemList, breadcrumbList } from '../../website/usePageMeta.js';
 import { HOME_TREKS, HOME_CLIMBS } from '../../data/expeditionGroups.js';
-import { nepalGroups, NEPAL_COPY as C } from '../../website/nepalTrips.js';
+import { nepalGroups, groupAsked, NEPAL_COPY as C } from '../../website/nepalTrips.js';
 import { POSTS } from 'virtual:blog-index';
 import Header from './Header.jsx';
 import SiteFooter from './SiteFooter.jsx';
@@ -39,7 +41,7 @@ const ReviewsSection = lazy(() => import('./ReviewsSection.jsx'));
 export default function NepalPage() {
   const { i18n } = useTranslation();
   const { isMobile } = useBreakpoint();
-  const { hash } = useLocation();
+  const { hash, search } = useLocation();
   const navigate = useNavigate();
   const heroImg = usePhoneHero(C.heroImg, 'list');   // a phone gets the slice it shows
   const hebrew = i18n.language === 'he';
@@ -53,20 +55,20 @@ export default function NepalPage() {
     description:   C.seoDesc,
     canonicalPath: C.path,
     image:         C.heroImg,
-    noIndex:       C.hidden,      // a hidden page: by its link only, out of search
+    noIndex:       C.hidden,      // true = a hidden page: by its link only, out of search
     jsonLd: [
       breadcrumbList([{ name: 'בית', url: '/' }, { name: C.h1, url: C.path }]),
       itemList(all.map(e => ({ name: e.nameHe || e.name, url: `/expedition/${e.slug}` }))),
     ],
   });
 
-  /* An ad may point at one group (/nepal#peaks). */
+  /* An ad may point at one group: /nepal?g=peaks (or /nepal#peaks). */
   useEffect(() => {
-    const id = hash.replace('#', '');
-    if (!id || !C.groups.some(g => g.key === id)) return undefined;
+    const id = groupAsked(search, hash);
+    if (!id) return undefined;
     const t = setTimeout(() => document.getElementById(id)?.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
     return () => clearTimeout(t);
-  }, [hash]);
+  }, [hash, search]);
 
   if (!hebrew) return <Navigate to="/treks" replace />;
 

@@ -14,11 +14,14 @@ const { ISRAEL_TREKS_LIVE } = await import(path.join(ROOT, 'src/data/israelFlag.
 
 // ── Static routes ────────────────────────────────────────────────────────────
 
+const NEPAL_HIDDEN = (await import(path.join(ROOT, 'src/website/nepalTrips.js'))).NEPAL_COPY.hidden;
 const staticRoutes = [
   { path: '/',              priority: '1.0', changefreq: 'weekly'  },
   { path: '/israel',        priority: '0.9', changefreq: 'weekly'  },
   { path: '/treks',         priority: '0.9', changefreq: 'weekly'  },
   { path: '/climbs',        priority: '0.9', changefreq: 'weekly'  },
+  /* The Nepal landing page: listed unless it is a hidden page (src/website/nepalTrips.js NEPAL_COPY.hidden) */
+  ...(NEPAL_HIDDEN ? [] : [{ path: '/nepal', priority: '0.9', changefreq: 'weekly' }]),
   { path: '/blog',          priority: '0.8', changefreq: 'weekly'  },
   { path: '/about',         priority: '0.7', changefreq: 'monthly' },
   { path: '/contact',       priority: '0.7', changefreq: 'monthly' },

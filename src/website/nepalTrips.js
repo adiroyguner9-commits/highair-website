@@ -25,15 +25,25 @@ export function nepalGroups(trips = []) {
   };
 }
 
+/* The group an address asks for: ?g=peaks, or #peaks. '' when it names none of the three.
+   The query comes first: it survives whatever an ad platform appends to the address. */
+export function groupAsked(search = '', hash = '') {
+  const keys = ['treks', 'peaks', 'expeditions'];
+  const fromQuery = String(new URLSearchParams(search).get('g') || '').toLowerCase();
+  if (keys.includes(fromQuery)) return fromQuery;
+  const fromHash = String(hash || '').replace('#', '').toLowerCase();
+  return keys.includes(fromHash) ? fromHash : '';
+}
+
 /* The page's words, in one place for the page and for the text a reader without JavaScript gets. */
 export const NEPAL_COPY = {
-  /* A HIDDEN page (owner, 2 Dec 2026: "תפרוס אבל שיהיה מוסתר באתר"), like /trek-match: reached by
-     its link from the ads only. Not in the menu, not in the sitemap, and out of search: noindex on
-     the page (NepalPage.jsx), on its static page (generate-html-shells.mjs) and in the answer's
-     own header (vercel.json, X-Robots-Tag on /nepal). To open it to search one day: set this to
-     false, and take the /nepal header out of vercel.json (tests/nepal-page.test.js holds the two
-     together). */
-  hidden: true,
+  /* Open to search, not in the menu. It went live as a hidden page (owner, 2 Dec 2026: "תפרוס אבל
+     שיהיה מוסתר באתר") and he opened it to Google the same night ("זה חשוב, בוא נעשה את זה", then
+     "שניהם" on the question). While true this keeps the page out of search the way /trek-match is:
+     noindex on the page (NepalPage.jsx) and on its static page, no sitemap line, no structured
+     data (generate-html-shells.mjs, generate-sitemap.mjs), and it must then come WITH an
+     X-Robots-Tag header on /nepal in vercel.json (tests/nepal-page.test.js holds the two together). */
+  hidden: false,
   path: '/nepal',
   heroImg: '/images/cards/EBC.webp',
   h1: 'טרקים וטיפוסים בנפאל',

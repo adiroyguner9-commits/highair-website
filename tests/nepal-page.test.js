@@ -1,7 +1,6 @@
 /* /nepal, the landing page of the Nepal ads (owner, 2 Dec 2026: "דף נחיתה למודעות שלנו בנפאל
    שישלב את כל הטרקים ואת כל הטיפוסים רק בנפאל בלבד"). Built from the site's own parts, fed by
-   the trip records, three groups by level. No form of its own. A hidden page: not in the menu, not
-   in the sitemap, out of search. */
+   the trip records, three groups by level. No form of its own, not in the menu, open to search. */
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import { EXPS } from '../src/data/mockData.js';
@@ -90,21 +89,38 @@ describe('where the Nepal page lives', () => {
   it('is not in the menu', () => {
     expect(read('src/components/web_v2/Header.jsx')).not.toMatch(/['"`]\/nepal['"`]/);
   });
-  it('is a hidden page, like /trek-match: by its link only (owner, 2 Dec 2026: "שיהיה מוסתר באתר")', () => {
-    expect(NEPAL_COPY.hidden).toBe(true);
-    /* out of search three ways: the page, its static page, the answer's own header */
-    expect(page).toContain('noIndex:       C.hidden,');
+  it('is open to search and not in the menu (owner, 2 Dec 2026: hidden at first, opened to Google the same night)', () => {
+    expect(NEPAL_COPY.hidden).toBe(false);
     const shells = read('scripts/generate-html-shells.mjs');
     expect(shells).toContain("path:  'nepal',");
-    expect(shells).toContain('noIndex: NEPAL.NEPAL_COPY.hidden,');
-    expect(shells).toContain('noIndex:       !!page.noIndex,');
-    const vercel = JSON.parse(read('vercel.json'));
-    const header = vercel.headers.find(h => h.source === '/nepal');
-    expect(!!header).toBe(NEPAL_COPY.hidden);       // the flag and the header go together
-    expect(header.headers).toEqual([{ key: 'X-Robots-Tag', value: 'noindex, follow' }]);
-    /* and nowhere a visitor or a crawler would find it */
-    expect(read('scripts/generate-sitemap.mjs')).not.toMatch(/['"`]\/nepal['"`]/);
+    expect(shells).toContain('textExps: () => nepalExps,');
+    /* nowhere a visitor would stumble on it: the ads bring them */
     for (const f of ['Header.jsx', 'SiteFooter.jsx', 'HomeV2.jsx']) expect(read(`src/components/web_v2/${f}`), f).not.toMatch(/['"`]\/nepal['"`]/);
+  });
+  it('one flag hides it again, and the flag and the header in vercel.json always go together', () => {
+    /* hidden = noindex on the page and its static page, no sitemap line, no structured data, AND the header */
+    expect(page).toContain('noIndex:       C.hidden,');
+    const shells = read('scripts/generate-html-shells.mjs');
+    expect(shells).toContain('noIndex: NEPAL.NEPAL_COPY.hidden,');
+    expect(shells).toContain('jsonLd: NEPAL.NEPAL_COPY.hidden ? undefined : NEPAL_JSONLD,');
+    expect(read('scripts/generate-sitemap.mjs')).toContain("...(NEPAL_HIDDEN ? [] : [{ path: '/nepal', priority: '0.9', changefreq: 'weekly' }]),");
+    const header = JSON.parse(read('vercel.json')).headers.find(h => h.source === '/nepal');
+    expect(!!header).toBe(NEPAL_COPY.hidden);
+  });
+  it('an ad opens the page at one group through the address, whatever the platform appends to it', async () => {
+    const { groupAsked } = await import('../src/website/nepalTrips.js');
+    expect(groupAsked('?g=peaks', '')).toBe('peaks');
+    expect(groupAsked('?utm_source=fb&g=expeditions&utm_campaign=Nepal%20%7C%20Nastia', '')).toBe('expeditions');
+    expect(groupAsked('?g=TREKS', '')).toBe('treks');
+    expect(groupAsked('', '#peaks')).toBe('peaks');
+    expect(groupAsked('?g=peaks', '#treks')).toBe('peaks');            // the query wins
+    expect(groupAsked('?utm_source=fb', '')).toBe('');
+    expect(groupAsked('?g=kilimanjaro', '#whatever')).toBe('');
+    expect(groupAsked()).toBe('');
+    expect(page).toContain('const id = groupAsked(search, hash);');
+    /* the ids the address names are the ids of the three sections */
+    expect(NEPAL_COPY.groups.map(g => g.key)).toEqual(['treks', 'peaks', 'expeditions']);
+    expect(page).toContain('<section key={g.key} id={g.key}');
   });
   it('a phone gets its own slice of the hero photo', () => {
     const heroes = JSON.parse(read('src/website/phoneHeroes.json'));
