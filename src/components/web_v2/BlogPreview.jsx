@@ -16,8 +16,8 @@ import { tx } from '../../website/lang.js';
 import { openPost } from '../../data/blogContent.js';
 import { srcSetOf } from '../../website/imageVariants.js';
 
-/* ─────────────── BlogCard ─────────────── */
-function BlogCard({ post, isEn, dir }) {
+/* ─────────────── BlogCard ─────────────── (also the guide cards of the Nepal page, NepalPage.jsx) */
+export function BlogCard({ post, isEn, dir }) {
   const navigate   = useNavigate();
   const [imgHover, setImgHover] = useState(false);
   const [cardHover, setCardHover] = useState(false);

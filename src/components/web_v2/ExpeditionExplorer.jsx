@@ -87,8 +87,8 @@ function TierChip({ label, active, onClick }) {
   );
 }
 
-/* ── Expedition card ── */
-function ExpCard({ exp }) {
+/* ── Expedition card ── (also the card of the Nepal page, NepalPage.jsx) */
+export function ExpCard({ exp }) {
   const [hovered,  setHovered]  = useState(false);
   const cardRef  = useRef(null);
   const [photoRef, photoNear] = useNearView();

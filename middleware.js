@@ -17,7 +17,7 @@ import { BLOG_LANGS } from './src/website/blogLangs.js';
 
 export const config = {
   matcher: ['/', '/expedition/:slug', '/about', '/blog', '/contact', '/app', '/annual-plan', '/treks', '/climbs',
-    '/blog/:slug', '/terms', '/privacy', '/cancellation', '/accessibility', '/shop', '/safari', '/book', '/book/:path*',
+    '/blog/:slug', '/terms', '/privacy', '/cancellation', '/accessibility', '/shop', '/safari', '/nepal', '/book', '/book/:path*',
     '/sitemap.xml', '/robots.txt'],
 };
 
@@ -56,7 +56,7 @@ export function englishShellPath(hostname, pathname) {
   if (APP_SHELL.test(clean)) return `/${sub}/spa.html`;
   return null;
 }
-const APP_SHELL = /^\/(blog\/[a-z0-9-]+|terms|privacy|cancellation|accessibility|shop|safari|book(\/.*)?)$/;
+const APP_SHELL = /^\/(blog\/[a-z0-9-]+|terms|privacy|cancellation|accessibility|shop|safari|nepal|book(\/.*)?)$/;
 
 /* A magazine address that is not a post on this site: the path of that site's
    404 page, else null. On en. / de. / es. every /blog/<anything> used to fall

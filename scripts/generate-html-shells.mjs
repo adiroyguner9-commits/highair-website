@@ -791,6 +791,13 @@ const TREKS_JSONLD = listingGraph({ name: 'טרקים בעולם', path: '/treks
   items: trekExps.map(e => ({ name: e.nameHe, url: `${BASE_URL}/expedition/${e.slug}` })) });
 const CLIMBS_JSONLD = listingGraph({ name: 'משלחות טיפוס הרים', path: '/climbs', crumb: 'טיפוס הרים בעולם',
   items: climbExps.map(e => ({ name: e.nameHe, url: `${BASE_URL}/expedition/${e.slug}` })) });
+/* The Nepal landing page (/nepal, NepalPage.jsx): the same trips in the same three groups the page
+   draws, read from the same rule (src/website/nepalTrips.js). */
+const NEPAL = await import(path.join(ROOT, 'src/website/nepalTrips.js'));
+const nepalGroups = NEPAL.nepalGroups(liveExps);
+const nepalExps = NEPAL.NEPAL_COPY.groups.flatMap(g => nepalGroups[g.key]);
+const NEPAL_JSONLD = listingGraph({ name: NEPAL.NEPAL_COPY.h1, path: NEPAL.NEPAL_COPY.path, crumb: NEPAL.NEPAL_COPY.h1,
+  items: nepalExps.map(e => ({ name: e.nameHe, url: `${BASE_URL}/expedition/${e.slug}` })) });
 const ABOUT_JSONLD = { '@context': 'https://schema.org', '@graph': [
   { '@type': 'AboutPage', '@id': `${BASE_URL}/about`, name: 'הסיפור של HighAir Expeditions', url: `${BASE_URL}/about`, isPartOf: { '@id': `${BASE_URL}/#website` }, about: { '@id': `${BASE_URL}/#organization` } },
   ORG_NODE,
@@ -874,6 +881,16 @@ const staticPages = [
     desc:  'כל הטרקים של HighAir בארץ - מסלולים במדבר יהודה, ים המלח והנגב. יום אחד, מדריך מוסמך וארוחת צהריים כלולה, עם תרומה למאבק במחלת הסרטן. בחרו את הטרק הקרוב שלכם.',
     jsonLd: ISRAEL_LISTING_JSONLD,
   }] : []),
+  {
+    path:  'nepal',
+    heroImage: NEPAL.NEPAL_COPY.heroImg,
+    textH1:  NEPAL.NEPAL_COPY.h1,
+    textSub: NEPAL.NEPAL_COPY.sub,
+    textExps: () => nepalExps,
+    title: NEPAL.NEPAL_COPY.seoTitle,
+    desc:  NEPAL.NEPAL_COPY.seoDesc,
+    jsonLd: NEPAL_JSONLD,
+  },
   {
     path:  'treks',
     heroImage: '/images/cards/annapurna.webp',   // WorldExpeditionsPage.jsx CONFIG.treks.heroImg

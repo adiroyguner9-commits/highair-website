@@ -80,6 +80,7 @@ export async function heroUses() {
   add('/images/mountain-bw-bg.webp', 'backdrop', 'center top'); // MountainBackdrop
   add('/images/cards/annapurna.webp', 'list');                 // WorldExpeditionsPage CONFIG.treks.heroImg
   add('/images/cards/kilimanjaro.webp', 'list');               // WorldExpeditionsPage CONFIG.climbs.heroImg
+  add('/images/cards/EBC.webp', 'list');                       // NepalPage (src/website/nepalTrips.js NEPAL_COPY.heroImg)
   for (const e of EXPS) {
     if (!e.slug || e.teaser || e.videoUrl) continue;
     add(e.heroVideo ? e.heroVideo.replace('.mp4', '-poster.jpg') : (e.heroImg || e.img), 'trip');

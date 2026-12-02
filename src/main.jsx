@@ -119,6 +119,7 @@ const Accessibility      = lazy(() => import('./components/web_v2/Accessibility.
 const IsraelDetail       = lazy(() => import('./components/web_v2/IsraelDetail.jsx'));
 const IsraelTreksPage    = lazy(() => import('./components/web_v2/IsraelTreksPage.jsx'));
 const WorldExpeditionsPage = lazy(() => import('./components/web_v2/WorldExpeditionsPage.jsx'));
+const NepalPage = lazy(() => import('./components/web_v2/NepalPage.jsx'));
 const Blog               = lazy(() => import('./components/web_v2/Blog.jsx'));
 const BlogPost           = lazy(() => import('./components/web_v2/BlogPost.jsx'));
 /* The training guide: a post with a page the owner designed (20 Nov 2026); its own route wins over /blog/:slug */
@@ -264,6 +265,8 @@ Promise.all([preHeroOnScreen(), foreignTexts()]).then(() => createRoot(document.
           <Route path="/israel/:slug" element={<IsraelTripRoute />} />
           <Route path="/treks"             element={<WorldExpeditionsPage type="treks" />} />
           <Route path="/climbs"            element={<WorldExpeditionsPage type="climbs" />} />
+          {/* The landing page of the Nepal ads (owner, 2 Dec 2026): every trek and climb in Nepal. Not in the menu. */}
+          <Route path="/nepal"             element={<NepalPage />} />
           <Route path="/about"             element={<AboutUs />} />
           <Route path="/blog"              element={<Blog />} />
           <Route path="/blog/trek-training-guide" element={<TrekTrainingGuide />} />
