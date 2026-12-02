@@ -41,7 +41,7 @@ describe('the currency rule', () => {
 
 describe('the trips on the sheet', () => {
   it('Kazbek, Olympus and Peaks of the Balkans are in euros', () => {
-    expect(tripPrice(trip('kazbek'))).toEqual({ priceFrom: { amount: 2300, currency: 'EUR' }, priceFromUsd: null });
+    expect(tripPrice(trip('kazbek'))).toEqual({ priceFrom: { amount: 3000, currency: 'EUR' }, priceFromUsd: null });   // 3,000 since 2 Dec 2026 (the 2027 programme)
     expect(tripPrice(trip('olympus'))).toEqual({ priceFrom: { amount: 1750, currency: 'EUR' }, priceFromUsd: null });
     expect(tripPrice(trip('peaks-of-balkan'))).toEqual({ priceFrom: { amount: 1750, currency: 'EUR' }, priceFromUsd: null });
   });

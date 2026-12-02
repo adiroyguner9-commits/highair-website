@@ -6,7 +6,7 @@
  "content": [
   {
    "type": "text",
-   "value": "Mitten in der Nacht, im Licht der Stirnlampen, verlassen die Bergsteiger das Basislager am Kasbek, die alte Wetterstation auf 3.650 m, zum längsten Tag der Expedition: 1.404 Höhenmeter über Schnee und Eis zum Gipfel, 5.054 m, und der Abstieg zurück zu den Zelten, insgesamt 10 bis 12 Stunden. Die Besteigung des Kasbek ist eine 8-tägige Expedition in Georgien, bei der Sie mit Steigeisen, Eispickel und Gurt über einen Gletscher gehen. Bei unserer Expedition ist keine Klettererfahrung nötig, wohl aber eine hohe Fitness, ein alpines Training am Berg und die Ausdauer für einen langen Gipfeltag. Die Saison ist der Sommer, von Juni bis September."
+   "value": "Mitten in der Nacht, im Licht der Stirnlampen, verlassen die Bergsteiger das Basislager am Kasbek, die alte Wetterstation auf 3.650 m, zum längsten Tag der Expedition: 1.404 Höhenmeter über Schnee und Eis zum Gipfel, 5.054 m, und der Abstieg zurück zur Hütte, insgesamt 10 bis 12 Stunden. Die Besteigung des Kasbek ist eine 8-tägige Expedition in Georgien, bei der Sie mit Steigeisen, Eispickel und Gurt über einen Gletscher gehen. Bei unserer Expedition ist keine Klettererfahrung nötig, wohl aber eine hohe Fitness, ein alpines Training am Berg und die Ausdauer für einen langen Gipfeltag. Die Saison ist der Sommer, von Juni bis September."
   },
   {
    "type": "text",
@@ -51,7 +51,7 @@
   },
   {
    "type": "text",
-   "value": "Die Unterkunft wechselt mit der Höhe. Die erste Nacht verbringen Sie im Hotel in Stepanzminda, die zweite in der Alti-Hütte in geteilten Zimmern und ab Tag 3 in Doppelzelten im Basislager, je nach Wetter 3 bis 4 Nächte. Pferde tragen das persönliche Gepäck, bis 15 kg pro Person. Nach dem Abstieg kehren Sie für eine weitere Nacht ins Hotel in Stepanzminda zurück, und wird der Reservetag nicht gebraucht, verbringen Sie die Nacht vor dem Flug in einem Hotel in Tiflis."
+   "value": "Die Unterkunft wechselt mit der Höhe. Die erste Nacht verbringen Sie im Hotel in Stepanzminda, die zweite in der Alti-Hütte in geteilten Zimmern und ab Tag 3 in der neuen Hütte im Basislager in Mehrbettzimmern, je nach Wetter 3 bis 4 Nächte. Pferde tragen das persönliche Gepäck, bis 15 kg pro Person. Nach dem Abstieg kehren Sie für eine weitere Nacht ins Hotel in Stepanzminda zurück, und wird der Reservetag nicht gebraucht, verbringen Sie die Nacht vor dem Flug in einem Hotel in Tiflis."
   },
   {
    "type": "image",
@@ -98,7 +98,7 @@
   },
   {
    "type": "text",
-   "value": "Tag 4 folgt dem Prinzip „hoch steigen, tief schlafen“: Sie steigen etwa 450 m zur Bethlemi-Kirche über dem Basislager auf und kehren zum Schlafen in die Zelte zurück. So erlebt der Körper am Tag vor dem Gipfel eine Höhe von über 4.000 m und nicht erst in der Nacht, in der Sie zum Gipfel aufbrechen."
+   "value": "Tag 4 folgt dem Prinzip „hoch steigen, tief schlafen“: Sie steigen etwa 450 m zur Bethlemi-Kirche über dem Basislager auf und kehren zum Schlafen in die Hütte zurück. So erlebt der Körper am Tag vor dem Gipfel eine Höhe von über 4.000 m und nicht erst in der Nacht, in der Sie zum Gipfel aufbrechen."
   },
   {
    "type": "text",
@@ -172,7 +172,7 @@
   },
   {
    "type": "text",
-   "value": "Diese beiden Berge fallen oft im Gespräch über einen ersten hohen Gipfel, doch sie sind sehr verschieden. Der Kilimandscharo (5.895 m) ist höher, und auf der Machame-Route, die wir gehen, gibt es keine technische Kletterei und weder Seil noch Steigeisen. Der Kasbek ist niedriger, aber Sie besteigen ihn zu Fuß ab Gergeti, queren einen Gletscher mit Steigeisen, Eispickel und Seil und schlafen in Zelten im Basislager. Unsere Kilimandscharo-Expedition dauert 9 Tage, der Kasbek 8, und die Erfolgsquoten, die wir veröffentlichen, liegen bei 94 Prozent am Kilimandscharo und 88 Prozent am Kasbek. Der Elbrus (5.642 m), ebenfalls im Kaukasus, ist ein weiterer vergletscherter Gipfel, an den viele denken, und in welcher Reihenfolge Bergsteiger meist zu den Bergen danach weitergehen, beschreiben wir in unserem Guide zu den Seven Summits."
+   "value": "Diese beiden Berge fallen oft im Gespräch über einen ersten hohen Gipfel, doch sie sind sehr verschieden. Der Kilimandscharo (5.895 m) ist höher, und auf der Machame-Route, die wir gehen, gibt es keine technische Kletterei und weder Seil noch Steigeisen. Der Kasbek ist niedriger, aber Sie besteigen ihn zu Fuß ab Gergeti, queren einen Gletscher mit Steigeisen, Eispickel und Seil und schlafen in einer Berghütte im Basislager. Unsere Kilimandscharo-Expedition dauert 9 Tage, der Kasbek 8, und die Erfolgsquoten, die wir veröffentlichen, liegen bei 94 Prozent am Kilimandscharo und 88 Prozent am Kasbek. Der Elbrus (5.642 m), ebenfalls im Kaukasus, ist ein weiterer vergletscherter Gipfel, an den viele denken, und in welcher Reihenfolge Bergsteiger meist zu den Bergen danach weitergehen, beschreiben wir in unserem Guide zu den Seven Summits."
   },
   {
    "type": "cta",
@@ -186,15 +186,15 @@
   },
   {
    "type": "text",
-   "value": "Unsere Kasbek-Expedition dauert 8 Tage, startet in der Saison zwischen Juni und September und ist auf 12 Teilnehmer begrenzt. Der Preis beträgt 2.300 Euro pro Person, und die Erfolgsquote, die wir für diesen Berg veröffentlichen, liegt bei 88 Prozent."
+   "value": "Unsere Kasbek-Expedition dauert 8 Tage, startet in der Saison zwischen Juni und September und ist auf 12 Teilnehmer begrenzt. Der Preis beträgt 3.000 Euro pro Person, und die Erfolgsquote, die wir für diesen Berg veröffentlichen, liegt bei 88 Prozent."
   },
   {
    "type": "text",
-   "value": "Im Preis enthalten sind Flughafentransfers zum Hotel in Stepanzminda und zurück, interne Transfers zum Start der Route und zurück, 2 Nächte in einem 3-Sterne-Hotel in Stepanzminda mit Frühstück, eine Nacht in einem 4-Sterne-Hotel in Tiflis mit Frühstück, Übernachtung in der Alti-Hütte in Mehrbettzimmern, Doppelzelte während der Besteigung, drei volle Mahlzeiten am Tag während der Besteigung, professionelle englisch- und russischsprachige einheimische Bergführer, Pferde für bis zu 15 kg persönliches Gepäck pro Person bis zum Basislager, Kletterausrüstung (Helm, Eispickel, Klettergurt, Steigeisen und Karabiner), alle Genehmigungen für die Besteigung, ein Erste-Hilfe-Set mit Notfall-Sauerstoffflaschen, Live-Updates per WhatsApp für Angehörige während der Besteigung, ein persönlicher Bereich in der HighAir-App, eine ausführliche Ausrüstungsliste und ein Trainingsplan für die Besteigung, eine Online-Ausrüstungsberatung, ein Online-Vorbereitungsgespräch mit Ihrer Gruppe vor der Abreise, Unterstützung bei Fragen zu Flug und Reiseversicherung vor der Abreise, ein Geschenkset mit Kappe, Funktionsshirt und 100-Liter-Duffelbag sowie eine bedeutende Spende für den Kampf gegen Krebs."
+   "value": "Im Preis enthalten sind Flughafentransfers zum Hotel in Stepanzminda und zurück, interne Transfers zum Start der Route und zurück, 2 Nächte in einem 3-Sterne-Hotel in Stepanzminda mit Frühstück, eine Nacht in einem 4-Sterne-Hotel in Tiflis mit Frühstück, eine zusätzliche Hotelnacht mit Vollpension, falls die Gruppe vorzeitig vom Berg absteigt, Übernachtung in der Alti-Hütte in Mehrbettzimmern, Übernachtung in der neuen Hütte im Basislager in Mehrbettzimmern, drei volle Mahlzeiten am Tag während der Besteigung, professionelle englisch- und russischsprachige einheimische Bergführer, am Gipfeltag ein Bergführer für je zwei Teilnehmer, Pferde für bis zu 15 kg persönliches Gepäck pro Person bis zum Basislager, Kletterausrüstung (Helm, Eispickel, Klettergurt, Steigeisen und Karabiner), alle Genehmigungen für die Besteigung, ein Erste-Hilfe-Set mit Notfall-Sauerstoffflaschen, Live-Updates per WhatsApp für Angehörige während der Besteigung, ein persönlicher Bereich in der HighAir-App, eine ausführliche Ausrüstungsliste und ein Trainingsplan für die Besteigung, eine Online-Ausrüstungsberatung, ein Online-Vorbereitungsgespräch mit Ihrer Gruppe vor der Abreise, Unterstützung bei Fragen zu Flug und Reiseversicherung vor der Abreise, ein Geschenkset mit Kappe, Funktionsshirt und 100-Liter-Duffelbag sowie eine bedeutende Spende für den Kampf gegen Krebs."
   },
   {
    "type": "text",
-   "value": "Nicht enthalten: internationale Flüge, Reise- und Krankenversicherung inklusive Rettung (Pflicht), Mittag- und Abendessen in den Hotels in Stepanzminda und Tiflis, persönliche Ausrüstung (Kleidung, Schuhe und Gipfelschuhe), Trinkgeld für die Bergführer (100 Euro pro Person), eine zusätzliche Hotelnacht bei Bedarf sowie persönliche Ausgaben wie Getränke, Alkohol, Wäsche, Geschenke und Internet. Gegen Aufpreis erhältlich: ein Einzelzimmer im Hotel (30 Euro pro Nacht), ein Einzelzelt während der Besteigung (90 Euro für die gesamte Besteigung) oder ein Zimmer in der neuen Hütte im Basislager (100 Euro pro Nacht). Bei einem vorzeitigen Abstieg vom Berg, aus welchem Grund auch immer, trägt der Teilnehmer die zusätzlichen Kosten, etwa für Hotelnächte, Mahlzeiten und Flugumbuchungen."
+   "value": "Nicht enthalten: internationale Flüge, Reise- und Krankenversicherung inklusive Rettung (Pflicht), Mittag- und Abendessen in den Hotels in Stepanzminda und Tiflis, persönliche Ausrüstung (Kleidung, Schuhe und Gipfelschuhe), Trinkgeld für die Bergführer (100 Euro pro Person) sowie persönliche Ausgaben wie Getränke, Alkohol, Wäsche, Geschenke und Internet. Gegen Aufpreis erhältlich: ein Einzelzimmer im Hotel (30 Euro pro Nacht). Steigt die ganze Gruppe früher als geplant vom Berg ab, ist eine zusätzliche Hotelnacht mit Vollpension im Preis enthalten. Wer getrennt von der Gruppe vorzeitig absteigt, aus welchem Grund auch immer, trägt die zusätzlichen Kosten, etwa für Hotelnächte, Mahlzeiten und Flugumbuchungen."
   },
   {
    "type": "image",
@@ -254,7 +254,7 @@
   },
   {
    "type": "text",
-   "value": "Die Expedition von HighAir kostet 2.300 Euro pro Person. Enthalten sind Hotelnächte, eine Nacht in der Alti-Hütte und Zelte im Basislager, 3 Mahlzeiten am Tag am Berg, Bergführer, Pferde für das persönliche Gepäck und die Kletterausrüstung. Flüge, Versicherung, persönliche Ausrüstung und Trinkgelder für die Bergführer sind nicht enthalten."
+   "value": "Die Expedition von HighAir kostet 3.000 Euro pro Person. Enthalten sind Hotelnächte, eine Nacht in der Alti-Hütte und die neue Hütte im Basislager, 3 Mahlzeiten am Tag am Berg, Bergführer, Pferde für das persönliche Gepäck und die Kletterausrüstung. Flüge, Versicherung, persönliche Ausrüstung und Trinkgelder für die Bergführer sind nicht enthalten."
   },
   {
    "type": "heading",
