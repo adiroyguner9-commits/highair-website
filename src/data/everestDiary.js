@@ -300,10 +300,10 @@ export const MAP_LABELS = [
 const HE_DAYS = [
   {
     d: 1, date: 'שלישי, 7 באוקטובר', loc: 'KTM', sleep: 1400, max: 1400,
-    title: 'מנתב״ג, בטיסת לילה, אל קטמנדו',
-    facts: [['plane', 'שתי טיסות, עצירת ביניים'], ['users', 'סבב היכרות ראשון'], ['bed', 'מלון ברהי, קטמנדו']],
+    title: 'מנתב״ג, דרך דובאי, אל קטמנדו',
+    facts: [['plane', 'שתי טיסות, עצירה בדובאי'], ['users', 'סבב היכרות ראשון'], ['bed', 'מלון ברהי, קטמנדו']],
     body: [
-      'ב-21:30 נפגשים בנתב״ג. תדרוך קצר של אדיר, חולצה וכובע של HighAir, צ׳ק אין וטיסת לילה עם עצירת ביניים. בטרמינל הענק מתחילים להכיר: נוף, רוזוויטה, אודי, סער, מריה, אולג ואלי. גלית הקדימה ומחכה בקטמנדו.',
+      'ב-21:30 נפגשים בנתב״ג. תדרוך קצר של אדיר, חולצה וכובע של HighAir, צ׳ק אין וטיסה לילית לדובאי. בטרמינל הענק מתחילים להכיר: נוף, רוזוויטה, אודי, סער, מריה, אולג ואלי. גלית הקדימה ומחכה בקטמנדו.',
       'מעל קטמנדו עננים, והמטוס מקיף את העיר כמה סיבובים לפני הנחיתה. ביציאה מחכים חן מ-HighAir והצוות המקומי, עם כובע ושרשרת פרחים כתומים לכל אחד. תמונה קבוצתית ראשונה, ונוסעים למלון קרוב למרכז העיר.',
       'בערב סיור רגלי ראשון: אורות צבעוניים, תיירים, ואופנועים שחולפים ברחובות צרים בלי מדרכות. בארוחה במסעדת ניו אורלינס עושים סבב היכרות, ושמונה אנשים מתחילים להפוך לקבוצה.',
     ],
@@ -703,7 +703,7 @@ const HE = {
           'אימוני מדרגות',
           'כשלא היה אפשר להגיע לחדר הכושר: 25 קומות, מהחניון ועד הגג, שוב ושוב.',
         ],
-        ['plane', '7.10, 21:30', 'נתב״ג', 'תדרוך של אדיר, חולצה וכובע של HighAir, וטיסת לילה עם עצירת ביניים.'],
+        ['plane', '7.10, 21:30', 'נתב״ג', 'תדרוך של אדיר, חולצה וכובע של HighAir, וטיסה לילית לדובאי.'],
         [
           'bed',
           '8.10, קטמנדו',
@@ -849,10 +849,10 @@ const HE = {
 const EN_DAYS = [
   {
     d: 1, date: 'Tuesday, October 7', loc: 'KTM', sleep: 1400, max: 1400,
-    title: 'From Ben Gurion, on a night flight, to Kathmandu',
-    facts: [['plane', 'Two flights, a stopover'], ['users', 'A first round of introductions'], ['bed', 'Hotel Barahi, Kathmandu']],
+    title: 'From Ben Gurion, via Dubai, to Kathmandu',
+    facts: [['plane', 'Two flights, a stop in Dubai'], ['users', 'A first round of introductions'], ['bed', 'Hotel Barahi, Kathmandu']],
     body: [
-      'At 21:30 we meet at Ben Gurion Airport. A short briefing from Adir, a HighAir shirt and hat, check-in and a night flight with a stopover. In the huge terminal we start getting to know each other: Nof, Roswitha, Udi, Saar, Maria, Oleg and Eli. Galit went ahead and is waiting in Kathmandu.',
+      'At 21:30 we meet at Ben Gurion Airport. A short briefing from Adir, a HighAir shirt and hat, check-in and a night flight to Dubai. In the huge terminal we start getting to know each other: Nof, Roswitha, Udi, Saar, Maria, Oleg and Eli. Galit went ahead and is waiting in Kathmandu.',
       'There are clouds over Kathmandu, and the plane circles the city a few times before landing. At the exit Chen from HighAir and the local team are waiting, with a hat and a garland of orange flowers for each of us. A first group photo, and we drive to a hotel close to the city center.',
       'In the evening, a first walk around town: colorful lights, tourists, and motorbikes rushing through narrow streets with no sidewalks. Over dinner at the New Orleans restaurant we go around the table introducing ourselves, and eight people begin to become a group.',
     ],
@@ -1222,7 +1222,7 @@ const EN = {
         ['cal', 'A year before', 'Starting to prepare', 'Eli\'s preparation began a year ahead, and in the last six months at a high pace.'],
         ['peak', 'Every month', 'HighAir\'s preparation treks', 'A monthly preparation trek with Roi Carmel, alongside the gym and leg strengthening.'],
         ['up', '1,000 steps', 'Stair training', 'When the gym was out of reach: 25 floors, from the parking garage to the roof, again and again.'],
-        ['plane', 'October 7, 21:30', 'Ben Gurion Airport', 'A briefing from Adir, a HighAir shirt and hat, and a night flight with a stopover.'],
+        ['plane', 'October 7, 21:30', 'Ben Gurion Airport', 'A briefing from Adir, a HighAir shirt and hat, and a night flight to Dubai.'],
         ['bed', 'October 8, Kathmandu', 'Gear check', 'Chen and the team go from room to room. All the gear goes into one bag, up to 15 kg.'],
       ],
     },
