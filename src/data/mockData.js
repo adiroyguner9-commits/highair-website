@@ -961,7 +961,7 @@ Join us for a once-in-a-lifetime adventure in the Himalayas and take part in the
       'In the event of an early descent from the mountain, for any reason, all additional costs involved are the traveler\'s responsibility, such as extra hotel nights, meals, and any required flight changes.',
     ],
     itinerary: [
-      { day: 1,  title: 'ברוכים הבאים לקטמנדו!', desc: 'לפני הנחיתה בקטמנדו, נהנים מתצפית על הרי ההימלאיה מהמטוס. לאחר הנחיתה, עולים להסעה ל-Hotel Barahi Kathmandu, בדרך עוברים בין נופים כפריים והרריים ייחודיים. לאחר ההגעה למלון וקבלת החדרים, תוכלו לנוח ולהתכונן לקראת יום המחר. בערב נפגשים לארוחת ערב חגיגית של קבלת פנים, ומכירים את חברי הקבוצה.', accommodation: 'Hotel Barahi Kathmandu', travelTime: 'כ-12 שעות טיסה' },
+      { day: 1,  title: 'תל אביב - דובאי - קטמנדו', desc: 'לפני הנחיתה בקטמנדו, נהנים מתצפית על הרי ההימלאיה מהמטוס. לאחר הנחיתה, עולים להסעה ל-Hotel Barahi Kathmandu, בדרך עוברים בין נופים כפריים והרריים ייחודיים. לאחר ההגעה למלון וקבלת החדרים, תוכלו לנוח ולהתכונן לקראת יום המחר. בערב נפגשים לארוחת ערב חגיגית של קבלת פנים, ומכירים את חברי הקבוצה.', accommodation: 'Hotel Barahi Kathmandu', travelTime: 'כ-12 שעות טיסה' },
       { day: 2,  title: 'יום התארגנות ומעבר על ציוד בקטמנדו', desc: 'ביום השני בקטמנדו מתארגנים לקראת היציאה לטרק. נפגשים בבוקר עם המדריכים המקומיים לתדרוך קצר, בדיקת ציוד ואריזה בהתאם למסלול. משם נמשיך לקניות קטנות של הרגע האחרון אם צריך להשלים משהו ונהנה מהאווירה הצבעונית של העיר לפני שמתחילים את המסע.', accommodation: 'Hotel Barahi Kathmandu' },
       { day: 3,  title: 'נסיעה בג׳יפ מקטמנדו למאצ׳ה קולה (920 מ׳)', desc: 'המסע שלנו מתחיל בנסיעה מקטמנדו, החולפת בין גבעות ירוקות וטרסות חקלאיות המאפיינות את אזור ההרים היפה של נפאל. הדרך עוקבת אחר נהר הטרישולי, ומציעה מראות קסומים של כפרים מסורתיים, נהרות שוצפים ונופים הרריים. הקטע האחרון של היום מוביל אותנו בדרך הררית ומעט משובשת עד למאצ׳ה קולה, יעד הלינה שלנו ללילה הראשון.', accommodation: 'בקתה במאצ׳ה קולה', travelTime: 'כ-8-10 שעות נסיעה' },
       { day: 4,  title: 'מאצ׳ה קולה - ג׳אגט (1400 מ׳)', desc: 'עם עזיבת מאצ׳ה קולה, נלך לאורך נהר הבודי גנדהקי דרך כפרים הרריים מסורתיים ונעצור בטטופאני למנוחה ליד המעיינות החמים הטבעיים. נמשיך בשביל ההררי, נחצה גשרים תלויים וניהנה מנופים דרמטיים של מצוקים ונהרות שוצפים. היום יסתיים בכפר ג׳אגט, כפר יפהפה שבו נמצא שער הכניסה הרשמי לאזור המוגבל של מסלול סובב מנסלו.', distance: '22 ק״מ', duration: 'כ-8-10 שעות', elevationGain: '480 מ׳', accommodation: 'בקתה בג׳אגט' },
@@ -976,7 +976,7 @@ Join us for a once-in-a-lifetime adventure in the Himalayas and take part in the
       { day: 13, title: 'דארמסלה - מעבר לרקה (5106 מ׳) - בימטאנג (3590 מ׳)', desc: 'זהו יום השיא של הטרק! נתחיל מוקדם מאוד כדי להבטיח תנאי טרק בטוחים לחציית מעבר ההרים לרקה, אחד המעברים הגבוהים והמפורסמים בנפאל. הטיפוס אל הפס מתגמל באופן בלתי רגיל עם נופים פנורמיים על פסגת מנסלו ופסגות האזור. בפס נחגוג את ההישג בגובה 5106 מ׳ לצד דגלי תפילה מתנופפים. הירידה אל בימטאנג דורשת ניווט זהיר בשטח תלול ולעיתים קרחוני, ובהגעה לעמק השליו המוקף פסגות  -  נוח ונתאושש.', distance: '18-20 ק״מ', duration: 'כ-8-10 שעות', elevationGain: '646 מ׳', elevationLoss: '1516 מ׳', accommodation: 'בקתה בבימטאנג' },
       { day: 14, title: 'בימטאנג - דראפני (1860 מ׳)', desc: 'נתחיל את הירידה מבימטאנג, נחצה גשר תלוי מעל נהר פונקאר ונעבור דרך יערות עבותים ומרהיבים המלאים בעצי רודודנדרון. נעצור לארוחת צהריים בכפר קארצ׳ה על גדות נהר דוד קולה. נמשיך לכפר הציורי גואה, העמק מתרחב ומגלה שדות חקלאיים פוריים וטראסות. הגעה לדראפני מסמנת את סיומו הרשמי של טרק סובב מנסלו.', distance: '18-20 ק״מ', duration: 'כ-6-8 שעות', elevationLoss: '1730 מ׳', accommodation: 'בקתה בדראפני' },
       { day: 15, title: 'נסיעה בג׳יפ מדראפני לקטמנדו', desc: 'לאחר ארוחת בוקר מוקדמת, נסיעה בג׳יפ של כ-3 שעות אל בסיסהר, דרך יערות ירוקים, שדות מדורגים וכפרים מקסימים - נקודת מבט אחרונה על החיים הכפריים בהימלאיה. מבסיסהר, נמשיך כ-6-7 שעות נוספות חזרה אל קטמנדו. בערב, ארוחת פרידה חגיגית במסעדה בקטמנדו.', accommodation: 'Hotel Barahi Kathmandu', travelTime: 'כ-9-10 שעות נסיעה' },
-      { day: 16, title: 'טיסה חזרה לישראל!', desc: 'מתחילים את היום עם ארוחת בוקר במלון, לאחר מכן אורזים את המזוודות ועושים צ׳ק אאוט מהמלון. עולים להסעה לשדה התעופה בקטמנדו לטיסת החזרה הביתה לישראל. במהלך הטיסה תוכלו לשתף זכרונות וחוויות מהמסע הנהדר, מלאים בתמונות וסיפורים לספר.', travelTime: 'כ-12 שעות טיסה' },
+      { day: 16, title: 'קטמנדו - דובאי - תל אביב', desc: 'מתחילים את היום עם ארוחת בוקר במלון, לאחר מכן אורזים את המזוודות ועושים צ׳ק אאוט מהמלון. עולים להסעה לשדה התעופה בקטמנדו לטיסת החזרה הביתה לישראל. במהלך הטיסה תוכלו לשתף זכרונות וחוויות מהמסע הנהדר, מלאים בתמונות וסיפורים לספר.', travelTime: 'כ-12 שעות טיסה' },
     ],
     itineraryEn: [
       { day: 1,  title: 'Welcome to Kathmandu!', desc: 'Before landing in Kathmandu, enjoy breathtaking views of the Himalayas from the plane. After landing, we transfer to Hotel Barahi Kathmandu, passing through scenic rural and mountain landscapes. Once checked in, rest and prepare for the adventure ahead. In the evening we meet for a festive welcome dinner and get to know the group.', accommodation: 'Hotel Barahi Kathmandu', travelTime: '~12 hours flying' },
@@ -1139,7 +1139,7 @@ Join us for a once-in-a-lifetime adventure in the Himalayas and take part in the
       'In the event of an early descent from the mountain, for any reason, all additional costs involved are the traveler\'s responsibility, such as extra hotel nights, meals, and any required flight changes.',
     ],
     itinerary: [
-      { day: 1,  title: 'ברוכים הבאים לקטמנדו!', desc: 'לפני הנחיתה בקטמנדו, נהנים מתצפית על הרי ההימלאיה מהמטוס. לאחר הנחיתה, עולים להסעה ל-Hotel Barahi Kathmandu, בדרך עוברים בין נופים כפריים והרריים ייחודיים. לאחר ההגעה למלון וקבלת החדרים, תוכלו לנוח ולהתכונן לקראת יום המחר. בערב נפגשים לארוחת ערב חגיגית של קבלת פנים, ומכירים את חברי הקבוצה.', travelTime: 'טיסה + העברה', accommodation: 'Hotel Barahi Kathmandu' },
+      { day: 1,  title: 'תל אביב - דובאי - קטמנדו', desc: 'לפני הנחיתה בקטמנדו, נהנים מתצפית על הרי ההימלאיה מהמטוס. לאחר הנחיתה, עולים להסעה ל-Hotel Barahi Kathmandu, בדרך עוברים בין נופים כפריים והרריים ייחודיים. לאחר ההגעה למלון וקבלת החדרים, תוכלו לנוח ולהתכונן לקראת יום המחר. בערב נפגשים לארוחת ערב חגיגית של קבלת פנים, ומכירים את חברי הקבוצה.', travelTime: 'טיסה + העברה', accommodation: 'Hotel Barahi Kathmandu' },
       { day: 2,  title: 'יום התארגנות ומעבר על ציוד בקטמנדו', desc: 'ביום השני בקטמנדו מתארגנים לקראת היציאה לטרק. נפגשים בבוקר עם המדריכים המקומיים לתדרוך קצר, בדיקת ציוד ואריזה בהתאם למסלול. משם נמשיך לקניות קטנות של הרגע האחרון אם צריך להשלים משהו ונהנה מהאווירה הצבעונית של העיר לפני שמתחילים את המסע.', accommodation: 'Hotel Barahi Kathmandu' },
       { day: 3,  title: 'טיסה במסוק ללוקלה - פאקדינג (2610 מ׳)', desc: 'מתעוררים מוקדם בבוקר ועולים על מסוק לכיוון שדה התעופה בלוקלה, הנחשב לאחד משדות התעופה המאתגרים בעולם בשל מסלול הנחיתה הקצר שלו. מתחילים את הטרק מהכפר לוקלה וצועדים לכיוון פאקדינג. ההליכה אורכת כ-3-4 שעות ומספקת נופים מרהיבים של ההרים והעמקים באזור.', distance: '9 ק"מ', duration: '3 עד 4 שעות', elevationLoss: '250 מ׳', accommodation: 'בקתה בפאקדינג' },
       { day: 4,  title: 'פאקדינג - נאמצ׳ה בזאר (3440 מ׳)', desc: 'המסלול לנאמצ\'ה בזאר הוא בסימן עלייה משמעותית בגובה. נקודת ציון מרכזית היא חציית גשר הילרי התלוי, חוויה כיפית מעל נהר דודה קושי. עולים לנאמצ\'ה בזאר במשך כ-6 שעות עד לגובה של 3440 מ׳. בהגעה לנאמצ\'ה, עיירת השוק הססגונית, זוכים למנוחה, ארוחת ערב ולינה בבקתה, עם תחושת הישג על השלמת אחד הימים היפים במסע.', distance: '12 ק"מ', duration: '6 שעות', elevationGain: '830 מ׳', accommodation: 'בקתה בנאמצ׳ה בזאר' },
@@ -1157,7 +1157,7 @@ Join us for a once-in-a-lifetime adventure in the Himalayas and take part in the
       { day: 16, title: 'נאמצ׳ה בזאר - לוקלה (2860 מ׳)', desc: 'לאחר ארוחת בוקר בנאמצ\'ה בזאר, יוצאים ליום הליכה אחרון בטרק לכיוון לוקלה. המסלול מוביל דרך נופים מוכרים, אך הפעם במגמת ירידה, המסמלת את סיום המסע. עם ההגעה ללוקלה, תחושת ההישג ממלאת את הלב. בערב נפרדים מהפורטרים שליוו אתכם לאורך המסע ומודים להם על התמיכה.', distance: '15 ק"מ', duration: '7 עד 8 שעות', elevationLoss: '580 מ׳', accommodation: 'בקתה בלוקלה' },
       { day: 17, title: 'טיסה במסוק מלוקלה לקטמנדו', desc: 'מתעוררים מוקדם ומתארגנים לטיסה במסוק חזרה לקטמנדו. לאחר ההגעה למלון יש זמן לנוח ולהסתובב ברחובות הססגוניים, ובערב נפגשים לארוחת פרידה חגיגית במסעדה בקטמנדו, עם תחושת סיפוק על השלמת הטרק המאתגר.', travelTime: 'טיסה במסוק', accommodation: 'Hotel Barahi Kathmandu' },
       { day: 18, title: 'יום ספייר למזג אוויר גרוע / יום חופשי בקטמנדו', desc: 'יום ספייר בתכנית למקרה של מזג אוויר גרוע, או יום חופשי לטיול בקטמנדו. בערב עושים צ\'ק-אאוט מהמלון, וההסעה לוקחת אתכם לשדה התעופה, לטיסת הלילה הביתה דרך דובאי.' },
-      { day: 19, title: 'טיסה חזרה לישראל!', desc: 'נוחתים בתל אביב, דרך דובאי, מלאים בתמונות, סיפורים וזיכרונות שיישארו לכל החיים.', travelTime: 'טיסה חזרה הביתה' },
+      { day: 19, title: 'קטמנדו - דובאי - תל אביב', desc: 'נוחתים בתל אביב, דרך דובאי, מלאים בתמונות, סיפורים וזיכרונות שיישארו לכל החיים.', travelTime: 'טיסה חזרה הביתה' },
     ],
     itineraryEn: [
       { day: 1,  title: 'Welcome to Kathmandu!', desc: 'Before landing in Kathmandu, enjoy breathtaking views of the Himalayas from the plane. After landing, transfer to Hotel Barahi Kathmandu, passing through unique rural and mountain scenery along the way. Check in, rest and prepare for the adventure ahead. In the evening we meet for a festive welcome dinner and get to know the group.', travelTime: 'Flight + transfer', accommodation: 'Hotel Barahi Kathmandu' },
@@ -1309,7 +1309,7 @@ This 16-day adventure takes you through traditional Gurung and Manangi villages,
       'In the event of an early descent from the mountain, for any reason, all additional costs involved are the traveler\'s responsibility, such as extra hotel nights, meals, and any required flight changes.',
     ],
     itinerary: [
-      { day: 1,  title: 'ברוכים הבאים לקטמנדו!', desc: 'לפני הנחיתה בקטמנדו, נהנים מתצפית על הרי ההימלאיה מהמטוס. לאחר הנחיתה, עולים להסעה ל-Hotel Barahi Kathmandu, בדרך עוברים בין נופים כפריים והרריים ייחודיים. לאחר ההגעה למלון וקבלת החדרים נחים מהטיסה, ובערב נפגשים לארוחת ערב חגיגית של קבלת פנים, ומכירים את חברי הקבוצה.', accommodation: 'Hotel Barahi Kathmandu', travelTime: 'כ-12 שעות טיסה' },
+      { day: 1,  title: 'תל אביב - דובאי - קטמנדו', desc: 'לפני הנחיתה בקטמנדו, נהנים מתצפית על הרי ההימלאיה מהמטוס. לאחר הנחיתה, עולים להסעה ל-Hotel Barahi Kathmandu, בדרך עוברים בין נופים כפריים והרריים ייחודיים. לאחר ההגעה למלון וקבלת החדרים נחים מהטיסה, ובערב נפגשים לארוחת ערב חגיגית של קבלת פנים, ומכירים את חברי הקבוצה.', accommodation: 'Hotel Barahi Kathmandu', travelTime: 'כ-12 שעות טיסה' },
       { day: 2,  title: 'יום התארגנות ומעבר על ציוד בקטמנדו', desc: 'ביום השני בקטמנדו מתארגנים לקראת היציאה לטרק. נפגשים בבוקר עם המדריכים המקומיים לתדרוך קצר, בדיקת ציוד ואריזה בהתאם למסלול. משם נמשיך לקניות קטנות של הרגע האחרון אם צריך להשלים משהו ונהנה מהאווירה הצבעונית של העיר לפני שמתחילים את המסע.', accommodation: 'Hotel Barahi Kathmandu' },
       { day: 3,  title: 'נסיעה בג׳יפ מקטמנדו לדראפני (1860 מ׳)', desc: 'לאחר ארוחת בוקר במלון, יוצאים ליום נסיעה ארוך בג׳יפ מקטמנדו לעיירה בסיסהר, שער הכניסה לאזור אנאפורנה, לאורך נהר הטרישולי ובין טרסות אורז ציוריות וכפרים מקומיים. מבסיסהר ממשיכים במעלה עמק המרסיאנדי, דרך יערות ומפלים ודרך הכפר הציורי טל, עד דראפני, שם לנים בבקתה לפני יום ההליכה הראשון.', accommodation: 'בקתה בדראפני', travelTime: 'כ-8-10 שעות נסיעה' },
       { day: 4,  title: 'דראפני - צ׳אמה (2670 מ׳)', desc: 'יום ההליכה הראשון. מדראפני יוצאים ברגל במעלה עמק המרסיאנדי, עוברים בכפר בגרצ׳אפ ומטפסים בשביל דרך יער אורנים ואלונים אל הכפר טימאנג, שממנו נפתח נוף ראשון אל פסגת מנסלו. משם ממשיכים דרך הכפר קוטו, עם נופים אל אנאפורנה 2, עד צ׳אמה, מרכז מחוז מנאנג.', distance: '15-16 ק״מ', duration: 'כ-6-7 שעות', elevationGain: '950 מ׳', accommodation: 'בקתה בצ׳אמה' },
@@ -1324,7 +1324,7 @@ This 16-day adventure takes you through traditional Gurung and Manangi villages,
       { day: 13, title: 'תורונג היי קמפ - מעבר תורונג לה (5416 מ׳) - מוקטינאת (3800 מ׳)', desc: 'ביום זה מתחילים בטיפוס מוקדם לתורונג לה פס בגובה 5416 מ׳. במהלך הטיפוס תיהנו מנוף פנורמי של הרים מרשימים כמו האנאפורנה, דהואלאגירי (8167 מ׳) וההרים של אזור מוסטאנג. אחרי הפס, יורדים אל מוקטינאת וניתן לבקר במקדש מוקטינאת, אחד ממקדשי ההינדים המפורסמים שנחשב לאתר קדוש. זהו יום מרהיב ומאתגר שדורש המון כוח נפשי וגופני.', distance: '12-13 ק״מ', duration: 'כ-7-8 שעות', elevationGain: '536 מ׳', elevationLoss: '1616 מ׳', accommodation: 'בקתה במוקטינאת' },
       { day: 14, title: 'נסיעה בג׳יפ ממוקטינאת לפוקארה (820 מ׳)', desc: 'יוצאים בג׳יפ לנסיעה ארוכה אל פוקארה, דרך ג׳ומסום ולאורך עמק קאלי גנדקי, אחד הערוצים העמוקים בעולם, שעובר בין האנאפורנה לדהאולגירי. עם ההגעה לפוקארה מתמקמים במלון ונחים אחרי הטרק, ובערב אפשר לטייל על שפת אגם פווה ולשבת באחת המסעדות שעל המים.', accommodation: 'מלון 4 כוכבים בפוקארה', travelTime: 'כ-7-8 שעות נסיעה' },
       { day: 15, title: 'טיסה מפוקארה לקטמנדו', desc: 'מתעוררים מוקדם ומתארגנים לטיסה הקצרה חזרה לקטמנדו. לאחר ההגעה למלון, ניתן לבלות את היום בחופשיות, להסתובב ברחובות הססגוניים או לנוח במלון. בערב נפגשים לארוחת פרידה חגיגית במסעדה בקטמנדו, וחוגגים יחד את השלמת הטרק.', accommodation: 'Hotel Barahi Kathmandu' },
-      { day: 16, title: 'טיסה חזרה לישראל!', desc: 'מתחילים את היום עם ארוחת בוקר במלון, לאחר מכן אורזים את המזוודות ועושים צ׳ק אאוט מהמלון. עולים להסעה שתקח אתכם לשדה התעופה בקטמנדו לטיסת החזרה הביתה לישראל. במהלך הטיסה תוכלו לשתף זכרונות וחוויות מהמסע הנהדר, מלאים בתמונות וסיפורים לספר.', travelTime: 'כ-12 שעות טיסה' },
+      { day: 16, title: 'קטמנדו - דובאי - תל אביב', desc: 'מתחילים את היום עם ארוחת בוקר במלון, לאחר מכן אורזים את המזוודות ועושים צ׳ק אאוט מהמלון. עולים להסעה שתקח אתכם לשדה התעופה בקטמנדו לטיסת החזרה הביתה לישראל. במהלך הטיסה תוכלו לשתף זכרונות וחוויות מהמסע הנהדר, מלאים בתמונות וסיפורים לספר.', travelTime: 'כ-12 שעות טיסה' },
     ],
     importantToNote: [
       'הטרק מתבצע בקבוצה עד 10 משתתפים בלבד!',
@@ -2069,7 +2069,7 @@ Join us for a once-in-a-lifetime adventure in the Himalayas and take part in the
     ],
     airtableEvents: ['Lobuche_Peak'],
     itinerary: [
-      { day: 1,  title: 'ברוכים הבאים לקטמנדו!',                                                  desc: 'אחרי קבלת החדרים נחים מהטיסה, ובערב נפגשים לארוחת ערב חגיגית של קבלת פנים, ומכירים את חברי הקבוצה.' },
+      { day: 1,  title: 'תל אביב - דובאי - קטמנדו',                                                  desc: 'אחרי קבלת החדרים נחים מהטיסה, ובערב נפגשים לארוחת ערב חגיגית של קבלת פנים, ומכירים את חברי הקבוצה.' },
       { day: 2,  title: 'יום התארגנות ומעבר על ציוד בקטמנדו',                                        desc: '' },
       { day: 3,  title: 'טיסה במסוק ללוקלה - פאקדינג (2610 מ׳)',                                           desc: '' },
       { day: 4,  title: 'פאקדינג - נאמצ׳ה בזאר (3440 מ׳)',                                          desc: '' },
@@ -2087,7 +2087,7 @@ Join us for a once-in-a-lifetime adventure in the Himalayas and take part in the
       { day: 16, title: 'נאמצ׳ה בזאר - לוקלה (2860 מ׳)',                                           desc: '' },
       { day: 17, title: 'טיסה במסוק מלוקלה לקטמנדו',                                    desc: 'אחרי ההגעה למלון יש זמן לנוח, ובערב נפגשים לארוחת פרידה חגיגית במסעדה בקטמנדו.' },
       { day: 18, title: 'יום ספייר למזג אוויר גרוע / יום חופשי בקטמנדו',                           desc: '' },
-      { day: 19, title: 'טיסה חזרה לישראל!',                                                 desc: '' },
+      { day: 19, title: 'קטמנדו - דובאי - תל אביב',                                                 desc: '' },
     ],
     itineraryEn: [
       { day: 1,  title: 'Welcome to Kathmandu!',                                              desc: 'After check-in we rest from the flight, and in the evening we meet for a festive welcome dinner and get to know the group.' },
@@ -2231,7 +2231,7 @@ Join us for a once-in-a-lifetime adventure in the Himalayas and take part in the
       'Meaningful donation to the fight against cancer!',
     ],
     itinerary: [
-      { day: 1,  title: 'ברוכים הבאים לקטמנדו!',                                                    desc: 'אחרי קבלת החדרים נחים מהטיסה, ובערב נפגשים לארוחת ערב חגיגית של קבלת פנים, ומכירים את חברי הקבוצה.' },
+      { day: 1,  title: 'תל אביב - דובאי - קטמנדו',                                                    desc: 'אחרי קבלת החדרים נחים מהטיסה, ובערב נפגשים לארוחת ערב חגיגית של קבלת פנים, ומכירים את חברי הקבוצה.' },
       { day: 2,  title: 'יום התארגנות ומעבר על ציוד בקטמנדו',                                          desc: '' },
       { day: 3,  title: 'טיסה במסוק ללוקלה - פאקדינג (2610 מ׳)',                                             desc: '' },
       { day: 4,  title: 'פאקדינג - נאמצ׳ה בזאר (3440 מ׳)',                                            desc: '' },
@@ -2250,7 +2250,7 @@ Join us for a once-in-a-lifetime adventure in the Himalayas and take part in the
       { day: 17, title: 'נאמצ׳ה בזאר - לוקלה (2860 מ׳)',                                             desc: '' },
       { day: 18, title: 'טיסה במסוק מלוקלה לקטמנדו',                                      desc: 'אחרי ההגעה למלון יש זמן לנוח, ובערב נפגשים לארוחת פרידה חגיגית במסעדה בקטמנדו.' },
       { day: 19, title: 'יום ספייר למזג אוויר גרוע / יום חופשי בקטמנדו',                             desc: '' },
-      { day: 20, title: 'טיסה חזרה לישראל!',                                                   desc: '' },
+      { day: 20, title: 'קטמנדו - דובאי - תל אביב',                                                   desc: '' },
     ],
     itineraryEn: [
       { day: 1,  title: 'Welcome to Kathmandu!',                                                desc: 'After check-in we rest from the flight, and in the evening we meet for a festive welcome dinner and get to know the group.' },
@@ -2455,7 +2455,7 @@ Join us for a once-in-a-lifetime adventure in the Himalayas and take part in the
     ],
     airtableEvents: ['Mera_Peak'],
     itinerary: [
-      { day: 1,  title: 'ברוכים הבאים לקטמנדו!',                                                  desc: 'אחרי קבלת החדרים נחים מהטיסה, ובערב נפגשים לארוחת ערב חגיגית של קבלת פנים, ומכירים את חברי הקבוצה.' },
+      { day: 1,  title: 'תל אביב - דובאי - קטמנדו',                                                  desc: 'אחרי קבלת החדרים נחים מהטיסה, ובערב נפגשים לארוחת ערב חגיגית של קבלת פנים, ומכירים את חברי הקבוצה.' },
       { day: 2,  title: 'יום התארגנות ומעבר על ציוד בקטמנדו',                                        desc: '' },
       { day: 3,  title: 'טיסה במסוק ללוקלה - פאייה (2790 מ׳)',                                             desc: '' },
       { day: 4,  title: 'פאייה - פנגקונגמה (2850 מ׳)',                                               desc: '' },
@@ -2473,7 +2473,7 @@ Join us for a once-in-a-lifetime adventure in the Himalayas and take part in the
       { day: 16, title: 'טולי קרקה - מעבר זטרווה לה (4600 מ׳) - לוקלה (2860 מ׳)',                        desc: '' },
       { day: 17, title: 'טיסה במסוק מלוקלה לקטמנדו',                                    desc: 'אחרי ההגעה למלון יש זמן לנוח, ובערב נפגשים לארוחת פרידה חגיגית במסעדה בקטמנדו.' },
       { day: 18, title: 'יום ספייר למזג אוויר גרוע / יום חופשי בקטמנדו',                           desc: '' },
-      { day: 19, title: 'טיסה חזרה לישראל!',                                                 desc: '' },
+      { day: 19, title: 'קטמנדו - דובאי - תל אביב',                                                 desc: '' },
     ],
     itineraryEn: [
       { day: 1,  title: 'Welcome to Kathmandu!',                                              desc: 'After check-in we rest from the flight, and in the evening we meet for a festive welcome dinner and get to know the group.' },
@@ -3331,7 +3331,7 @@ Join us on the journey to your first mountain above 8000 meters, and take a mean
       'Anything not listed in the included section',
     ],
     itinerary: [
-      { day: 1,  title: 'ברוכים הבאים לקטמנדו!', desc: 'אחרי קבלת החדרים נחים מהטיסה, ובערב נפגשים לארוחת ערב חגיגית של קבלת פנים, ומכירים את חברי הקבוצה.' },
+      { day: 1,  title: 'תל אביב - דובאי - קטמנדו', desc: 'אחרי קבלת החדרים נחים מהטיסה, ובערב נפגשים לארוחת ערב חגיגית של קבלת פנים, ומכירים את חברי הקבוצה.' },
       { day: 2,  title: 'יום התארגנות ומעבר על ציוד בקטמנדו', desc: '' },
       { day: 3,  title: 'קטמנדו - בסיסהר (760 מ׳)', desc: '', travelTime: 'כ-6-7 שעות נסיעה בג׳יפ' },
       { day: 4,  title: 'בסיסהר - דראפני (1860 מ׳)', desc: '', travelTime: 'כ-3 שעות נסיעה בג׳יפ' },
@@ -3348,7 +3348,7 @@ Join us on the journey to your first mountain above 8000 meters, and take a mean
       { day: 27, title: 'בייס קמפ - סאמגון (3530 מ׳)', desc: '' },
       { day: 28, title: 'טיסת מסוק מסאמגון לקטמנדו', desc: 'אחרי ההגעה למלון יש זמן לנוח, ובערב נפגשים לארוחת פרידה חגיגית במסעדה בקטמנדו.' },
       { day: 29, title: 'יום ספייר למזג אוויר גרוע / יום חופשי בקטמנדו', desc: '' },
-      { day: 30, title: 'טיסה חזרה לישראל!', desc: '' },
+      { day: 30, title: 'קטמנדו - דובאי - תל אביב', desc: '' },
     ],
     itineraryEn: [
       { day: 1,  title: 'Welcome to Kathmandu!', desc: 'After check-in we rest from the flight, and in the evening we meet for a festive welcome dinner and get to know the group.' },
@@ -3491,7 +3491,7 @@ Join us on a journey to one of the most beautiful peaks in the world and take a 
       'Anything not listed in the included section',
     ],
     itinerary: [
-      { day: 1,  title: 'ברוכים הבאים לקטמנדו!', desc: 'אחרי קבלת החדרים נחים מהטיסה, ובערב נפגשים לארוחת ערב חגיגית של קבלת פנים, ומכירים את חברי הקבוצה.' },
+      { day: 1,  title: 'תל אביב - דובאי - קטמנדו', desc: 'אחרי קבלת החדרים נחים מהטיסה, ובערב נפגשים לארוחת ערב חגיגית של קבלת פנים, ומכירים את חברי הקבוצה.' },
       { day: 2,  title: 'יום התארגנות ומעבר על ציוד בקטמנדו', desc: '' },
       { day: 3,  title: 'טיסה במסוק ללוקלה - פאקדינג (2610 מ׳)', desc: '' },
       { day: 4,  title: 'פאקדינג - נאמצ׳ה בזאר (3440 מ׳)', desc: '' },
@@ -3509,7 +3509,7 @@ Join us on a journey to one of the most beautiful peaks in the world and take a 
       { day: 27, title: 'נאמצ׳ה בזאר - לוקלה (2860 מ׳)', desc: '' },
       { day: 28, title: 'טיסה במסוק מלוקלה לקטמנדו', desc: 'אחרי ההגעה למלון יש זמן לנוח, ובערב נפגשים לארוחת פרידה חגיגית במסעדה בקטמנדו.' },
       { day: 29, title: 'יום ספייר למזג אוויר גרוע / יום חופשי בקטמנדו', desc: '' },
-      { day: 30, title: 'טיסה חזרה לישראל!', desc: '' },
+      { day: 30, title: 'קטמנדו - דובאי - תל אביב', desc: '' },
     ],
     itineraryEn: [
       { day: 1,  title: 'Welcome to Kathmandu!', desc: 'After check-in we rest from the flight, and in the evening we meet for a festive welcome dinner and get to know the group.' },
@@ -3649,7 +3649,7 @@ Join us on a journey to your first 7000m peak and take a meaningful part in the 
       'Anything not listed in the included section',
     ],
     itinerary: [
-      { day: 1,  title: 'ברוכים הבאים לקטמנדו!', desc: 'אחרי קבלת החדרים נחים מהטיסה, ובערב נפגשים לארוחת ערב חגיגית של קבלת פנים, ומכירים את חברי הקבוצה.' },
+      { day: 1,  title: 'תל אביב - דובאי - קטמנדו', desc: 'אחרי קבלת החדרים נחים מהטיסה, ובערב נפגשים לארוחת ערב חגיגית של קבלת פנים, ומכירים את חברי הקבוצה.' },
       { day: 2,  title: 'יום התארגנות ומעבר על ציוד בקטמנדו', desc: '' },
       { day: 3,  title: 'קטמנדו - בסיסהר (760 מ׳)', desc: '', travelTime: 'כ-6-7 שעות נסיעה בג׳יפ' },
       { day: 4,  title: 'בסיסהר - קוטו (2600 מ׳)', desc: '', travelTime: 'כ-6-7 שעות נסיעה בג׳יפ' },
@@ -3667,7 +3667,7 @@ Join us on a journey to your first 7000m peak and take a meaningful part in the 
       { day: 27, title: 'קוטו - בסיסהר (760 מ׳)', desc: '', travelTime: 'כ-6-7 שעות נסיעה בג׳יפ' },
       { day: 28, title: 'בסיסהר - קטמנדו', desc: 'אחרי ההגעה למלון יש זמן לנוח, ובערב נפגשים לארוחת פרידה חגיגית במסעדה בקטמנדו.', travelTime: 'כ-6-7 שעות נסיעה בג׳יפ' },
       { day: 29, title: 'יום ספייר למזג אוויר גרוע / יום חופשי בקטמנדו', desc: '' },
-      { day: 30, title: 'טיסה חזרה לישראל!', desc: '' },
+      { day: 30, title: 'קטמנדו - דובאי - תל אביב', desc: '' },
     ],
     itineraryEn: [
       { day: 1,  title: 'Welcome to Kathmandu!', desc: 'After check-in we rest from the flight, and in the evening we meet for a festive welcome dinner and get to know the group.' },
