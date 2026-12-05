@@ -78,14 +78,19 @@ export async function fetchActiveLead({ base, token, phone, fields = [] }) {
    The same person on one number = the same FIRST NAME on that number (owner,
    24 Nov 2026: "אבל הוא בודק לפי שם פרטי ונייד לא?"). The surname is not compared:
    people leave it out, add a word or write another one. A household on one
-   number stays apart: a different first name is a different person. Byte for
-   byte the rule of the webapp's api/_lib/returning.js samePerson (its drift
-   test compares the two). */
+   number stays apart: a different first name is a different person. The same
+   names typed in the other order are the same person too (owner, 5 Dec 2026: a
+   customer came back with the first name and the surname swapped and got a new
+   card with another agent): two names of two words or more that hold exactly
+   the same words. Byte for byte the rule of the webapp's api/_lib/returning.js
+   samePerson (its drift test compares the two). */
 const nameKey = n => String(n || '').toLowerCase().replace(/["'`\u05f3\u05f4]/g, '').replace(/\s+/g, ' ').trim();
 export function samePerson(a, b) {
   const x = nameKey(a), y = nameKey(b);
   if (!x || !y) return false;
-  return x.split(' ')[0] === y.split(' ')[0];
+  const xs = x.split(' '), ys = y.split(' ');
+  if (xs[0] === ys[0]) return true;
+  return xs.length > 1 && xs.length === ys.length && [...xs].sort().join(' ') === [...ys].sort().join(' ');
 }
 
 /**

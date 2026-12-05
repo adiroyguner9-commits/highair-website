@@ -102,6 +102,12 @@ describe('the rule itself', () => {
     expect(samePerson('יוסי אוזן', 'יעל אוזן')).toBe(false);
     expect(samePerson('יעל', 'יוסי אוזן')).toBe(false);
   });
+  it('samePerson: the same names in the other order are the same person (owner, 5 Dec 2026)', () => {
+    expect(samePerson('דנה לוי', 'לוי דנה')).toBe(true);
+    expect(samePerson('Dana Levi', 'levi  DANA')).toBe(true);
+    expect(samePerson('דנה לוי', 'לוי נועה')).toBe(false);
+    expect(samePerson('דנה לוי', 'לוי')).toBe(false);
+  });
   it('samePerson: the first name alone is the same person (24 Nov 2026, "יהודית" after "יהודית גרומן")', () => {
     expect(samePerson('יהודית', 'יהודית גרומן')).toBe(true);
     expect(samePerson('יהודית גרומן', 'יהודית')).toBe(true);
@@ -115,6 +121,9 @@ describe('the rule itself', () => {
   });
   it('is byte for byte the webapp\'s samePerson', () => {
     const site = fs.readFileSync(new URL('../api/_lib/active-lead.js', import.meta.url), 'utf8');
-    expect(site).toMatch(/return x\.split\(' '\)\[0\] === y\.split\(' '\)\[0\];/);
+    /* The rule since 5 Dec 2026 (owner: the same names in the other order are
+       the same person): the first word, or the same words in any order. */
+    expect(site).toContain("if (xs[0] === ys[0]) return true;");
+    expect(site).toContain("return xs.length > 1 && xs.length === ys.length && [...xs].sort().join(' ') === [...ys].sort().join(' ');");
   });
 });
