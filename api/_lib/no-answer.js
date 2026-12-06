@@ -9,7 +9,7 @@
 import { destInfo } from './dest.js';
 import { isEmailOnlyLead, isEnglishLead } from './lead-channel.js';
 import { msgNoAnswerEn } from './lead-en.js';
-import { firstName } from './name.js';
+import { hiHe } from './name.js';
 import { sendWhatsAppVerified } from './followup.js';
 import { normalizePhone } from './phone.js';
 
@@ -51,7 +51,7 @@ export const fmtPhoneIntl = (p) => {
 export function msgNoAnswer(name, expedition, agentHe, agentPhone) {
   const info = destInfo(expedition);
   const about = info.slug !== 'call' ? `ה${info.he}` : 'המסע שלנו';
-  return `היי ${firstName(name)} 🙂\n\n`
+  return `${hiHe(name)} 🙂\n\n`
     + `${agentHe} מהצוות שלנו ניסה להשיג אותך טלפונית לגבי ${about}, אך ללא מענה.\n\n`
     + `אפשר לחזור אליו ישירות במספר ${fmtPhoneIL(agentPhone)}, ואפשר גם פשוט להשיב כאן ונחזור אליך.`;
 }

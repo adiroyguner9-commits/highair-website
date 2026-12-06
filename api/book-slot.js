@@ -198,7 +198,7 @@ import { KILI_ROTA_FIELD, nextKiliAgent, kiliRotaStamp, callsAgentFor } from './
 import { normalizePhone, phoneIsValid, phoneError, fieldPhone } from './_lib/phone.js';
 import { destHe, destInfo, destEn } from './_lib/dest.js';
 import { withFlag } from './_lib/dest-flag.js';
-import { firstName } from './_lib/name.js';   // WhatsApp greeting — first name only
+import { hiHe } from './_lib/name.js';   // WhatsApp greeting — first name only
 import { israelNow, yomTovName, halfDayName, HALF_DAY_END, israelCallStamps } from './_lib/iltime.js';
 import { loadAvailability, dayGrid, isDefaultAvailability } from './slots.js';   // same hours and leadMin the slot list uses
 import { hookAllowed } from './_lib/hook-auth.js';
@@ -778,7 +778,7 @@ export default async function handler(req, res) {
       const clientNum = toIntlIL(phone);
       const waMessage = englishLead
         ? msgBookedEn(name, expedition, date, time)   // names only a destination it knows (./_lib/lead-en.js)
-        : `היי ${firstName(name)} 👋🏼\n\nהשיחה שלך לגבי ${expeditionHe} שוריינה בהצלחה! 🏔️\n\n🗓️ מתי? ${formatDateHe(date)}\n⏰ שעה: ${time}\n\nאנחנו נתקשר אליך בזמן שנקבע. מצפים לשוחח איתך! 😁`;
+        : `${hiHe(name)} 👋🏼\n\nהשיחה שלך לגבי ${expeditionHe} שוריינה בהצלחה! 🏔️\n\n🗓️ מתי? ${formatDateHe(date)}\n⏰ שעה: ${time}\n\nאנחנו נתקשר אליך בזמן שנקבע. מצפים לשוחח איתך! 😁`;
       const gaRes = await greenFetch(
         'sendMessage',
         {
@@ -830,7 +830,7 @@ export default async function handler(req, res) {
   const dateHe     = formatDateHe(date);
   const clientNum  = toIntlIL(phone);
   const waText     = encodeURIComponent(
-    `שלום ${firstName(name)}!\nהשיחה שלך עם HighAir Expeditions אושרה 🏔️\n📅 ${dateHe}\n🕐 ${time}\nנשמח לדבר איתך בקרוב!`
+    `${hiHe(name, 'שלום')}!\nהשיחה שלך עם HighAir Expeditions אושרה 🏔️\n📅 ${dateHe}\n🕐 ${time}\nנשמח לדבר איתך בקרוב!`
   );
   const waLink  = `https://wa.me/${clientNum}?text=${waText}`;
   const gcalUrl = googleCalUrl({ date, time, name, expedition: expeditionHe });

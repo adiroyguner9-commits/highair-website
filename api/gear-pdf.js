@@ -13,6 +13,7 @@ export const config = { api: { bodyParser: true } };
 
 import { isValidEmail, isValidName, checkRateLimit, setSecurityHeaders, escapeHtml } from './_security.js';
 import { emailShell, p, button } from './_lib/email-shell.js';
+import { heFirstName } from './_lib/hebFirstNames.js';
 
 const SITE = 'https://www.highair-expeditions.com';
 export const GEAR_PDFS = {
@@ -34,7 +35,7 @@ export function gearEmail({ first, dest }) {
       subtitle: 'HighAir Expeditions',
       preheader: 'הרשימה המלאה, מוכנה להדפסה',
       body: [
-        p(`היי ${first},`),
+        p(first ? `היי ${first},` : 'היי,'),
         p(`מצורפת רשימת הציוד המלאה ל${g.he}, אותה רשימה שהמשתתפים שלנו מקבלים לפני היציאה. אפשר להדפיס אותה ולסמן כל פריט שנארז.`),
         button(url, 'לפתיחת הרשימה'),
         p('יש שאלה על ציוד או על המסע? אפשר להשיב למייל הזה ונחזור אליכם.'),
@@ -83,7 +84,9 @@ export default async function handler(req, res) {
   let emailed = false;
   if (RESEND) {
     try {
-      const mail = gearEmail({ first: escapeHtml(name.split(/\s+/)[0]), dest });
+      /* Hebrew letters only in a Hebrew greeting (./_lib/hebFirstNames.js): a name typed in English is
+         written in Hebrew when the table knows it, and left out when it does not. */
+      const mail = gearEmail({ first: escapeHtml(heFirstName(name)), dest });
       const r = await fetch('https://api.resend.com/emails', {
         method: 'POST',
         headers: { Authorization: `Bearer ${RESEND}`, 'Content-Type': 'application/json' },

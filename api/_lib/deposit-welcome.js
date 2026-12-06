@@ -12,7 +12,7 @@
 import crypto from 'crypto';
 import { isEmailOnlyLead, isEnglishLead } from './lead-channel.js';
 import { msgDepositAEn } from './lead-en.js';
-import { firstName } from './name.js';   // WhatsApp greeting — first name only
+import { hiHe } from './name.js';   // WhatsApp greeting — first name only
 /* The honest send: it reads Green's answer and only reports success on a real
    idMessage. This file used to assume success, which is how a closing could be
    recorded as announced while the customer was told nothing (see below). */
@@ -24,7 +24,7 @@ const PERSONAL_AREA = 'https://app.highair-expeditions.com/register';
 
 
 export function msgDepositA(name) {
-  return `היי ${firstName(name)}, איזה כיף, התשלום התקבל בהצלחה! 🥳\n\n`
+  return `${hiHe(name)}, איזה כיף, התשלום התקבל בהצלחה! 🥳\n\n`
     + `מעכשיו, כל מה שצריך לקראת המסע מחכה לך במקום אחד, באזור האישי שלך ב-HighAir: שם מופיעים התוכנית המלאה, שלבי התשלום, תוכנית האימונים, רשימת הציוד, אפשרויות לשדרוג הלינה והשכרת הציוד.\n\n`
     + `כדי להתקדם, כל מה שצריך זה להיכנס לאזור האישי בקישור כאן, לבחור את היעד והתאריכים שאליהם נרשמת ולהעלות צילום דרכון בתוקף 👇\n${PERSONAL_AREA}\n\n`
     + `בהמשך, סוכני הנסיעות והביטוח שלנו ייצרו איתך קשר בהקדם כדי להסדיר את רכישת הטיסה והביטוח למסע ✈️`;

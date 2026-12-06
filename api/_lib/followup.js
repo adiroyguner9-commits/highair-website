@@ -6,7 +6,7 @@
  * same message either way — a copy in two places would drift on the first edit.
  */
 import { destInfo, destKey } from './dest.js';
-import { firstName } from './name.js';
+import { hiHe } from './name.js';
 import { greenFetch } from './green.js';
 
 /* ── Only a trip that has a departure ahead (owner, 15 Nov 2026) ─────────────
@@ -47,7 +47,7 @@ export function msgFollowUp(name, expedition) {
      (22 Oct 2026). */
   const groups = slug !== 'call' ? `הקבוצות שלנו ל${he}` : 'הקבוצות שלנו';
   const noFlight = slug === 'sinai';
-  return `היי ${firstName(name)}, מה שלומך? ✨\n\n`
+  return `${hiHe(name)}, מה שלומך? ✨\n\n`
     + `רק רצינו לעדכן ש${groups} מתמלאות בקצב מהיר והיציאה כבר מובטחת! 🏔️\n\n`
     + (noFlight ? '' : `אנחנו מתחילים בימים הקרובים בכרטוס הטיסות ✈️\n\n`)
     + `נשמח לעדכון ממך כדי שנוכל להתקדם ולשריין את המקום שלך באחת מהקבוצות שלנו 💪🏻`;

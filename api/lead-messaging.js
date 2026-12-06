@@ -30,7 +30,7 @@ import { destInfo } from './_lib/dest.js';   // single source of truth for desti
 import { tripKey } from './_lib/active-lead.js';   // same-trip test — a call booked for a DIFFERENT destination must not suppress this enquiry's link
 import { isEmailOnlyLead, isEnglishLead, NOT_EMAIL_ONLY_FORMULA } from './_lib/lead-channel.js';   // German/Spanish site: email only; English site: WhatsApp in English
 import { msgNudgeEn, msgNudge2En, msgFollowUpEn, inLeadWindow } from './_lib/lead-en.js';
-import { firstName } from './_lib/name.js';  // friendly WhatsApp greeting — first name only
+import { hiHe } from './_lib/name.js';  // friendly WhatsApp greeting — first name only
 import { msgFollowUp, futureDepartureEvents, tripHasDeparture } from './_lib/followup.js';   // shared with the manual "send now" button
 import { fetchAllPages } from './departures.js';   // every Groups page, or an error: never a short list
 import { sendNoAnswerNotice } from './_lib/no-answer.js';   // shared with the instant trigger
@@ -100,7 +100,7 @@ function msgNudge(name, expedition, code) {
   /* An unknown destination falls back to "המשלחות שלנו", and "ב" + that read
      "בהמשלחות שלנו". */
   const about = slug !== 'call' ? he : 'המשלחות שלנו';
-  return `היי ${firstName(name)}, ראינו שהתעניינת ${slug !== 'call' ? 'ב' + about : 'במשלחות שלנו'} עם HighAir 🏔️\n\n`
+  return `${hiHe(name)}, ראינו שהתעניינת ${slug !== 'call' ? 'ב' + about : 'במשלחות שלנו'} עם HighAir 🏔️\n\n`
     + `כדי שנוכל לתת לך את כל הפרטים ולבדוק התאמה, נשמח לתאם שיחה קצרה (ללא התחייבות).\n\n`
     + `אפשר לבחור תאריך ושעה שנוחים לך בקישור כאן 👇\n${url}`;
 }
@@ -115,7 +115,7 @@ function greetHe() {
 function msgNudge2(name, expedition) {
   const info = destInfo(expedition);
   const about = info.slug !== 'call' ? `ה${info.he}` : 'המסע';
-  return `היי ${firstName(name)}, ${greetHe()} 🙂\nמתי יהיה לך נוח שניצור קשר לגבי ${about}?`;
+  return `${hiHe(name)}, ${greetHe()} 🙂\nמתי יהיה לך נוח שניצור קשר לגבי ${about}?`;
 }
 
 /* The no-answer notice (owner, Jul 29 2026) lives in _lib/no-answer.js —

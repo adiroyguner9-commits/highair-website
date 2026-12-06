@@ -8,7 +8,7 @@
  */
 import { setSecurityHeaders, checkRateLimit, escFml } from './_security.js';
 import { destHe } from './_lib/dest.js';
-import { firstName } from './_lib/name.js';   // WhatsApp greeting — first name only
+import { hiHe } from './_lib/name.js';   // WhatsApp greeting — first name only
 
 const HE_MONTHS = ['ינואר', 'פברואר', 'מרץ', 'אפריל', 'מאי', 'יוני', 'יולי', 'אוגוסט', 'ספטמבר', 'אוקטובר', 'נובמבר', 'דצמבר'];
 import { greenFetch } from './_lib/green.js';
@@ -80,7 +80,7 @@ export default async function handler(req, res) {
     english = isEnglishLead(lead?.fields || {});
   }
 
-  const msg = english ? msgRescheduleEn(name, expedition, date, time) : `היי ${firstName(name)} 👋🏼\n\n`
+  const msg = english ? msgRescheduleEn(name, expedition, date, time) : `${hiHe(name)} 👋🏼\n\n`
     + `רצינו לעדכן שמועד השיחה שלנו${expedition ? ` בנוגע ל${destHe(expedition)}` : ''} עודכן 🗓️\n\n`
     + `🗓️ מתי? ${formatDateHe(date)}\n⏰ שעה: ${time}\n\n`
     + `נתקשר אליך במועד החדש. נתראה! 😁`;
