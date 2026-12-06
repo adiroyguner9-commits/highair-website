@@ -43,6 +43,7 @@ export const POST_DEST = {
   'everest-base-camp-or-annapurna': 'nepal',
   'everest-base-camp-trek-cost': 'nepal',
   'nepal-best-time-to-trek': 'nepal',
+  'nepal-currency-money-guide': 'nepal',
   'everest-base-camp-gear-list': 'nepal',
   'annapurna-circuit-trek-guide': 'nepal',
   'manaslu-circuit-trek-guide': 'nepal',

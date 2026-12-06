@@ -36,6 +36,10 @@ export const BLOG_LANGS = {
   "he",
   "en"
  ],
+ "nepal-currency-money-guide": [
+  "he",
+  "en"
+ ],
  "trek-training-guide": [
   "he",
   "en"
