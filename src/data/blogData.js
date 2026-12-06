@@ -84,6 +84,7 @@ export const POSTS = [
         { type: 'text', value: 'באביב ובסתיו. הטרק שלנו חוצה את מעבר צ׳ו לה, 5,420 מטרים, ומגיע לקאלה פאטר, 5,545 מטרים, ולכן הוא צריך מזג אוויר יציב. ב-2027 הוא יוצא ב-2 באפריל, ב-3 במאי, ב-12 בספטמבר וב-4 באוקטובר.' },
         { type: 'subheading', value: 'סובב אנאפורנה ואגם טיליצ׳ו' },
         { type: 'text', value: 'באביב ובסתיו, כשמעבר תורונג לה, 5,416 מטרים, פתוח. ב-2027 הטרק שלנו יוצא באביב, ב-2 באפריל וב-3 במאי.' },
+        { type: 'cta', text: 'למדריך המלא לטרק סובב אנאפורנה', textEn: 'The complete Annapurna Circuit trek guide', href: '/blog/annapurna-circuit-trek-guide' },
         { type: 'subheading', value: 'הפסגות מעל 6,000 מטרים' },
         { type: 'text', value: 'גם הטיפוסים למרה פיק, לאיילנד פיק וללובוצ׳ה פיק יוצאים באביב ובסתיו. ב-2027 מרה פיק יוצאת ב-3 באפריל וב-4 באוקטובר, איילנד פיק ב-1 במאי, ולובוצ׳ה פיק ב-8 בספטמבר.' },
         { type: 'cta', text: 'למדריך: אוורסט בייס קמפ או אנאפורנה', textEn: 'Everest Base Camp or Annapurna', href: '/blog/everest-base-camp-or-annapurna' },
@@ -2426,7 +2427,7 @@ export const POSTS = [
       author:   'חן שקד',
       authorId: 'chen-shaked',
       dateIso:      '2026-10-25',
-      dateModified: '2026-11-30',
+      dateModified: '2026-12-06',
       dateHe:   '25 באוקטובר 2026',
       dateEn:   'October 25, 2026',
       category:   'מדריכים',
@@ -2435,11 +2436,11 @@ export const POSTS = [
       imgPosition:      'center 40%',
       imgPositionCard:  'center 40%',
       imgCredit:        '',
-      excerpt:   'טרק סובב אנאפורנה הוא מהטרקים הקלאסיים של נפאל. המדריך המלא: המסלול יום אחרי יום, אגם טיליצ׳ו, מעבר תורונג לה, התאקלמות, היתרים, עונות ועלויות.',
-      excerptEn: 'The complete guide to the Annapurna Circuit trek: the route day by day, Tilicho Lake, the Thorong La pass, acclimatization, permits, seasons and cost.',
+      excerpt:   'טרק אנאפורנה הקלאסי בנפאל, סובב אנאפורנה: המסלול יום אחרי יום, אגם טיליצ׳ו, מעבר תורונג לה, התאקלמות, היתרים, עונות, עלויות וההבדל מהבייס קמפ.',
+      excerptEn: 'The classic Annapurna trek in Nepal: the circuit day by day, Tilicho Lake, the Thorong La pass, acclimatization, permits, seasons, cost and how it differs from Base Camp.',
       content: [
         { type: 'text', value: 'ביום ה-13 של הטרק, עוד לפני עלות השחר, יוצאים המטיילים מתורונג היי קמפ, בגובה 4,880 מטרים, ומתחילים לעלות בחשיכה אל מעבר תורונג לה, 5,416 מטרים, הנקודה הגבוהה ביותר בסובב אנאפורנה.' },
-        { type: 'text', value: 'טרק סובב אנאפורנה הוא מסע הליכה מעגלי סביב רכס אנאפורנה שבצפון מרכז נפאל: הוא עולה בעמק נהר המרסיאנדי, חוצה את המעבר ויורד אל מוקטינאת שבצד השני. הוא אינו דורש ניסיון טיפוס, אבל דורש כושר טוב, כשבועיים בנפאל וסבלנות לתהליך ההתאקלמות. העונות המומלצות הן האביב והסתיו, לפני המונסון ואחריו.' },
+        { type: 'text', value: 'אנאפורנה הוא רכס הרים בצפון מרכז נפאל, ופסגתו הגבוהה, אנאפורנה 1, מתנשאת ל-8,091 מטרים, ההר העשירי בגובהו בעולם. שני הטרקים המוכרים באזור הם סובב אנאפורנה ואנאפורנה בייס קמפ. סובב אנאפורנה, שעליו נכתב המדריך הזה, הוא מסע הליכה מעגלי סביב הרכס: הוא עולה בעמק נהר המרסיאנדי, חוצה את המעבר ויורד אל מוקטינאת שבצד השני. הוא אינו דורש ניסיון טיפוס, אבל דורש כושר טוב, כשבועיים בנפאל וסבלנות לתהליך ההתאקלמות. העונות המומלצות הן האביב והסתיו, לפני המונסון ואחריו.' },
         { type: 'text', value: 'סובב אנאפורנה נחשב לאחד הטרקים הקלאסיים של ההימלאיה. בעשרה ימי הליכה עוברים בו מעמק ירוק של מפלים ויערות אל נוף הררי צחיח בגובה רב, ובדרך פוגשים כפרים בנויי אבן, מקדשים בודהיסטיים ודגלי תפילה. המדריך הזה מבוסס על הטרק שאנחנו מוציאים, סובב אנאפורנה בן 16 ימים, שמוסיף למסלול הקלאסי את אגם טיליצ׳ו, 4,919 מטרים.' },
         { type: 'text', value: 'הוא עונה על השאלות שעולות לפני ההרשמה: איך בנוי המסלול, למה הגובה קובע את הקצב, מה מחכה במעבר, מתי לצאת וכמה זה עולה. אם אתם מחפשים טרק בהימלאיה שמשלב נוף, תרבות ואתגר אמיתי, זו נקודת ההתחלה.' },
 
@@ -2508,6 +2509,10 @@ export const POSTS = [
         { type: 'text', value: 'כדי להיכנס לאזור צריך היתר כניסה לאזור השימור אנאפורנה, ACAP. הוא עולה 3,000 רופי נפאלי לתייר זר (נכון ל-2026), ובודקים אותו בכמה נקודות ביקורת לאורך המסלול. אישורי הכניסה כלולים במחיר הטרק שלנו.' },
         { type: 'text', value: 'ויזה לנפאל אינה כלולה ועולה 50 דולר לאדם. כדאי לבדוק את תוקף הדרכון ואת כללי הכניסה העדכניים לפני הטיסה. גם ביטוח נסיעות ורפואי אינו כלול, ואפשר לסגור אותו דרך סוכן הביטוח שעובד איתנו. לפני שקונים, כדאי לוודא שהפוליסה מכסה טרק בגובה של עד 5,416 מטרים, כולל חילוץ.' },
 
+        { type: 'section', value: 'סובב אנאפורנה או אנאפורנה בייס קמפ' },
+        { type: 'text', value: 'מי שמחפש טרק אנאפורנה פוגש שני מסלולים שונים. אנאפורנה בייס קמפ, שנקרא גם טרק אנאפורנה סנקצ׳ואורי, נכנס מהצד הדרומי של הרכס, מאזור פוקארה, אל עמק סגור שמוקף פסגות, ומגיע למחנה הבסיס של אנאפורנה 1, בגובה 4,130 מטרים. הוא אינו חוצה מעבר גבוה, וחלק גדול מהדרך חזרה עובר באותו שביל.' },
+        { type: 'text', value: 'סובב אנאפורנה ארוך יותר ומגיע גבוה יותר: הוא מקיף את הרכס מצפון, עולה לאגם טיליצ׳ו, 4,919 מטרים, וחוצה את תורונג לה, 5,416 מטרים. הנוף משתנה בו מעמק ירוק לנוף הררי צחיח, והוא דורש יותר ימים ויותר התאקלמות. אנחנו מוציאים קבוצות לסובב אנאפורנה, ולא לטרק לבייס קמפ.' },
+
         { type: 'section', value: 'אנאפורנה או אוורסט בייס קמפ' },
         { type: 'text', value: 'שני הטרקים המוכרים ביותר בנפאל שונים זה מזה. הטרק לאוורסט בייס קמפ מגיע גבוה יותר, עד קאלה פטאר בגובה 5,545 מטרים, ומתמקד באתגר הגובה ובמבט מקרוב על ההר הגבוה בעולם, 8,848 מטרים.' },
         { type: 'text', value: 'אצלנו הוא נמשך 19 ימים ומדורג כקשה. סובב אנאפורנה מגוון יותר בנוף ובתרבות, חוצה מעבר גבוה אחד, נמשך אצלנו 16 ימים ומדורג כבינוני. לאוורסט בייס קמפ הקדשנו מדריך מלא משלו.' },
@@ -2537,11 +2542,13 @@ export const POSTS = [
         { type: 'text', value: 'באביב ובסתיו, לפני המונסון ואחריו. ב-2027 הקבוצות שלנו יוצאות ב-2 באפריל וב-3 במאי. בחורף שלג וקור עז במעבר מגדילים את הסיכון.' },
         { type: 'heading', value: 'אילו היתרים צריך לסובב אנאפורנה?' },
         { type: 'text', value: 'צריך היתר כניסה לאזור השימור אנאפורנה, ACAP, שעולה 3,000 רופי נפאלי לתייר זר (נכון ל-2026). אישורי הכניסה כלולים במחיר הטרק שלנו, וויזה לנפאל, 50 דולר לאדם, אינה כלולה.' },
+        { type: 'heading', value: 'מה ההבדל בין סובב אנאפורנה לאנאפורנה בייס קמפ?' },
+        { type: 'text', value: 'אנאפורנה בייס קמפ נכנס מהצד הדרומי של הרכס אל מחנה הבסיס של אנאפורנה 1, בגובה 4,130 מטרים, ואינו חוצה מעבר גבוה. סובב אנאפורנה מקיף את הרכס, חוצה את מעבר תורונג לה, 5,416 מטרים, ונמשך יותר ימים. HighAir מוציאה קבוצות לסובב אנאפורנה, כולל אגם טיליצ׳ו.' },
         { type: 'heading', value: 'האם יש הדרכה בעברית?' },
         { type: 'text', value: 'לא. את הטרק מובילים מדריכים מקומיים מקצועיים מנפאל, דוברי אנגלית, עם ניסיון רב בהובלת קבוצות בהרים. אין הדרכה בעברית ואין מדריך או מלווה ישראלי, ולכן כדאי להגיע עם אנגלית בסיסית.' },
       ],
       contentEn: [
-        { type: 'text', value: 'On day 13 of the trek, before first light, trekkers leave Thorong High Camp at 4,880 m and start climbing in the dark toward the Thorong La pass, 5,416 m, the highest point of the Annapurna Circuit. The Annapurna Circuit trek is a walking loop around the Annapurna range in north-central Nepal: it climbs the Marsyangdi river valley, crosses the pass and descends to Muktinath on the other side. It requires no climbing experience, but it does require good fitness, about two weeks in Nepal and patience with the acclimatization process. The recommended seasons are spring and autumn, before and after the monsoon.' },
+        { type: 'text', value: 'On day 13 of the trek, before first light, trekkers leave Thorong High Camp at 4,880 m and start climbing in the dark toward the Thorong La pass, 5,416 m, the highest point of the Annapurna Circuit. Annapurna is a mountain range in north-central Nepal, and its highest summit, Annapurna I, rises to 8,091 m, the tenth highest mountain in the world. The two best known treks in the area are the Annapurna Circuit and Annapurna Base Camp. The Annapurna Circuit, the subject of this guide, is a walking loop around the range: it climbs the Marsyangdi river valley, crosses the pass and descends to Muktinath on the other side. It requires no climbing experience, but it does require good fitness, about two weeks in Nepal and patience with the acclimatization process. The recommended seasons are spring and autumn, before and after the monsoon.' },
         { type: 'text', value: 'The Annapurna Circuit is considered one of the classic treks of the Himalaya. In ten days of walking it leads from a green valley of waterfalls and forests to a dry high-mountain landscape, past stone-built villages, Buddhist temples and prayer flags. This guide is based on the trek we run, the 16-day Annapurna Circuit, which adds Tilicho Lake, 4,919 m, to the classic route. It answers the questions people ask before signing up: how the route is built, why altitude sets the pace, what awaits on the pass, when to go and what it costs. If you are looking for a Himalayan trek that combines scenery, culture and a real challenge, this is the place to start.' },
 
         { type: 'section', value: 'What the Annapurna Circuit is' },
@@ -2605,6 +2612,10 @@ export const POSTS = [
         { type: 'text', value: 'To enter the area you need the Annapurna Conservation Area entry permit, ACAP. It costs 3,000 Nepalese rupees for a foreign visitor (as of 2026), and it is checked at several checkpoints along the route. The entry permits are included in the price of our trek.' },
         { type: 'text', value: 'The Nepal visa is not included and costs 50 dollars per person. Check the validity of your passport and the current entry rules before you fly. Travel and medical insurance is not included either, and it can be arranged through the insurance agent we work with. Before buying, check that the policy covers trekking up to 5,416 m, including rescue.' },
 
+        { type: 'section', value: 'Annapurna Circuit or Annapurna Base Camp' },
+        { type: 'text', value: 'Anyone looking for an Annapurna trek comes across two different routes. Annapurna Base Camp, also called the Annapurna Sanctuary trek, enters from the south side of the range, from the Pokhara area, into an enclosed valley ringed by peaks, and reaches the base camp of Annapurna I at 4,130 m. It crosses no high pass, and much of the way back follows the same trail.' },
+        { type: 'text', value: 'The Annapurna Circuit is longer and goes higher: it goes around the range from the north, climbs to Tilicho Lake, 4,919 m, and crosses the Thorong La, 5,416 m. The scenery changes from a green valley to a dry high-mountain landscape, and it takes more days and more acclimatization. We take groups on the Annapurna Circuit, not on the Base Camp trek.' },
+
         { type: 'section', value: 'Annapurna or Everest Base Camp' },
         { type: 'text', value: 'The two best known treks in Nepal are different from each other. The Everest Base Camp trek goes higher, up to Kala Patthar at 5,545 m, and centers on the altitude challenge and a close view of the highest mountain in the world, 8,848 m. With us it lasts 19 days and is graded hard. The Annapurna Circuit is more varied in scenery and culture, crosses one high pass, lasts 16 days with us and is graded moderate. We have written a full guide of its own to Everest Base Camp.' },
         { type: 'cta', text: 'למדריך המלא לטרק אוורסט בייס קמפ', textEn: 'The complete Everest Base Camp trek guide', href: '/blog/everest-base-camp-trek-guide' },
@@ -2632,6 +2643,8 @@ export const POSTS = [
         { type: 'text', value: 'Spring and autumn, before and after the monsoon. In 2027 our groups depart on 2 April and 3 May. In winter, snow and severe cold on the pass raise the risk.' },
         { type: 'heading', value: 'Which permits do you need for the Annapurna Circuit?' },
         { type: 'text', value: 'You need the Annapurna Conservation Area entry permit, ACAP, which costs 3,000 Nepalese rupees for a foreign visitor (as of 2026). The entry permits are included in the price of our trek, while the Nepal visa, 50 dollars per person, is not.' },
+        { type: 'heading', value: 'What is the difference between the Annapurna Circuit and Annapurna Base Camp?' },
+        { type: 'text', value: 'Annapurna Base Camp enters from the south side of the range to the base camp of Annapurna I, at 4,130 m, and crosses no high pass. The Annapurna Circuit goes around the range, crosses the Thorong La pass, 5,416 m, and takes more days. HighAir takes groups on the Annapurna Circuit, including Tilicho Lake.' },
         { type: 'heading', value: 'Is there a Hebrew-speaking guide?' },
         { type: 'text', value: 'No. The trek is led by professional local guides from Nepal who speak English and have long experience leading groups in the mountains. There is no Hebrew-speaking guide and no Israeli guide or escort, so basic English is worth having.' },
       ],
