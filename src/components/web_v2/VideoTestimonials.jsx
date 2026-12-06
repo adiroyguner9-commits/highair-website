@@ -208,7 +208,7 @@ export default function VideoTestimonials({ limit, seeAllHref, darkBg = false, n
           margin: 0,
           lineHeight: 1.1,
         }}>
-          {isEn ? 'What our Kilimanjaro climbers say' : 'מה אומרים אלה שכבר עלו לקילי'}
+          {isEn ? 'What our Kilimanjaro climbers say' : 'מה אומרים אלה שכבר עלו לקילימנג׳רו'}
         </h2>
         {/* a line under the heading (the safari pages explain whose videos these are) */}
         {note && (
