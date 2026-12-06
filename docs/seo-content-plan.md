@@ -73,6 +73,10 @@ the first-peak comparison (#15) before the 6,000 m comparison (#8), since "הר 
 Reordered 29 Nov 2026 by the keyword planner (GSC email of 29/11): #7 stays first (Kilimanjaro spellings 125+46+24+22 impr);
 #37 (Nepal season guide, new) after #36, since the Everest cluster carries 71+31 impr and spring trek bookings start now;
 #38 (Elbrus cost, new) after #15 ("אלברוס" 22 impr at 10.2, "הר אלברוס" 14 at 7.4).
+Reordered 6 Dec 2026 by the keyword planner (GSC email of 06/12): the Nepal money guide (#35) and the Nepal vaccinations guide (#34)
+first, since their Tanzania twins keep earning impressions with no push (money 147 impr at 6.5, vaccinations 100 at 7.0, visa 509 at 7.4)
+and "ויזה לנפאל" rose to 6.5 (11.2) with 23 impr; Elbrus queries left the table, so #15 and #38 follow; #16 (gear list) moved last,
+since /blog/kilimanjaro-gear-list and /blog/everest-base-camp-gear-list already answer it (owner to decide whether to close it).
 
 | # | Status | Topic (Hebrew working title) | Why | Links to |
 |---|--------|------------------------------|-----|----------|
@@ -104,16 +108,16 @@ Reordered 29 Nov 2026 by the keyword planner (GSC email of 29/11): #7 stays firs
 | 36 | live | כמה עולה טרק לאוורסט בייס קמפ: פירוק מלא של העלויות (/blog/everest-base-camp-trek-cost, 30 Nov 2026) | the Kilimanjaro cost guide ranks at 3.7 with 24 impr (GSC 15/11); "אוורסט" 61 impr at 12.4 and "אוורסט בייס קמפ" 23 at 6.2 (GSC 22/11); our EBC guide has no cost section; a Hebrew search for the cost returns English pages only | everest-base-camp |
 | 37 | live | מתי הכי טוב לטרק בנפאל: עונות לפי חודשים (/blog/nepal-best-time-to-trek, 30 Nov 2026, Hebrew only) | the Everest cluster is our second biggest generic group in GSC (29/11: אוורסט 71 impr at 12.1, אוורסט בייס קמפ 31 at 6.2, אנאפורנה 15 at 9.4, מנסלו 19 at 9.2); a Hebrew search for the Nepal trekking season returns English pages only; 10 of our trips start in Kathmandu and spring bookings start now | everest-base-camp, annapurna, manaslu-circuit, mera-peak |
 | 2 | live | מסלולי הקילימנג'רו: מצ'אמה, לממשה, מרנגו ורונגאי, איזה מסלול מתאים לך | only English comparisons rank | kilimanjaro |
+| 35 | todo | כסף בנפאל: מזומן, כספומטים וכרטיסי אשראי לטרק | the Tanzania money guide gets 80 impressions at 7.3 (week to 12 Nov 2026) with no paid push; Hebrew answers for Nepal are scattered forum tips; 10 of our trips start in Kathmandu | everest-base-camp, annapurna, manaslu-circuit, mera-peak |
+| 34 | todo | חיסונים והכנה רפואית לטרק בנפאל: המדריך המלא | the Tanzania vaccinations guide gets impressions (67, week to 5 Nov 2026); Hebrew results for Nepal are old forum posts | everest-base-camp, annapurna, manaslu-circuit |
 | 15 | todo | אלברוס, קזבק או קילימנג'רו: איזו פסגה ראשונה מתאימה לך | only English comparisons rank | elbrus, kazbek, kilimanjaro |
 | 38 | todo | כמה עולה טיפוס לאלברוס: פירוק מלא של העלויות | "אלברוס" 22 impr at 10.2 and "הר אלברוס" 14 impr at 7.4 with 1 click (GSC 29/11); the Kilimanjaro cost guide showed cost guides rank fast for us; Hebrew answers for the Elbrus cost are old forum posts | elbrus |
+| 6 | live | תוכנית אימונים של 12 שבועות לטרק בגובה, במסלולים בישראל (covered by the owner's guide /blog/trek-training-guide, 23 Nov 2026: a 16-week plan, stairs, Israel trails) | no week-by-week Hebrew plan | kilimanjaro, everest-base-camp |
 | 8 | todo | הפסגה הראשונה מעל 6,000 מטר: מרה פיק, איילנד פיק או לובוצ'ה | only English comparisons rank | mera-peak, island-peak, lobuche-peak |
 | 5 | todo | מחלת גבהים וביטוח מעל 4,000 ו-6,000 מטר: מה חייבים לדעת | no Hebrew source covers insurance at altitude | kilimanjaro, everest-base-camp, mera-peak, aconcagua |
-| 6 | live | תוכנית אימונים של 12 שבועות לטרק בגובה, במסלולים בישראל (covered by the owner's guide /blog/trek-training-guide, 23 Nov 2026: a 16-week plan, stairs, Israel trails) | no week-by-week Hebrew plan | kilimanjaro, everest-base-camp |
-| 16 | todo | רשימת ציוד לטרק בגובה ולטיפוס לקילימנג'רו | competitors rank with lists | kilimanjaro, everest-base-camp |
 | 17 | todo | הטרק הראשון שלי בחו"ל: איך בוחרים יעד לפי כושר וניסיון | first-trek intent, listicles rank | treks, climbs |
 | 20 | todo | מה לשאול חברת טרקים לפני שנרשמים | "חברת טרקים מומלצת" is listicles | treks, climbs |
-| 34 | todo | חיסונים והכנה רפואית לטרק בנפאל: המדריך המלא | the Tanzania vaccinations guide gets impressions (67, week to 5 Nov 2026); Hebrew results for Nepal are old forum posts | everest-base-camp, annapurna, manaslu-circuit |
-| 35 | todo | כסף בנפאל: מזומן, כספומטים וכרטיסי אשראי לטרק | the Tanzania money guide gets 80 impressions at 7.3 (week to 12 Nov 2026) with no paid push; Hebrew answers for Nepal are scattered forum tips; 10 of our trips start in Kathmandu | everest-base-camp, annapurna, manaslu-circuit, mera-peak |
+| 16 | todo | רשימת ציוד לטרק בגובה ולטיפוס לקילימנג'רו | competitors rank with lists | kilimanjaro, everest-base-camp |
 
 ## Keyword targets
 
@@ -122,40 +126,44 @@ One row per query we want to rank for; `GSC` = average position and clicks in th
 
 | Query | Page that should rank | GSC (date) | Next step |
 |-------|-----------------------|------------|-----------|
-| קלימנגרו | /expedition/kilimanjaro, /blog/kilimanjaro-climbing-guide | 15.7 (13.3 a week before), 0 clicks, 125 impr (29/11) | still the biggest generic query, falling; season guide (#7) uses the spelling naturally; seo-fix-kili-trip published 29/11, watch |
-| קילימנג'רו | /expedition/kilimanjaro, /blog/kilimanjaro-climbing-guide | 18.5 (12.5), 1 click, 46 impr (29/11) | falling; season guide (#7) links the trip page twice; seo-fix-kili-trip published 29/11, watch |
+| קלימנגרו | /expedition/kilimanjaro, /blog/kilimanjaro-climbing-guide | 12.3 (15.7), 0 clicks, 152 impr (06/12) | biggest generic query, recovering after seo-fix-kili-trip (29/11); watch |
+| קילימנג'רו | /expedition/kilimanjaro, /blog/kilimanjaro-climbing-guide | 12.8 (18.5), 1 click, 40 impr (06/12) | recovering after seo-fix-kili-trip; watch |
 | קילימנג'רו טרק | /expedition/kilimanjaro, /blog/kilimanjaro-climbing-guide | 18.8 (13.6), 0 clicks, 24 impr (29/11) | new in the table; same work as above |
-| קילימנגרו | /expedition/kilimanjaro | 14.0 (14.2), 0 clicks, 22 impr (29/11) | same spelling work as above |
+| קילימנגרו | /expedition/kilimanjaro | 13.4 (14.0), 0 clicks, 30 impr (06/12) | same spelling work as above |
 | קילימנג'רו גובה | /blog/kilimanjaro-climbing-guide | 9.9 (10.7), 0 clicks, 39 impr (22/11) | not in the 29/11 table; next quick-win fix now that the queue is clear: the guide's first sentence gives the height |
-| טיפוס לקילימנג'רו | /expedition/kilimanjaro, /blog/kilimanjaro-climbing-guide | 9.7 (7.5), 0 clicks, 20 impr (22/11) | not in the 29/11 table; guide 11.3, 1 click, 70 impr (29/11); guide still shows two URLs in GSC (9.0 at 118 impr, 45.7 at 94 impr): check the URL variant |
-| טיפוס קילימנג'רו | /expedition/kilimanjaro | 4.1 (5.6), 1 click, 21 impr (22/11) | not in the 29/11 table; seo-fix-kili-trip published 29/11, watch |
+| טיפוס לקילימנג'רו | /expedition/kilimanjaro, /blog/kilimanjaro-climbing-guide | 16.3 (28.3), 0 clicks, 46 impr (06/12) | rising; which URL ranks is not in the email: check in GSC; guide still showed two URLs on 29/11 |
+| טיפוס קילימנג'רו | /expedition/kilimanjaro | 3.1, 1 click, 9 impr (06/12) | top 3; watch |
 | טיפוס על הקילימנג'רו | /expedition/kilimanjaro | 4.0 (5.8), 0 clicks, 20 impr (22/11) | seo-fix-kili-trip published 29/11 |
 | קילימנג'רו טיפוס | /expedition/kilimanjaro | 3.9, 1 click, 10 impr (22/11) | new in the table; seo-fix-kili-trip published 29/11 |
-| ויזה לזנזיבר | /blog/tanzania-visa-guide | 8.6 (9.2), 0 clicks, 87 impr (29/11) | the Zanzibar fix (seo-fix-tz-visa) is live; impressions up, still 0 clicks: check in GSC which title Google shows |
+| ויזה לזנזיבר | /blog/tanzania-visa-guide | 8.1 (8.6), 1 click, 79 impr (06/12) | first click; seo-fix-tz-visa is live; check in GSC which title Google shows |
 | זנזיבר ויזה | /blog/tanzania-visa-guide | 9.1, 0 clicks, 15 impr (29/11) | new in the table; same page |
-| ויזה זנזיבר | /blog/tanzania-visa-guide | 10.1 (8.7), 0 clicks, 20 impr (22/11) | same fix |
-| ויזה לטנזניה | /blog/tanzania-visa-guide | 6.3, 1 click, 8 impr (29/11) | watch; guide 7.9, 5 clicks, 344 impr (29/11) |
+| ויזה זנזיבר | /blog/tanzania-visa-guide | 7.4 (9.3), 0 clicks, 38 impr (06/12) | rising; same page |
+| ויזה לטנזניה | /blog/tanzania-visa-guide | 7.2 (6.3), 1 click, 37 impr (06/12) | watch; guide 7.4, 4 clicks, 509 impr (06/12) |
 | ויזה לטנזניה לישראלים | /blog/tanzania-visa-guide | 11.0, 0 clicks, 7 impr (15/11) | not in the 22/11 table; watch |
 | מטבע טנזניה | /blog/tanzania-currency-money-guide | 6.9, 1 click, 7 impr (22/11) | not in the 29/11 table; "כסף טנזניה" 11.8, 1 click, 4 impr (29/11); Nepal money guide (#35) queued |
-| אוורסט | /expedition/everest-base-camp, /blog/everest-base-camp-trek-guide | 12.1 (12.4), 0 clicks, 71 impr (29/11) | seo-fix-ebc published 29/11; comparison #4 second, Nepal season guide #37 queued |
+| אוורסט | /expedition/everest-base-camp, /blog/everest-base-camp-trek-guide | 11.8 (12.1), 0 clicks, 53 impr (06/12) | seo-fix-ebc and the Nepal season guide (#37) are live; watch |
 | אוורסט בייס קמפ | /expedition/everest-base-camp, /blog/everest-base-camp-trek-guide | 6.2 (6.2), 0 clicks, 31 impr (29/11) | seo-fix-ebc published 29/11, watch |
 | טרק האוורסט בייס קמפ | /blog/everest-base-camp-trek-guide | 7.1, 1 click, 11 impr (08/11) | seo-fix-ebc published 29/11 |
 | בייס קמפ אוורסט | /blog/everest-base-camp-trek-guide | 6.0, 0 clicks, 11 impr (08/11) | seo-fix-ebc published 29/11 |
 | הר אלברוס | /expedition/elbrus, /blog/elbrus-climbing-guide | 7.4, 1 click, 14 impr (29/11) | rising; comparison #15 and cost guide #38 queued |
 | אלברוס | /expedition/elbrus, /blog/elbrus-climbing-guide | 10.2 (10.6), 0 clicks, 22 impr (29/11) | new in the table; same work |
-| טיפוס הרים | /climbs | 7.0 (8.1), 0 clicks, 34 impr (29/11) | which URL ranks is not in the email; check in GSC; first-trek guide (#17) |
-| מנסלו | /expedition/manaslu, /blog/manaslu-expedition-guide | 9.2 (8.6), 0 clicks, 19 impr (29/11) | strengthen the guide's opening |
+| טיפוס הרים | /climbs | 7.5 (7.0), 0 clicks, 32 impr (06/12) | which URL ranks is not in the email; check in GSC; first-trek guide (#17) |
+| מנסלו | /expedition/manaslu, /blog/manaslu-expedition-guide | 8.4 (9.2), 0 clicks, 23 impr (06/12) | strengthen the guide's opening |
 | הר לנין | /blog/lenin-peak-climbing-guide, /expedition/lenin-peak | 7.4, 0 clicks, 46 impr (15/11) | not in the 22/11 table; seo-fix-lenin published 29/11 |
 | אנאפורנה טרק | /blog/annapurna-circuit-trek-guide | 19.1, 0 clicks, 9 impr (15/11) | not in the 22/11 table (guide: 9.3, 1 click, 89 impr); opening should use "טרק אנאפורנה" |
 | סובב אנאפורנה | /blog/annapurna-circuit-trek-guide | 6.5, 0 clicks, 13 impr (08/11) | watch |
-| אנאפורנה | /blog/annapurna-circuit-trek-guide, /expedition/annapurna | 9.4 (20.8), 0 clicks, 15 impr (29/11) | new in the table, rising; guide 7.5, 2 clicks, 122 impr (29/11) |
-| ויזה לנפאל | /blog/nepal-visa-guide | 11.2 (10.7), 0 clicks, 21 impr (29/11) | new in the table; candidate quick-win fix: the opening answers the query directly |
-| איילנד פיק | /blog/island-peak-climbing-guide | 2.7, 2 clicks, 6 impr (29/11) | top 3 now; watch |
-| מרה פיק | /expedition/mera-peak | 5.0, 1 click, 4 impr (22/11) | watch |
+| אנאפורנה | /blog/annapurna-circuit-trek-guide, /expedition/annapurna | 10.7 (9.4), 0 clicks, 39 impr (06/12) | quick-win fix seo-fix-annapurna published 6 Dec 2026 (opening defines Annapurna, excerpt uses "טרק אנאפורנה", Circuit vs Base Camp section and FAQ); guide 8.3, 4 clicks, 158 impr (06/12); watch |
+| ויזה לנפאל | /blog/nepal-visa-guide | 6.5 (11.2), 1 click, 23 impr (06/12) | rising fast; guide 5.9, 2 clicks, 96 impr (06/12); next quick-win candidate if it stalls |
+| איילנד פיק | /blog/island-peak-climbing-guide | 3.2, 1 click, 9 impr (06/12) | top 3; watch |
+| מרה פיק | /expedition/mera-peak | 5.0, 1 click, 4 impr (22/11) | superseded by the 06/12 row below |
 | טרק לסיני | /blog/sinai-high-mountain-trek-guide | 4.5, 2 clicks, 2 impr (22/11) | "טיול להר הגבוה בסיני" 6.8, 1 click, 4 impr; guide 5.8, 4 clicks, 97 impr (29/11); watch |
-| כמה עולה טיפוס לקילימנג'רו | /blog/kilimanjaro-climb-cost-guide | page: 13.6, 1 click, 69 impr (29/11; 3.7 at 24 impr on 15/11) | page fell as impressions grew; check in GSC which queries it now shows for |
-| חיסונים לטנזניה | /blog/tanzania-vaccinations-guide | 6.9 (9.3), 0 clicks, 17 impr (29/11) | guide 6.6, 4 clicks, 135 impr (29/11); watch |
+| כמה עולה טיפוס לקילימנג'רו | /blog/kilimanjaro-climb-cost-guide | page: 8.6, 2 clicks, 84 impr (06/12; 13.6 on 29/11) | recovering; watch |
+| חיסונים לטנזניה | /blog/tanzania-vaccinations-guide | 6.9 (9.3), 0 clicks, 17 impr (29/11) | not in the 06/12 table; guide 7.0, 0 clicks, 100 impr (06/12); Nepal vaccinations guide (#34) queued |
 | הר קזבק | /blog/kazbek-climbing-guide | 8.8, 1 click, 4 impr (15/11) | watch |
+| טרק לקילימנג'רו | /expedition/kilimanjaro | 8.7, 1 click, 6 impr (06/12) | new in the table; watch |
+| טרק פסגות הבלקן | /blog/peaks-of-the-balkans-trek-guide, /expedition/peaks-of-balkan | 7.3 (16.3), 0 clicks, 19 impr (06/12) | new in the table, rising; guide 8.3, 3 clicks, 166 impr (06/12) |
+| טרק רכס הסקארדוס | /expedition/scardus (teaser), guide #32 when published | 8.8, 0 clicks, 76 impr (06/12); "רכס הסקארדוס" 8.7, 0 clicks, 25 impr | new demand; the guide (#32) is written and waits for launch: owner to decide whether to publish it now |
+| מרה פיק | /expedition/mera-peak, /blog/mera-peak-climbing-guide | 2.9, 3 clicks, 7 impr (06/12) | top 3; watch |
 
 ## Weekly visibility probe queries
 
