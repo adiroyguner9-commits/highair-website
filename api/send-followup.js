@@ -19,7 +19,11 @@ import { msgFollowUp, sendWhatsAppVerified } from './_lib/followup.js';
 import { msgFollowUpEn } from './_lib/lead-en.js';
 import { hookAllowed } from './_lib/hook-auth.js';
 
-const SKIP_STAGES = new Set(['Deposit A Paid', 'Not Relevant', 'לקוח קיים', 'Awaiting Deposit A']);
+/* The closed half of lead-messaging.js FOLLOW_UP_SKIP_STAGES. 'Cancelled' and
+   'לקוח רשום' were missing here, so the Lead Center's "Send again now" would have
+   sent "how did the call go?" to a customer who had just cancelled (audit, 7 Dec
+   2026). The card no longer offers the button in these stages either. */
+const SKIP_STAGES = new Set(['Deposit A Paid', 'Cancelled', 'Not Relevant', 'לקוח קיים', 'לקוח רשום', 'Awaiting Deposit A']);
 
 export default async function handler(req, res) {
   setSecurityHeaders(req, res);
