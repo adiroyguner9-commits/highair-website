@@ -19,7 +19,7 @@ const AGENTS = [
   { id: 'recAG1', fields: { Name: 'Tomer Lan', Type: 'Sales', Destinations: ['Kilimanjaro'] } },
   { id: 'recAG2', fields: { Name: 'Tomer Harush', Type: 'Sales', Destinations: ['Kilimanjaro', 'Peaks of Balkan'] } },
   { id: 'recAG3', fields: { Name: 'Raz Ohana', Type: 'Sales', Destinations: ['Kilimanjaro'] } },
-  { id: 'recAG4', fields: { Name: 'Eldar Solomon', Type: 'Sales', Destinations: ['Elbrus', 'Kazbek'] } },
+  { id: 'recAG4', fields: { Name: 'Eldar Solomon', Type: 'Sales', Destinations: ['Kazbek'] } },
 ];
 let cards, patches, created;
 const json = d => new Response(JSON.stringify(d), { status: 200, headers: { 'Content-Type': 'application/json' } });
