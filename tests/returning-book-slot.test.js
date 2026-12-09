@@ -13,7 +13,7 @@ vi.spyOn(console, 'warn').mockImplementation(() => {});
 vi.spyOn(console, 'error').mockImplementation(() => {});
 
 const { default: bookSlot } = await import('../api/book-slot.js');
-const { samePerson, returningAgentOf, bookingAgent } = await import('../api/_lib/active-lead.js');
+const { samePerson, returningAgentOf, bookingAgent, cardToAppend } = await import('../api/_lib/active-lead.js');
 
 const AGENTS = [
   { id: 'recAG1', fields: { Name: 'Tomer Lan', Type: 'Sales', Destinations: ['Kilimanjaro'] } },
@@ -124,6 +124,23 @@ describe('the rule itself', () => {
     /* The rule since 5 Dec 2026 (owner: the same names in the other order are
        the same person): the first word, or the same words in any order. */
     expect(site).toContain("if (xs[0] === ys[0]) return true;");
-    expect(site).toContain("return xs.length > 1 && xs.length === ys.length && [...xs].sort().join(' ') === [...ys].sort().join(' ');");
+    expect(site).toContain("if (xs.length > 1 && xs.length === ys.length && [...xs].sort().join(' ') === [...ys].sort().join(' ')) return true;");
+    /* Since 9 Dec 2026: a Hebrew name and an English one on the same email. */
+    expect(site).toContain("const he = s => /[\\u0590-\\u05ff]/.test(s) && !/[a-z]/.test(s), en = s => /[a-z]/.test(s) && !/[\\u0590-\\u05ff]/.test(s);");
+    expect(site).toContain("return !!ma && ma === mb && ((he(x) && en(y)) || (en(x) && he(y)));");
+  });
+  it('samePerson: a Hebrew name and an English one are one person on the same email (owner, 9 Dec 2026)', () => {
+    expect(samePerson('דוד יעקובסון', 'David Jakobson-Setton', 'd@example.com', 'D@Example.com ')).toBe(true);
+    expect(samePerson('David Jakobson-Setton', 'דוד יעקובסון', 'd@example.com', 'd@example.com')).toBe(true);
+    expect(samePerson('דוד יעקובסון', 'David Jakobson-Setton', 'd@example.com', 'n@example.com')).toBe(false);   // another email
+    expect(samePerson('דוד יעקובסון', 'David Jakobson-Setton', '', '')).toBe(false);                         // no email to go by
+    expect(samePerson('דוד יעקובסון', 'David Jakobson-Setton')).toBe(false);
+    expect(samePerson('דוד יעקובסון', 'נועה יעקובסון', 'd@example.com', 'd@example.com')).toBe(false);     // one alphabet: a household
+    expect(samePerson('David Jakobson', 'Noa Jakobson', 'd@example.com', 'd@example.com')).toBe(false);
+  });
+  it('cardToAppend: the English-letters enquiry joins the open Hebrew card on the same email', () => {
+    const open = { id: 'recOPEN', createdTime: '2026-11-23T08:23:10.000Z', fields: { Name: 'דוד יעקובסון', Email: 'd@example.com', Expedition: 'Kilimanjaro', Stage: 'Call Scheduled', 'Assigned Agent': 'Raz Ohana' } };
+    expect(cardToAppend([open], { name: 'David Jakobson-Setton', expedition: 'טיפוס לקילימנג׳רו', email: 'd@example.com' })?.id).toBe('recOPEN');
+    expect(cardToAppend([open], { name: 'David Jakobson-Setton', expedition: 'טיפוס לקילימנג׳רו', email: 'other@example.com' })).toBe(null);
   });
 });

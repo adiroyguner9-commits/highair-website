@@ -249,7 +249,7 @@ export default async function handler(req, res) {
          the same first name on the number (owner, 24 Nov 2026), the rule the
          webapp's returning check uses a minute later. */
       const cards = await cardsOnPhone({ base: BASE, token: TOKEN, phone: sanitised['Phone'], fields: ['Experience'] });
-      const rec = cardToAppend(cards, { name: sanitised['Name'], expedition: sanitised['Expedition'] });
+      const rec = cardToAppend(cards, { name: sanitised['Name'], expedition: sanitised['Expedition'], email: sanitised['Email'] });
       /* Append ONLY when it is the same trip. A returning climber asking about
          somewhere new is a new deal and needs its own card: Michael Schechter
          walked Peaks of Balkan in June and asked about Ethiopia on 28 Aug 2026,
@@ -291,7 +291,7 @@ export default async function handler(req, res) {
         }
       }
       if (!rec && cards.length) {
-        const mine = cards.filter(c => samePerson(c.fields?.Name, sanitised['Name']));
+        const mine = cards.filter(c => samePerson(c.fields?.Name, sanitised['Name'], c.fields?.Email, sanitised['Email']));
         const key = tripKey(sanitised['Expedition']);
         if (!mine.length) console.log('[submit-lead] another person on a number already on file → new card');
         else if (key && mine.some(c => tripKey(c.fields?.Expedition) === key)) console.log('[submit-lead] returning contact, same trip on a closed card → new card');

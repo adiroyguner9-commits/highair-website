@@ -546,7 +546,7 @@ export default async function handler(req, res) {
          on the wrong lead — or on none (Aug 13 2026). */
       const rec = await fetchActiveLead({
         base: BASE, token: TOKEN, phone,
-        fields: ['Name', 'Assigned Agent', 'Activity Log', 'Expedition', ...CHANNEL_FIELDS],
+        fields: ['Name', 'Email', 'Assigned Agent', 'Activity Log', 'Expedition', ...CHANNEL_FIELDS],
       });
       leadFields = rec?.fields || null;
       {

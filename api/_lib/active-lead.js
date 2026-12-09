@@ -82,15 +82,21 @@ export async function fetchActiveLead({ base, token, phone, fields = [] }) {
    names typed in the other order are the same person too (owner, 5 Dec 2026: a
    customer came back with the first name and the surname swapped and got a new
    card with another agent): two names of two words or more that hold exactly
-   the same words. Byte for byte the rule of the webapp's api/_lib/returning.js
-   samePerson (its drift test compares the two). */
+   the same words. A name in Hebrew letters and one in English letters are
+   the same person when the email is the same too (owner, 9 Dec 2026: "\u05d3\u05d5\u05d3
+   \u05d9\u05e2\u05e7\u05d5\u05d1\u05e1\u05d5\u05df" came back as "David Jakobson-Setton" on the same number and email
+   and got a second card with another agent). Byte for byte the rule of the
+   webapp's api/_lib/returning.js samePerson (its drift test compares the two). */
 const nameKey = n => String(n || '').toLowerCase().replace(/["'`\u05f3\u05f4]/g, '').replace(/\s+/g, ' ').trim();
-export function samePerson(a, b) {
+export function samePerson(a, b, mailA = '', mailB = '') {
   const x = nameKey(a), y = nameKey(b);
   if (!x || !y) return false;
   const xs = x.split(' '), ys = y.split(' ');
   if (xs[0] === ys[0]) return true;
-  return xs.length > 1 && xs.length === ys.length && [...xs].sort().join(' ') === [...ys].sort().join(' ');
+  if (xs.length > 1 && xs.length === ys.length && [...xs].sort().join(' ') === [...ys].sort().join(' ')) return true;
+  const he = s => /[\u0590-\u05ff]/.test(s) && !/[a-z]/.test(s), en = s => /[a-z]/.test(s) && !/[\u0590-\u05ff]/.test(s);
+  const ma = String(mailA || '').trim().toLowerCase(), mb = String(mailB || '').trim().toLowerCase();
+  return !!ma && ma === mb && ((he(x) && en(y)) || (en(x) && he(y)));
 }
 
 /**
@@ -108,7 +114,7 @@ export function returningAgentOf(cards, active, covers) {
   if (!active || String(active.fields?.['Assigned Agent'] || '').trim()) return '';
   const when = r => String(r.fields?.['Stage Changed At'] || r.fields?.['Created Time'] || r.createdTime || '');
   const prior = (cards || [])
-    .filter(r => r && r.id !== active.id && samePerson(r.fields?.Name, active.fields?.Name))
+    .filter(r => r && r.id !== active.id && samePerson(r.fields?.Name, active.fields?.Name, r.fields?.Email, active.fields?.Email))
     .sort((a, b) => when(b).localeCompare(when(a)))[0];
   const agent = String(prior?.fields?.['Assigned Agent'] || '').trim();
   return agent && covers(agent) ? agent : '';
@@ -124,11 +130,11 @@ export function returningAgentOf(cards, active, covers) {
  * Among several, the newest. When in doubt it is null: a duplicate card is
  * visible and merged in a second, a swallowed enquiry is invisible for ever.
  */
-export function cardToAppend(cards, { name, expedition } = {}) {
+export function cardToAppend(cards, { name, expedition, email = '' } = {}) {
   const key = tripKey(expedition);
   if (!key) return null;
   return pickActive((cards || []).filter(c => c
-    && samePerson(c.fields?.Name, name)
+    && samePerson(c.fields?.Name, name, c.fields?.Email, email)
     && tripKey(c.fields?.Expedition) === key
     && OPEN_STAGES.includes(c.fields?.Stage || 'New Lead'))) || null;
 }
@@ -138,7 +144,7 @@ export function cardToAppend(cards, { name, expedition } = {}) {
 export async function cardsOnPhone({ base, token, phone, fields = [] }) {
   const key = last9(phone);
   if (!base || !token || key.length !== 9) return [];
-  const want = [...new Set(['Name', 'Assigned Agent', 'Stage', 'Stage Changed At', 'Created Time', 'Expedition', ...CHANNEL_FIELDS, ...fields])];
+  const want = [...new Set(['Name', 'Email', 'Assigned Agent', 'Stage', 'Stage Changed At', 'Created Time', 'Expedition', ...CHANNEL_FIELDS, ...fields])];
   const proj = want.map(f => `fields[]=${encodeURIComponent(f)}`).join('&');
   const f = encodeURIComponent(`RIGHT(REGEX_REPLACE({Phone}&"","[^0-9]",""),9)="${key}"`);
   try {
