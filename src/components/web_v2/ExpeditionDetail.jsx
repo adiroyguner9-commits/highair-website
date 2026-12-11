@@ -528,7 +528,8 @@ export default function ExpeditionDetail() {
   useEffect(() => {
     const el = formSecRef.current;
     if (!el || typeof IntersectionObserver === 'undefined') return;
-    const obs = new IntersectionObserver(([entry]) => setFormInView(entry.isIntersecting), { threshold: 0 });
+    /* On screen, or already scrolled past (the footer): the visitor has reached the form. */
+    const obs = new IntersectionObserver(([entry]) => setFormInView(entry.isIntersecting || entry.boundingClientRect.top < 0), { threshold: 0 });
     obs.observe(el);
     return () => obs.disconnect();
   }, [slug]);
@@ -3134,7 +3135,9 @@ export default function ExpeditionDetail() {
           ? (isRtl ? 'להרשמה ותשלום מקדמה ←' : tx("Register & Pay Deposit →"))
           : (isRtl ? 'לתיאום שיחה עם מומחה ←' : tx("Get Dates & Prices →"));
         const price = filled(exp.priceStr);
-        const tripLine = [isRtl ? exp.nameHe : (loc(exp, "name") || exp.name), isRtl ? exp.days : (loc(exp, "days") || exp.days)].filter(Boolean).join(' · ');
+        /* "9 ימים | ספארי +3" → "9 ימים": the bar has room for the trip's own length only */
+        const tripDays = String((isRtl ? exp.days : (loc(exp, "days") || exp.days)) || '').split('|')[0].trim();
+        const tripLine = [isRtl ? exp.nameHe : (loc(exp, "name") || exp.name), tripDays].filter(Boolean).join(' · ');
         const stepLine = atCall
           ? (isRtl ? 'שלב 2 מתוך 2: מועד לשיחה' : tx("Step 2 of 2: Time for a call"))
           : (isRtl ? 'שלב 1 מתוך 2: הפרטים שלכם' : tx("Step 1 of 2: Your details"));
@@ -3167,10 +3170,10 @@ export default function ExpeditionDetail() {
               tabIndex={barOn ? 0 : -1}
               onClick={openLeadSheet}
               style={{
-                flex: 1, minHeight: '46px', border: 'none', borderRadius: RADIUS.full,
+                flex: 1, minWidth: 0, minHeight: '46px', border: 'none', borderRadius: RADIUS.full,
                 background: COLOR.primary, color: '#fff', cursor: 'pointer',
                 fontFamily: "'Ploni', sans-serif", fontSize: '15px', fontWeight: 700,
-                padding: '12px 10px', whiteSpace: 'nowrap',
+                padding: '12px 10px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
                 boxShadow: '0 6px 18px rgba(109,40,217,0.4)',
               }}
             >
