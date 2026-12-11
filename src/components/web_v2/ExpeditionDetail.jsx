@@ -525,13 +525,26 @@ export default function ExpeditionDetail() {
   const sheetTimer = useRef(null);
   const [sheetBody, setSheetBody] = useState(null);           // the sheet's slot for the form card
 
+  /* The form's top has come into the view (on screen, or already scrolled past to the footer).
+     Read on every scroll frame rather than by an IntersectionObserver: a jump straight from
+     above the form to below it (the End key, a tap on the status bar) crosses no threshold
+     and left the bar up over the footer. */
   useEffect(() => {
-    const el = formSecRef.current;
-    if (!el || typeof IntersectionObserver === 'undefined') return;
-    /* On screen, or already scrolled past (the footer): the visitor has reached the form. */
-    const obs = new IntersectionObserver(([entry]) => setFormInView(entry.isIntersecting || entry.boundingClientRect.top < 0), { threshold: 0 });
-    obs.observe(el);
-    return () => obs.disconnect();
+    let frame = 0;
+    const read = () => {
+      frame = 0;
+      const el = formSecRef.current;
+      if (el) setFormInView(el.getBoundingClientRect().top < window.innerHeight);
+    };
+    const onScroll = () => { if (!frame) frame = requestAnimationFrame(read); };
+    read();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    window.addEventListener('resize', onScroll);
+    return () => {
+      if (frame) cancelAnimationFrame(frame);
+      window.removeEventListener('scroll', onScroll);
+      window.removeEventListener('resize', onScroll);
+    };
   }, [slug]);
 
   /* The cookie banner covers the same strip of the screen: the bar waits until it is answered. */
