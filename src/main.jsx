@@ -15,6 +15,7 @@ import ErrorBoundary from './components/ErrorBoundary.jsx';
 import RouteTracker  from './components/RouteTracker.jsx';
 import CookieBanner        from './components/web_v2/CookieBanner.jsx';
 import FloatingWA          from './components/web_v2/FloatingWA.jsx';
+import WaitlistHost        from './components/web_v2/WaitlistHost.jsx';
 import SocialProofTicker   from './components/web_v2/SocialProofTicker.jsx';
 import { ISRAEL_TREKS_LIVE, ISRAEL_DIRECT_LINK_SLUGS } from './data/israelFlag.js';
 /* Scroll depth is now tracked per-page via useScrollDepth() hook in each component */
@@ -248,6 +249,7 @@ Promise.all([preHeroOnScreen(), foreignTexts()]).then(() => createRoot(document.
       <RouteTracker />
       <CookieBanner />
       <FloatingWA />
+      <WaitlistHost />
       {/* <SocialProofTicker /> */}
       <Suspense fallback={<BootFallback />}>
         <Routes>

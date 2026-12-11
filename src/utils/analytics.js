@@ -17,7 +17,10 @@ export function trackEvent(eventName, params = {}) {
   if (typeof window.gtag === 'function') {
     window.gtag('event', eventName, params);
   }
-  capturePostHog(eventName, params);   // after consent only (utils/posthog.js)
+  /* generate_lead stays in GA4 and GTM, but not in PostHog: every form also calls trackLead(),
+     which sends PostHog its one `lead` event, so each lead was counted twice there
+     (PostHog report, 11 Dec 2026). */
+  if (eventName !== 'generate_lead') capturePostHog(eventName, params);   // after consent only (utils/posthog.js)
 }
 
 /* ── Lead conversion — ONE event for every lead form on the site ──

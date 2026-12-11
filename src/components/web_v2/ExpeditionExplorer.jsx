@@ -4,6 +4,7 @@
  * Cards sorted low→high elevation, horizontal native-scroll slider with snap.
  */
 
+import { openWaitlist } from '../../website/waitlist.js';
 import { scrollerProps } from '../../website/a11y.js';
 import { tx, loc, currentLang, PARTIAL_LANGS } from '../../website/lang.js';
 import { useState, useRef, useEffect, useCallback } from 'react';
@@ -98,17 +99,18 @@ export function ExpCard({ exp }) {
   const isEn = i18n.language !== 'he';
   const isTeaser = !!exp.teaser;   // a "בקרוב" card with no page — not clickable
 
-  const handleNav = () => navigate(`/expedition/${exp.slug}`);
+  /* a teaser card has no page: a tap opens its waitlist (website/waitlist.js) */
+  const handleNav = () => (isTeaser ? openWaitlist(exp) : navigate(`/expedition/${exp.slug}`));
 
   return (
     <div
       ref={cardRef}
-      role={isTeaser ? undefined : 'button'}
-      tabIndex={isTeaser ? undefined : 0}
+      role="button"
+      tabIndex={0}
       aria-label={isEn ? (loc(exp, "name") || exp.name) : exp.nameHe}
-      onClick={isTeaser ? undefined : handleNav}
-      onKeyDown={isTeaser ? undefined : e => (e.key === 'Enter' || e.key === ' ') && handleNav()}
-      onMouseEnter={() => !isTeaser && setHovered(true)}
+      onClick={handleNav}
+      onKeyDown={e => (e.key === 'Enter' || e.key === ' ') && handleNav()}
+      onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{
         width:          '100%',
@@ -120,7 +122,7 @@ export function ExpCard({ exp }) {
         flexDirection:  'column',
         justifyContent: 'space-between',
         minHeight:      isMobile ? '300px' : '380px',
-        cursor:         isTeaser ? 'default' : 'pointer',
+        cursor:         'pointer',
         transform:      hovered ? 'translateY(-6px)' : 'translateY(0)',
         boxShadow:      hovered ? '0 20px 48px rgba(0,0,0,0.28)' : '0 6px 20px rgba(0,0,0,0.12)',
         transition:     `transform 0.35s ${EASING.out}, box-shadow 0.35s ${EASING.out}`,

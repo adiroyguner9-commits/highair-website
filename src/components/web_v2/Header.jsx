@@ -11,6 +11,7 @@
  * · Desktop: mega menu on "משלחות בעולם" hover
  */
 
+import { openWaitlist } from '../../website/waitlist.js';
 import { contactFor } from '../../website/contact.js';
 import { tx, loc, PARTIAL_LANGS, hasPage } from '../../website/lang.js';
 import { metresText } from '../../website/units.js';
@@ -360,17 +361,17 @@ function MegaItem({ exp, onClose }) {
  return (
   <button
   className="nav-menu-item"
-  onMouseEnter={() => !isTeaser && setHovered(true)}
+  onMouseEnter={() => setHovered(true)}
   onMouseLeave={() => setHovered(false)}
   onMouseDown={e => e.preventDefault()}
-  onClick={isTeaser ? undefined : () => { navigate(`/expedition/${exp.slug}`); onClose(); }}
+  onClick={isTeaser ? () => { openWaitlist(exp); onClose(); } : () => { navigate(`/expedition/${exp.slug}`); onClose(); }}
   style={{
   display: 'block',
   padding: '8px 10px',
   borderRadius: '8px',
   border: 'none',
   background: hovered ? '#F5F3FF' : 'transparent',
-  cursor: isTeaser ? 'default' : 'pointer',
+  cursor: 'pointer',
   textAlign: isEn ? 'left' : 'right',
   direction: isEn ? 'ltr' : 'rtl',
   width: '100%',
@@ -715,11 +716,13 @@ function MobileMenu({ navigate, closeMenu, handleNavigation, links }) {
        borderRadius: '8px',
        };
        const label = (<>{isEn ? (loc(exp, "name") || exp.name) : exp.nameHe}{exp.comingSoon && <ComingSoonTag />}</>);
-       /* teaser = "בקרוב" with no page — render a non-clickable row */
+       /* teaser = "בקרוב" with no page: a tap opens its waitlist (website/waitlist.js) */
        return exp.teaser ? (
-       <div key={exp.id} className="nav-menu-link" style={{ ...linkStyle, cursor: 'default' }}>
+       <button key={exp.id} type="button" className="nav-menu-link"
+       onClick={() => { openWaitlist(exp); closeMenu(); }}
+       style={{ ...linkStyle, width: '100%', border: 'none', background: 'none', textAlign: 'start', cursor: 'pointer' }}>
        {label}
-       </div>
+       </button>
        ) : (
        <a
        key={exp.id}

@@ -17,13 +17,15 @@
  *   isRtl, isMobile
  */
 import { tx } from '../../website/lang.js';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { RADIUS } from '../../website/theme.js';
 import MobilePhotoCarousel from './MobilePhotoCarousel.jsx';
 
 export default function PhotoGallery({ images, orientations = {}, thumbOf = src => src, altPrefix = '', altOf = i => `${altPrefix} ${i + 1}`.trim(), hint, isRtl, isMobile }) {
   const [lightboxIdx, setLightboxIdx] = useState(null);
   const [measured, setMeasured] = useState({});
+  const [loadedFull, setLoadedFull] = useState({});   // originals that have arrived, by index
+  const touchStart = useRef(null);
   const orient = i => measured[i] || orientations[i];   // the loaded photo has the last word, as before
 
   /* Keyboard in the lightbox (Escape, arrows), and the page behind it does not scroll */
@@ -35,6 +37,17 @@ export default function PhotoGallery({ images, orientations = {}, thumbOf = src 
       if (e.key === 'ArrowRight') setLightboxIdx(i => (isRtl ? Math.max(i - 1, 0) : Math.min(i + 1, images.length - 1)));
     };
     window.addEventListener('keydown', onKey);
+    /* The photos on either side load before they are asked for: a phone on cellular
+       took a second or two for each 200-400KB original, so a tap on the arrow seemed
+       to do nothing and people tapped again and again (PostHog, Nov-Dec 2026: ~70
+       rage clicks on these arrows, nearly all on phones). */
+    [lightboxIdx + 1, lightboxIdx + 2, lightboxIdx - 1].forEach(i => {
+      if (i < 0 || i >= images.length) return;
+      const im = new Image();
+      im.decoding = 'async';
+      im.onload = () => setLoadedFull(m => (m[i] ? m : { ...m, [i]: true }));
+      im.src = images[i];
+    });
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
     return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = prev; };
@@ -143,53 +156,82 @@ export default function PhotoGallery({ images, orientations = {}, thumbOf = src 
       {lightboxIdx !== null && (() => {
         const hasPrev = lightboxIdx > 0;
         const hasNext = lightboxIdx < images.length - 1;
+        const goPrev  = () => setLightboxIdx(i => Math.max(i - 1, 0));
+        const goNext  = () => setLightboxIdx(i => Math.min(i + 1, images.length - 1));
         const btnStyle = {
           background: 'rgba(255,255,255,0.15)', border: 'none', borderRadius: '50%',
-          width: '48px', height: '48px', fontSize: '26px', color: '#fff', cursor: 'pointer',
-          display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'absolute',
+          width: isMobile ? '52px' : '48px', height: isMobile ? '52px' : '48px', fontSize: '26px', color: '#fff', cursor: 'pointer',
+          display: 'flex', alignItems: 'center', justifyContent: 'center', position: 'absolute', zIndex: 2,
+          touchAction: 'manipulation', transition: 'opacity 0.2s',
         };
         // In RTL: left = next, right = prev (reading direction flipped)
-        const leftAction  = isRtl ? () => setLightboxIdx(i => i + 1) : () => setLightboxIdx(i => i - 1);
-        const rightAction = isRtl ? () => setLightboxIdx(i => i - 1) : () => setLightboxIdx(i => i + 1);
+        const leftAction  = isRtl ? goNext : goPrev;
+        const rightAction = isRtl ? goPrev : goNext;
         const leftArrow   = isRtl ? '›' : '‹';
         const rightArrow  = isRtl ? '‹' : '›';
-        const showLeft    = isRtl ? hasNext : hasPrev;
-        const showRight   = isRtl ? hasPrev : hasNext;
+        const leftOn      = isRtl ? hasNext : hasPrev;
+        const rightOn     = isRtl ? hasPrev : hasNext;
+        const ready       = !!loadedFull[lightboxIdx];
+        /* At the first or last photo the arrow stays, dimmed and inactive: it used to vanish,
+           so the next tap landed on the dark backdrop and closed the viewer. */
+        const arrow = (side, on, action, label, glyph) => (
+          <button type="button"
+            onClick={e => { e.stopPropagation(); if (on) action(); }}
+            aria-label={label} aria-disabled={!on}
+            style={{ ...btnStyle, [side]: isMobile ? '8px' : '24px', opacity: on ? 1 : 0.3, cursor: on ? 'pointer' : 'default' }}>
+            {glyph}
+          </button>
+        );
+        /* A swipe moves to the next or previous photo on a phone, the way a photo app does.
+           In Hebrew the next photo comes in from the left, so a swipe to the right moves on. */
+        const onTouchStart = e => { const t = e.touches[0]; touchStart.current = { x: t.clientX, y: t.clientY }; };
+        const onTouchEnd = e => {
+          const s0 = touchStart.current; touchStart.current = null;
+          if (!s0) return;
+          const t = e.changedTouches[0];
+          const dx = t.clientX - s0.x, dy = t.clientY - s0.y;
+          if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+          const forward = isRtl ? dx > 0 : dx < 0;
+          if (forward) goNext(); else goPrev();
+        };
         return (
           <div
             onClick={() => setLightboxIdx(null)}
+            onTouchStart={onTouchStart}
+            onTouchEnd={onTouchEnd}
+            role="dialog" aria-modal="true"
             style={{
               position: 'fixed', inset: 0, zIndex: 9999,
               background: 'rgba(0,0,0,0.92)',
               display: 'flex', alignItems: 'center', justifyContent: 'center',
-              padding: '20px',
+              padding: '20px', touchAction: 'pan-y pinch-zoom',
             }}
           >
-            {showLeft && (
-              <button onClick={e => { e.stopPropagation(); leftAction(); }}
-                aria-label={isRtl ? 'התמונה הבאה' : tx("Previous photo")}
-                style={{ ...btnStyle, left: isMobile ? '8px' : '24px' }}>
-                {leftArrow}
-              </button>
+            {arrow('left', leftOn, leftAction, isRtl ? 'התמונה הבאה' : tx("Previous photo"), leftArrow)}
+            {/* Until the full photo arrives, a spinner says it is on its way */}
+            {!ready && (
+              <span aria-hidden="true" style={{
+                position: 'absolute', top: '50%', left: '50%', width: '36px', height: '36px', margin: '-18px 0 0 -18px',
+                border: '3px solid rgba(255,255,255,0.25)', borderTopColor: '#fff', borderRadius: '50%',
+                animation: 'ha-lb-spin 0.8s linear infinite', pointerEvents: 'none',
+              }} />
             )}
+            <style>{'@keyframes ha-lb-spin{to{transform:rotate(360deg)}}'}</style>
             <img
+              key={lightboxIdx}
               src={images[lightboxIdx]}
               alt={altOf(lightboxIdx)}
               onClick={e => e.stopPropagation()}
+              onLoad={() => setLoadedFull(m => (m[lightboxIdx] ? m : { ...m, [lightboxIdx]: true }))}
               style={{
                 maxWidth: '100%', maxHeight: '90vh',
                 borderRadius: RADIUS.xl,
                 boxShadow: '0 24px 80px rgba(0,0,0,0.6)',
                 objectFit: 'contain',
+                opacity: ready ? 1 : 0, transition: 'opacity 0.2s',
               }}
             />
-            {showRight && (
-              <button onClick={e => { e.stopPropagation(); rightAction(); }}
-                aria-label={isRtl ? 'התמונה הקודמת' : tx("Next photo")}
-                style={{ ...btnStyle, right: isMobile ? '8px' : '24px' }}>
-                {rightArrow}
-              </button>
-            )}
+            {arrow('right', rightOn, rightAction, isRtl ? 'התמונה הקודמת' : tx("Next photo"), rightArrow)}
             {/* Close */}
             <button onClick={() => setLightboxIdx(null)} aria-label={isRtl ? 'סגירה' : tx("Close")} style={{
               ...btnStyle, width: '40px', height: '40px', fontSize: '18px',

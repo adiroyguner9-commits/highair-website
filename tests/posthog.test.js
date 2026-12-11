@@ -57,6 +57,9 @@ describe('the site\'s events reach PostHog (owner, 16 Nov 2026)', () => {
     expect(an).toMatch(/capturePostHog\(eventName, params\);/);
     expect(an).toMatch(/capturePostHog\('lead', \{ source, expedition_slug: slug \|\| source, expedition: name, value: Number\(value\) \|\| 0/);
   });
+  it('a lead is counted once: generate_lead goes to GA4 and GTM, not to PostHog (11 Dec 2026)', () => {
+    expect(an).toMatch(/if \(eventName !== 'generate_lead'\) capturePostHog\(eventName, params\);/);
+  });
   it('only once PostHog runs, which is after consent', () => {
     expect(readFileSync(new URL('../src/utils/posthog.js', import.meta.url), 'utf8')).toMatch(/if \(ph && started\) ph\.capture\(event, props\)/);
   });

@@ -3,6 +3,7 @@
  * 4 columns: טרקים בעולם · טיפוסים בעולם · טרקים בארץ · מידע
  */
 
+import { openWaitlist } from '../../website/waitlist.js';
 import { contactFor } from '../../website/contact.js';
 import { loc, PARTIAL_LANGS, currentLang, hasPage } from '../../website/lang.js';
 import { useState } from 'react';
@@ -48,13 +49,14 @@ function FooterLink({ label, href, isExternal, teaser }) {
   return (
     <Tag
       href={teaser ? undefined : href}
-      onClick={teaser ? undefined : handleClick}
+      onClick={teaser ? () => openWaitlist(teaser) : handleClick}
+      {...(teaser ? { role: 'button', tabIndex: 0, onKeyDown: e => (e.key === 'Enter' || e.key === ' ') && (e.preventDefault(), openWaitlist(teaser)) } : {})}
       target={isExternal ? '_blank' : undefined}
       rel={isExternal ? 'noopener noreferrer' : undefined}
-      onMouseEnter={() => !teaser && setHovered(true)}
+      onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       style={{
-        cursor:         teaser ? 'default' : 'pointer',
+        cursor:         'pointer',
         fontFamily:     "'Ploni', sans-serif",
         fontSize:       FS.sm,
         fontWeight:     400,
@@ -209,11 +211,11 @@ export default function SiteFooter() {
           }}>
             <div>
               {TREKS.length > 0 && <ColHeading>{t('footer.worldTreks')}</ColHeading>}
-              {TREKS.map(e => <FooterLink key={e.id} label={isEn ? (loc(e, "name") || e.name) : e.nameHe} href={`/expedition/${e.slug}`} teaser={e.teaser} />)}
+              {TREKS.map(e => <FooterLink key={e.id} label={isEn ? (loc(e, "name") || e.name) : e.nameHe} href={`/expedition/${e.slug}`} teaser={e.teaser ? e : null} />)}
             </div>
             <div>
               <ColHeading>{t('footer.worldClimbs')}</ColHeading>
-              {CLIMBS.map(e => <FooterLink key={e.id} label={isEn ? (loc(e, "name") || e.name) : e.nameHe} href={`/expedition/${e.slug}`} teaser={e.teaser} />)}
+              {CLIMBS.map(e => <FooterLink key={e.id} label={isEn ? (loc(e, "name") || e.name) : e.nameHe} href={`/expedition/${e.slug}`} teaser={e.teaser ? e : null} />)}
             </div>
             {ISRAEL_TREKS_LIVE && (
             <div>
@@ -273,12 +275,12 @@ export default function SiteFooter() {
 
           <div>
             <ColHeading>{t('footer.worldClimbs')}</ColHeading>
-            {CLIMBS.map(e => <FooterLink key={e.id} label={isEn ? (loc(e, "name") || e.name) : e.nameHe} href={`/expedition/${e.slug}`} teaser={e.teaser} />)}
+            {CLIMBS.map(e => <FooterLink key={e.id} label={isEn ? (loc(e, "name") || e.name) : e.nameHe} href={`/expedition/${e.slug}`} teaser={e.teaser ? e : null} />)}
           </div>
 
           <div>
             {TREKS.length > 0 && <ColHeading>{t('footer.worldTreks')}</ColHeading>}
-            {TREKS.map(e => <FooterLink key={e.id} label={isEn ? (loc(e, "name") || e.name) : e.nameHe} href={`/expedition/${e.slug}`} teaser={e.teaser} />)}
+            {TREKS.map(e => <FooterLink key={e.id} label={isEn ? (loc(e, "name") || e.name) : e.nameHe} href={`/expedition/${e.slug}`} teaser={e.teaser ? e : null} />)}
           </div>
 
           {ISRAEL_TREKS_LIVE && (

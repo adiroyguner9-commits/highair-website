@@ -557,9 +557,9 @@ export default function ExpeditionDetail() {
     return () => mo.disconnect();
   }, []);
 
-  function openLeadSheet() {
+  function openLeadSheet(label = 'mobile_lead_bar', where = 'expedition_sticky_bar') {
     clearTimeout(sheetTimer.current);
-    Analytics.clickCTA('mobile_lead_bar', 'expedition_sticky_bar');
+    Analytics.clickCTA(label, where);
     setSheetHoldsForm(true);
     requestAnimationFrame(() => requestAnimationFrame(() => setSheetOpen(true)));
   }
@@ -569,6 +569,13 @@ export default function ExpeditionDetail() {
     sheetTimer.current = setTimeout(() => setSheetHoldsForm(false), 340);
   }
   useEffect(() => () => clearTimeout(sheetTimer.current), []);
+  /* Things people tap expecting the form (the price, a departure's "לפרטים"): on a phone they
+     open the same sheet as the bottom bar, on a computer they scroll to the form as before
+     (PostHog dead clicks, 11 Dec 2026). */
+  function goToForm(label) {
+    if (isMobile) openLeadSheet(label, 'expedition_page');
+    else { Analytics.clickCTA(label, 'expedition_page'); scrollToForm(); }
+  }
   /* While the bar shows, the WhatsApp and accessibility buttons sit above it (index.html, body.ha-lead-bar-on). */
   const leadBarOn = isMobile && barVisible && !formInView && !cookieOpen && !sheetHoldsForm;
   useEffect(() => {
@@ -2059,7 +2066,7 @@ export default function ExpeditionDetail() {
                               setWomenGroup(isWomen);
                               setForm(f => ({ ...f, month: monthLabel(g.departure) + (isWomen ? womenSuffix : '') }));
                               setPickedDeparture({ date: String(g.departure || '').slice(0, 10), returnDate: String(g.returnDate || '').slice(0, 10), event: g.eventName || '' });
-                              scrollToForm();
+                              goToForm('departure_details');
                             }}
                             style={{
                               background: COLOR.primary,
@@ -2623,7 +2630,7 @@ export default function ExpeditionDetail() {
               { IconComp: ClockIcon, label: isRtl ? 'משך התכנית' : tx("Duration"),  value: isRtl ? filled(exp.days) : (filled(loc(exp, "days")) || filled(exp.days)) },
               { IconComp: TreeIcon,  label: isRtl ? 'שמורות טבע' : tx("Reserves"),  value: filled(isRtl ? exp.reserves : (loc(exp, 'reserves') || exp.reserves)) },
               { IconComp: LionIcon,  label: isRtl ? 'חיות בר' : tx("Wildlife"),     value: filled(isRtl ? exp.wildlife : loc(exp, "wildlife")) },
-              { IconComp: TagIcon,   label: isRtl ? 'עלות' : tx("Price"),           value: filled(exp.priceStr) ? (isRtl ? `החל מ-${exp.priceStr}` : tx("From {0}", [exp.priceStr])) : null },
+              { IconComp: TagIcon,   label: isRtl ? 'עלות' : tx("Price"),           value: filled(exp.priceStr) ? (isRtl ? `החל מ-${exp.priceStr}` : tx("From {0}", [exp.priceStr])) : null, go: !!filled(exp.priceStr) },
             ].filter(x => x.value)
             : [
             /* A draft with no altitude yet has elevNum 0, and `${0}m` renders
@@ -2635,13 +2642,20 @@ export default function ExpeditionDetail() {
             (exp.slug === 'kilimanjaro' || exp.slug === 'kilimanjaro-kosher')
               ? { IconComp: MedalIcon, label: isRtl ? 'אחוזי הצלחה' : tx("Success Rate"), value: exp.successRate ? `${exp.successRate}%` : '-' }
               : { IconComp: ClockIcon, label: isRtl ? 'משך התכנית' : tx("Duration"), value: isRtl ? filled(exp.days) : (filled(loc(exp, "days")) || filled(exp.days)) },
-            { IconComp: TagIcon,      label: isRtl ? 'עלות' : tx("Price"),  value: filled(exp.priceStr) ? (isRtl ? `החל מ-${exp.priceStr}` : tx("From {0}", [exp.priceStr])) : '–' },
-          ]).map((s, i) => (
-            <div key={i} style={{
+            { IconComp: TagIcon,      label: isRtl ? 'עלות' : tx("Price"),  value: filled(exp.priceStr) ? (isRtl ? `החל מ-${exp.priceStr}` : tx("From {0}", [exp.priceStr])) : '–', go: !!filled(exp.priceStr) },
+          ]).map((s, i) => {
+            /* The price is tapped by people who want the full price list: it opens the form
+               (PostHog dead clicks on "החל מ-$2900", 11 Dec 2026). The other cells stay plain. */
+            const Cell = s.go ? 'button' : 'div';
+            return (
+            <Cell key={i}
+              {...(s.go ? { type: 'button', onClick: () => goToForm('price_cell'), 'aria-label': isRtl ? `${s.value}, לתאריכים ולמחירים` : tx("{0}, dates and prices", [s.value]) } : {})}
+              style={{
               textAlign:    'center',
               padding:      isMobile ? '14px 8px' : '4px 24px',
               borderRight:  (!isMobile && i > 0) ? '1px solid #ECEAF8' : 'none',
               borderTop:    (isMobile && i >= 2) ? '1px solid #ECEAF8' : 'none',
+              ...(s.go ? { background: 'none', border: 'none', borderRight: (!isMobile && i > 0) ? '1px solid #ECEAF8' : 'none', borderTop: (isMobile && i >= 2) ? '1px solid #ECEAF8' : 'none', cursor: 'pointer', font: 'inherit', color: 'inherit', width: '100%', display: 'block', touchAction: 'manipulation' } : {}),
             }}>
               <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '4px', color: COLOR.primary }}>
                 <s.IconComp size={isMobile ? 22 : 26} color={COLOR.primary} />
@@ -2666,9 +2680,11 @@ export default function ExpeditionDetail() {
                 lineHeight: 1.4,
               }}>
                 {s.label}
+                {s.go && <span style={{ color: COLOR.primary, fontWeight: 600 }}>{isRtl ? ' · לפרטים ←' : ` · ${tx("Details →")}`}</span>}
               </div>
-            </div>
-          ))}
+            </Cell>
+            );
+          })}
         </div>
       </div>
 
@@ -3181,7 +3197,7 @@ export default function ExpeditionDetail() {
             <button
               type="button"
               tabIndex={barOn ? 0 : -1}
-              onClick={openLeadSheet}
+              onClick={() => openLeadSheet()}
               style={{
                 flex: 1, minWidth: 0, minHeight: '46px', border: 'none', borderRadius: RADIUS.full,
                 background: COLOR.primary, color: '#fff', cursor: 'pointer',

@@ -313,5 +313,13 @@
  "The form is open below": "El formulario está abierto abajo",
  "Step 1 of 2: Your details": "Paso 1 de 2: Tus datos",
  "Step 2 of 2: Time for a call": "Paso 2 de 2: Hora para una llamada",
- "Leave your details": "Deja tus datos"
+ "Leave your details": "Deja tus datos",
+ "{0}, dates and prices": "{0}, fechas y precios",
+ "Waitlist: {0}": "Lista de espera: {0}",
+ "You're on the waitlist": "Estás en la lista de espera",
+ "We'll let you know first when dates for {0} open.": "Te avisaremos primero cuando haya fechas para {0}.",
+ "This trip is still being prepared. Leave your details and we'll tell you first when dates open.": "Este viaje aún está en preparación. Deja tus datos y te avisaremos primero cuando haya fechas.",
+ "Please enter a valid phone number": "Introduce un número de teléfono válido",
+ "Please enter a valid email": "Introduce un correo electrónico válido",
+ "Join the waitlist": "Unirme a la lista de espera"
 }
