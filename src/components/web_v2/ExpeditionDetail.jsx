@@ -14,6 +14,7 @@ import { tripEvents, groupIsFull, departureCount } from '../../website/tripSchem
 import AltitudeProfile from './AltitudeProfile.jsx';
 import BookWithConfidence from './BookWithConfidence.jsx';
 import { Fragment, useState, useRef, useEffect, useMemo } from 'react';
+import { createPortal } from 'react-dom';
 import { getAttribution } from '../../utils/attribution.js';
 import { fetchDepartures } from '../../utils/departures.js';
 import { useParams, useNavigate, useSearchParams, Navigate, Link } from 'react-router-dom';
@@ -221,6 +222,15 @@ const getWhyCards = (exp, isRtl) => {
     { icon: '📞', title: `ליווי 24/7 משלב ההכנה ובמהלך ה${activity}`, desc: '' },
   ];
 };
+
+/* The lead form card is shown in one place at a time: on the page, or, on a phone whose
+   lead bar was pressed, in the bottom sheet (a portal into it). Same element, same state,
+   same submit, so a lead from the sheet reaches /api/submit-lead exactly as one from the
+   page. Until the sheet's slot exists, the card stays on the page. */
+function FormSlot({ inSheet, target, placeholder, children }) {
+  if (inSheet && target) return <>{placeholder}{createPortal(children, target)}</>;
+  return children;
+}
 
 /* ─── Scroll helper ─────────────────────────────────────────────── */
 /* A draft record's unfilled fields hold "[למילוי]". Nothing that still holds
@@ -495,6 +505,83 @@ export default function ExpeditionDetail() {
   }, []);
 
   useEffect(() => { window.scrollTo(0, 0); }, [slug]);
+
+  /* ── Phone lead bar (owner, approved 11 Dec 2026, mockup "מוקאפ כפתור קבוע לנייד") ──
+     PostHog: 88% of the traffic is on a phone, 58% of Kilimanjaro visitors never scroll
+     down to the form, and 41 of 83 who left details booked a call. So on a phone a bar
+     with the price and the button stays at the bottom of the screen once the hero's own
+     button has left the view, and goes away while the form itself is on screen, so the
+     page never shows two buttons for one thing. Its button opens the SAME form (the same
+     state, the same handleSubmit, the same /api/submit-lead body) in a sheet from the
+     bottom, and the sheet goes straight on to the call booking as step 2 of 2. The form
+     is shown in one place at a time (FormSlot), so every field id stays unique.
+     The computer and the tablet do not change. */
+  const formSecRef = useRef(null);
+  const [formInView, setFormInView] = useState(false);
+  const [cookieOpen, setCookieOpen] = useState(false);
+  const [sheetOpen, setSheetOpen] = useState(false);          // the sheet is up (drives the slide)
+  const [sheetHoldsForm, setSheetHoldsForm] = useState(false); // the form lives in the sheet, kept through the slide down
+  const sheetRef = useRef(null);
+  const sheetTimer = useRef(null);
+  const [sheetBody, setSheetBody] = useState(null);           // the sheet's slot for the form card
+
+  useEffect(() => {
+    const el = formSecRef.current;
+    if (!el || typeof IntersectionObserver === 'undefined') return;
+    const obs = new IntersectionObserver(([entry]) => setFormInView(entry.isIntersecting), { threshold: 0 });
+    obs.observe(el);
+    return () => obs.disconnect();
+  }, [slug]);
+
+  /* The cookie banner covers the same strip of the screen: the bar waits until it is answered. */
+  useEffect(() => {
+    if (typeof MutationObserver === 'undefined' || !document.body) return;
+    const read = () => setCookieOpen(document.body.classList.contains('ha-cookie-open'));
+    read();
+    const mo = new MutationObserver(read);
+    mo.observe(document.body, { attributes: true, attributeFilter: ['class'] });
+    return () => mo.disconnect();
+  }, []);
+
+  function openLeadSheet() {
+    clearTimeout(sheetTimer.current);
+    Analytics.clickCTA('mobile_lead_bar', 'expedition_sticky_bar');
+    setSheetHoldsForm(true);
+    requestAnimationFrame(() => requestAnimationFrame(() => setSheetOpen(true)));
+  }
+  function closeLeadSheet() {
+    setSheetOpen(false);
+    clearTimeout(sheetTimer.current);
+    sheetTimer.current = setTimeout(() => setSheetHoldsForm(false), 340);
+  }
+  useEffect(() => () => clearTimeout(sheetTimer.current), []);
+  /* While the bar shows, the WhatsApp and accessibility buttons sit above it (index.html, body.ha-lead-bar-on). */
+  const leadBarOn = isMobile && barVisible && !formInView && !cookieOpen && !sheetHoldsForm;
+  useEffect(() => {
+    document.body?.classList.toggle('ha-lead-bar-on', leadBarOn);
+    return () => document.body?.classList.remove('ha-lead-bar-on');
+  }, [leadBarOn]);
+  /* Leaving the phone layout (a turned tablet, a dragged window) puts the form back on the page. */
+  useEffect(() => { if (!isMobile && sheetHoldsForm) { setSheetOpen(false); setSheetHoldsForm(false); } }, [isMobile, sheetHoldsForm]);
+
+  /* While the sheet is up the page behind it does not scroll, Escape closes it, and the
+     WhatsApp and accessibility buttons step aside (index.html, body.ha-lead-sheet). */
+  useEffect(() => {
+    if (!sheetOpen) return;
+    const body = document.body;
+    const prevOverflow = body.style.overflow;
+    body.style.overflow = 'hidden';
+    body.classList.add('ha-lead-sheet');
+    const onKey = e => { if (e.key === 'Escape') closeLeadSheet(); };
+    window.addEventListener('keydown', onKey);
+    const t = setTimeout(() => { try { sheetRef.current?.focus({ preventScroll: true }); } catch { /* not focusable */ } }, 60);
+    return () => {
+      clearTimeout(t);
+      body.style.overflow = prevOverflow;
+      body.classList.remove('ha-lead-sheet');
+      window.removeEventListener('keydown', onKey);
+    };
+  }, [sheetOpen]);
 
   /* ── Scroll depth tracking — 25/50/75/90% per expedition page ── */
   useScrollDepth({ page: 'expedition', label: exp?.slug || slug });
@@ -807,6 +894,8 @@ export default function ExpeditionDetail() {
      button did nothing there since the day the calendar was added (review, 1 Dec 2026). */
   const [callSkipped, setCallSkipped] = useState(false);
   useEffect(() => { setCallSkipped(false); }, [slug]);
+  /* The phone sheet opens step 2 (the call booking) at its top, not where the send button was. */
+  useEffect(() => { if (status === 'success') sheetRef.current?.scrollTo?.(0, 0); }, [status]);
   const [isWaitlist,  setIsWaitlist]  = useState(false);
   /* Tags a lead as coming from the women's-group card so the team can tell it
      apart from a regular October lead. Cleared if the month is changed by hand. */
@@ -2666,6 +2755,7 @@ export default function ExpeditionDetail() {
       ══════════════════════════════════ */}
       <div
         id="contact-form"
+        ref={formSecRef}
         style={{
           background:      'linear-gradient(135deg, #1e1b4b, #2d1b69)',
           padding:         isMobile ? '48px 5%' : '72px 5%',
@@ -2708,7 +2798,12 @@ export default function ExpeditionDetail() {
             </div>
           )}
 
-          {/* Form card */}
+          {/* Form card. On a phone whose lead sheet is up, the same card is shown in the
+              sheet instead (FormSlot: one form at a time, so its field ids stay unique). */}
+          <FormSlot inSheet={sheetHoldsForm} target={sheetBody}
+            placeholder={<p style={{ fontFamily: "'Ploni', sans-serif", fontSize: '15px', color: 'rgba(255,255,255,0.7)', margin: 0 }}>
+              {isRtl ? 'הטופס פתוח בחלון למטה' : tx("The form is open below")}
+            </p>}>
           <div style={{
             background: 'white', borderRadius: RADIUS.xl,
             padding: isMobile ? '24px' : '40px',
@@ -2753,6 +2848,7 @@ export default function ExpeditionDetail() {
                   expeditionSlug={exp?.slug}
                   expeditionValue={exp?.price}
                   onSkip={() => setCallSkipped(true)}
+                  skipAsLink={sheetHoldsForm}
                 />
                 )}
               </div>
@@ -3021,8 +3117,130 @@ export default function ExpeditionDetail() {
               </form>
             )}
           </div>
+          </FormSlot>
         </div>
       </div>
+
+      {/* ══════════════════════════════════
+          PHONE LEAD BAR + SHEET (phones only)
+      ══════════════════════════════════ */}
+      {isMobile && (() => {
+        const barOn = leadBarOn;
+        /* "Step 2 of 2" only where a call booking really follows the form: not on the
+           deposit checkout, not on the German and Spanish sites (a thank-you there). */
+        const callFollows = !isPayFlow && (isRtl || currentLang() === 'en');
+        const atCall = status === 'success' && !callSkipped && callFollows;
+        const ctaLabel = isPayFlow
+          ? (isRtl ? 'להרשמה ותשלום מקדמה ←' : tx("Register & Pay Deposit →"))
+          : (isRtl ? 'לתיאום שיחה עם מומחה ←' : tx("Get Dates & Prices →"));
+        const price = filled(exp.priceStr);
+        const tripLine = [isRtl ? exp.nameHe : (loc(exp, "name") || exp.name), isRtl ? exp.days : (loc(exp, "days") || exp.days)].filter(Boolean).join(' · ');
+        const stepLine = atCall
+          ? (isRtl ? 'שלב 2 מתוך 2: מועד לשיחה' : tx("Step 2 of 2: Time for a call"))
+          : (isRtl ? 'שלב 1 מתוך 2: הפרטים שלכם' : tx("Step 1 of 2: Your details"));
+        return (<>
+          <div
+            className="ha-lead-bar"
+            aria-hidden={!barOn}
+            style={{
+              position: 'fixed', left: 0, right: 0, bottom: 0, zIndex: 990,
+              background: '#fff', borderTop: '1px solid #ECEAF8',
+              boxShadow: '0 -8px 24px rgba(32,27,80,0.12)',
+              padding: '10px 14px calc(10px + env(safe-area-inset-bottom, 0px))',
+              display: 'flex', alignItems: 'center', gap: '12px',
+              direction: dir, boxSizing: 'border-box',
+              transform: barOn ? 'translateY(0)' : 'translateY(110%)',
+              visibility: barOn ? 'visible' : 'hidden',
+              transition: `transform 0.3s ${EASING.out}, visibility 0.3s`,
+            }}
+          >
+            {price && (
+              <div style={{ lineHeight: 1.15, flex: 'none', textAlign: 'start' }}>
+                <small style={{ display: 'block', fontSize: '11px', color: '#6B6B8A', fontFamily: "'Ploni', sans-serif", whiteSpace: 'nowrap', maxWidth: '40vw', overflow: 'hidden', textOverflow: 'ellipsis' }}>{tripLine}</small>
+                <b style={{ fontSize: '16px', fontWeight: 800, color: COLOR.primary, fontFamily: "'Ploni', sans-serif", whiteSpace: 'nowrap' }}>
+                  {isRtl ? `החל מ-${price}` : tx("From {0}", [price])}
+                </b>
+              </div>
+            )}
+            <button
+              type="button"
+              tabIndex={barOn ? 0 : -1}
+              onClick={openLeadSheet}
+              style={{
+                flex: 1, minHeight: '46px', border: 'none', borderRadius: RADIUS.full,
+                background: COLOR.primary, color: '#fff', cursor: 'pointer',
+                fontFamily: "'Ploni', sans-serif", fontSize: '15px', fontWeight: 700,
+                padding: '12px 10px', whiteSpace: 'nowrap',
+                boxShadow: '0 6px 18px rgba(109,40,217,0.4)',
+              }}
+            >
+              {ctaLabel}
+            </button>
+          </div>
+
+          {sheetHoldsForm && (
+            <div style={{ position: 'fixed', inset: 0, zIndex: 5000, direction: dir }}>
+              <div
+                onClick={closeLeadSheet}
+                style={{
+                  position: 'absolute', inset: 0, background: 'rgba(17,15,31,0.55)',
+                  opacity: sheetOpen ? 1 : 0, transition: 'opacity 0.25s',
+                }}
+              />
+              <div
+                ref={sheetRef}
+                role="dialog"
+                aria-modal="true"
+                aria-label={isRtl ? 'השארת פרטים' : tx("Leave your details")}
+                tabIndex={-1}
+                className="ha-lead-sheet-panel"
+                style={{
+                  position: 'absolute', left: 0, right: 0, bottom: 0,
+                  maxHeight: '92dvh', overflowY: 'auto', overscrollBehavior: 'contain',
+                  WebkitOverflowScrolling: 'touch', outline: 'none',
+                  background: 'linear-gradient(135deg, #1e1b4b, #2d1b69)', color: '#fff',
+                  borderRadius: '24px 24px 0 0',
+                  padding: '8px 16px calc(20px + env(safe-area-inset-bottom, 0px))',
+                  transform: sheetOpen ? 'translateY(0)' : 'translateY(102%)',
+                  transition: `transform 0.35s ${EASING.out}`,
+                  boxSizing: 'border-box',
+                }}
+              >
+                <div style={{ width: '44px', height: '5px', borderRadius: '9px', background: 'rgba(255,255,255,0.3)', margin: '4px auto 10px' }} />
+                <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', gap: '8px', marginBottom: '6px' }}>
+                  {callFollows ? (
+                    <div style={{ display: 'flex', gap: '6px', flex: 1 }} aria-hidden="true">
+                      <i style={{ flex: 1, height: '4px', borderRadius: '9px', background: '#A78BFA' }} />
+                      <i style={{ flex: 1, height: '4px', borderRadius: '9px', background: atCall ? '#A78BFA' : 'rgba(255,255,255,0.18)' }} />
+                    </div>
+                  ) : <span />}
+                  <button
+                    type="button"
+                    onClick={closeLeadSheet}
+                    aria-label={isRtl ? 'סגירה' : tx("Close")}
+                    style={{ flex: 'none', width: '36px', height: '36px', borderRadius: '50%', border: 'none', background: 'rgba(255,255,255,0.1)', color: '#fff', fontSize: '20px', lineHeight: 1, cursor: 'pointer' }}
+                  >×</button>
+                </div>
+                {callFollows && (
+                  <p style={{ fontFamily: "'Ploni', sans-serif", fontSize: '13px', color: '#C4B5FD', margin: '0 0 12px', textAlign: 'start' }}>{stepLine}</p>
+                )}
+                {status !== 'success' && (<>
+                  <h2 style={{ fontFamily: "'Ploni', sans-serif", fontSize: '22px', fontWeight: 800, textAlign: 'center', margin: '0 0 4px', color: '#fff' }}>
+                    {isRtl ? 'עשו את הצעד הראשון' : tx("Take the First Step")}
+                  </h2>
+                  <p style={{ fontFamily: "'Ploni', sans-serif", fontSize: '14px', color: 'rgba(255,255,255,0.7)', textAlign: 'center', margin: '0 0 14px' }}>
+                    {isPayFlow
+                      ? (isRtl ? 'השאירו פרטים והמשיכו לתשלום מקדמה' : tx("Leave your details and continue to the deposit payment"))
+                      : (isRtl ? 'השאירו פרטים לשיחת בדיקת התאמה ללא התחייבות' : tx("Leave your details and we'll email you the dates, prices and the full trip guide"))}
+                  </p>
+                </>)}
+                {/* FormSlot above puts the form card here */}
+                <div ref={setSheetBody} />
+              </div>
+            </div>
+          )}
+        </>);
+      })()}
 
       <SiteFooter />
     </div>

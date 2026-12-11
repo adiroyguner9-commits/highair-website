@@ -309,5 +309,9 @@
  "Please fill in this field": "Por favor, complete este campo",
  "Please choose a month": "Por favor, elija un mes",
  "Please tick the box to send": "Por favor, marque la casilla para enviar",
- "This link is no longer active. Fill in your details and we'll book the call.": "Este enlace ya no está activo. Completa tus datos y reservamos la llamada."
+ "This link is no longer active. Fill in your details and we'll book the call.": "Este enlace ya no está activo. Completa tus datos y reservamos la llamada.",
+ "The form is open below": "El formulario está abierto abajo",
+ "Step 1 of 2: Your details": "Paso 1 de 2: Tus datos",
+ "Step 2 of 2: Time for a call": "Paso 2 de 2: Hora para una llamada",
+ "Leave your details": "Deja tus datos"
 }

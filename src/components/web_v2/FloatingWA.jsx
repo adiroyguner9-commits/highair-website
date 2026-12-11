@@ -23,6 +23,7 @@ export default function FloatingWA() {
       href={href}
       target="_blank"
       rel="noopener noreferrer"
+      className="ha-wa-float"
       aria-label={isEn ? 'Contact us on WhatsApp' : 'צור קשר בוואטסאפ'}
       onClick={() => Analytics.clickWhatsApp('floating_button')}
       onMouseEnter={() => setHovered(true)}
@@ -30,8 +31,9 @@ export default function FloatingWA() {
       style={{
         position:       'fixed',
         /* Lifts above the cookie banner when it covers this corner (the banner
-           sets --ha-cookie-clear); otherwise rests at 28px. */
-        bottom:         'var(--ha-cookie-clear, 28px)',
+           sets --ha-cookie-clear), or above a trip page's phone lead bar
+           (--ha-cta-clear, body.ha-lead-bar-on in index.html); otherwise rests at 28px. */
+        bottom:         'var(--ha-cookie-clear, var(--ha-cta-clear, 28px))',
         left:           '28px',
         zIndex:         998,
         width:          '46px',

@@ -93,7 +93,7 @@ const NAV_BTN = {
   alignItems:  'center',
 };
 
-export default function BookingWidget({ name, phone, email, expedition, expeditionSlug, expeditionValue, leadToken, onSkip, onLinkExpired }) {
+export default function BookingWidget({ name, phone, email, expedition, expeditionSlug, expeditionValue, leadToken, onSkip, onLinkExpired, skipAsLink = false }) {
   const { i18n } = useTranslation();
   const isRtl = i18n.language === 'he';
   const fLoc      = FOREIGN_LOCALE[i18n.language];
@@ -522,10 +522,22 @@ export default function BookingWidget({ name, phone, email, expedition, expediti
         )}
         {/* Only where the page gave it something to do: on /book it had no
             action at all and the button did nothing (11 Nov 2026). */}
+        {/* In the trip page's phone sheet it is a small link under the confirm button, so the
+            booking reads as the one next step (mockup approved 11 Dec 2026). */}
         {onSkip && <button
           type="button"
           onClick={onSkip}
-          style={{
+          style={skipAsLink ? {
+            padding:        '10px',
+            background:     'transparent',
+            border:         'none',
+            color:          'rgba(255,255,255,0.5)',
+            fontFamily:     'Ploni, sans-serif',
+            fontSize:       '13px',
+            textDecoration: 'underline',
+            cursor:         'pointer',
+            alignSelf:      'center',
+          } : {
             padding:      '12px',
             borderRadius: RADIUS.pill,
             background:   'transparent',

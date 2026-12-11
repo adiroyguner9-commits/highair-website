@@ -166,6 +166,19 @@
       body.ha-cookie-open [id^="userwayAccessibilityIcon"] {
         bottom: calc(var(--ha-cookie-clear, 86px) + 58px) !important;
       }
+      /* A trip page's phone lead bar (ExpeditionDetail.jsx, 11 Dec 2026): while it shows,
+         WhatsApp (--ha-cta-clear) and this button sit above it; while its form sheet is
+         up, both step aside. The cookie banner, when open, still wins (rule above). */
+      body.ha-lead-bar-on { --ha-cta-clear: calc(80px + env(safe-area-inset-bottom, 0px)); }
+      body.ha-lead-bar-on:not(.ha-cookie-open) #userwayAccessibilityIcon,
+      body.ha-lead-bar-on:not(.ha-cookie-open) .userway_buttons_wrapper,
+      body.ha-lead-bar-on:not(.ha-cookie-open) [id^="userwayAccessibilityIcon"] {
+        bottom: calc(var(--ha-cta-clear) + 58px) !important;
+      }
+      body.ha-lead-sheet #userwayAccessibilityIcon,
+      body.ha-lead-sheet .userway_buttons_wrapper,
+      body.ha-lead-sheet [id^="userwayAccessibilityIcon"],
+      body.ha-lead-sheet .ha-wa-float { display: none !important; }
       /* The clickable button element UserWay renders */
       #userwayAccessibilityIcon button,
       .userway_buttons_wrapper button,
