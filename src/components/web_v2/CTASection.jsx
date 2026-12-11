@@ -12,6 +12,7 @@ import { nameTyped, emailLooksRight, revealField, FIELD_NEEDED_HE, FIELD_NEEDED_
 import { tx } from '../../website/lang.js';
 import PhoneField, { defaultDial, formatFullPhone, validatePhone } from './PhoneField.jsx';
 import { Analytics, trackLead } from '../../utils/analytics.js';
+import { identifyFromResponse } from '../../utils/posthog.js';
 
 /* ── Submit lead ── */
 async function submitLead({ name, dial, phone, email, message }) {
@@ -31,6 +32,7 @@ async function submitLead({ name, dial, phone, email, message }) {
     }),
   });
   if (!res.ok) throw new Error(`Submit error ${res.status}`);
+  identifyFromResponse(res);
   return res.json();
 }
 

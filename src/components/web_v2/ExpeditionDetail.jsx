@@ -35,6 +35,7 @@ import BookingWidget from './BookingWidget.jsx';
 import { srcSetOf } from '../../website/imageVariants.js';
 import { MountainIcon, StarIcon, MedalIcon, ClockIcon, TagIcon, CalendarIcon, ShareIcon, TreeIcon, LionIcon } from '../Icons.jsx';
 import { Analytics, useScrollDepth, trackLead, priceToUsd } from '../../utils/analytics.js';
+import { identifyFromResponse } from '../../utils/posthog.js';
 import PhotoGallery from './PhotoGallery.jsx';   // the gallery, shared with the homepage
 import GALLERY from '../../website/galleryManifest.json';
 import { galleryFor } from '../../website/galleryAbroad.js';
@@ -1024,6 +1025,7 @@ export default function ExpeditionDetail() {
         setStatus('error');
         return;
       }
+      identifyFromResponse(res);   // PostHog: this visitor = this lead, for its closing later (utils/posthog.js)
       /* ── Conversion tracking ── */
       Analytics.leadSubmit({ source: (isWaitlist ? 'waitlist' : 'expedition_page'), expedition: exp.nameHe });
       const leadTracked = trackLead({ source: isWaitlist ? 'waitlist' : 'expedition_page', slug: exp.slug, name: exp.nameHe, value: priceToUsd(exp) });

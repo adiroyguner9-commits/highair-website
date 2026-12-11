@@ -23,6 +23,11 @@ import { emailShell, p, heading, details } from './_lib/email-shell.js';
 import { withFlag } from './_lib/dest-flag.js';
 import { israelStamp } from './_lib/iltime.js';
 
+/* The Attribution line that lets the Lead Center send this lead's closing to PostHog (api of the
+   webapp: api/_lib/posthog-closings.js reads the same words). */
+export const POSTHOG_LINE = 'posthog: yes';
+export const hasPostHogLine = text => /(?:^|\n)posthog: yes(?:\n|$)/.test(String(text || ''));
+
 /* Fields that exist in the Airtable "Website Leads" table */
 const AIRTABLE_FIELDS = new Set([
   'Name', 'Phone', 'Email', 'Expedition',
@@ -216,6 +221,9 @@ export default async function handler(req, res) {
   if (clean(a.referrer))     lines.push(`הפניה: ${clean(a.referrer)}`);
   if (clean(a.fbclid))       lines.push(`fbclid: ${clean(a.fbclid)}`);
   if (clean(a.gclid))        lines.push(`gclid: ${clean(a.gclid)}`);
+  /* The visitor's PostHog runs (cookies accepted), and the page identified them by this lead's ID, so the
+     Lead Center may send PostHog this lead's closing (owner, 11 Dec 2026). Only a real true counts. */
+  if (a.posthog === true)    lines.push(POSTHOG_LINE);
   if (lines.length) airtableFields['Attribution'] = lines.join('\n').slice(0, 2000);
 
   console.log('[submit-lead] Lead:', sanitised['Expedition'] || sanitised['Source']);
@@ -248,7 +256,7 @@ export default async function handler(req, res) {
          agent and no alert of their own (review, 1 Dec 2026). The same person =
          the same first name on the number (owner, 24 Nov 2026), the rule the
          webapp's returning check uses a minute later. */
-      const cards = await cardsOnPhone({ base: BASE, token: TOKEN, phone: sanitised['Phone'], fields: ['Experience'] });
+      const cards = await cardsOnPhone({ base: BASE, token: TOKEN, phone: sanitised['Phone'], fields: ['Experience', 'Attribution'] });
       const rec = cardToAppend(cards, { name: sanitised['Name'], expedition: sanitised['Expedition'], email: sanitised['Email'] });
       /* Append ONLY when it is the same trip. A returning climber asking about
          somewhere new is a new deal and needs its own card: Michael Schechter
@@ -277,7 +285,12 @@ export default async function handler(req, res) {
           const note = `\n---\n[פנייה נוספת ${israelTime.slice(0, 10)}] ${sanitised['Expedition'] || sanitised['Source'] || ''}${sanitised['Experience'] ? ': ' + sanitised['Experience'] : ''}${departure ? ` | יציאה שנבחרה: ${departureText(departure)}` : ''}`;
           const linked = await fetch(`${LEADS_URL}/${rec.id}`, {
             method: 'PATCH', headers: { Authorization: `Bearer ${TOKEN}`, 'Content-Type': 'application/json' },
-            body: JSON.stringify({ fields: { Experience: ((rec.fields?.Experience || '') + note).slice(0, 100000) } }),
+            body: JSON.stringify({ fields: {
+              Experience: ((rec.fields?.Experience || '') + note).slice(0, 100000),
+              /* This visit is measured in PostHog: mark the card too, so its closing reaches PostHog. */
+              ...(a.posthog === true && !hasPostHogLine(rec.fields?.Attribution)
+                ? { Attribution: [rec.fields?.Attribution, POSTHOG_LINE].filter(Boolean).join('\n').slice(0, 2000) } : {}),
+            } }),
             signal: AbortSignal.timeout(3500),
           });
           /* Only when the note really landed. This answered "ok" whatever Airtable
@@ -285,7 +298,7 @@ export default async function handler(req, res) {
              If it did not land, fall through and create a card: when in doubt, CREATE. */
           if (linked.ok) {
             console.log('[submit-lead] returning contact, same trip → linked to existing lead', rec.id);
-            return res.status(200).json({ ok: true, linked: true });
+            return res.status(200).json({ ok: true, linked: true, leadId: rec.id });
           }
           console.warn(`[submit-lead] could not add to the existing lead (${linked.status}) → new card`);
         }
@@ -378,7 +391,9 @@ export default async function handler(req, res) {
   /* Saved, or at least in the office inbox: the enquiry exists. Neither: say so,
      so the visitor tries again or writes on WhatsApp. */
   if (!saved.ok && !emailed) return res.status(500).json({ error: 'Submission failed' });
-  return res.status(200).json({ ok: true });
+  /* leadId: the Lead Center's ID for this lead, so the page can identify the visitor in PostHog by it
+     (never their name, phone or email; see src/utils/posthog.js). */
+  return res.status(200).json({ ok: true, ...(saved.id ? { leadId: saved.id } : {}) });
 }
 
 const FOREIGN_LANGS = ['English', 'German', 'Spanish'];
@@ -401,12 +416,12 @@ export async function saveLead(url, token, fields, { fetchImpl = fetch, wait = 3
     });
     let d = null;
     try { d = await r.json(); } catch { /* no body */ }
-    return { ok: r.ok, status: r.status, msg: String(d?.error?.message || d?.error?.type || d?.error || '').slice(0, 200) };
+    return { ok: r.ok, status: r.status, id: typeof d?.id === 'string' ? d.id : '', msg: String(d?.error?.message || d?.error?.type || d?.error || '').slice(0, 200) };
   };
   let last = { ok: false, status: 0, msg: '' };
   for (let i = 0; i < 2; i++) {
     try { last = await post(fields); } catch (e) { last = { ok: false, status: 0, msg: e.message }; }
-    if (last.ok) return { ok: true };
+    if (last.ok) return { ok: true, ...(last.id ? { id: last.id } : {}) };
     if (last.status === 422) break;                 // the same body would be refused again
     if (i === 0) await new Promise(r => setTimeout(r, wait));
   }
@@ -418,7 +433,7 @@ export async function saveLead(url, token, fields, { fetchImpl = fetch, wait = 3
     core.Experience = [fields.Experience, '[נשמר חלקית: איירטייבל דחה אחד השדות]', ...rest].filter(Boolean).join('\n').slice(0, 5000);
     try {
       const r = await post(core);
-      if (r.ok) return { ok: true, partial: true, why: `422 ${last.msg}` };
+      if (r.ok) return { ok: true, partial: true, ...(r.id ? { id: r.id } : {}), why: `422 ${last.msg}` };
       last = r;
     } catch (e) { last = { ok: false, status: 0, msg: e.message }; }
   }

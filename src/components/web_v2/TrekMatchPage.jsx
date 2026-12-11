@@ -8,6 +8,7 @@ import { usePageMeta } from '../../website/usePageMeta.js';
 import { contactFor } from '../../website/contact.js';
 import { getAttribution } from '../../utils/attribution.js';
 import { Analytics, trackLead, priceToUsd } from '../../utils/analytics.js';
+import { identifyFromResponse } from '../../utils/posthog.js';
 import { EXPS } from '../../data/trips.js';
 import { formatFullPhone, validatePhone, splitInternational } from './PhoneField.jsx';
 import { mountTrekMatch, ASSETS } from '../../website/trekMatch.js';
@@ -130,6 +131,7 @@ async function sendLead(quiz, rs) {
       body: JSON.stringify({ fields, ...getAttribution() }),
     });
     if (res.ok) {
+      identifyFromResponse(res);
       const top = rs[0] && rs[0].t;
       const exp = top && EXPS.find(e => e.slug === top.id);
       Analytics.leadSubmit({ source: 'trek_match', expedition: fields.Expedition });

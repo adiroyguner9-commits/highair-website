@@ -8,6 +8,7 @@ import { useState, useEffect, useRef } from 'react';
 import { useTranslation } from 'react-i18next';
 import { getAttribution } from '../../utils/attribution.js';
 import { Analytics, trackLead } from '../../utils/analytics.js';
+import { identifyFromResponse } from '../../utils/posthog.js';
 import { RADIUS, COLOR } from '../../website/theme.js';
 import { useBreakpoint } from '../../website/useBreakpoint.js';
 import { tx } from '../../website/lang.js';
@@ -91,6 +92,7 @@ export default function WaitlistDialog({ trip, onClose }) {
         setStatus('error');
         return;
       }
+      identifyFromResponse(res);
       Analytics.leadSubmit({ source: 'waitlist', expedition: trip.nameHe || trip.name });
       trackLead({ source: 'waitlist', slug: trip.slug, name: trip.nameHe || trip.name });
       setStatus('success');

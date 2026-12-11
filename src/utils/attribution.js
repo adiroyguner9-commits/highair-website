@@ -23,6 +23,8 @@
  * them always flatters the wrong channel.
  */
 
+import { postHogActive } from './posthog.js';
+
 const KEY = 'ha_attr_v1';
 const MAX_AGE_MS = 90 * 24 * 60 * 60 * 1000;
 
@@ -106,6 +108,7 @@ export function getAttribution() {
       fbclid:        pick('fbclid'),
       gclid:         pick('gclid'),
       referrer:      live.referrer || last.referrer || first.referrer || '',
+      posthog:       postHogActive(),   // the Lead Center sends this lead's closing to PostHog only when true
     },
   };
 }

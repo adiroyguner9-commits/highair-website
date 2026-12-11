@@ -63,3 +63,28 @@ export function stopPostHog() {
 export function capturePostHog(event, props = {}) {
   try { if (ph && started) ph.capture(event, props); } catch { /* never break the page */ }
 }
+
+/* Lead ↔ closing (owner, 11 Dec 2026: "כן" to ranking pages and campaigns by closings, not only leads).
+   A closing happens in the Lead Center, days or weeks after the form. To tie it to the pages and the
+   campaign that brought the person, the visitor is identified in PostHog by the Lead Center's own ID for
+   that lead (the Airtable record id that /api/submit-lead returns), and the Lead Center later sends a
+   `closed` event with the same ID. Never the name, phone or email: only that internal ID, and only when
+   PostHog already runs (after consent). The form tells the server it does (`posthog: yes` in the
+   lead's Attribution), so the Lead Center sends closings only for those leads. */
+const LEAD_ID = /^rec[A-Za-z0-9]{14}$/;
+
+/** Whether PostHog is running in this visit (consent given, live site, loaded). */
+export function postHogActive() { return !!(ph && started); }
+
+/** Identify this visitor by the lead's Lead Center ID. Anything that is not such an ID is ignored. */
+export function identifyLead(id) {
+  try { if (ph && started && LEAD_ID.test(String(id || ''))) ph.identify(String(id)); } catch { /* never break the page */ }
+}
+
+/** Read the lead's ID from /api/submit-lead's answer without using up the body the form still reads. */
+export function identifyFromResponse(res) {
+  try {
+    if (!res?.ok || !postHogActive()) return;
+    res.clone().json().then(d => identifyLead(d?.leadId)).catch(() => {});
+  } catch { /* never break the page */ }
+}

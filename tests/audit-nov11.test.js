@@ -106,7 +106,7 @@ describe('W4: a lead is not dropped at the first refusal', () => {
 
   it('saved at once: one request', async () => {
     const { f, sent } = answers([{ status: 200, body: { id: 'rec1' } }]);
-    expect(await saveLead('u', 't', fields, { fetchImpl: f, wait: 1 })).toEqual({ ok: true });
+    expect(await saveLead('u', 't', fields, { fetchImpl: f, wait: 1 })).toEqual({ ok: true, id: 'rec1' });   // the id goes back to the page (PostHog, 11 Dec 2026)
     expect(sent.length).toBe(1);
   });
   it('a busy answer or no answer is tried once more', async () => {

@@ -2,6 +2,7 @@ import { tx, isForeign } from '../../website/lang.js';
 import { contactFor } from '../../website/contact.js';
 import { useState } from 'react';
 import { Analytics, trackLead } from '../../utils/analytics.js';
+import { identifyFromResponse } from '../../utils/posthog.js';
 import { getAttribution } from '../../utils/attribution.js';
 import { useTranslation } from 'react-i18next';
 import { usePageMeta } from '../../website/usePageMeta.js';
@@ -165,6 +166,7 @@ export default function ContactPage() {
  }),
  });
  if (!res.ok) throw new Error(await res.text());
+ identifyFromResponse(res);
  Analytics.leadSubmit({ source: 'contact_form' });
  trackLead({ source: 'contact_form' });
  setSent(true);

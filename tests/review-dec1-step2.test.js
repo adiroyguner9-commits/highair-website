@@ -111,7 +111,7 @@ describe('14. the handler', () => {
   it('the same person again: a line on their open card, no new card', async () => {
     cards = [card('recOPEN', 'דנה לוי', 'Kilimanjaro', 'Call Scheduled', { Experience: 'קודם' })];
     const r = await send(form('דנה'));
-    expect(r.body).toEqual({ ok: true, linked: true });
+    expect(r.body).toEqual({ ok: true, linked: true, leadId: 'recOPEN' });
     expect(created()).toHaveLength(0);
     expect(patched()).toHaveLength(1);
     expect(patched()[0].u).toContain('/recOPEN');
@@ -120,7 +120,7 @@ describe('14. the handler', () => {
   it('a second person on the same number, the same trip: their own card, and the first card is not touched', async () => {
     cards = [card('recOPEN', 'דנה לוי', 'Kilimanjaro', 'Call Scheduled', { Experience: 'קודם' })];
     const r = await send(form('יוסי לוי'));
-    expect(r.body).toEqual({ ok: true });
+    expect(r.body).toEqual({ ok: true, leadId: 'recNEW' });
     expect(patched()).toHaveLength(0);
     expect(created()).toHaveLength(1);
     expect(created()[0].body.fields).toMatchObject({ Name: 'יוסי לוי', Phone: '+972501234567', Expedition: 'Kilimanjaro', Stage: 'New Lead' });

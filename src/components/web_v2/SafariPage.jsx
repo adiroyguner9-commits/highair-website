@@ -17,6 +17,7 @@ import { scrollerProps } from '../../website/a11y.js';
 import { useEffect, useState, useRef, useCallback } from 'react';
 import { tx, loc, currentLang } from '../../website/lang.js';
 import { Analytics, trackLead } from '../../utils/analytics.js';
+import { identifyFromResponse } from '../../utils/posthog.js';
 import { getAttribution } from '../../utils/attribution.js';
 import { revealField, CONSENT_NEEDED_HE, CONSENT_NEEDED_EN } from '../../website/formRules.js';
 import { useTranslation } from 'react-i18next';
@@ -587,6 +588,7 @@ function EnquiryBand({ isRtl, isMobile }) {
         }),
       });
       if (res.ok) {
+        identifyFromResponse(res);
         Analytics.leadSubmit({ source: 'safari_page' });
         trackLead({ source: 'safari_page', slug: len ? `safari-${len}-days` : 'safari', name: len ? `Safari ${len} Days` : 'Safari' });
       }
