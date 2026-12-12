@@ -317,7 +317,7 @@ function MagLead({ item, isRtl, isMobile }) {
   return (
     <article style={{
       display: 'grid',
-      gridTemplateColumns: isMobile ? '1fr' : 'minmax(0, 1.55fr) minmax(0, 1fr)',
+      gridTemplateColumns: isMobile ? 'minmax(0, 1fr)' : 'minmax(0, 1.55fr) minmax(0, 1fr)',
       gap: isMobile ? '18px' : '40px',
       alignItems: 'center',
       paddingBottom: isMobile ? '28px' : '44px',
