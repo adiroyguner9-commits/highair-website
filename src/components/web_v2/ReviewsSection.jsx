@@ -328,14 +328,29 @@ export default function ReviewsSection() {
           </span>
         </div>
 
-        {/* ── Grid - 3 reviews only ── */}
-        <div style={{
+        {/* ── Grid - 3 reviews only. Phone: one row that swipes sideways, the next card
+             peeking in, as on the trip pages (owner, 12 Dec 2026: "תטפל בהכל"). ── */}
+        <div className={isMobile ? 'ha-swipe-row' : undefined} style={isMobile ? {
+          display:                 'flex',
+          gap:                     '14px',
+          overflowX:               'auto',
+          scrollSnapType:          'x mandatory',
+          scrollbarWidth:          'none',
+          WebkitOverflowScrolling: 'touch',
+          margin:                  '0 -5vw 40px',
+          padding:                 '4px 5vw 12px',
+        } : {
           display:             'grid',
-          gridTemplateColumns: isMobile ? '1fr' : isTablet ? 'repeat(2, 1fr)' : 'repeat(3, 1fr)',
+          gridTemplateColumns: isTablet ? 'repeat(2, 1fr)' : 'repeat(3, 1fr)',
           gap:                 '20px',
           marginBottom:        '40px',
         }}>
-          {reviews.slice(0, 3).map((r, i) => (
+          {isMobile && <style>{'.ha-swipe-row::-webkit-scrollbar{display:none;}'}</style>}
+          {reviews.slice(0, 3).map((r, i) => isMobile ? (
+            <div key={i} style={{ flex: '0 0 84%', scrollSnapAlign: 'center', display: 'flex' }}>
+              <div style={{ width: '100%' }}><ReviewCard {...r} idx={i} /></div>
+            </div>
+          ) : (
             <ReviewCard key={i} {...r} idx={i} />
           ))}
         </div>

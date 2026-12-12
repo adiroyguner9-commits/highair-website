@@ -258,9 +258,16 @@ export default function ExpeditionExplorer({ type, hideHeading = false, stackOnM
   const TIERS      = filterable
     ? [...new Set(baseCards.map(tierOf))].filter(m => m > 0).sort((a, b) => a - b)
     : [];
-  const cards      = (filterable && tier)
+  const tierCards  = (filterable && tier)
     ? baseCards.filter(e => tierOf(e) === tier)
     : baseCards;
+  /* Home page rows: trips open for booking first, the "בקרוב" ones after them, each group
+     still low → high (owner, 12 Dec 2026: "תטפל בהכל" on the home page review). The full
+     climbs/treks pages keep the plain altitude order. */
+  const isSoon     = e => !e.soldOut && !!e.comingSoon;
+  const cards      = (!fullPage && filterable)
+    ? [...tierCards.filter(e => !isSoon(e)), ...tierCards.filter(isSoon)]
+    : tierCards;
 
   /* Recalculate card width when container resizes */
   useEffect(() => {

@@ -135,7 +135,7 @@ export default function ImpactSection() {
             margin:        '0 0 16px',
             letterSpacing: '-0.02em',
             lineHeight:    1.15,
-            textAlign:     'center',
+            textAlign:     'start',   /* as every other home heading (owner, 12 Dec 2026) */
           }}>
             {t('impact.heading')}
           </h2>
@@ -160,7 +160,7 @@ export default function ImpactSection() {
           {/* CTA elegant */}
           <div style={{
             margin:    '32px auto 0',
-            textAlign: 'center',
+            textAlign: 'start',
           }}>
             <p style={{
               fontFamily:    'Ploni, sans-serif',

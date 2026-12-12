@@ -222,8 +222,11 @@ export default function BlogPreview() {
   // Only news posts, up to 3, most recent first. A travel diary (a page of its own, ownText:
   // the Balkan and Everest diaries) is filed under news but stays in the magazine only
   // (owner, 24 Nov 2026: "שבדף הבית יהיה רק כתבות של חדשות, יומן מסע וזה שייכנסו לראות במגזין").
+  // The Ama Dablam rescue is already told on the home page by the TV pieces in "HighAir
+  // בתקשורת", so it is not shown here a second time (owner, 12 Dec 2026: "תטפל בהכל").
+  const HOME_SKIP = ['ama-dablam-camp-2-rescue-life-or-summit'];
   const latestPosts = POSTS.filter(p =>
-    p.category === 'חדשות' && !p.ownText && postInLang(p, blogLang(i18n.language))
+    p.category === 'חדשות' && !p.ownText && !HOME_SKIP.includes(p.slug) && postInLang(p, blogLang(i18n.language))
   ).slice(0, 3);
 
   const sectionLabel = isEn ? tx('Our Magazine') : 'המגזין שלנו';
@@ -253,11 +256,11 @@ export default function BlogPreview() {
         <span
           style={{
             fontFamily:    "'Ploni', 'Mazzard', sans-serif",
-            fontSize:      '12px',
+            fontSize:      '14px',
             fontWeight:    700,
             color:         COLOR.primary,
-            textTransform: 'uppercase',
-            letterSpacing: '2px',
+            textTransform: isEn ? 'uppercase' : 'none',
+            letterSpacing: isEn ? '2px' : 0,   /* Hebrew label without spread letters (owner, 12 Dec 2026) */
             display:       'block',
             marginBottom:  '14px',
             textAlign:     dir === 'rtl' ? 'right' : 'left',
@@ -271,10 +274,10 @@ export default function BlogPreview() {
           style={{
             fontFamily:    "'Ploni', 'Mazzard', sans-serif",
             fontSize:      FS.h2,
-            fontWeight:    900,
-            color:         COLOR.text,
-            margin:        '0 0 48px',
-            letterSpacing: '-1.5px',
+            fontWeight:    700,          /* the same heading as every other home section */
+            color:         '#0A0818',
+            margin:        '0 0 40px',
+            letterSpacing: '-0.02em',
             lineHeight:    1.1,
             textAlign:     dir === 'rtl' ? 'right' : 'left',
           }}
@@ -282,16 +285,32 @@ export default function BlogPreview() {
           {heading}
         </h2>
 
-        {/* Cards grid */}
+        {/* Cards grid. Phone: one row that swipes sideways, the next card peeking in
+            (owner, 12 Dec 2026: "תטפל בהכל"). */}
         <div
-          style={{
+          className={isMobile ? 'ha-swipe-row' : undefined}
+          style={isMobile ? {
+            display:                 'flex',
+            gap:                     '14px',
+            overflowX:               'auto',
+            scrollSnapType:          'x mandatory',
+            scrollbarWidth:          'none',
+            WebkitOverflowScrolling: 'touch',
+            margin:                  '0 -5vw 40px',
+            padding:                 '4px 5vw 12px',
+          } : {
             display:             'grid',
-            gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, 1fr)',
+            gridTemplateColumns: 'repeat(3, 1fr)',
             gap:                 '24px',
             marginBottom:        '48px',
           }}
         >
-          {latestPosts.map(post => (
+          {isMobile && <style>{'.ha-swipe-row::-webkit-scrollbar{display:none;}'}</style>}
+          {latestPosts.map(post => isMobile ? (
+            <div key={post.id} style={{ flex: '0 0 84%', scrollSnapAlign: 'center', display: 'flex' }}>
+              <div style={{ width: '100%' }}><BlogCard post={post} isEn={isEn} dir={dir} /></div>
+            </div>
+          ) : (
             <BlogCard
               key={post.id}
               post={post}

@@ -528,7 +528,10 @@ export default function PressSection({ variant = 'slider' }) {
      community): not shown on the English site (5 Nov 2026). */
   if (!isRtl) return null;
 
-  if (variant === 'magazine') return <PressMagazine items={pressItems} isMobile={isMobile} isRtl={isRtl} t={t} />;
+  /* Home page: Tzachi's Ama Dablam rescue once, not twice (owner, 12 Dec 2026: "תטפל בהכל").
+     The "Our story" page keeps both pieces. */
+  const HOME_SKIP = ['0xxxYbu7qA8'];
+  if (variant === 'magazine') return <PressMagazine items={pressItems.filter(it => !HOME_SKIP.includes(getYouTubeId(it.href)))} isMobile={isMobile} isRtl={isRtl} t={t} />;
 
   const many = pressItems.length > (isMobile ? 1 : 3);
 
