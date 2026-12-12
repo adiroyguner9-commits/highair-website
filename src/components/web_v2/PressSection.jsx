@@ -439,8 +439,12 @@ function PressMagazine({ items, isMobile, isRtl, t }) {
         {isMobile ? (
           <div>{rest.map((item, i) => <MagRow key={getYouTubeId(item.href) || item.href} item={item} index={i + 1} isRtl={isRtl} />)}</div>
         ) : (
-          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', columnGap: '36px', rowGap: '44px', marginTop: '44px' }}>
-            {rest.map((item, i) => <MagItem key={getYouTubeId(item.href) || item.href} item={item} index={i + 1} isRtl={isRtl} />)}
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(6, minmax(0, 1fr))', columnGap: '36px', rowGap: '44px', marginTop: '44px' }}>
+            {rest.map((item, i) => (
+              <div key={getYouTubeId(item.href) || item.href} style={{ gridColumn: (rest.length % 3 === 2 && i >= rest.length - 2) ? 'span 3' : 'span 2', minWidth: 0 }}>
+                <MagItem item={item} index={i + 1} isRtl={isRtl} />
+              </div>
+            ))}
           </div>
         )}
       </div>
