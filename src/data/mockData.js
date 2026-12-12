@@ -2869,7 +2869,7 @@ Join us for a once-in-a-lifetime adventure and take part in the fight against ca
     ],
   },
   {
-    id: 17, slug: 'sinai', name: 'Sinai High Mountains', nameHe: 'טרק להר הגבוה בסיני', country: 'Egypt', countryHe: 'מצרים', flag: '🇪🇬',
+    id: 17, slug: 'sinai', name: 'Sinai High Mountains', nameHe: 'טרק להר הגבוה בסיני', comingSoon: true /* owner, 13 Dec 2026: Sinai shows as "בקרוב" and goes to the end of the row; the page stays up */, country: 'Egypt', countryHe: 'מצרים', flag: '🇪🇬',
     tagHe: 'סיני',
     elev: '2642m', elevNum: 2642, days: '6 ימים', daysEn: '6 days', type: 'Trekking', typeHe: 'טרק',
     diff: 'Challenging', diffHe: 'אתגרי', price: 950, priceStr: '$950', continent: 'africa',

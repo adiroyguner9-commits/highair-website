@@ -307,7 +307,8 @@ export const NAV_EXPS = [
     "elevNum": 2642,
     "continent": "africa",
     "type": "Trekking",
-    "typeHe": "טרק"
+    "typeHe": "טרק",
+    "comingSoon": true
   },
   {
     "id": 22,
@@ -901,7 +902,8 @@ export const CARD_EXPS = [
     "airtableEvents": [
       "Sinai"
     ],
-    "groupCapacity": 15
+    "groupCapacity": 15,
+    "comingSoon": true
   },
   {
     "id": 22,
