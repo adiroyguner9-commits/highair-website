@@ -2682,7 +2682,6 @@ export default function ExpeditionDetail() {
                 lineHeight: 1.4,
               }}>
                 {s.label}
-                {s.go && <span style={{ color: COLOR.primary, fontWeight: 600 }}>{isRtl ? ' · לפרטים ←' : ` · ${tx("Details →")}`}</span>}
               </div>
             </Cell>
             );
