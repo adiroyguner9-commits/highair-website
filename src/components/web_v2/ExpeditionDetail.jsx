@@ -1189,6 +1189,20 @@ export default function ExpeditionDetail() {
     : (loc(exp, "safariItinerary") || loc(exp, "extensionItinerary") || exp.safariItinerary || exp.extensionItinerary || []);
 
   /* ── Active itinerary based on tab ── */
+  /* Mockup of the review's six findings (owner, 13 Dec 2026: "תראה לי הדמיה לכל אחד"),
+     Kilimanjaro in Hebrew only, on a preview branch. */
+  const MOCK = isRtl && exp?.slug === 'kilimanjaro';
+  /* Climb-only costs paid on top of the price: "label - N$ לאדם" lines before the safari header */
+  const mockExtras = MOCK ? (() => {
+    const out = [];
+    for (const line of (exp.notIncluded || [])) {
+      if (/^ספארי:/.test(line)) break;
+      const m = line.match(/^(.*?)\s*-\s*(\d+)\$\s*לאדם/);
+      if (m) out.push({ label: m[1].trim(), amount: Number(m[2]) });
+    }
+    return out;
+  })() : [];
+  const mockExtrasSum = mockExtras.reduce((a, x) => a + x.amount, 0);
   const hasSafari = (exp?.safariItinerary?.length > 0) || (loc(exp, "safariItinerary")?.length > 0)
                  || (exp?.extensionItinerary?.length > 0) || (loc(exp, "extensionItinerary")?.length > 0);
   /* On a phone one package choice drives both the dates and the programme (owner, 17 Nov 2026) */
@@ -1754,6 +1768,22 @@ export default function ExpeditionDetail() {
 
         <Separator />
 
+        {/* Mockup: the safety list, until now only in the text for Google (owner review, 13 Dec 2026) */}
+        {MOCK && exp.safety?.length > 0 && (
+          <section style={{ padding: isMobile ? '40px 0 0' : '56px 0 0' }}>
+            <h2 style={{ fontFamily: "'Ploni', sans-serif", fontSize: 'clamp(26px, 3.5vw, 32px)', fontWeight: 700, color: '#0A0818', letterSpacing: '-0.02em', margin: '0 0 20px', direction: dir }}>
+              הבטיחות שלכם
+            </h2>
+            <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr 1fr' : 'repeat(4, 1fr)', gap: '12px', direction: dir }}>
+              {exp.safety.map((t, i) => (
+                <div key={i} style={{ background: '#fff', border: '1px solid #E9E7F3', borderRadius: RADIUS.lg, padding: '16px', display: 'flex', gap: '10px', alignItems: 'center' }}>
+                  <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke={COLOR.primary} strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0 }}><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6l8-3z" /><polyline points="9 12 11 14 15 10" /></svg>
+                  <span style={{ fontFamily: "'Ploni', sans-serif", fontSize: '15px', fontWeight: 600, color: '#2B2840', lineHeight: 1.4 }}>{t}</span>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
         {/* ── D+E. למה לטרק עם HighAir + חשוב לדעת - side by side ── */}
         <section style={{ padding: isMobile ? '48px 0' : '72px 0' }}>
           <div style={{
@@ -1775,8 +1805,20 @@ export default function ExpeditionDetail() {
                 background: '#fff', border: '1px solid #E9E7F3',
                 borderRadius: RADIUS.xl, padding: '24px 28px', direction: dir,
               }}>
-                {getWhyCards(exp, isRtl).map((card, i) => (
-                  <div key={i} style={{ display: isMobile && !whyOpen && i >= 5 ? 'none' : 'flex', gap: '10px', alignItems: 'flex-start', marginBottom: i < getWhyCards(exp, isRtl).length - 1 ? '12px' : 0 }}>
+                {(MOCK ? (() => {
+                  /* One line for all the store discounts (owner review, 13 Dec 2026) */
+                  const all = getWhyCards(exp, isRtl);
+                  const disc = all.filter(c => /הנחה/.test(c.title));
+                  if (disc.length < 2) return all;
+                  const pct = disc.map(c => Number((c.title.match(/(\d+)%/) || [])[1])).filter(Boolean);
+                  const names = disc.map(c => (c.title.match(/״([^״]+)״/) || c.title.match(/ - (.+)$/) || [])[1]).filter(Boolean);
+                  const merged = { icon: '🏷️', title: `הנחות של ${Math.min(...pct)}% עד ${Math.max(...pct)}% אצל השותפים שלנו: ${names.slice(0, -1).join(', ')} ו${names[names.length - 1]}`, desc: '' };
+                  const first = all.findIndex(c => /הנחה/.test(c.title));
+                  const rest = all.filter(c => !/הנחה/.test(c.title));
+                  rest.splice(first, 0, merged);
+                  return rest;
+                })() : getWhyCards(exp, isRtl)).map((card, i, arr) => (
+                  <div key={i} style={{ display: isMobile && !whyOpen && i >= 5 ? 'none' : 'flex', gap: '10px', alignItems: 'flex-start', marginBottom: i < arr.length - 1 ? '12px' : 0 }}>
                     <span style={{ color: COLOR.primary, fontWeight: 700, fontSize: '16px', marginTop: '2px', flexShrink: 0 }}>•</span>
                     <span style={{ fontFamily: "'Ploni', sans-serif", fontSize: '15px', color: '#2B2840', lineHeight: 1.6 }}>{card.title}</span>
                   </div>
@@ -1796,12 +1838,29 @@ export default function ExpeditionDetail() {
                 background: '#fff', border: '1px solid #E9E7F3',
                 borderRadius: RADIUS.xl, padding: '24px 28px', direction: dir,
               }}>
-                {notesShown.map((text, i) => (
-                    <div key={i} style={{ display: isMobile && !notesOpen && i >= 3 ? 'none' : 'flex', gap: '10px', alignItems: 'flex-start', marginBottom: i < notesShown.length - 1 ? '12px' : 0 }}>
-                      <span style={{ color: COLOR.primary, fontWeight: 700, fontSize: '16px', marginTop: '2px', flexShrink: 0 }}>•</span>
-                      <span style={{ fontFamily: "'Ploni', sans-serif", fontSize: '15px', color: '#2B2840', lineHeight: 1.6 }}>{text}</span>
-                    </div>
-                ))}
+                {(() => {
+                  /* Mockup: no "!" and the conditions in small print under the list (owner review, 13 Dec 2026) */
+                  const TERMS = /לא יורשה|ירידה מוקדמת|להישמע להוראות/;
+                  const calm = t => (MOCK ? t.replace(/!+\s*$/, '.') : t);
+                  const main = MOCK ? notesShown.filter(t => !TERMS.test(t)) : notesShown;
+                  const terms = MOCK ? notesShown.filter(t => TERMS.test(t)) : [];
+                  return (<>
+                    {main.map((text, i) => (
+                      <div key={i} style={{ display: isMobile && !notesOpen && i >= 3 ? 'none' : 'flex', gap: '10px', alignItems: 'flex-start', marginBottom: i < main.length - 1 ? '12px' : 0 }}>
+                        <span style={{ color: COLOR.primary, fontWeight: 700, fontSize: '16px', marginTop: '2px', flexShrink: 0 }}>•</span>
+                        <span style={{ fontFamily: "'Ploni', sans-serif", fontSize: '15px', color: '#2B2840', lineHeight: 1.6 }}>{calm(text)}</span>
+                      </div>
+                    ))}
+                    {terms.length > 0 && (
+                      <div style={{ borderTop: '1px solid #E9E7F3', marginTop: '18px', paddingTop: '14px' }}>
+                        <div style={{ fontFamily: "'Ploni', sans-serif", fontSize: '13px', fontWeight: 700, color: '#6B6B8A', marginBottom: '6px' }}>תנאי השתתפות</div>
+                        {terms.map((t, i) => (
+                          <p key={i} style={{ fontFamily: "'Ploni', sans-serif", fontSize: '13px', color: '#6B6B8A', lineHeight: 1.6, margin: '0 0 6px' }}>{calm(t)}</p>
+                        ))}
+                      </div>
+                    )}
+                  </>);
+                })()}
               </div>
             </div>
 
@@ -1954,6 +2013,13 @@ export default function ExpeditionDetail() {
                 </div>
               )}
 
+              {/* Mockup: what the climb costs in all, before flights and travel insurance (owner review, 13 Dec 2026) */}
+              {MOCK && mockExtras.length > 0 && (
+                <div style={{ background: '#F7F5FF', border: '1px solid #E9E3FF', borderRadius: RADIUS.lg, padding: '12px 16px', margin: '0 0 14px', fontFamily: "'Ploni', sans-serif", fontSize: '14px', color: '#2B2840', lineHeight: 1.6, direction: dir }}>
+                  <strong>{`מחיר הטיפוס ${exp.priceStr}`}</strong>
+                  {`, ובנוסף משלמים: ${mockExtras.map(x => `${x.label} ${x.amount}$`).join(', ')}. סה״כ ${(exp.price || 0) + mockExtrasSum}$, לא כולל טיסות וביטוח נסיעות.`}
+                </div>
+              )}
               {/* Group cards */}
               {(() => {
                 const displayGroups = monthRow ? visibleGroups : groupsForYear;
@@ -2019,6 +2085,11 @@ export default function ExpeditionDetail() {
                           {formatDateRange(g.departure, g.returnDate)}
                         </span>
                       </div>
+                      {MOCK && !isExtensionGroup(g) && exp.priceStr && (
+                        <span style={{ fontFamily: "'Ploni', sans-serif", fontSize: '13px', fontWeight: 700, color: isFull ? '#9CA3AF' : COLOR.primary, whiteSpace: 'nowrap' }}>
+                          {exp.priceStr}
+                        </span>
+                      )}
                       {/* An expedition sold in two lengths listed both dates here
                           with nothing but an end date to tell them apart, so two
                           rows read as one departure printed twice (owner, Aug 23
@@ -2529,7 +2600,9 @@ export default function ExpeditionDetail() {
   })();
   const SECTION_ORDER = isSafariExp
     ? ['intro', 'included', 'programme', 'why', 'dates', 'reviews', 'videos', 'faq', 'photos', 'summit']
-    : ['intro', 'dates', 'reviews', 'programme', 'included', 'videos', 'summit', 'photos', 'why', 'faq'];
+    : MOCK
+      ? ['intro', 'dates', 'reviews', 'why', 'programme', 'included', 'videos', 'summit', 'photos', 'faq']   /* mockup: "why" right after the reviews */
+      : ['intro', 'dates', 'reviews', 'programme', 'included', 'videos', 'summit', 'photos', 'why', 'faq'];
 
   /* ─────────────── RENDER ─────────────────────────────────────── */
   return (
