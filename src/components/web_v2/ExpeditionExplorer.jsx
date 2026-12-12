@@ -265,8 +265,9 @@ export default function ExpeditionExplorer({ type, hideHeading = false, stackOnM
      still low → high (owner, 12 Dec 2026: "תטפל בהכל" on the home page review). The full
      climbs/treks pages keep the plain altitude order. */
   const isSoon     = e => !e.soldOut && !!e.comingSoon;
+  const LAST_SLUG  = 'sinai';   /* owner, 13 Dec 2026: Sinai at the very end of the home row */
   const cards      = (!fullPage && filterable)
-    ? [...tierCards.filter(e => !isSoon(e)), ...tierCards.filter(isSoon)]
+    ? [...tierCards.filter(e => !isSoon(e)), ...tierCards.filter(e => isSoon(e) && e.slug !== LAST_SLUG), ...tierCards.filter(e => e.slug === LAST_SLUG)]
     : tierCards;
 
   /* Recalculate card width when container resizes */
