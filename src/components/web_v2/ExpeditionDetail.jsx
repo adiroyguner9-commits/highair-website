@@ -56,6 +56,9 @@ import {
   NAV_SENTINEL_ID,
 } from './SafariDetailSections.jsx';
 
+/* The gear line in the included list stays plain text, no link to the article (owner, 13 Dec 2026). */
+const SHOW_GEAR_LINK = false;
+
 /* ─── Translation helpers ───────────────────────────────────────── */
 const HE_TO_EN_MONTHS = {
   'ינואר':'January','פברואר':'February','מרץ':'March','אפריל':'April',
@@ -1373,7 +1376,7 @@ export default function ExpeditionDetail() {
                     </div>
                     <span style={{ fontFamily: "'Ploni', sans-serif", fontSize: isMobile ? '14px' : '15px', color: '#3D3B5A', lineHeight: isMobile ? 1.5 : 1.6 }}>{
                       /* "רשימת ציוד מפורטת" opens the trip's gear article, where there is one (owner, 29 Nov 2026) */
-                      isRtl && GEAR_ARTICLE_FOR_TRIP[exp.slug] && GEAR_LINE.test(item)
+                      SHOW_GEAR_LINK && isRtl && GEAR_ARTICLE_FOR_TRIP[exp.slug] && GEAR_LINE.test(item)
                         ? <><Link to={`/blog/${GEAR_ARTICLE_FOR_TRIP[exp.slug]}`} style={{ color: '#6D28D9', fontWeight: 700, textDecoration: 'underline', textUnderlineOffset: '3px' }}>{item.match(GEAR_LINE)[0]}</Link>{item.replace(GEAR_LINE, '')}</>
                         : item
                     }</span>
@@ -1438,7 +1441,7 @@ export default function ExpeditionDetail() {
                       </div>
                       <span style={{ fontFamily: "'Ploni', sans-serif", fontSize: isMobile ? '14px' : '15px', color: '#3D3B5A', lineHeight: isMobile ? 1.5 : 1.6 }}>{
                       /* "רשימת ציוד מפורטת" opens the trip's gear article, where there is one (owner, 29 Nov 2026) */
-                      isRtl && GEAR_ARTICLE_FOR_TRIP[exp.slug] && GEAR_LINE.test(item)
+                      SHOW_GEAR_LINK && isRtl && GEAR_ARTICLE_FOR_TRIP[exp.slug] && GEAR_LINE.test(item)
                         ? <><Link to={`/blog/${GEAR_ARTICLE_FOR_TRIP[exp.slug]}`} style={{ color: '#6D28D9', fontWeight: 700, textDecoration: 'underline', textUnderlineOffset: '3px' }}>{item.match(GEAR_LINE)[0]}</Link>{item.replace(GEAR_LINE, '')}</>
                         : item
                     }</span>
@@ -1477,7 +1480,7 @@ export default function ExpeditionDetail() {
                       </div>
                       <span style={{ fontFamily: "'Ploni', sans-serif", fontSize: isMobile ? '14px' : '15px', color: '#3D3B5A', lineHeight: isMobile ? 1.5 : 1.6 }}>{
                       /* "רשימת ציוד מפורטת" opens the trip's gear article, where there is one (owner, 29 Nov 2026) */
-                      isRtl && GEAR_ARTICLE_FOR_TRIP[exp.slug] && GEAR_LINE.test(item)
+                      SHOW_GEAR_LINK && isRtl && GEAR_ARTICLE_FOR_TRIP[exp.slug] && GEAR_LINE.test(item)
                         ? <><Link to={`/blog/${GEAR_ARTICLE_FOR_TRIP[exp.slug]}`} style={{ color: '#6D28D9', fontWeight: 700, textDecoration: 'underline', textUnderlineOffset: '3px' }}>{item.match(GEAR_LINE)[0]}</Link>{item.replace(GEAR_LINE, '')}</>
                         : item
                     }</span>

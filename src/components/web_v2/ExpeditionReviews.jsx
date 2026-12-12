@@ -13,6 +13,7 @@ import { ratingText } from '../../data/googleRating.js';
 import { GOOGLE_REVIEWS_URL } from '../../data/googleReviews.js';
 
 const CUT = { mobile: 150, desktop: 190 };
+const LINES = 5;
 
 function GoogleG({ size = 20 }) {
   return (
@@ -59,21 +60,29 @@ function Card({ review, isMobile, flex }) {
         <GoogleG />
       </div>
       <Stars n={review.rating || 5} />
-      <p style={{
+      {/* Every closed card is the same height (owner, 13 Dec 2026: the review cards should be
+          uniform): the text takes exactly LINES lines, and the "קראו עוד" row is kept even on a
+          short review, so a short one no longer makes a shorter card. */}
+      <p style={open ? {
+        margin: 0, fontSize: '15px', lineHeight: 1.7, color: '#3D3B5A', maxHeight: '340px', overflowY: 'auto',
+      } : {
         margin: 0, fontSize: '15px', lineHeight: 1.7, color: '#3D3B5A',
-        maxHeight: open ? '340px' : undefined, overflowY: open ? 'auto' : undefined,
+        height: `${1.7 * LINES}em`, overflow: 'hidden',
+        display: '-webkit-box', WebkitLineClamp: LINES, WebkitBoxOrient: 'vertical',
       }}>
         {open ? review.text : cut(review.text, limit)}
       </p>
-      {long && (
-        <button type="button" onClick={() => setOpen(o => !o)} aria-expanded={open}
-          style={{
-            alignSelf: 'flex-start', background: 'none', border: 0, padding: '6px 0', minHeight: '32px',
-            color: COLOR.primary, font: "700 14px 'Ploni', sans-serif", cursor: 'pointer',
-          }}>
-          {open ? 'פחות' : 'קראו עוד'}
-        </button>
-      )}
+      <div style={{ minHeight: '32px', display: 'flex' }}>
+        {long && (
+          <button type="button" onClick={() => setOpen(o => !o)} aria-expanded={open}
+            style={{
+              alignSelf: 'flex-start', background: 'none', border: 0, padding: '6px 0', minHeight: '32px',
+              color: COLOR.primary, font: "700 14px 'Ploni', sans-serif", cursor: 'pointer',
+            }}>
+            {open ? 'פחות' : 'קראו עוד'}
+          </button>
+        )}
+      </div>
     </div>
   );
 }
