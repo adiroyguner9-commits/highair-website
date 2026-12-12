@@ -169,7 +169,7 @@ const getWhyCards = (exp, isRtl) => {
      HighAir traveler. */
   if (exp?.type === 'Safari') {
     return isRtl ? [
-      { icon: '📱', title: 'אזור אישי לכל מטייל באפליקציה שלנו - כל המסע במקום אחד', desc: '' },
+      { icon: '📱', title: 'אזור אישי לכל מטייל באפליקציה שלנו', desc: '' },
       { icon: '🎒', title: 'רשימת ציוד לספארי', desc: '' },
       { icon: '✈️', title: 'סגירת טיסה אטרקטיבית', desc: '' },
       { icon: '🛡️', title: 'סגירת ביטוח אטרקטיבי', desc: '' },
@@ -214,7 +214,7 @@ const getWhyCards = (exp, isRtl) => {
     ];
   }
   return [
-    { icon: '📱', title: 'אזור אישי לכל מטפס באפליקציה שלנו - כל המסע במקום אחד', desc: '' },
+    { icon: '📱', title: 'אזור אישי לכל מטפס באפליקציה שלנו', desc: '' },
     { icon: '🏋️', title: `תכנית אימונים כהכנה ל${activity}`, desc: '' },
     { icon: '🎒', title: `רשימת ציוד ל${activity}`, desc: '' },
     { icon: '✈️', title: 'סגירת טיסה אטרקטיבית', desc: '' },
