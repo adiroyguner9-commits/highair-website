@@ -12,7 +12,7 @@ import { useGoogleRating } from '../../website/useGoogleRating.js';
 import { ratingText } from '../../data/googleRating.js';
 import { GOOGLE_REVIEWS_URL } from '../../data/googleReviews.js';
 
-const CUT = { mobile: 150, desktop: 190 };
+const CUT = { mobile: 200, desktop: 240 };
 const LINES = 5;
 
 function GoogleG({ size = 20 }) {
