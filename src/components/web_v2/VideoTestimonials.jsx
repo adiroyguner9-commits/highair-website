@@ -67,7 +67,7 @@ function VideoCard({ video, onClick, flex }) {
           alt={video.name}
           onError={toOldCover}
           /* YouTube answers a missing portrait frame with a small grey placeholder, not an error */
-          onLoad={(e) => { if (portrait && e.currentTarget.naturalWidth <= 120) toOldCover(); }}
+          onLoad={(e) => { const im = e.currentTarget; if (portrait && im.naturalHeight <= im.naturalWidth) toOldCover(); }}
           style={{
             width: '100%', height: '100%',
             objectFit: 'cover',
