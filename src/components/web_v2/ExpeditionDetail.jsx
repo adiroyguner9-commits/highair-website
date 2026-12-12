@@ -169,19 +169,19 @@ const getWhyCards = (exp, isRtl) => {
      HighAir traveler. */
   if (exp?.type === 'Safari') {
     return isRtl ? [
-      { icon: '📱', title: 'אזור אישי לכל מטייל באפליקציה שלנו - כל המסע במקום אחד', desc: '' },
+      { icon: '📱', title: 'אזור אישי לכל מטייל באפליקציה שלנו', desc: '' },
       { icon: '🎒', title: 'רשימת ציוד לספארי', desc: '' },
       { icon: '✈️', title: 'סגירת טיסה אטרקטיבית', desc: '' },
       { icon: '🛡️', title: 'סגירת ביטוח אטרקטיבי', desc: '' },
       { icon: '🏬', title: '10% הנחה על ציוד בחנות ״לפידות״', desc: '' },
-      { icon: '🕶️', title: '15% הנחה על משקפי ספורט בחנות ״Swift Optics״', desc: '' },
+      { icon: '🕶️', title: '15% הנחה על משקפיים ב״Swift Optics״', desc: '' },
       { icon: '🏪', title: '20% הנחה על ציוד בחנות ״גרביטי״', desc: '' },
       { icon: '🏪', title: '20% הנחה על ציוד ברשת ״אלפין סטייל״', desc: '' },
       { icon: '🏬', title: '25% הנחה על ציוד ברשת ״פקל חגור״', desc: '' },
-      { icon: '🥤', title: '25% הנחה על תוספי מזון בחנות ״פרו ראנר״', desc: '' },
+      { icon: '🥤', title: '25% הנחה על תוספי מזון ב״פרו ראנר״', desc: '' },
       { icon: '📋', title: `מדריך להוצאת ויזה ל${country}`, desc: '' },
       { icon: '🤝', title: 'השתתפות בטיולי הקהילה שלנו', desc: '' },
-      { icon: '📞', title: 'ליווי 24/7 משלב ההכנה ולאורך כל הספארי', desc: '' },
+      { icon: '📞', title: 'ליווי 24/7 לאורך כל הספארי', desc: '' },
     ] : [
       { icon: '📱', title: tx('A personal area for every traveler in our app - the whole journey in one place'), desc: '' },
       { icon: '🎒', title: tx('Safari gear list'), desc: '' },
@@ -214,19 +214,19 @@ const getWhyCards = (exp, isRtl) => {
     ];
   }
   return [
-    { icon: '📱', title: 'אזור אישי לכל מטפס באפליקציה שלנו - כל המסע במקום אחד', desc: '' },
+    { icon: '📱', title: 'אזור אישי לכל מטפס באפליקציה שלנו', desc: '' },
     { icon: '🏋️', title: `תכנית אימונים כהכנה ל${activity}`, desc: '' },
     { icon: '🎒', title: `רשימת ציוד ל${activity}`, desc: '' },
     { icon: '✈️', title: 'סגירת טיסה אטרקטיבית', desc: '' },
     { icon: '🛡️', title: 'סגירת ביטוח אטרקטיבי', desc: '' },
     { icon: '📡', title: '10% הנחה על מכשיר לווייני - מגנוס', desc: '' },
     { icon: '🏬', title: '10% הנחה על ציוד בחנות ״לפידות״', desc: '' },
-    { icon: '🕶️', title: '15% הנחה על משקפי ספורט בחנות ״Swift Optics״', desc: '' },
+    { icon: '🕶️', title: '15% הנחה על משקפיים ב״Swift Optics״', desc: '' },
     { icon: '🏪', title: '20% הנחה על ציוד בחנות ״גרביטי״', desc: '' },
     { icon: '🏪', title: '20% הנחה על ציוד ברשת ״אלפין סטייל״', desc: '' },
     { icon: '🏬', title: '25% הנחה על ציוד ברשת ״פקל חגור״', desc: '' },
-    { icon: '🥤', title: '25% הנחה על תוספי מזון בחנות ״פרו ראנר״', desc: '' },
-    { icon: '🏔️', title: 'דף מידע לגבי מחלת גבהים והתמודדות איתה', desc: '' },
+    { icon: '🥤', title: '25% הנחה על תוספי מזון ב״פרו ראנר״', desc: '' },
+    { icon: '🏔️', title: 'דף מידע על מחלת גבהים', desc: '' },
     ...(exp?.continent !== 'europe' ? [{ icon: '📋', title: `מדריך להוצאת ויזה ל${country}`, desc: '' }] : []),
     { icon: '🤝', title: 'השתתפות בטיולי הקהילה שלנו', desc: '' },
     { icon: '📞', title: `ליווי 24/7 משלב ההכנה ובמהלך ה${activity}`, desc: '' },
@@ -1773,12 +1773,12 @@ export default function ExpeditionDetail() {
               </h2>
               <div style={{
                 background: '#fff', border: '1px solid #E9E7F3',
-                borderRadius: RADIUS.xl, padding: '24px 28px', direction: dir,
+                borderRadius: RADIUS.xl, padding: isMobile ? '22px 18px' : '24px 28px', direction: dir,
               }}>
                 {getWhyCards(exp, isRtl).map((card, i) => (
                   <div key={i} style={{ display: isMobile && !whyOpen && i >= 5 ? 'none' : 'flex', gap: '10px', alignItems: 'flex-start', marginBottom: i < getWhyCards(exp, isRtl).length - 1 ? '12px' : 0 }}>
                     <span style={{ color: COLOR.primary, fontWeight: 700, fontSize: '16px', marginTop: '2px', flexShrink: 0 }}>•</span>
-                    <span style={{ fontFamily: "'Ploni', sans-serif", fontSize: '15px', color: '#2B2840', lineHeight: 1.6 }}>{card.title}</span>
+                    <span style={{ fontFamily: "'Ploni', sans-serif", fontSize: '15px', color: '#2B2840', lineHeight: 1.6, whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis', minWidth: 0 }}>{card.title}</span>{/* one line each (owner, 13 Dec 2026) */}
                   </div>
                 ))}
               </div>
