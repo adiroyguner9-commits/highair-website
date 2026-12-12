@@ -3234,9 +3234,8 @@ export default function ExpeditionDetail() {
           ? (isRtl ? 'להרשמה ותשלום מקדמה ←' : tx("Register & Pay Deposit →"))
           : (isRtl ? 'לתיאום שיחה עם מומחה ←' : tx("Get Dates & Prices →"));
         const price = filled(exp.priceStr);
-        /* "9 ימים | ספארי +3" → "9 ימים": the bar has room for the trip's own length only */
-        const tripDays = String((isRtl ? exp.days : (loc(exp, "days") || exp.days)) || '').split('|')[0].trim();
-        const tripLine = [isRtl ? exp.nameHe : (loc(exp, "name") || exp.name), tripDays].filter(Boolean).join(' · ');
+        /* Trip name only, no length (owner, 12 Dec 2026) */
+        const tripLine = isRtl ? exp.nameHe : (loc(exp, "name") || exp.name);
         const stepLine = atCall
           ? (isRtl ? 'שלב 2 מתוך 2: מועד לשיחה' : tx("Step 2 of 2: Time for a call"))
           : (isRtl ? 'שלב 1 מתוך 2: הפרטים שלכם' : tx("Step 1 of 2: Your details"));
