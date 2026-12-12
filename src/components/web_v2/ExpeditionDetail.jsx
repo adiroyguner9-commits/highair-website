@@ -3273,7 +3273,7 @@ export default function ExpeditionDetail() {
                 background: COLOR.primary, color: '#fff', cursor: 'pointer',
                 fontFamily: "'Ploni', sans-serif", fontSize: '15px', fontWeight: 700,
                 padding: '12px 10px', whiteSpace: 'nowrap', overflow: 'hidden', textOverflow: 'ellipsis',
-                boxShadow: '0 6px 18px rgba(109,40,217,0.4)',
+                boxShadow: 'none',
               }}
             >
               {ctaLabel}
