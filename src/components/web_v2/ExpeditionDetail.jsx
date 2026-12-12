@@ -40,6 +40,8 @@ import PhotoGallery from './PhotoGallery.jsx';   // the gallery, shared with the
 import GALLERY from '../../website/galleryManifest.json';
 import { galleryFor } from '../../website/galleryAbroad.js';
 import VideoTestimonials from './VideoTestimonials.jsx';
+import ExpeditionReviews, { RatingPill } from './ExpeditionReviews.jsx';
+import { GOOGLE_REVIEWS_BY_SLUG, GOOGLE_REVIEWS_HEADING, GOOGLE_REVIEWS_URL } from '../../data/googleReviews.js';
 import { HIDDEN_ON_EN } from '../../data/expeditionGroups.js';
 import { groupEventsOf } from '../../website/sites.js';
 /* Safari-only blocks. Every one is rendered behind an isSafariExp gate, so a
@@ -1099,6 +1101,8 @@ export default function ExpeditionDetail() {
 
   /* ── Derived data ── */
   const reviews = exp.reviews?.length ? exp.reviews : (isRtl ? DEFAULT_REVIEWS : DEFAULT_REVIEWS_EN);
+  /* Real Google reviews for this trip, Hebrew site only (owner, 12 Dec 2026) */
+  const googleReviews = isRtl ? (GOOGLE_REVIEWS_BY_SLUG[exp.slug] || null) : null;
 
   const notIncludedRaw = isRtl
     ? (exp.notIncluded?.length ? exp.notIncluded : DEFAULT_NOT_INCLUDED)
@@ -1192,6 +1196,9 @@ export default function ExpeditionDetail() {
   const includedTotal = [...includedItems, ...notIncluded, ...extrasItems].filter(isPlainRow).length;
 
   const sections = {
+    reviews: googleReviews ? (
+      <ExpeditionReviews reviews={googleReviews} heading={GOOGLE_REVIEWS_HEADING[exp.slug]} isMobile={isMobile} />
+    ) : null,
     intro: (<>
         {/* ── A. מבוא ──────────────────────────── */}
         <section id={isSafariExp ? 'sf-overview' : undefined} style={{ padding: isMobile ? '48px 0' : '72px 0' }}>
@@ -2409,8 +2416,8 @@ export default function ExpeditionDetail() {
     </>),
   };
   const SECTION_ORDER = isSafariExp
-    ? ['intro', 'included', 'programme', 'why', 'dates', 'videos', 'faq', 'photos', 'summit']
-    : ['intro', 'dates', 'programme', 'included', 'videos', 'summit', 'photos', 'why', 'faq'];
+    ? ['intro', 'included', 'programme', 'why', 'dates', 'reviews', 'videos', 'faq', 'photos', 'summit']
+    : ['intro', 'dates', 'reviews', 'programme', 'included', 'videos', 'summit', 'photos', 'why', 'faq'];
 
   /* ─────────────── RENDER ─────────────────────────────────────── */
   return (
@@ -2525,6 +2532,8 @@ export default function ExpeditionDetail() {
 
           {/* Tagline + CTA - pinned to bottom */}
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center', gap: isMobile ? '14px' : '18px' }}>
+          {/* Google rating, Hebrew site (owner, 12 Dec 2026): seen even by those who leave early */}
+          {isRtl && <RatingPill href={googleReviews ? '#reviews' : GOOGLE_REVIEWS_URL} isMobile={isMobile} />}
           {/* Tagline */}
           <p style={{
             fontFamily: "'Ploni', sans-serif",
