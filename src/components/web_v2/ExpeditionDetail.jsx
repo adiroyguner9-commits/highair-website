@@ -2436,7 +2436,8 @@ export default function ExpeditionDetail() {
               {summitZoom !== null && exp.summitUpdates[summitZoom] && (() => {
                 const z = exp.summitUpdates[summitZoom];
                 const zName = isRtl ? z.name : (loc(z, "name") || z.name);
-                return (
+                /* On document.body: a section's own styles can trap a fixed layer inside it */
+                return createPortal(
                   <div
                     role="dialog" aria-modal="true" aria-label={zName}
                     onClick={() => setSummitZoom(null)}
@@ -2467,7 +2468,8 @@ export default function ExpeditionDetail() {
                         {isRtl ? z.date : localMonths(loc(z, "date") || z.date)}
                       </div>
                     </div>
-                  </div>
+                  </div>,
+                  document.body
                 );
               })()}
             </section>
