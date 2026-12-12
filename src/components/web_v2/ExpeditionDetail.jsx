@@ -2308,6 +2308,7 @@ export default function ExpeditionDetail() {
             hint={isRtl ? 'לחץ להגדלה' : tx("Tap to zoom")}
             isRtl={isRtl}
             isMobile={isMobile}
+            mobileCarousel
           />
         </section>
         </>

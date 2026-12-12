@@ -26,7 +26,7 @@ import CarouselDot from './CarouselDot.jsx';
 
 const CARD_HEIGHT = 280; // px — fixed for all cards
 
-export default function MobilePhotoCarousel({ images, altPrefix = '', onImageClick, hint, isRtl = false, thumbOf = src => src }) {
+export default function MobilePhotoCarousel({ images, altPrefix = '', onImageClick, hint, isRtl = false, thumbOf = src => src, cardHeight = CARD_HEIGHT }) {
   const [activeIdx, setActiveIdx]             = useState(0);
   const [imgOrientations, setImgOrientations] = useState({}); // 'landscape' | 'portrait'
   /* Slides up to here have their photo. The rest wait until they are next: in a
@@ -90,7 +90,7 @@ export default function MobilePhotoCarousel({ images, altPrefix = '', onImageCli
                 scrollSnapAlign: 'center',
                 borderRadius:    RADIUS.xl,
                 overflow:        'hidden',
-                height:          `${CARD_HEIGHT}px`,
+                height:          `${cardHeight}px`,
                 cursor:          onImageClick ? 'zoom-in' : 'default',
                 position:        'relative',
                 boxShadow:       '0 4px 20px rgba(0,0,0,0.15)',

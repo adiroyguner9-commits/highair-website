@@ -15,13 +15,15 @@
  *   altOf         – (index) => alt text (grid and lightbox)
  *   hint          – badge on the first phone card ("לחץ להגדלה")
  *   isRtl, isMobile
+ *   mobileCarousel – trip pages: on phones, the swipe carousel of large photos
+ *                   in place of the mosaic (preview, owner, 13 Dec 2026)
  */
 import { tx } from '../../website/lang.js';
 import { useState, useEffect, useRef } from 'react';
 import { RADIUS } from '../../website/theme.js';
 import MobilePhotoCarousel from './MobilePhotoCarousel.jsx';
 
-export default function PhotoGallery({ images, orientations = {}, thumbOf = src => src, altPrefix = '', altOf = i => `${altPrefix} ${i + 1}`.trim(), hint, isRtl, isMobile }) {
+export default function PhotoGallery({ images, orientations = {}, thumbOf = src => src, altPrefix = '', altOf = i => `${altPrefix} ${i + 1}`.trim(), hint, isRtl, isMobile, mobileCarousel = false }) {
   const [lightboxIdx, setLightboxIdx] = useState(null);
   const [measured, setMeasured] = useState({});
   const [loadedFull, setLoadedFull] = useState({});   // originals that have arrived, by index
@@ -56,7 +58,7 @@ export default function PhotoGallery({ images, orientations = {}, thumbOf = src 
   return (
     <>
       {/* ── Mobile: snap carousel / Desktop: masonry ── */}
-      {isMobile && images.length >= 3 ? (
+      {isMobile && images.length >= 3 && !mobileCarousel ? (
         /* Phone mosaic (owner, 17 Nov 2026, "בוא ננסה"): one large photo and up to four
            small ones, the last carrying "+N"; a tap opens the full-screen viewer at that
            photo. Five photos at a glance instead of one. Trip pages and the homepage alike. */
@@ -99,6 +101,7 @@ export default function PhotoGallery({ images, orientations = {}, thumbOf = src 
             thumbOf={thumbOf}
             hint={hint}
             isRtl={isRtl}
+            cardHeight={mobileCarousel ? 340 : undefined}
           />
         </div>
       ) : (
