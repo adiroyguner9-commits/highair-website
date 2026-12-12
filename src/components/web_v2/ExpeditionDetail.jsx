@@ -2418,19 +2418,25 @@ export default function ExpeditionDetail() {
         )}
     </>),
   };
-  /* The wide photo between sections (trek and climbing pages): a dawn shot where the
-     trip has one, otherwise the trip's own second landscape gallery photo (the first
-     already opens the photo section), otherwise its first. */
+  /* The wide photo between sections (trek and climbing pages): a dawn or mountain shot
+     from that trip's own region where we have one, each with the part of the picture to
+     keep in view; otherwise the trip's first landscape gallery photo. */
   const PHOTO_BAND_BY_SLUG = {
-    kilimanjaro: '/images/blog/kilimanjaro-machame.webp',
-    'kilimanjaro-kosher': '/images/blog/kilimanjaro-machame.webp',
+    kilimanjaro: ['/images/blog/kilimanjaro-machame.webp', '50% 70%'],
+    'kilimanjaro-kosher': ['/images/blog/kilimanjaro-machame.webp', '50% 70%'],
+    'everest-base-camp': ['/images/blog/everest-diary/050.webp', '50% 30%'],
+    'peaks-of-balkan': ['/images/blog/balkan-diary/032.webp', '50% 35%'],
+    annapurna: ['/images/blog/annapurna-himalaya.webp', '50% 50%'],
+    aconcagua: ['/images/blog/aconcagua.jpg', '50% 40%'],
+    'manaslu-circuit': ['/images/blog/manaslu-mountain.webp', '50% 45%'],
+    manaslu: ['/images/blog/manaslu-mountain.webp', '50% 45%'],
   };
   const photoBand = (() => {
     if (isSafariExp) return null;
     if (PHOTO_BAND_BY_SLUG[exp.slug]) return PHOTO_BAND_BY_SLUG[exp.slug];
     const wide = validGalleryImages.filter((_, i) => imgOrientations[i] === 'landscape');
-    const pick = wide[1] || wide[0] || validGalleryImages[0];
-    return pick ? thumbOf(pick) : null;
+    const pick = wide[0] || validGalleryImages[0];
+    return pick ? [thumbOf(pick), '50% 50%'] : null;
   })();
   const SECTION_ORDER = isSafariExp
     ? ['intro', 'included', 'programme', 'why', 'dates', 'reviews', 'videos', 'faq', 'photos', 'summit']
@@ -2823,7 +2829,7 @@ export default function ExpeditionDetail() {
                     (owner, 12 Dec 2026: "תוסיף את התמונת שחר בין האזורים"). */}
                 {key === 'programme' && photoBand && (
                   <div className="ha-photo-band" aria-hidden="true">
-                    <img src={photoBand} alt="" loading="lazy" decoding="async" />
+                    <img src={photoBand[0]} alt="" loading="lazy" decoding="async" style={{ objectPosition: photoBand[1] }} />
                   </div>
                 )}
                 <div className={i % 2 ? 'ha-band' : undefined}>{sections[key]}</div>
