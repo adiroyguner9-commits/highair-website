@@ -684,10 +684,11 @@ export default function ExpeditionDetail() {
   /* Kilimanjaro's two packages as a tab, one list at a time (owner, 17 Nov 2026). */
   const [kiliPkg, setKiliPkg]               = useState('climb');
   /* The phone's collapsed intro and lists: first paragraph, 6 + 4 included rows, 5 reasons, 3 notes */
-  const [introOpen, setIntroOpen]       = useState(false);
+  /* Intro, reasons and notes are always shown in full, no "read more" (owner, 12 Dec 2026) */
+  const introOpen = true;
   const [includedOpen, setIncludedOpen] = useState(false);
-  const [whyOpen, setWhyOpen]           = useState(false);
-  const [notesOpen, setNotesOpen]       = useState(false);
+  const whyOpen = true;
+  const notesOpen = true;
   /* Summit updates: which card's photo is open full size (null = none) */
   const [summitZoom, setSummitZoom]     = useState(null);
   const summitCount = exp?.summitUpdates?.length || 0;
@@ -1271,10 +1272,6 @@ export default function ExpeditionDetail() {
                         {cta}
                       </p>
                     )}
-                    {isMobile && (body.length > 1 || cta) && (
-                      <MoreToggle open={introOpen} onClick={() => setIntroOpen(o => !o)}
-                        moreLabel={isRtl ? 'להמשך קריאה' : tx("Read more")} lessLabel={isRtl ? 'הצגה מקוצרת' : tx("Show less")} />
-                    )}
                   </>
                 );
               })()}
@@ -1782,11 +1779,6 @@ export default function ExpeditionDetail() {
                   </div>
                 ))}
               </div>
-              {isMobile && getWhyCards(exp, isRtl).length > 5 && (
-                <MoreToggle open={whyOpen} onClick={() => setWhyOpen(o => !o)}
-                  moreLabel={isRtl ? `הצגת כל ${getWhyCards(exp, isRtl).length} היתרונות` : tx("Show all")}
-                  lessLabel={isRtl ? 'הצגה מקוצרת' : tx("Show less")} />
-              )}
             </div>
 
             {/* ── E. חשוב לדעת ── */}
@@ -1808,11 +1800,6 @@ export default function ExpeditionDetail() {
                     </div>
                 ))}
               </div>
-              {isMobile && notesShown.length > 3 && (
-                <MoreToggle open={notesOpen} onClick={() => setNotesOpen(o => !o)}
-                  moreLabel={isRtl ? `הצגת כל ${notesShown.length} הנקודות` : tx("Show all")}
-                  lessLabel={isRtl ? 'הצגה מקוצרת' : tx("Show less")} />
-              )}
             </div>
 
           </div>
