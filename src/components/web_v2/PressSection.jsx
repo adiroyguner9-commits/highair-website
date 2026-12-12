@@ -320,8 +320,8 @@ function MagLead({ item, isRtl, isMobile }) {
       gridTemplateColumns: isMobile ? 'minmax(0, 1fr)' : 'minmax(0, 1.55fr) minmax(0, 1fr)',
       gap: isMobile ? '18px' : '40px',
       alignItems: 'center',
-      paddingBottom: isMobile ? '28px' : '44px',
-      borderBottom: HAIR,
+      paddingBottom: isMobile ? '28px' : 0,
+      borderBottom: isMobile ? HAIR : 'none',
     }}>
       {videoId && <div style={{ margin: isMobile ? '0 -5vw' : 0 }}><PressVideo videoId={videoId} title={title} isRtl={isRtl} /></div>}
       <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
