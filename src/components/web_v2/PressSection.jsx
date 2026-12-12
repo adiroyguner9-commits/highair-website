@@ -291,8 +291,165 @@ function NavArrow({ direction, disabled, onClick, isRtl }) {
 
 const GAP = 20;
 
+/* ── Magazine layout (home page only; owner, 12 Dec 2026: "בדף בית תעשה היי אייר בתקשורת כמו
+   המגזין"): the "magazine with photos" direction of the trip-page design review. White, no
+   boxes or shadows, numbered items (01, 02...), the outlet as a purple word, hairlines between
+   items, and the newest piece as a big lead story. ── */
+const HAIR = '1px solid #E7E5EF';
+const num = i => String(i + 1).padStart(2, '0');
+
+function MagMeta({ item, index, isRtl, size = 15 }) {
+  const { outlet, outletEn, date } = item;
+  return (
+    <div style={{ display: 'flex', alignItems: 'baseline', gap: '10px', fontFamily: "'Ploni', sans-serif" }}>
+      <span style={{ fontSize: `${size}px`, fontWeight: 800, color: '#6D28D9' }}>{num(index)}</span>
+      <span style={{ fontSize: FS.sm, fontWeight: 700, color: '#0A0818' }}>{isRtl ? outlet : (outletEn || outlet)}</span>
+      {date && <span style={{ fontSize: FS.sm, fontWeight: 400, color: '#6B6B8A' }}>· {date}</span>}
+    </div>
+  );
+}
+
+/* Lead story: big video, then the number, outlet, a large headline and the text (side by side on desktop). */
+function MagLead({ item, isRtl, isMobile }) {
+  const videoId = item.isVideo ? getYouTubeId(item.href) : null;
+  const title = isRtl ? item.headline : (item.headlineEn || item.headline);
+  const text = isRtl ? item.excerpt : (item.excerptEn || item.excerpt);
+  return (
+    <article style={{
+      display: 'grid',
+      gridTemplateColumns: isMobile ? '1fr' : 'minmax(0, 1.55fr) minmax(0, 1fr)',
+      gap: isMobile ? '18px' : '40px',
+      alignItems: 'center',
+      paddingBottom: isMobile ? '28px' : '44px',
+      borderBottom: HAIR,
+    }}>
+      {videoId && <div style={{ margin: isMobile ? '0 -5vw' : 0 }}><PressVideo videoId={videoId} title={title} isRtl={isRtl} /></div>}
+      <div style={{ display: 'flex', flexDirection: 'column', gap: '12px' }}>
+        <MagMeta item={item} index={0} isRtl={isRtl} size={isMobile ? 15 : 17} />
+        <h3 style={{
+          fontFamily: "'Ploni', sans-serif",
+          fontSize: isMobile ? '24px' : 'clamp(26px, 2.4vw, 32px)',
+          fontWeight: 800, color: '#0A0818', margin: 0,
+          letterSpacing: '-0.02em', lineHeight: 1.2,
+        }}>{title}</h3>
+        <p style={{ fontFamily: "'Ploni', sans-serif", fontSize: FS.body, fontWeight: 300, color: '#4B4869', margin: 0, lineHeight: 1.7 }}>
+          {text}
+        </p>
+      </div>
+    </article>
+  );
+}
+
+/* Desktop: a column of the grid (video, number + outlet, headline, text), a hairline on top. */
+function MagItem({ item, index, isRtl }) {
+  const videoId = item.isVideo ? getYouTubeId(item.href) : null;
+  const title = isRtl ? item.headline : (item.headlineEn || item.headline);
+  const text = isRtl ? item.excerpt : (item.excerptEn || item.excerpt);
+  return (
+    <article style={{ display: 'flex', flexDirection: 'column', gap: '12px', paddingTop: '28px', borderTop: HAIR }}>
+      {videoId && <PressVideo videoId={videoId} title={title} isRtl={isRtl} />}
+      <MagMeta item={item} index={index} isRtl={isRtl} />
+      <h3 title={title} style={{
+        fontFamily: "'Ploni', sans-serif", fontSize: FS.h3, fontWeight: 800, color: '#0A0818',
+        margin: 0, letterSpacing: '-0.01em', ...clamp(2, 1.35),
+      }}>{title}</h3>
+      <p style={{ fontFamily: "'Ploni', sans-serif", fontSize: FS.body, fontWeight: 300, color: '#6B6B8A', margin: 0, ...clamp(3, 1.65) }}>
+        {text}
+      </p>
+    </article>
+  );
+}
+
+/* Phone: a row (small picture beside the number, outlet and headline); a press on the picture
+   opens the video full width under the row. */
+function MagRow({ item, index, isRtl }) {
+  const [open, setOpen] = useState(false);
+  const videoId = item.isVideo ? getYouTubeId(item.href) : null;
+  const title = isRtl ? item.headline : (item.headlineEn || item.headline);
+  return (
+    <article style={{ padding: '18px 0', borderBottom: HAIR }}>
+      <div style={{ display: 'flex', gap: '14px', alignItems: 'flex-start' }}>
+        {videoId && (
+          <button
+            type="button"
+            onClick={() => setOpen(o => !o)}
+            aria-expanded={open}
+            aria-label={(isRtl ? 'הפעלת הסרטון: ' : 'Play the video: ') + title}
+            style={{ position: 'relative', flex: '0 0 38%', aspectRatio: '16/9', padding: 0, border: 0, background: '#000', cursor: 'pointer', overflow: 'hidden' }}
+          >
+            <img loading="lazy" decoding="async" src={`https://i.ytimg.com/vi/${videoId}/mqdefault.jpg`} alt="" width="320" height="180"
+              style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block', opacity: open ? 0.5 : 1 }} />
+            <span aria-hidden="true" style={{ position: 'absolute', inset: 0, display: 'flex', alignItems: 'center', justifyContent: 'center' }}>
+              <svg width="34" height="24" viewBox="0 0 68 48"><rect width="68" height="48" rx="14" fill="#6D28D9" /><path d="M27 15 L47 24 L27 33 Z" fill="#fff" /></svg>
+            </span>
+          </button>
+        )}
+        <div style={{ flex: 1, minWidth: 0, display: 'flex', flexDirection: 'column', gap: '6px' }}>
+          <MagMeta item={item} index={index} isRtl={isRtl} />
+          <h3 style={{
+            fontFamily: "'Ploni', sans-serif", fontSize: '17px', fontWeight: 700, color: '#0A0818',
+            margin: 0, ...clamp(3, 1.35), minHeight: 0,
+          }}>{title}</h3>
+        </div>
+      </div>
+      {open && videoId && (
+        <div style={{ marginTop: '14px' }}>
+          <PressVideoOpen videoId={videoId} title={title} />
+          <p style={{ fontFamily: "'Ploni', sans-serif", fontSize: FS.body, fontWeight: 300, color: '#4B4869', margin: '12px 0 0', lineHeight: 1.65 }}>
+            {isRtl ? item.excerpt : (item.excerptEn || item.excerpt)}
+          </p>
+        </div>
+      )}
+    </article>
+  );
+}
+
+/* The player itself, already started (the row's press was the user's press). */
+function PressVideoOpen({ videoId, title }) {
+  return (
+    <div style={{ position: 'relative', width: '100%', aspectRatio: '16/9', background: '#000' }}>
+      <iframe
+        src={`https://www.youtube-nocookie.com/embed/${videoId}?autoplay=1&rel=0&playsinline=1`}
+        title={title}
+        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+        allowFullScreen
+        style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 'none', display: 'block' }}
+      />
+    </div>
+  );
+}
+
+function PressMagazine({ items, isMobile, isRtl, t }) {
+  const [lead, ...rest] = items;
+  return (
+    <section style={{ background: 'transparent', padding: isMobile ? '44px 5%' : '72px 5%', boxSizing: 'border-box', overflow: 'hidden', direction: isRtl ? 'rtl' : 'ltr' }}>
+      <div style={{ maxWidth: '1280px', margin: '0 auto', width: '100%' }}>
+        <h2 style={{
+          fontFamily: "'Ploni', sans-serif", fontSize: FS.h2, fontWeight: 800, color: '#0A0818',
+          margin: '0 0 10px', letterSpacing: '-0.02em', lineHeight: 1.1, textAlign: 'start',
+        }}>
+          {t('press.title')}
+        </h2>
+        <p style={{ fontFamily: "'Ploni', sans-serif", fontSize: FS.body, fontWeight: 300, color: '#6B6B8A', margin: `0 0 ${isMobile ? '24px' : '36px'}`, lineHeight: 1.7, textAlign: 'start' }}>
+          {t('press.subtitle')}
+        </p>
+
+        {lead && <MagLead item={lead} isRtl={isRtl} isMobile={isMobile} />}
+
+        {isMobile ? (
+          <div>{rest.map((item, i) => <MagRow key={getYouTubeId(item.href) || item.href} item={item} index={i + 1} isRtl={isRtl} />)}</div>
+        ) : (
+          <div style={{ display: 'grid', gridTemplateColumns: 'repeat(3, minmax(0, 1fr))', columnGap: '36px', rowGap: '44px', marginTop: '44px' }}>
+            {rest.map((item, i) => <MagItem key={getYouTubeId(item.href) || item.href} item={item} index={i + 1} isRtl={isRtl} />)}
+          </div>
+        )}
+      </div>
+    </section>
+  );
+}
+
 /* ── Main Section ── */
-export default function PressSection() {
+export default function PressSection({ variant = 'slider' }) {
   const { isMobile } = useBreakpoint();
   const { t, i18n } = useTranslation();
   const dir = i18n.language !== 'he' ? 'ltr' : 'rtl';
@@ -370,6 +527,8 @@ export default function PressSection() {
   /* Hebrew-only content (Hebrew videos, Israeli press, the Hebrew WhatsApp
      community): not shown on the English site (5 Nov 2026). */
   if (!isRtl) return null;
+
+  if (variant === 'magazine') return <PressMagazine items={pressItems} isMobile={isMobile} isRtl={isRtl} t={t} />;
 
   const many = pressItems.length > (isMobile ? 1 : 3);
 

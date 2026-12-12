@@ -199,7 +199,7 @@ export default function HomeV2() {
           <GallerySection />
 
           <Divider />
-          <FadeIn><PressSection /></FadeIn>
+          <FadeIn><PressSection variant="magazine" /></FadeIn>
 
           {/* German and Spanish: no magazine (core pages only, lang.js) */}
           {!PARTIAL && (<>
