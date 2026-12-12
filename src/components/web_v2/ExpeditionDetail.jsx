@@ -2448,14 +2448,14 @@ export default function ExpeditionDetail() {
                     {[['left', isRtl ? 1 : -1], ['right', isRtl ? -1 : 1]].map(([side, d]) => {
                       const on = d > 0 ? summitZoom < summitCount - 1 : summitZoom > 0;
                       return (
-                        <button key={side} type="button"
+                        <button key={side} type="button" dir="ltr"
                           aria-label={d > 0 ? (isRtl ? 'התמונה הבאה' : tx("Next photo")) : (isRtl ? 'התמונה הקודמת' : tx("Previous photo"))}
                           aria-disabled={!on}
                           onClick={e => { e.stopPropagation(); if (on) summitStep(d); }}
                           style={{
                             position: 'absolute', top: '50%', [side]: isMobile ? '6px' : '24px', transform: 'translateY(-50%)',
                             width: '44px', height: '44px', borderRadius: '50%', border: 'none', zIndex: 1,
-                            background: 'rgba(255,255,255,0.15)', color: '#fff', fontSize: '26px', lineHeight: 1,
+                            background: 'rgba(10,8,24,0.55)', color: '#fff', fontSize: '26px', lineHeight: 1,
                             cursor: on ? 'pointer' : 'default', opacity: on ? 1 : 0.3,
                           }}
                         >{side === 'left' ? '‹' : '›'}</button>
