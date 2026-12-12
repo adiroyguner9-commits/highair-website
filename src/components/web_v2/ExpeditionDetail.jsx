@@ -2428,8 +2428,18 @@ export default function ExpeditionDetail() {
     'peaks-of-balkan': ['/images/blog/balkan-diary/032.webp', '50% 35%'],
     annapurna: ['/images/blog/annapurna-himalaya.webp', '50% 50%'],
     aconcagua: ['/images/blog/aconcagua.jpg', '50% 40%'],
-    'manaslu-circuit': ['/images/blog/manaslu-mountain.webp', '50% 45%'],
-    manaslu: ['/images/blog/manaslu-mountain.webp', '50% 45%'],
+    'manaslu-circuit': ['/images/gallery/manaslu-circuit/12.webp', '50% 45%'],
+    manaslu: ['/images/gallery/manaslu/13.webp', '50% 50%'],
+    ethiopia: ['/images/gallery/ethiopia/2.webp', '50% 40%'],
+    kazbek: ['/images/gallery/kazbek/3.webp', '50% 45%'],
+    olympus: ['/images/gallery/olympus/6.webp', '50% 50%'],
+    elbrus: ['/images/gallery/elbrus/8.webp', '50% 55%'],
+    sinai: ['/images/gallery/sinai/4.webp', '50% 55%'],
+    'island-peak': ['/images/gallery/island-peak/2.webp', '50% 35%'],
+    'lobuche-peak': ['/images/blog/everest-diary/050.webp', '50% 30%'],
+    'mera-peak': ['/images/gallery/mera-peak/3.webp', '50% 50%'],
+    'ama-dablam': ['/images/gallery/ama-dablam/1.webp', '50% 50%'],
+    scardus: ['/images/gallery/scardus/3.webp', '50% 50%'],
   };
   const photoBand = (() => {
     if (isSafariExp) return null;
