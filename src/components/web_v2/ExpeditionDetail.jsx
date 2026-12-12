@@ -2431,7 +2431,10 @@ export default function ExpeditionDetail() {
         position: 'relative',
         width: '100%',
         height: isMobile ? '65dvh' : '100dvh',
-        minHeight: isMobile ? '480px' : '600px',
+        /* 520 on a phone (owner's screenshot, 12 Dec 2026): at 480 the title, rating pill,
+           tagline and button did not fit between the paddings below, so the pill sat
+           pressed against the title. 520 leaves room between them. */
+        minHeight: isMobile ? '520px' : '600px',
         overflow: 'hidden',
         background: '#0A0818',
       }}>
@@ -2505,7 +2508,9 @@ export default function ExpeditionDetail() {
              only 36px below it while mobile, with no bar, had a comfortable 60.
              These values give 72px on both. Tuned as a pair — changing one
              without re-measuring the other brings the imbalance back. */
-          padding: isMobile ? '152px 6% 120px' : '196px 8% 130px',
+          /* Phone bottom 84 (was 120): the stats card overlaps the hero by 52, so 120 left a
+             dead band under the button (owner's screenshot, 12 Dec 2026). */
+          padding: isMobile ? '152px 6% 84px' : '196px 8% 130px',
         }}>
           {/* Title: name + elevation - pinned to top */}
           <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'center' }}>
@@ -2627,9 +2632,11 @@ export default function ExpeditionDetail() {
           background:          '#FFFFFF',
           borderRadius:        '20px',
           boxShadow:           '0 20px 60px rgba(0,0,0,0.15)',
-          padding:             isMobile ? '16px 20px' : '22px 52px',
+          /* One row of four on a phone too (owner's screenshot, 12 Dec 2026): the 2x2 card was
+             ~220px tall and ran under the floating accessibility and WhatsApp buttons. */
+          padding:             isMobile ? '12px 4px' : '22px 52px',
           display:             'grid',
-          gridTemplateColumns: isMobile ? 'repeat(2, 1fr)' : 'repeat(4, 1fr)',
+          gridTemplateColumns: 'repeat(4, minmax(0, 1fr))',
           gap:                 '0',
         }}>
           {(exp.type === 'Safari'
@@ -2641,7 +2648,7 @@ export default function ExpeditionDetail() {
               { IconComp: ClockIcon, label: isRtl ? 'משך התכנית' : tx("Duration"),  value: isRtl ? filled(exp.days) : (filled(loc(exp, "days")) || filled(exp.days)) },
               { IconComp: TreeIcon,  label: isRtl ? 'שמורות טבע' : tx("Reserves"),  value: filled(isRtl ? exp.reserves : (loc(exp, 'reserves') || exp.reserves)) },
               { IconComp: LionIcon,  label: isRtl ? 'חיות בר' : tx("Wildlife"),     value: filled(isRtl ? exp.wildlife : loc(exp, "wildlife")) },
-              { IconComp: TagIcon,   label: isRtl ? 'עלות' : tx("Price"),           value: filled(exp.priceStr) ? (isRtl ? `החל מ-${exp.priceStr}` : tx("From {0}", [exp.priceStr])) : null, go: !!filled(exp.priceStr) },
+              { IconComp: TagIcon,   label: isRtl ? (isMobile ? 'מחיר החל מ-' : 'עלות') : tx("Price"),           value: filled(exp.priceStr) ? (isRtl ? (isMobile ? exp.priceStr : `החל מ-${exp.priceStr}`) : tx("From {0}", [exp.priceStr])) : null, go: !!filled(exp.priceStr) },
             ].filter(x => x.value)
             : [
             /* A draft with no altitude yet has elevNum 0, and `${0}m` renders
@@ -2653,7 +2660,7 @@ export default function ExpeditionDetail() {
             (exp.slug === 'kilimanjaro' || exp.slug === 'kilimanjaro-kosher')
               ? { IconComp: MedalIcon, label: isRtl ? 'אחוזי הצלחה' : tx("Success Rate"), value: exp.successRate ? `${exp.successRate}%` : '-' }
               : { IconComp: ClockIcon, label: isRtl ? 'משך התכנית' : tx("Duration"), value: isRtl ? filled(exp.days) : (filled(loc(exp, "days")) || filled(exp.days)) },
-            { IconComp: TagIcon,      label: isRtl ? 'עלות' : tx("Price"),  value: filled(exp.priceStr) ? (isRtl ? `החל מ-${exp.priceStr}` : tx("From {0}", [exp.priceStr])) : '–', go: !!filled(exp.priceStr) },
+            { IconComp: TagIcon,      label: isRtl ? (isMobile && filled(exp.priceStr) ? 'מחיר החל מ-' : 'עלות') : tx("Price"),  value: filled(exp.priceStr) ? (isRtl ? (isMobile ? exp.priceStr : `החל מ-${exp.priceStr}`) : tx("From {0}", [exp.priceStr])) : '–', go: !!filled(exp.priceStr) },
           ]).map((s, i) => {
             /* The price is tapped by people who want the full price list: it opens the form
                (PostHog dead clicks on "החל מ-$2900", 11 Dec 2026). The other cells stay plain. */
@@ -2663,20 +2670,20 @@ export default function ExpeditionDetail() {
               {...(s.go ? { type: 'button', onClick: () => goToForm('price_cell'), 'aria-label': isRtl ? `${s.value}, לתאריכים ולמחירים` : tx("{0}, dates and prices", [s.value]) } : {})}
               style={{
               textAlign:    'center',
-              padding:      isMobile ? '14px 8px' : '4px 24px',
-              borderRight:  (!isMobile && i > 0) ? '1px solid #ECEAF8' : 'none',
-              borderTop:    (isMobile && i >= 2) ? '1px solid #ECEAF8' : 'none',
-              ...(s.go ? { background: 'none', border: 'none', borderRight: (!isMobile && i > 0) ? '1px solid #ECEAF8' : 'none', borderTop: (isMobile && i >= 2) ? '1px solid #ECEAF8' : 'none', cursor: 'pointer', font: 'inherit', color: 'inherit', width: '100%', display: 'block', touchAction: 'manipulation' } : {}),
+              padding:      isMobile ? '4px 3px' : '4px 24px',
+              borderRight:  i > 0 ? '1px solid #ECEAF8' : 'none',
+              minWidth:     0,
+              ...(s.go ? { background: 'none', border: 'none', borderRight: i > 0 ? '1px solid #ECEAF8' : 'none', cursor: 'pointer', font: 'inherit', color: 'inherit', width: '100%', display: 'block', touchAction: 'manipulation' } : {}),
             }}>
               <div style={{ display: 'flex', justifyContent: 'center', marginBottom: '4px', color: COLOR.primary }}>
-                <s.IconComp size={isMobile ? 22 : 26} color={COLOR.primary} />
+                <s.IconComp size={isMobile ? 18 : 26} color={COLOR.primary} />
               </div>
               <div style={{
                 fontFamily:    "'Ploni', sans-serif",
-                fontSize:      isMobile ? '18px' : '22px',
+                fontSize:      isMobile ? '15px' : '22px',
                 fontWeight:    900,
                 color:         '#6D28D9',
-                lineHeight:    1,
+                lineHeight:    isMobile ? 1.2 : 1,
                 letterSpacing: '-0.02em',
                 direction:     dir,
               }}>
@@ -2684,11 +2691,11 @@ export default function ExpeditionDetail() {
               </div>
               <div style={{
                 fontFamily: "'Ploni', sans-serif",
-                fontSize:   FS.sm,
+                fontSize:   isMobile ? '12px' : FS.sm,
                 fontWeight: 400,
                 color:      '#6B6B8A',
-                marginTop:  '6px',
-                lineHeight: 1.4,
+                marginTop:  isMobile ? '3px' : '6px',
+                lineHeight: isMobile ? 1.3 : 1.4,
               }}>
                 {s.label}
               </div>
