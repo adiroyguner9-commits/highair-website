@@ -1,10 +1,13 @@
 /**
  * VideoTestimonials.jsx — Kilimanjaro climber video testimonials
- * Portrait cards (9:16) · horizontal scroll · YouTube modal
+ * Portrait cards (9:16) · slider with arrows on desktop, swipe on a phone · YouTube modal
+ * (owner, 12 Dec 2026: the section looked weak. Sharper portrait covers from YouTube's own
+ *  9:16 frame instead of the blurry 4:3 thumbnail with black bars, four cards in view with
+ *  arrows like the Google reviews slider, and no repeated "קילימנג׳רו" line under every name.)
  */
 
 import { scrollerProps } from '../../website/a11y.js';
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { COLOR, RADIUS, EASING } from '../../website/theme.js';
 import { useBreakpoint } from '../../website/useBreakpoint.js';
@@ -31,9 +34,13 @@ function PlayIcon() {
   );
 }
 
-function VideoCard({ video, onClick, cardWidth }) {
+function VideoCard({ video, onClick, flex }) {
   const [hov, setHov] = useState(false);
-  const thumb = `https://img.youtube.com/vi/${video.id}/hqdefault.jpg`;
+  /* YouTube's portrait frame (oar2) fills a 9:16 card sharply; the old 4:3 thumbnail
+     had black bars and a burned-in title. Fall back to it if a video has no portrait frame. */
+  const [thumb, setThumb] = useState(`https://i.ytimg.com/vi/${video.id}/oar2.jpg`);
+  const [portrait, setPortrait] = useState(true);
+  const toOldCover = () => { if (portrait) { setPortrait(false); setThumb(`https://img.youtube.com/vi/${video.id}/hqdefault.jpg`); } };
 
   return (
     <div
@@ -41,8 +48,7 @@ function VideoCard({ video, onClick, cardWidth }) {
       onMouseEnter={() => setHov(true)}
       onMouseLeave={() => setHov(false)}
       style={{
-        flexShrink: 0,
-        width: `${cardWidth}px`,
+        flex,
         borderRadius: RADIUS.xl,
         overflow: 'hidden',
         cursor: 'pointer',
@@ -59,10 +65,13 @@ function VideoCard({ video, onClick, cardWidth }) {
           loading="lazy"
           src={thumb}
           alt={video.name}
+          onError={toOldCover}
+          /* YouTube answers a missing portrait frame with a small grey placeholder, not an error */
+          onLoad={(e) => { const im = e.currentTarget; if (portrait && im.naturalHeight <= im.naturalWidth) toOldCover(); }}
           style={{
             width: '100%', height: '100%',
             objectFit: 'cover',
-            objectPosition: video.pos,
+            objectPosition: portrait ? 'center' : video.pos,
             display: 'block',
           }}
         />
@@ -99,9 +108,9 @@ function VideoCard({ video, onClick, cardWidth }) {
             margin: '3px 0 0',
             fontFamily: "'Ploni', sans-serif",
             fontSize: '12px',
-            color: 'rgba(255,255,255,0.65)',
+            color: 'rgba(255,255,255,0.8)',
           }}>
-            קילימנג׳רו
+            צפו בסרטון ▶
           </p>
         </div>
       </div>
@@ -171,6 +180,15 @@ export default function VideoTestimonials({ limit, seeAllHref, darkBg = false, n
   const isEn = i18n.language !== 'he';
   const { isMobile } = useBreakpoint();
   const [active, setActive] = useState(null);
+  const track = useRef(null);
+  const [edge, setEdge] = useState({ start: true, end: false });
+  const readEdge = () => {
+    const el = track.current;
+    if (!el) return;
+    const x = Math.abs(el.scrollLeft);
+    setEdge({ start: x < 4, end: x + el.clientWidth >= el.scrollWidth - 4 });
+  };
+  useEffect(() => { readEdge(); }, [isMobile]);
   /* Hebrew-only content (Hebrew videos, Israeli press, the Hebrew WhatsApp
      community): not shown on the English site (5 Nov 2026). */
   if (isEn) return null;
@@ -178,7 +196,20 @@ export default function VideoTestimonials({ limit, seeAllHref, darkBg = false, n
   const videos = limit ? KILI_TESTIMONIALS.slice(0, limit) : KILI_TESTIMONIALS;
   const textColor   = darkBg ? '#FFFFFF' : '#0A0818';
   const accentColor = darkBg ? COLOR.lighter : COLOR.primary;
-  const cardWidth   = isMobile ? 160 : 200;
+  const gap = 14;
+  /* Four in view on desktop, two and a bit on a phone so it is plain there is more. */
+  const cardFlex = isMobile ? '0 0 44%' : `0 0 calc((100% - ${gap * 3}px) / 4)`;
+  const step = (dir) => {
+    const el = track.current;
+    const card = el?.firstElementChild;
+    if (!el || !card) return;
+    el.scrollBy({ left: -dir * (card.offsetWidth + gap), behavior: 'smooth' });
+  };
+  const arrowStyle = (off) => ({
+    width: '44px', height: '44px', borderRadius: '50%', border: `1.5px solid ${off ? '#DDDAF0' : accentColor}`,
+    background: '#fff', color: off ? '#B9B6D3' : accentColor, cursor: off ? 'default' : 'pointer',
+    display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '20px', lineHeight: 1, padding: 0,
+  });
 
   return (
     <section
@@ -190,7 +221,8 @@ export default function VideoTestimonials({ limit, seeAllHref, darkBg = false, n
       }}
     >
       {/* Header */}
-      <div style={{ marginBottom: '28px', position: 'relative' }}>
+      <div style={{ marginBottom: '28px', position: 'relative', display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '16px' }}>
+        <div>
         <span style={{
           fontSize: '11px', fontWeight: 700,
           color: accentColor,
@@ -217,6 +249,13 @@ export default function VideoTestimonials({ limit, seeAllHref, darkBg = false, n
             {note}
           </p>
         )}
+        </div>
+        {!isMobile && !limit && videos.length > 4 && (
+          <div style={{ display: 'flex', gap: '10px', flexShrink: 0 }}>
+            <button type="button" aria-label="הסרטון הקודם" disabled={edge.start} onClick={() => step(-1)} style={arrowStyle(edge.start)}>→</button>
+            <button type="button" aria-label="הסרטון הבא" disabled={edge.end} onClick={() => step(1)} style={arrowStyle(edge.end)}>←</button>
+          </div>
+        )}
         {limit && seeAllHref && (
           <a
             href={seeAllHref}
@@ -236,11 +275,13 @@ export default function VideoTestimonials({ limit, seeAllHref, darkBg = false, n
       </div>
 
       {/* Horizontal scroll */}
-      <div {...scrollerProps('Video testimonials')} style={{
+      <style>{'.video-track::-webkit-scrollbar{display:none;}'}</style>
+      <div ref={track} className="video-track" onScroll={readEdge} {...scrollerProps('Video testimonials')} style={{
         display: 'flex',
-        gap: '14px',
+        gap: `${gap}px`,
         overflowX: 'auto',
-        padding: '4px 0 16px',
+        padding: isMobile ? '4px 5vw 16px' : '4px 0 16px',
+        ...(isMobile ? { margin: '0 -5vw', scrollPaddingInline: '5vw' } : {}),
         marginBottom: '-16px',   /* the shadow room is not extra space: every section ends the same (owner, 17 Nov 2026) */
         scrollSnapType: 'x mandatory',
         WebkitOverflowScrolling: 'touch',
@@ -248,7 +289,7 @@ export default function VideoTestimonials({ limit, seeAllHref, darkBg = false, n
         msOverflowStyle: 'none',
       }}>
         {videos.map((v) => (
-          <VideoCard key={v.id} video={v} onClick={setActive} cardWidth={cardWidth} />
+          <VideoCard key={v.id} video={v} onClick={setActive} flex={cardFlex} />
         ))}
       </div>
 
