@@ -40,7 +40,7 @@ function VideoCard({ video, onClick, flex }) {
      had black bars and a burned-in title. Fall back to it if a video has no portrait frame. */
   const [thumb, setThumb] = useState(`https://i.ytimg.com/vi/${video.id}/oar2.jpg`);
   const [portrait, setPortrait] = useState(true);
-  const useOld = () => { if (portrait) { setPortrait(false); setThumb(`https://img.youtube.com/vi/${video.id}/hqdefault.jpg`); } };
+  const toOldCover = () => { if (portrait) { setPortrait(false); setThumb(`https://img.youtube.com/vi/${video.id}/hqdefault.jpg`); } };
 
   return (
     <div
@@ -65,9 +65,9 @@ function VideoCard({ video, onClick, flex }) {
           loading="lazy"
           src={thumb}
           alt={video.name}
-          onError={useOld}
+          onError={toOldCover}
           /* YouTube answers a missing portrait frame with a small grey placeholder, not an error */
-          onLoad={(e) => { if (portrait && e.currentTarget.naturalWidth <= 120) useOld(); }}
+          onLoad={(e) => { if (portrait && e.currentTarget.naturalWidth <= 120) toOldCover(); }}
           style={{
             width: '100%', height: '100%',
             objectFit: 'cover',
