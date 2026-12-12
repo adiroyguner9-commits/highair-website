@@ -1189,14 +1189,14 @@ export default function ExpeditionDetail() {
      search engine read the page in the order a visitor sees it. */
   /* Which list rows the phone hides until "show all" (a header follows its rows) */
   const introClip    = isMobile && !introOpen;
-  const listsClipped = isMobile && !includedOpen;
+  /* What is and isn't included is always shown in full (owner, 12 Dec 2026) */
+  const listsClipped = false;
   const isPlainRow   = item => !item.endsWith(':') && !item.trimStart().startsWith('*');
   const clipFlags = (list, max, on) => { let n = 0; return list.map(item => { const plain = isPlainRow(item); if (plain) n++; return on && (plain ? n > max : n >= max); }); };
   const hideInc = clipFlags(includedItems, 6, listsClipped);
   const hideNot = clipFlags(notIncluded, 4, listsClipped);
   /* the button only where the short view really hides something */
-  const includedHasMore = extrasItems.length > 0
-    || clipFlags(includedItems, 6, true).some(Boolean) || clipFlags(notIncluded, 4, true).some(Boolean);
+  const includedHasMore = false;
   const includedTotal = [...includedItems, ...notIncluded, ...extrasItems].filter(isPlainRow).length;
 
   const sections = {
