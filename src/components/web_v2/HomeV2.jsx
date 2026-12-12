@@ -199,7 +199,7 @@ export default function HomeV2() {
           <GallerySection />
 
           <Divider />
-          <FadeIn><PressSection variant="magazine" /></FadeIn>
+          <FadeIn><PressSection home /></FadeIn>  {/* owner, 13 Dec 2026: back to the slider, he did not like the magazine look */}
 
           {/* German and Spanish: no magazine (core pages only, lang.js) */}
           {!PARTIAL && (<>

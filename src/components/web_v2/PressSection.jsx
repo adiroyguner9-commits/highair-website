@@ -453,7 +453,7 @@ function PressMagazine({ items, isMobile, isRtl, t }) {
 }
 
 /* ── Main Section ── */
-export default function PressSection({ variant = 'slider' }) {
+export default function PressSection({ variant = 'slider', home = false }) {
   const { isMobile } = useBreakpoint();
   const { t, i18n } = useTranslation();
   const dir = i18n.language !== 'he' ? 'ltr' : 'rtl';
@@ -535,9 +535,11 @@ export default function PressSection({ variant = 'slider' }) {
   /* Home page: Tzachi's Ama Dablam rescue once, not twice (owner, 12 Dec 2026: "תטפל בהכל").
      The "Our story" page keeps both pieces. */
   const HOME_SKIP = ['0xxxYbu7qA8'];
-  if (variant === 'magazine') return <PressMagazine items={pressItems.filter(it => !HOME_SKIP.includes(getYouTubeId(it.href)))} isMobile={isMobile} isRtl={isRtl} t={t} />;
+  /* On the home page Tzachi's Ama Dablam story shows once (owner, 13 Dec 2026), so the Channel 13 piece is left out there. */
+  const shown = (home || variant === 'magazine') ? pressItems.filter(it => !HOME_SKIP.includes(getYouTubeId(it.href))) : pressItems;
+  if (variant === 'magazine') return <PressMagazine items={shown} isMobile={isMobile} isRtl={isRtl} t={t} />;
 
-  const many = pressItems.length > (isMobile ? 1 : 3);
+  const many = shown.length > (isMobile ? 1 : 3);
 
   return (
     <section style={{
@@ -606,7 +608,7 @@ export default function PressSection({ variant = 'slider' }) {
           }}
         >
           <style>{'.press-track::-webkit-scrollbar{display:none;}'}</style>
-          {pressItems.map((item) => (
+          {shown.map((item) => (
             <div
               key={getYouTubeId(item.href) || item.href}
               style={{ flex: `0 0 ${cardWidth}px`, width: `${cardWidth}px`, scrollSnapAlign: 'start' }}

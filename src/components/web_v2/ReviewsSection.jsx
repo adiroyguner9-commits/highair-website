@@ -10,6 +10,20 @@ import { RADIUS, COLOR, EASING, FS } from '../../website/theme.js';
 import { useBreakpoint } from '../../website/useBreakpoint.js';
 import { useGoogleRating } from '../../website/useGoogleRating.js';
 import { ratingText } from '../../data/googleRating.js';
+import ExpeditionReviews from './ExpeditionReviews.jsx';
+import { GOOGLE_REVIEWS_BY_SLUG } from '../../data/googleReviews.js';
+
+/* Hebrew home page: the same Google reviews slider as the expedition pages (owner, 13 Dec 2026:
+   the reviews on the home page should look like the ones on the trip pages). Two from each
+   trip's list, so every destination shows, with no reviewer twice. */
+const HOME_GOOGLE_REVIEWS = (() => {
+  const seen = new Set();
+  const out = [];
+  [...new Set(Object.values(GOOGLE_REVIEWS_BY_SLUG))].forEach(list => {
+    list.filter(r => !seen.has(r.name)).slice(0, 2).forEach(r => { seen.add(r.name); out.push(r); });
+  });
+  return out;
+})();
 
 /* The real reviews (Airtable "Reviews", 7 May 2026), used when the live
    fetch fails. The old fallback was six generic placeholder reviews with
@@ -228,6 +242,14 @@ export default function ReviewsSection() {
   }, []);
 
   const cols = isMobile ? 1 : isTablet ? 2 : 3;
+
+  if (isRtl) return (
+    <section style={{ padding: '0 5%', boxSizing: 'border-box', overflowX: isMobile ? 'hidden' : undefined }}>
+      <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
+        <ExpeditionReviews reviews={HOME_GOOGLE_REVIEWS} subtitle="מטיילים שחזרו מהמסע בדיוק כפי שסיפרו לגוגל" isMobile={isMobile} />
+      </div>
+    </section>
+  );
 
   return (
     <section style={{
