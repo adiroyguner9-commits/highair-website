@@ -687,6 +687,16 @@ export default function ExpeditionDetail() {
   const [includedOpen, setIncludedOpen] = useState(false);
   const [whyOpen, setWhyOpen]           = useState(false);
   const [notesOpen, setNotesOpen]       = useState(false);
+  /* Summit updates: which card's photo is open full size (null = none) */
+  const [summitZoom, setSummitZoom]     = useState(null);
+  useEffect(() => {
+    if (summitZoom === null) return;
+    const onKey = e => { if (e.key === 'Escape') setSummitZoom(null); };
+    window.addEventListener('keydown', onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = 'hidden';
+    return () => { window.removeEventListener('keydown', onKey); document.body.style.overflow = prev; };
+  }, [summitZoom]);
   const [galleryUrls, setGalleryUrls]       = useState([]);
 
   useEffect(() => {
@@ -2342,10 +2352,15 @@ export default function ExpeditionDetail() {
                     width: isMobile ? '200px' : '260px',
                     aspectRatio: '3/4',
                     background: '#1a1a2e',
-                    cursor: 'default',
                     scrollSnapAlign: isMobile ? 'start' : 'none',
                     transition: 'box-shadow 0.3s ease',
+                    cursor: 'zoom-in',
                   }}
+                  role="button"
+                  tabIndex={0}
+                  aria-label={isRtl ? `הגדלת התמונה של ${u.name}` : tx("Enlarge photo")}
+                  onClick={() => setSummitZoom(i)}
+                  onKeyDown={e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); setSummitZoom(i); } }}
                   onMouseEnter={e => {
                     e.currentTarget.style.boxShadow = '0 12px 32px rgba(109,40,217,0.18)';
                     const img = e.currentTarget.querySelector('img');
@@ -2412,6 +2427,49 @@ export default function ExpeditionDetail() {
                   </div>
                 ))}
               </div>
+              {/* Swipe hint, as under the reviews (owner, 12 Dec 2026) */}
+              <div style={{ fontFamily: "'Ploni', sans-serif", fontSize: '13px', color: '#6B6B8A', textAlign: 'center', marginTop: '16px', direction: dir }}>
+                {isRtl ? '← החליקו לעוד פסגות' : tx("Swipe for more summits →")}
+              </div>
+
+              {/* Tap a card: its photo full size */}
+              {summitZoom !== null && exp.summitUpdates[summitZoom] && (() => {
+                const z = exp.summitUpdates[summitZoom];
+                const zName = isRtl ? z.name : (loc(z, "name") || z.name);
+                return (
+                  <div
+                    role="dialog" aria-modal="true" aria-label={zName}
+                    onClick={() => setSummitZoom(null)}
+                    style={{
+                      position: 'fixed', inset: 0, zIndex: 6000, background: 'rgba(10,8,24,0.92)',
+                      display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
+                      padding: '56px 16px 24px', boxSizing: 'border-box', direction: dir,
+                    }}
+                  >
+                    <button
+                      type="button" autoFocus
+                      aria-label={isRtl ? 'סגירה' : tx("Close")}
+                      onClick={e => { e.stopPropagation(); setSummitZoom(null); }}
+                      style={{
+                        position: 'absolute', top: '12px', insetInlineEnd: '12px', width: '40px', height: '40px',
+                        borderRadius: '50%', border: 'none', background: 'rgba(255,255,255,0.15)', color: '#fff',
+                        fontSize: '24px', lineHeight: 1, cursor: 'pointer',
+                      }}
+                    >×</button>
+                    <img
+                      src={z.img} alt={zName}
+                      onClick={e => e.stopPropagation()}
+                      style={{ maxWidth: '100%', maxHeight: 'calc(100% - 56px)', objectFit: 'contain', borderRadius: RADIUS.lg }}
+                    />
+                    <div style={{ marginTop: '12px', textAlign: 'center', fontFamily: "'Ploni', sans-serif", color: '#fff' }}>
+                      <div style={{ fontSize: '16px', fontWeight: 700 }}>{zName}</div>
+                      <div style={{ fontSize: '13px', color: 'rgba(255,255,255,0.7)', marginTop: '2px' }}>
+                        {isRtl ? z.date : localMonths(loc(z, "date") || z.date)}
+                      </div>
+                    </div>
+                  </div>
+                );
+              })()}
             </section>
           </>
         )}
