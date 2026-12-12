@@ -235,6 +235,7 @@ export default function ReviewsSection() {
       padding:     isMobile ? '36px 5%' : '60px 5%',
       boxSizing:   'border-box',
       direction:   dir,
+      overflowX:   isMobile ? 'hidden' : undefined,
     }}>
       <div style={{ maxWidth: '1280px', margin: '0 auto' }}>
 
@@ -337,8 +338,8 @@ export default function ReviewsSection() {
           scrollSnapType:          'x mandatory',
           scrollbarWidth:          'none',
           WebkitOverflowScrolling: 'touch',
-          margin:                  '0 -5vw 40px',
-          padding:                 '4px 5vw 12px',
+          margin:                  '0 -5.5556% 40px',   /* out to the screen edges: the section's 5% side padding */
+          padding:                 '4px 5.5556% 12px',
         } : {
           display:             'grid',
           gridTemplateColumns: isTablet ? 'repeat(2, 1fr)' : 'repeat(3, 1fr)',

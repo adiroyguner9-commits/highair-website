@@ -241,6 +241,7 @@ export default function BlogPreview() {
         padding:     isMobile ? '33px 5vw 60px' : '57px 5vw 80px',   /* the heading lands where every homepage section's does (owner, 17 Nov 2026) */
         boxSizing:   'border-box',
         direction:   dir,
+        overflowX:   isMobile ? 'hidden' : undefined,
         opacity:     inView ? 1 : 0,
         transform:   inView ? 'translateY(0)' : 'translateY(32px)',
         transition:  `opacity 0.6s ${EASING.out}, transform 0.6s ${EASING.out}`,
