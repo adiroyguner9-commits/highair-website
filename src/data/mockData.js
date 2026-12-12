@@ -1715,11 +1715,6 @@ Small groups of up to 15 climbers, guided in English. Part of the proceeds from 
       { name: 'נדב עוזרי', nameEn: 'Nadav Ozeri', date: 'אוקטובר 2026', dateEn: 'October 2026', img: '/images/summit/kilimanjaro/5.webp' },
       { name: 'עידן מרזוק', nameEn: 'Idan Marzouk', date: 'אוקטובר 2026', dateEn: 'October 2026', img: '/images/summit/kilimanjaro/6.webp' },
     ],
-    reviews: [
-      { name: 'אורי בן-דוד', date: 'ספטמבר 2025', rating: 5, text: 'עלינו לפסגת קילימנג׳רו בגובה 5895 מ׳ - חוויה שאין לתאר במילים. הצוות של HighAir ליווה אותנו בכל רגע, מהרישום ועד הפסגה.', initial: 'א' },
-      { name: 'רחל מור', date: 'יוני 2025', rating: 5, text: 'הגעתי ללא ניסיון טיפוס ועליתי לאוהורו! HighAir בנו לי את הביטחון צעד אחר צעד. הספארי אחרי הטיפוס היה קינוח מושלם.', initial: 'ר' },
-      { name: 'גיל שמעוני', date: 'אוגוסט 2025', rating: 5, text: 'מהמפגש הראשון ועד הרגע שעמדתי על גג אפריקה - הכל מאורגן, מקצועי ומלא לב. תודה לצוות HighAir על חוויה שתישאר איתי לתמיד.', initial: 'ג' },
-    ],
   },
   {
     id: 11, slug: 'kilimanjaro-kosher', name: 'Kilimanjaro Kosher', nameHe: 'קילימנג׳רו לשומרי מסורת', country: 'Tanzania', countryHe: 'טנזניה', flag: '🇹🇿', live: true,
@@ -1931,11 +1926,6 @@ Glatt kosher meals throughout · Shabbat-aware scheduling · Professional Englis
       { name: 'חגי ויואב זילברמן', nameEn: 'Hagai & Yoav Zilberman', date: 'אוקטובר 2026', dateEn: 'October 2026', img: '/images/summit/kilimanjaro/4.webp' },
       { name: 'נדב עוזרי', nameEn: 'Nadav Ozeri', date: 'אוקטובר 2026', dateEn: 'October 2026', img: '/images/summit/kilimanjaro/5.webp' },
       { name: 'עידן מרזוק', nameEn: 'Idan Marzouk', date: 'אוקטובר 2026', dateEn: 'October 2026', img: '/images/summit/kilimanjaro/6.webp' },
-    ],
-    reviews: [
-      { name: 'משה כץ', date: 'אוגוסט 2025', rating: 5, text: 'קילימנג׳רו עם שמירת מסורת - חוויה ייחודית שלא ציפיתי שאפשרית. HighAir ידעו לשמור על כל הפרטים החשובים לנו.', initial: 'מ' },
-      { name: 'דבורה פרידמן', date: 'יולי 2025', rating: 5, text: 'עלינו לפסגה עם קבוצה נפלאה של שומרי מסורת. האווירה הייתה מיוחדת במינה - כוח הקהילה הוסיף לכל רגע.', initial: 'ד' },
-      { name: 'שמעון רוזנברג', date: 'ספטמבר 2025', rating: 5, text: 'HighAir הפתיעו אותי לטובה - הכל כשר, הכל מסודר, והמדריכים הבינו בדיוק מה חשוב לנו.', initial: 'ש' },
     ],
   },
   {
