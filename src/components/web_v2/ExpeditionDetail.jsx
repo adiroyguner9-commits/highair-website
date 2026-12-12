@@ -41,7 +41,7 @@ import GALLERY from '../../website/galleryManifest.json';
 import { galleryFor } from '../../website/galleryAbroad.js';
 import VideoTestimonials from './VideoTestimonials.jsx';
 import ExpeditionReviews, { RatingPill } from './ExpeditionReviews.jsx';
-import { GOOGLE_REVIEWS_BY_SLUG, GOOGLE_REVIEWS_HEADING, GOOGLE_REVIEWS_URL } from '../../data/googleReviews.js';
+import { GOOGLE_REVIEWS_BY_SLUG, GOOGLE_REVIEWS_SUBTITLE, GOOGLE_REVIEWS_URL } from '../../data/googleReviews.js';
 import { HIDDEN_ON_EN } from '../../data/expeditionGroups.js';
 import { groupEventsOf } from '../../website/sites.js';
 /* Safari-only blocks. Every one is rendered behind an isSafariExp gate, so a
@@ -1197,7 +1197,7 @@ export default function ExpeditionDetail() {
 
   const sections = {
     reviews: googleReviews ? (
-      <ExpeditionReviews reviews={googleReviews} heading={GOOGLE_REVIEWS_HEADING[exp.slug]} isMobile={isMobile} />
+      <ExpeditionReviews reviews={googleReviews} subtitle={GOOGLE_REVIEWS_SUBTITLE[exp.slug]} isMobile={isMobile} />
     ) : null,
     intro: (<>
         {/* ── A. מבוא ──────────────────────────── */}

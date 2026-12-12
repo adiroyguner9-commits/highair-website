@@ -1,11 +1,13 @@
 /**
  * ExpeditionReviews.jsx - real Google reviews on an expedition page (owner, 12 Dec 2026).
- * Three cards right after the dates: a grid on desktop, a sideways swipe on a phone.
- * The text is shown exactly as written on Google; "קראו עוד" opens the rest in place.
+ * A slider right after the dates: three cards in view with arrows on desktop, a swipe on a phone
+ * (owner, 12 Dec 2026: more reviews in a slider, heading in the same font as the rest of the page).
+ * Text as on Google with spelling lightly fixed; "קראו עוד" opens the rest in place.
  * Also exports RatingPill, the small "5.0 · 305 ביקורות בגוגל" line for the hero.
  */
-import { useState } from 'react';
-import { COLOR, FS } from '../../website/theme.js';
+import { useEffect, useRef, useState } from 'react';
+import { scrollerProps } from '../../website/a11y.js';
+import { COLOR } from '../../website/theme.js';
 import { useGoogleRating } from '../../website/useGoogleRating.js';
 import { ratingText } from '../../data/googleRating.js';
 import { GOOGLE_REVIEWS_URL } from '../../data/googleReviews.js';
@@ -32,13 +34,13 @@ const Stars = ({ n = 5, size = 16 }) => (
 /* Cut at a word, never mid-word; the full text is one tap away. */
 const cut = (text, n) => (text.length <= n ? text : text.slice(0, text.slice(0, n).lastIndexOf(' ')) + '…');
 
-function Card({ review, isMobile }) {
+function Card({ review, isMobile, flex }) {
   const [open, setOpen] = useState(false);
   const limit = isMobile ? CUT.mobile : CUT.desktop;
   const long = review.text.length > limit;
   return (
     <div style={{
-      flex: isMobile ? '0 0 82%' : undefined, scrollSnapAlign: 'start',
+      flex, scrollSnapAlign: 'start',
       background: '#fff', border: '1px solid #ECEAF8', borderRadius: '16px', padding: '22px',
       display: 'flex', flexDirection: 'column', gap: '12px', boxSizing: 'border-box',
       boxShadow: '0 2px 16px rgba(10,8,24,0.05)', direction: 'rtl',
@@ -95,40 +97,92 @@ export function RatingPill({ href, isMobile }) {
   );
 }
 
-export default function ExpeditionReviews({ reviews, heading, isMobile }) {
+export default function ExpeditionReviews({ reviews, subtitle, isMobile }) {
   const google = useGoogleRating();
-  if (!reviews?.length) return null;
+  const track = useRef(null);
+  const [edge, setEdge] = useState({ start: true, end: false });
+  const n = reviews?.length || 0;
+  const gap = isMobile ? 12 : 20;
+  const perView = Math.min(3, n);
+
+  /* RTL scroller: scrollLeft is 0 at the first card and goes negative toward the last one. */
+  const readEdge = () => {
+    const el = track.current;
+    if (!el) return;
+    const x = Math.abs(el.scrollLeft);
+    setEdge({ start: x < 4, end: x + el.clientWidth >= el.scrollWidth - 4 });
+  };
+  useEffect(() => { readEdge(); }, [n, isMobile]);
+  const step = (dir) => {
+    const el = track.current;
+    const card = el?.firstElementChild;
+    if (!el || !card) return;
+    el.scrollBy({ left: -dir * (card.offsetWidth + gap), behavior: 'smooth' });
+  };
+
+  if (!n) return null;
+  const arrows = !isMobile && n > perView;
+  const arrowStyle = (off) => ({
+    width: '44px', height: '44px', borderRadius: '50%', border: `1.5px solid ${off ? '#DDDAF0' : COLOR.primary}`,
+    background: '#fff', color: off ? '#B9B6D3' : COLOR.primary, cursor: off ? 'default' : 'pointer',
+    display: 'flex', alignItems: 'center', justifyContent: 'center', fontSize: '20px', lineHeight: 1, padding: 0,
+  });
+
   return (
-    <section id="reviews" style={{ padding: isMobile ? '40px 0' : '64px 0', scrollMarginTop: '90px', direction: 'rtl' }}>
-      <div style={{ display: 'flex', flexDirection: 'column', gap: isMobile ? '16px' : '20px' }}>
-        <h2 style={{ margin: 0, fontFamily: "'Ploni', sans-serif", fontSize: FS.h2, fontWeight: 800, color: '#0A0818', lineHeight: 1.2, letterSpacing: '-0.01em' }}>
-          {heading}
-        </h2>
-        <div style={{
-          display: 'flex', alignItems: 'center', gap: isMobile ? '10px' : '16px', flexWrap: 'wrap',
-          background: '#fff', border: '1px solid #ECEAF8', borderRadius: '14px', padding: isMobile ? '14px 16px' : '16px 24px',
-        }}>
-          <GoogleG />
-          <span style={{ fontWeight: 800, fontSize: isMobile ? '26px' : '32px', color: '#0A0818', lineHeight: 1 }}>{ratingText(google.rating)}</span>
-          <Stars />
-          <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer" style={{ fontSize: '14px', fontWeight: 600, color: COLOR.primary }}>
-            {`${google.count.toLocaleString('en-US')} ביקורות בגוגל`}
-          </a>
+    <section id="reviews" style={{ padding: isMobile ? '48px 0' : '72px 0', scrollMarginTop: '90px', direction: 'rtl' }}>
+      <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '16px', marginBottom: '28px' }}>
+        <div>
+          <span style={{
+            fontSize: '11px', fontWeight: 700, color: COLOR.primary,
+            textTransform: 'uppercase', letterSpacing: '2px', display: 'block', marginBottom: '8px',
+          }}>
+            ביקורות בגוגל
+          </span>
+          <h2 style={{
+            fontFamily: "'Ploni', sans-serif", fontSize: 'clamp(22px, 3.5vw, 32px)', fontWeight: 700,
+            color: '#0A0818', letterSpacing: '-0.02em', margin: 0, lineHeight: 1.1,
+          }}>
+            {`${ratingText(google.rating)} בגוגל, מתוך ${google.count.toLocaleString('en-US')} ביקורות`}
+          </h2>
+          {subtitle && (
+            <p style={{ fontFamily: "'Ploni', sans-serif", fontSize: '14.5px', fontWeight: 300, color: '#6B6B8A', margin: '10px 0 0', lineHeight: 1.6 }}>
+              {subtitle}
+            </p>
+          )}
         </div>
-        <div style={isMobile
-          ? { display: 'flex', gap: '12px', overflowX: 'auto', scrollSnapType: 'x mandatory', margin: '0 -5vw', padding: '2px 5vw 8px', scrollPaddingInline: '5vw', alignItems: 'flex-start' }
-          : { display: 'grid', gridTemplateColumns: `repeat(${Math.min(3, reviews.length)}, minmax(0, 1fr))`, gap: '20px', alignItems: 'start' }}>
-          {reviews.slice(0, 3).map((r, i) => <Card key={i} review={r} isMobile={isMobile} />)}
-        </div>
-        {isMobile && reviews.length > 1 && (
-          <div style={{ fontSize: '13px', color: '#6B6B8A', textAlign: 'center' }}>← החליקו לביקורת הבאה</div>
+        {arrows && (
+          <div style={{ display: 'flex', gap: '10px', flexShrink: 0 }}>
+            <button type="button" aria-label="הביקורת הקודמת" disabled={edge.start} onClick={() => step(-1)} style={arrowStyle(edge.start)}>→</button>
+            <button type="button" aria-label="הביקורת הבאה" disabled={edge.end} onClick={() => step(1)} style={arrowStyle(edge.end)}>←</button>
+          </div>
         )}
+      </div>
+
+      <style>{'.reviews-track::-webkit-scrollbar{display:none;}'}</style>
+      <div ref={track} className="reviews-track" onScroll={readEdge} {...scrollerProps('Google reviews')} style={{
+        display: 'flex', gap: `${gap}px`, overflowX: 'auto', scrollSnapType: 'x mandatory',
+        WebkitOverflowScrolling: 'touch', scrollbarWidth: 'none', msOverflowStyle: 'none', alignItems: 'flex-start',
+        ...(isMobile
+          ? { margin: '0 -5vw', padding: '2px 5vw 16px', scrollPaddingInline: '5vw' }
+          : { padding: '2px 0 16px' }),
+        marginBottom: isMobile ? undefined : '-16px',
+      }}>
+        {reviews.map((r, i) => (
+          <Card key={i} review={r} isMobile={isMobile}
+            flex={isMobile ? '0 0 82%' : `0 0 calc((100% - ${gap * (perView - 1)}px) / ${perView})`} />
+        ))}
+      </div>
+
+      {isMobile && n > 1 && (
+        <div style={{ fontSize: '13px', color: '#6B6B8A', textAlign: 'center', marginTop: '4px' }}>← החליקו לביקורת הבאה</div>
+      )}
+      <div style={{ display: 'flex', justifyContent: 'center', marginTop: isMobile ? '16px' : '28px' }}>
         <a href={GOOGLE_REVIEWS_URL} target="_blank" rel="noopener noreferrer" style={{
-          alignSelf: isMobile ? 'stretch' : 'center', display: 'flex', alignItems: 'center', justifyContent: 'center',
-          minHeight: '48px', padding: '0 28px', border: `1.5px solid ${COLOR.primary}`, borderRadius: '999px',
+          display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px', width: isMobile ? '100%' : undefined,
+          minHeight: '48px', padding: '0 28px', border: `1.5px solid ${COLOR.primary}`, borderRadius: '999px', boxSizing: 'border-box',
           fontFamily: "'Ploni', sans-serif", fontWeight: 700, fontSize: '15px', color: COLOR.primary, textDecoration: 'none',
         }}>
-          לכל הביקורות בגוגל ←
+          <GoogleG size={18} /> לכל הביקורות בגוגל ←
         </a>
       </div>
     </section>
