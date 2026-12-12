@@ -2813,7 +2813,7 @@ export default function ExpeditionDetail() {
           : SECTION_ORDER.filter(key => ({
               reviews: !!googleReviews,
               programme: !!(itinerary && itinerary.length > 0),
-              videos: !!exp?.slug?.includes('kilimanjaro'),
+              videos: SHOW_VIDEO_TESTIMONIALS && !!exp?.slug?.includes('kilimanjaro'),
               summit: exp.summitUpdates?.length > 0,
               photos: validGalleryImages.length > 0,
               faq: expFaqItems.length > 0,
