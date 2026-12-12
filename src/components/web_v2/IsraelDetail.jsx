@@ -4,6 +4,7 @@
  * Same visual language as ExpeditionDetail - without "חשוב לדעת" and "למה לטייל איתנו"
  */
 import { useState, useRef, useEffect } from 'react';
+import useSwipe from './useSwipe.js';
 import { useParams, useNavigate }      from 'react-router-dom';
 import { useTranslation }              from 'react-i18next';
 import { usePageMeta, tourSchema, breadcrumbList, faqPage } from '../../website/usePageMeta.js';
@@ -404,6 +405,13 @@ export default function IsraelDetail() {
   const [activeMonth, setActiveMonth]     = useState(null);
   const [galleryUrls, setGalleryUrls]           = useState([]);
   const [lightboxIdx, setLightboxIdx]       = useState(null);
+  /* Swipe in the photo viewer; the list's length is read when the swipe ends */
+  const galleryLenRef = useRef(0);
+  const israelSwipe = useSwipe({
+    rtl: isRtl,
+    onNext: () => setLightboxIdx(i => (i === null ? i : Math.min(i + 1, galleryLenRef.current - 1))),
+    onPrev: () => setLightboxIdx(i => (i === null ? i : Math.max(i - 1, 0))),
+  });
   const [imgOrientations, setImgOrientations] = useState({});
   const [resolvedGallery, setResolvedGallery] = useState(null); // null = probing
 
@@ -1067,14 +1075,16 @@ export default function IsraelDetail() {
               const rightArrow  = isRtl ? '‹' : '›';
               const showLeft    = isRtl ? hasNext : hasPrev;
               const showRight   = isRtl ? hasPrev : hasNext;
+              galleryLenRef.current = validGalleryImages.length;
               return (
                 <div
                   onClick={() => setLightboxIdx(null)}
+                  {...israelSwipe}
                   style={{
                     position: 'fixed', inset: 0, zIndex: 9999,
                     background: 'rgba(0,0,0,0.92)',
                     display: 'flex', alignItems: 'center', justifyContent: 'center',
-                    padding: '20px',
+                    padding: '20px', touchAction: 'pan-y pinch-zoom',
                   }}
                 >
                   {showLeft && (

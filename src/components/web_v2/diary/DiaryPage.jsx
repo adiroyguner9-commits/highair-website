@@ -22,6 +22,7 @@
  * }
  */
 import { createContext, memo, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import useSwipe from '../useSwipe.js';
 import { Link, Navigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { usePageMeta } from '../../../website/usePageMeta.js';
@@ -346,6 +347,13 @@ export default function DiaryPage({ trip }) {
     return () => window.removeEventListener('keydown', onKey);
   }, [open, rtl, photos.length]);
 
+  /* Swipe in the viewer, round the photos like its arrows */
+  const diarySwipe = useSwipe({
+    rtl,
+    onNext: () => setOpen(i => (i < 0 ? i : (i + 1) % photos.length)),
+    onPrev: () => setOpen(i => (i < 0 ? i : (i - 1 + photos.length) % photos.length)),
+  });
+
   const openPhoto = useCallback(id => setOpen(photos.findIndex(p => p[0] === id)), [photos]);
   const goToDay = useCallback(n => document.getElementById(`day-${n}`)?.scrollIntoView({ behavior: 'smooth' }), []);
 
@@ -472,6 +480,7 @@ export default function DiaryPage({ trip }) {
 
         {open >= 0 && (
           <div className="bd-lb" role="dialog" aria-modal="true" aria-label={lb.aria}
+            {...diarySwipe} style={{ touchAction: 'pan-y pinch-zoom' }}
             onClick={e => { if (e.target === e.currentTarget) setOpen(-1); }}>
             <button className="x" onClick={() => setOpen(-1)} aria-label={lb.close} autoFocus>✕</button>
             <button className="pv" onClick={() => setOpen(i => (i - 1 + photos.length) % photos.length)} aria-label={lb.prev}>{prevMark}</button>

@@ -36,7 +36,8 @@ import { srcSetOf } from '../../website/imageVariants.js';
 import { MountainIcon, StarIcon, MedalIcon, ClockIcon, TagIcon, CalendarIcon, ShareIcon, TreeIcon, LionIcon } from '../Icons.jsx';
 import { Analytics, useScrollDepth, trackLead, priceToUsd } from '../../utils/analytics.js';
 import { identifyFromResponse } from '../../utils/posthog.js';
-import PhotoGallery from './PhotoGallery.jsx';   // the gallery, shared with the homepage
+import PhotoGallery from './PhotoGallery.jsx';
+import useSwipe from './useSwipe.js';   // the gallery, shared with the homepage
 import GALLERY from '../../website/galleryManifest.json';
 import { galleryFor } from '../../website/galleryAbroad.js';
 import VideoTestimonials from './VideoTestimonials.jsx';
@@ -689,9 +690,16 @@ export default function ExpeditionDetail() {
   const [notesOpen, setNotesOpen]       = useState(false);
   /* Summit updates: which card's photo is open full size (null = none) */
   const [summitZoom, setSummitZoom]     = useState(null);
+  const summitCount = exp?.summitUpdates?.length || 0;
+  const summitStep = d => setSummitZoom(i => (i === null ? i : Math.min(Math.max(i + d, 0), summitCount - 1)));
+  const summitSwipe = useSwipe({ rtl: isRtl, onNext: () => summitStep(1), onPrev: () => summitStep(-1) });
   useEffect(() => {
     if (summitZoom === null) return;
-    const onKey = e => { if (e.key === 'Escape') setSummitZoom(null); };
+    const onKey = e => {
+      if (e.key === 'Escape') setSummitZoom(null);
+      if (e.key === 'ArrowLeft')  summitStep(isRtl ? 1 : -1);
+      if (e.key === 'ArrowRight') summitStep(isRtl ? -1 : 1);
+    };
     window.addEventListener('keydown', onKey);
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
@@ -2441,12 +2449,31 @@ export default function ExpeditionDetail() {
                   <div
                     role="dialog" aria-modal="true" aria-label={zName}
                     onClick={() => setSummitZoom(null)}
+                    {...summitSwipe}
                     style={{
                       position: 'fixed', inset: 0, zIndex: 6000, background: 'rgba(10,8,24,0.92)',
                       display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
                       padding: '56px 16px 24px', boxSizing: 'border-box', direction: dir,
+                      touchAction: 'pan-y pinch-zoom',
                     }}
                   >
+                    {/* Arrows: in Hebrew the next photo is on the left */}
+                    {[['left', isRtl ? 1 : -1], ['right', isRtl ? -1 : 1]].map(([side, d]) => {
+                      const on = d > 0 ? summitZoom < summitCount - 1 : summitZoom > 0;
+                      return (
+                        <button key={side} type="button"
+                          aria-label={d > 0 ? (isRtl ? 'התמונה הבאה' : tx("Next photo")) : (isRtl ? 'התמונה הקודמת' : tx("Previous photo"))}
+                          aria-disabled={!on}
+                          onClick={e => { e.stopPropagation(); if (on) summitStep(d); }}
+                          style={{
+                            position: 'absolute', top: '50%', [side]: isMobile ? '6px' : '24px', transform: 'translateY(-50%)',
+                            width: '44px', height: '44px', borderRadius: '50%', border: 'none', zIndex: 1,
+                            background: 'rgba(255,255,255,0.15)', color: '#fff', fontSize: '26px', lineHeight: 1,
+                            cursor: on ? 'pointer' : 'default', opacity: on ? 1 : 0.3,
+                          }}
+                        >{side === 'left' ? '‹' : '›'}</button>
+                      );
+                    })}
                     <button
                       type="button" autoFocus
                       aria-label={isRtl ? 'סגירה' : tx("Close")}
@@ -2466,6 +2493,9 @@ export default function ExpeditionDetail() {
                       <div style={{ fontSize: '16px', fontWeight: 700 }}>{zName}</div>
                       <div style={{ fontSize: '13px', color: 'rgba(255,255,255,0.7)', marginTop: '2px' }}>
                         {isRtl ? z.date : localMonths(loc(z, "date") || z.date)}
+                      </div>
+                      <div dir="ltr" style={{ fontSize: '12px', color: 'rgba(255,255,255,0.6)', marginTop: '6px' }}>
+                        {summitZoom + 1} / {summitCount}
                       </div>
                     </div>
                   </div>,
