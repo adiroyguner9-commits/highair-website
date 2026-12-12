@@ -40,6 +40,9 @@ import PhotoGallery from './PhotoGallery.jsx';   // the gallery, shared with the
 import GALLERY from '../../website/galleryManifest.json';
 import { galleryFor } from '../../website/galleryAbroad.js';
 import VideoTestimonials from './VideoTestimonials.jsx';
+/* Video testimonials section hidden on every trip page (owner, 12 Dec 2026: few visitors opened them).
+   Set to true to bring the section back. */
+const SHOW_VIDEO_TESTIMONIALS = false;
 import ExpeditionReviews, { RatingPill } from './ExpeditionReviews.jsx';
 import { GOOGLE_REVIEWS_BY_SLUG, GOOGLE_REVIEWS_SUBTITLE, GOOGLE_REVIEWS_URL } from '../../data/googleReviews.js';
 import { HIDDEN_ON_EN } from '../../data/expeditionGroups.js';
@@ -2249,7 +2252,7 @@ export default function ExpeditionDetail() {
         </section>
     </>),
     videos: (<>
-        {(exp?.slug?.includes('kilimanjaro') || isSafariExp) && (
+        {SHOW_VIDEO_TESTIMONIALS && (exp?.slug?.includes('kilimanjaro') || isSafariExp) && (
           <>
             <Separator />
             {/* Safari: the note now sits under the heading, not glued to the divider (owner, 17 Nov 2026) */}
