@@ -1625,7 +1625,8 @@ export default function ExpeditionDetail() {
                           {isRtl ? `יום ${item.day}` : tx("Day {0}", [item.day])}
                         </span>
                         <span style={{ flex: 1, fontFamily: "'Ploni', sans-serif", fontSize: '15px', fontWeight: 600, color: '#0A0818' }}>
-                          {item.title}
+                          {/* "(2835 מ׳)" never splits across two lines (owner, 12 Dec 2026: the page looked unfinished) */}
+                          {String(item.title || '').replace(/(\d) (מ׳|מ'|m\b)/g, '$1\u00A0$2')}
                         </span>
                         {hasContent && (
                           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0, transform: isOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }}><polyline points="6 9 12 15 18 9" /></svg>
