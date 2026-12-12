@@ -1322,7 +1322,7 @@ export default function ExpeditionDetail() {
             <div style={{
               background: '#fff',
               borderRadius: RADIUS.xl,
-              padding: '28px',
+              padding: isMobile ? '20px 18px' : '28px',
               border: '1px solid #E9E7F3',
             }}>
               <div style={{
@@ -1346,7 +1346,7 @@ export default function ExpeditionDetail() {
                   </div>
                 ) : (
                   <div key={i} style={{
-                    display: 'flex', gap: '12px', alignItems: 'flex-start',
+                    display: 'flex', gap: isMobile ? '10px' : '12px', alignItems: 'flex-start',
                     marginBottom: i < includedItems.length - 1 ? '14px' : 0,
                   }}>
                     <div style={{
@@ -1357,7 +1357,7 @@ export default function ExpeditionDetail() {
                     }}>
                       <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke={COLOR.primary} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
                     </div>
-                    <span style={{ fontFamily: "'Ploni', sans-serif", fontSize: '15px', color: '#3D3B5A', lineHeight: 1.6 }}>{
+                    <span style={{ fontFamily: "'Ploni', sans-serif", fontSize: isMobile ? '14px' : '15px', color: '#3D3B5A', lineHeight: isMobile ? 1.5 : 1.6 }}>{
                       /* "רשימת ציוד מפורטת" opens the trip's gear article, where there is one (owner, 29 Nov 2026) */
                       isRtl && GEAR_ARTICLE_FOR_TRIP[exp.slug] && GEAR_LINE.test(item)
                         ? <><Link to={`/blog/${GEAR_ARTICLE_FOR_TRIP[exp.slug]}`} style={{ color: '#6D28D9', fontWeight: 700, textDecoration: 'underline', textUnderlineOffset: '3px' }}>{item.match(GEAR_LINE)[0]}</Link>{item.replace(GEAR_LINE, '')}</>
@@ -1374,7 +1374,7 @@ export default function ExpeditionDetail() {
               <div style={{
                 background: '#fff',
                 borderRadius: RADIUS.xl,
-                padding: '28px',
+                padding: isMobile ? '20px 18px' : '28px',
                 border: '1px solid #E9E7F3',
               }}>
                 <div style={{
@@ -1411,7 +1411,7 @@ export default function ExpeditionDetail() {
                     </div>
                   ) : (
                     <div key={i} style={{
-                      display: 'flex', gap: '12px', alignItems: 'flex-start',
+                      display: 'flex', gap: isMobile ? '10px' : '12px', alignItems: 'flex-start',
                       marginBottom: i < notIncluded.length - 1 ? '14px' : 0,
                     }}>
                       <div style={{
@@ -1422,7 +1422,7 @@ export default function ExpeditionDetail() {
                       }}>
                         <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#6B7280" strokeWidth="3" strokeLinecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18" /><line x1="18" y1="6" x2="6" y2="18" /></svg>
                       </div>
-                      <span style={{ fontFamily: "'Ploni', sans-serif", fontSize: '15px', color: '#3D3B5A', lineHeight: 1.6 }}>{
+                      <span style={{ fontFamily: "'Ploni', sans-serif", fontSize: isMobile ? '14px' : '15px', color: '#3D3B5A', lineHeight: isMobile ? 1.5 : 1.6 }}>{
                       /* "רשימת ציוד מפורטת" opens the trip's gear article, where there is one (owner, 29 Nov 2026) */
                       isRtl && GEAR_ARTICLE_FOR_TRIP[exp.slug] && GEAR_LINE.test(item)
                         ? <><Link to={`/blog/${GEAR_ARTICLE_FOR_TRIP[exp.slug]}`} style={{ color: '#6D28D9', fontWeight: 700, textDecoration: 'underline', textUnderlineOffset: '3px' }}>{item.match(GEAR_LINE)[0]}</Link>{item.replace(GEAR_LINE, '')}</>
@@ -1439,7 +1439,7 @@ export default function ExpeditionDetail() {
                   display: listsClipped ? 'none' : undefined,
                   background: '#fff',
                   borderRadius: RADIUS.xl,
-                  padding: '28px',
+                  padding: isMobile ? '20px 18px' : '28px',
                   border: '1px solid #E9E7F3',
                 }}>
                   <div style={{
@@ -1450,7 +1450,7 @@ export default function ExpeditionDetail() {
                   </div>
                   {extrasItems.map((item, i) => (
                     <div key={i} style={{
-                      display: 'flex', gap: '12px', alignItems: 'flex-start',
+                      display: 'flex', gap: isMobile ? '10px' : '12px', alignItems: 'flex-start',
                       marginBottom: i < extrasItems.length - 1 ? '14px' : 0,
                     }}>
                       <div style={{
@@ -1461,7 +1461,7 @@ export default function ExpeditionDetail() {
                       }}>
                         <span style={{ color: 'white', fontSize: '11px', fontWeight: 700, lineHeight: 1, display: 'flex' }}>+</span>
                       </div>
-                      <span style={{ fontFamily: "'Ploni', sans-serif", fontSize: '15px', color: '#3D3B5A', lineHeight: 1.6 }}>{
+                      <span style={{ fontFamily: "'Ploni', sans-serif", fontSize: isMobile ? '14px' : '15px', color: '#3D3B5A', lineHeight: isMobile ? 1.5 : 1.6 }}>{
                       /* "רשימת ציוד מפורטת" opens the trip's gear article, where there is one (owner, 29 Nov 2026) */
                       isRtl && GEAR_ARTICLE_FOR_TRIP[exp.slug] && GEAR_LINE.test(item)
                         ? <><Link to={`/blog/${GEAR_ARTICLE_FOR_TRIP[exp.slug]}`} style={{ color: '#6D28D9', fontWeight: 700, textDecoration: 'underline', textUnderlineOffset: '3px' }}>{item.match(GEAR_LINE)[0]}</Link>{item.replace(GEAR_LINE, '')}</>
