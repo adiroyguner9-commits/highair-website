@@ -2418,6 +2418,20 @@ export default function ExpeditionDetail() {
         )}
     </>),
   };
+  /* The wide photo between sections (trek and climbing pages): a dawn shot where the
+     trip has one, otherwise the trip's own second landscape gallery photo (the first
+     already opens the photo section), otherwise its first. */
+  const PHOTO_BAND_BY_SLUG = {
+    kilimanjaro: '/images/blog/kilimanjaro-machame.webp',
+    'kilimanjaro-kosher': '/images/blog/kilimanjaro-machame.webp',
+  };
+  const photoBand = (() => {
+    if (isSafariExp) return null;
+    if (PHOTO_BAND_BY_SLUG[exp.slug]) return PHOTO_BAND_BY_SLUG[exp.slug];
+    const wide = validGalleryImages.filter((_, i) => imgOrientations[i] === 'landscape');
+    const pick = wide[1] || wide[0] || validGalleryImages[0];
+    return pick ? thumbOf(pick) : null;
+  })();
   const SECTION_ORDER = isSafariExp
     ? ['intro', 'included', 'programme', 'why', 'dates', 'reviews', 'videos', 'faq', 'photos', 'summit']
     : ['intro', 'dates', 'reviews', 'programme', 'included', 'videos', 'summit', 'photos', 'why', 'faq'];
@@ -2804,7 +2818,16 @@ export default function ExpeditionDetail() {
               photos: validGalleryImages.length > 0,
               faq: expFaqItems.length > 0,
             })[key] ?? true).map((key, i) => (
-              <div key={key} className={i % 2 ? 'ha-band' : undefined}>{sections[key]}</div>
+              <Fragment key={key}>
+                {/* A wide photo of the trip itself just before the day-by-day programme
+                    (owner, 12 Dec 2026: "תוסיף את התמונת שחר בין האזורים"). */}
+                {key === 'programme' && photoBand && (
+                  <div className="ha-photo-band" aria-hidden="true">
+                    <img src={photoBand} alt="" loading="lazy" decoding="async" />
+                  </div>
+                )}
+                <div className={i % 2 ? 'ha-band' : undefined}>{sections[key]}</div>
+              </Fragment>
             ))}
 
 

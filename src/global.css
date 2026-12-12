@@ -157,3 +157,12 @@ img, video {
   box-shadow: 0 0 0 100vmax #F7F6FC;
   clip-path: inset(0 -100vmax);
 }
+/* The wide trip photo between sections: full width, edge to edge */
+.ha-photo-band {
+  margin-inline: calc(50% - 50vw);
+  height: 240px;
+  overflow: hidden;
+  background: #E9E7F3;
+}
+.ha-photo-band img { width: 100%; height: 100%; object-fit: cover; display: block; }
+@media (min-width: 768px) { .ha-photo-band { height: 440px; } }
