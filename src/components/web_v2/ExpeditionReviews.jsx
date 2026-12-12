@@ -50,7 +50,7 @@ function Card({ review, isMobile }) {
             display: 'flex', alignItems: 'center', justifyContent: 'center', fontWeight: 700, fontSize: '16px', flexShrink: 0,
           }}>{review.name[0].toUpperCase()}</div>
           <div>
-            <div style={{ fontWeight: 700, fontSize: '15px', color: '#0A0818' }}>{review.name}</div>
+            <div dir="auto" style={{ fontWeight: 700, fontSize: '15px', color: '#0A0818', textAlign: 'right' }}>{review.name}</div>
             <div style={{ fontSize: '13px', color: '#6B6B8A' }}>ביקורת בגוגל</div>
           </div>
         </div>

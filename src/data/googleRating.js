@@ -3,7 +3,7 @@
    api/google-rating.js (Places API, refreshed about once a day); these are the
    last known ones, shown until the live answer arrives and kept if Google cannot
    be reached. Update them when convenient, nothing breaks if they are old. */
-export const GOOGLE_RATING_FALLBACK = { rating: 5.0, count: 296 };
+export const GOOGLE_RATING_FALLBACK = { rating: 5.0, count: 305 };   // Google Maps, 12 Dec 2026
 
 /* How the API finds our listing the first time (no Place ID to configure): a text
    search near the office, keeping only a result whose name says HighAir. */
