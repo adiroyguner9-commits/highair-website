@@ -47,6 +47,7 @@ import ExpeditionReviews, { RatingPill } from './ExpeditionReviews.jsx';
 import { GOOGLE_REVIEWS_BY_SLUG, GOOGLE_REVIEWS_SUBTITLE, GOOGLE_REVIEWS_URL } from '../../data/googleReviews.js';
 import { HIDDEN_ON_EN } from '../../data/expeditionGroups.js';
 import { groupEventsOf } from '../../website/sites.js';
+import { contactFor, WA_GREETING } from '../../website/contact.js';
 /* Safari-only blocks. Every one is rendered behind an isSafariExp gate, so a
    climb page renders exactly what it rendered before. */
 import {
@@ -288,7 +289,7 @@ function MoreToggle({ open, onClick, moreLabel, lessLabel }) {
 }
 
 function Separator() {
-  return <div style={{ borderTop: '1px solid #ECEAF8', margin: 0 }} />;
+  return <div className="ha-sep" style={{ borderTop: '1px solid #ECEAF8', margin: 0 }} />;
 }
 
 /* ─── DateChip ──────────────────────────────────────────────────── */
@@ -1305,7 +1306,7 @@ export default function ExpeditionDetail() {
         {!isSafariExp && (
         <section style={{ padding: isMobile ? '48px 0' : '72px 0' }}>
           <h2 style={{
-            fontFamily: "'Ploni', sans-serif", fontSize: 'clamp(22px, 3.5vw, 36px)',
+            fontFamily: "'Ploni', sans-serif", fontSize: 'clamp(26px, 3.5vw, 36px)',
             fontWeight: 700, color: '#0A0818', letterSpacing: '-0.02em', margin: '0 0 32px',
           }}>
             {isRtl ? 'מה כלול ומה לא כלול?' : tx("Included & Excluded")}
@@ -1319,14 +1320,14 @@ export default function ExpeditionDetail() {
           }}>
             {/* כלול - green card */}
             <div style={{
-              background: '#ECFDF5',
+              background: '#fff',
               borderRadius: RADIUS.xl,
               padding: '28px',
-              border: '1px solid #BBF7D0',
+              border: '1px solid #E9E7F3',
             }}>
               <div style={{
                 fontFamily: "'Ploni', sans-serif", fontSize: '18px',
-                fontWeight: 700, color: isRtl ? '#059669' : '#047857', marginBottom: '20px',   /* foreign: WCAG contrast (6 Nov 2026) */
+                fontWeight: 700, color: '#0A0818', marginBottom: '20px',   /* foreign: WCAG contrast (6 Nov 2026) */
               }}>
                 {isRtl ? 'מה כלול בתכנית?' : tx("What's Included?")}
               </div>
@@ -1336,7 +1337,7 @@ export default function ExpeditionDetail() {
                   <div key={i} style={{ marginTop: i > 0 ? '24px' : 0, marginBottom: '14px' }}>
                     <span style={{
                       display: 'inline-block',
-                      background: '#D1FAE5', color: '#065F46',
+                      background: '#F3EFFE', color: '#5B21B6',
                       fontFamily: "'Ploni', sans-serif", fontSize: '13px', fontWeight: 700,
                       padding: '4px 14px', borderRadius: '999px',
                     }}>
@@ -1350,11 +1351,11 @@ export default function ExpeditionDetail() {
                   }}>
                     <div style={{
                       width: '22px', height: '22px', borderRadius: '50%',
-                      background: '#059669', flexShrink: 0,
+                      background: '#F3EFFE', flexShrink: 0,
                       display: 'flex', alignItems: 'center', justifyContent: 'center',
                       marginTop: '1px',
                     }}>
-                      <span style={{ color: 'white', fontSize: '12px', fontWeight: 700 }}>✓</span>
+                      <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke={COLOR.primary} strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true"><polyline points="20 6 9 17 4 12" /></svg>
                     </div>
                     <span style={{ fontFamily: "'Ploni', sans-serif", fontSize: '15px', color: '#3D3B5A', lineHeight: 1.6 }}>{
                       /* "רשימת ציוד מפורטת" opens the trip's gear article, where there is one (owner, 29 Nov 2026) */
@@ -1371,14 +1372,14 @@ export default function ExpeditionDetail() {
             <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
               {/* לא כלול - light red card */}
               <div style={{
-                background: '#FEF2F2',
+                background: '#fff',
                 borderRadius: RADIUS.xl,
                 padding: '28px',
-                border: '1px solid #FECACA',
+                border: '1px solid #E9E7F3',
               }}>
                 <div style={{
                   fontFamily: "'Ploni', sans-serif", fontSize: '18px',
-                  fontWeight: 700, color: isRtl ? '#DC2626' : '#B91C1C', marginBottom: '20px',
+                  fontWeight: 700, color: '#0A0818', marginBottom: '20px',
                 }}>
                   {isRtl ? 'מה לא כלול בתכנית?' : tx("What's Not Included?")}
                 </div>
@@ -1401,7 +1402,7 @@ export default function ExpeditionDetail() {
                     <div key={i} style={{ marginTop: i > 0 ? '24px' : 0, marginBottom: '14px' }}>
                       <span style={{
                         display: 'inline-block',
-                        background: '#FEE2E2', color: '#991B1B',
+                        background: '#F1F1F4', color: '#4B4869',
                         fontFamily: "'Ploni', sans-serif", fontSize: '13px', fontWeight: 700,
                         padding: '4px 14px', borderRadius: '999px',
                       }}>
@@ -1415,11 +1416,11 @@ export default function ExpeditionDetail() {
                     }}>
                       <div style={{
                         width: '22px', height: '22px', borderRadius: '50%',
-                        background: '#DC2626', flexShrink: 0,
+                        background: '#F1F1F4', flexShrink: 0,
                         display: 'flex', alignItems: 'center', justifyContent: 'center',
                         marginTop: '1px',
                       }}>
-                        <span style={{ color: 'white', fontSize: '11px', fontWeight: 700 }}>✕</span>
+                        <svg width="11" height="11" viewBox="0 0 24 24" fill="none" stroke="#6B7280" strokeWidth="3" strokeLinecap="round" aria-hidden="true"><line x1="6" y1="6" x2="18" y2="18" /><line x1="18" y1="6" x2="6" y2="18" /></svg>
                       </div>
                       <span style={{ fontFamily: "'Ploni', sans-serif", fontSize: '15px', color: '#3D3B5A', lineHeight: 1.6 }}>{
                       /* "רשימת ציוד מפורטת" opens the trip's gear article, where there is one (owner, 29 Nov 2026) */
@@ -1436,10 +1437,10 @@ export default function ExpeditionDetail() {
               {extrasItems.length > 0 && (
                 <div style={{
                   display: listsClipped ? 'none' : undefined,
-                  background: '#F5F2FF',
+                  background: '#fff',
                   borderRadius: RADIUS.xl,
                   padding: '28px',
-                  border: '1px solid #DDD6FE',
+                  border: '1px solid #E9E7F3',
                 }}>
                   <div style={{
                     fontFamily: "'Ploni', sans-serif", fontSize: '18px',
@@ -1491,7 +1492,7 @@ export default function ExpeditionDetail() {
             <section id={isSafariExp ? 'sf-itinerary' : undefined} style={{ padding: isMobile ? '48px 0' : '72px 0' }}>
               <div style={{ display: 'flex', flexDirection: 'column', alignItems: 'flex-start', gap: '16px', marginBottom: '28px' }}>
                 <h2 style={{
-                  fontFamily: "'Ploni', sans-serif", fontSize: 'clamp(22px, 3.5vw, 32px)',
+                  fontFamily: "'Ploni', sans-serif", fontSize: 'clamp(26px, 3.5vw, 32px)',
                   fontWeight: 700, color: '#0A0818', letterSpacing: '-0.02em', margin: 0,
                 }}>
                   {isRtl ? `תכנית ה${exp.typeHe}` : t('expedition.itinerary')}
@@ -1627,9 +1628,7 @@ export default function ExpeditionDetail() {
                           {item.title}
                         </span>
                         {hasContent && (
-                          <span style={{ fontSize: '14px', color: '#6B6B8A', flexShrink: 0 }}>
-                            {isOpen ? '▴' : '▾'}
-                          </span>
+                          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0, transform: isOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }}><polyline points="6 9 12 15 18 9" /></svg>
                         )}
                       </button>
                       <div id={`itinerary-panel-${idx}`} style={{ maxHeight: isOpen ? '900px' : '0', overflow: 'hidden', transition: 'max-height 0.35s ease' }}>
@@ -1677,8 +1676,8 @@ export default function ExpeditionDetail() {
                               {/* Row 2: elevation gain / loss */}
                               {(item.elevationGain || item.elevationLoss) && (
                                 <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', direction: dir }}>
-                                  {item.elevationGain && bdg('#DCFCE7','#166534', ICONS.arrowUp, item.elevationGain)}
-                                  {item.elevationLoss && bdg('#FEE2E2','#991B1B', ICONS.arrowDn, item.elevationLoss)}
+                                  {item.elevationGain && bdg('#F3F1FA','#3D3B5A', ICONS.arrowUp, item.elevationGain)}
+                                  {item.elevationLoss && bdg('#F3F1FA','#3D3B5A', ICONS.arrowDn, item.elevationLoss)}
                                 </div>
                               )}
                               {/* Row 3: where you sleep, and what you eat that day */}
@@ -1749,19 +1748,19 @@ export default function ExpeditionDetail() {
             {/* ── D. למה לטרק עם HighAir ── */}
             <div>
               <h2 style={{
-                fontFamily: "'Ploni', sans-serif", fontSize: 'clamp(22px, 3.5vw, 32px)',
+                fontFamily: "'Ploni', sans-serif", fontSize: 'clamp(26px, 3.5vw, 32px)',
                 fontWeight: 700, color: '#0A0818', letterSpacing: '-0.02em', margin: '0 0 24px', direction: dir,
               }}>
                 {isRtl ? 'למה לטייל עם HighAir?' : tx("Why Trek with HighAir?")}
               </h2>
               <div style={{
-                background: '#F5F3FF', border: '1px solid #DDD6FE',
+                background: '#fff', border: '1px solid #E9E7F3',
                 borderRadius: RADIUS.xl, padding: '24px 28px', direction: dir,
               }}>
                 {getWhyCards(exp, isRtl).map((card, i) => (
                   <div key={i} style={{ display: isMobile && !whyOpen && i >= 5 ? 'none' : 'flex', gap: '10px', alignItems: 'flex-start', marginBottom: i < getWhyCards(exp, isRtl).length - 1 ? '12px' : 0 }}>
                     <span style={{ color: COLOR.primary, fontWeight: 700, fontSize: '16px', marginTop: '2px', flexShrink: 0 }}>•</span>
-                    <span style={{ fontFamily: "'Ploni', sans-serif", fontSize: '15px', color: '#4C1D95', lineHeight: 1.6 }}>{card.title}</span>
+                    <span style={{ fontFamily: "'Ploni', sans-serif", fontSize: '15px', color: '#2B2840', lineHeight: 1.6 }}>{card.title}</span>
                   </div>
                 ))}
               </div>
@@ -1775,19 +1774,19 @@ export default function ExpeditionDetail() {
             {/* ── E. חשוב לדעת ── */}
             <div>
               <h2 style={{
-                fontFamily: "'Ploni', sans-serif", fontSize: 'clamp(22px, 3.5vw, 32px)',
+                fontFamily: "'Ploni', sans-serif", fontSize: 'clamp(26px, 3.5vw, 32px)',
                 fontWeight: 700, color: '#0A0818', letterSpacing: '-0.02em', margin: '0 0 24px', direction: dir,
               }}>
                 {isRtl ? 'חשוב לדעת' : tx("Important to Know")}
               </h2>
               <div style={{
-                background: '#FFFBEB', border: '1px solid #FEF3C7',
+                background: '#fff', border: '1px solid #E9E7F3',
                 borderRadius: RADIUS.xl, padding: '24px 28px', direction: dir,
               }}>
                 {notesShown.map((text, i) => (
                     <div key={i} style={{ display: isMobile && !notesOpen && i >= 3 ? 'none' : 'flex', gap: '10px', alignItems: 'flex-start', marginBottom: i < notesShown.length - 1 ? '12px' : 0 }}>
-                      <span style={{ color: '#F59E0B', fontWeight: 700, fontSize: '16px', marginTop: '2px', flexShrink: 0 }}>•</span>
-                      <span style={{ fontFamily: "'Ploni', sans-serif", fontSize: '15px', color: '#92400E', lineHeight: 1.6 }}>{text}</span>
+                      <span style={{ color: COLOR.primary, fontWeight: 700, fontSize: '16px', marginTop: '2px', flexShrink: 0 }}>•</span>
+                      <span style={{ fontFamily: "'Ploni', sans-serif", fontSize: '15px', color: '#2B2840', lineHeight: 1.6 }}>{text}</span>
                     </div>
                 ))}
               </div>
@@ -1808,7 +1807,7 @@ export default function ExpeditionDetail() {
         {!isRtl && !isSafariExp && <BookWithConfidence exp={exp} isMobile={isMobile} />}
         <section style={{ padding: isMobile ? '48px 0' : '72px 0' }}>
           <h2 style={{
-            fontFamily: "'Ploni', sans-serif", fontSize: 'clamp(22px, 3.5vw, 32px)',
+            fontFamily: "'Ploni', sans-serif", fontSize: 'clamp(26px, 3.5vw, 32px)',
             fontWeight: 700, color: '#0A0818', letterSpacing: '-0.02em', margin: '0 0 24px',
           }}>
             {isRtl ? `תאריכי יציאה ל${exp.typeHe}` : tx("Departure Dates")}
@@ -1972,10 +1971,10 @@ export default function ExpeditionDetail() {
                   const spotsBadge = (isWomen && !isFull)
                     ? { bg: '#FBCFE8', color: '#9D174D', text: isRtl ? 'קבוצת נשים · עדי טנא' : tx("Women's group · Adi Tana"), women: true }
                     : isFull
-                    ? { bg: '#FEE2E2', color: '#991B1B', text: isRtl ? 'קבוצה מלאה' : tx("Group Full") }
+                    ? { bg: '#F1F1F4', color: '#6B7280', text: isRtl ? 'קבוצה מלאה' : tx("Group Full") }
                     : isLow
                     ? { bg: '#FEF3C7', color: '#92400E', text: isRtl ? (spotsLeft === 1 ? 'נשאר מקום אחרון!' : `נשארו ${spotsLeft} מקומות`) : (spotsLeft === 1 ? tx("Last spot left!") : tx("{0} spots left", [spotsLeft])) }
-                    : { bg: '#D1FAE5', color: '#065F46', text: isRtl ? 'הרשמה פתוחה' : tx("Open") };
+                    : { bg: '#F3EFFE', color: '#5B21B6', text: isRtl ? 'הרשמה פתוחה' : tx("Open") };
                   return (
                     <div key={g.id} style={{
                       /* On a phone the date, the label and the button sit an even distance apart
@@ -1988,7 +1987,7 @@ export default function ExpeditionDetail() {
                       alignItems: 'center',
                       border: isWomen
                         ? '1.5px solid #F472B6'
-                        : `1px solid ${isFull ? '#FECACA' : isLow ? '#FDE68A' : '#ECEAF8'}`,
+                        : '1px solid #E9E7F3',
                       borderRadius: RADIUS.lg,
                       padding: isMobile ? '14px 16px' : '12px 20px',
                       background: isWomen ? '#FCE7F3' : (isFull ? '#FAFAFA' : '#fff'),
@@ -2286,7 +2285,7 @@ export default function ExpeditionDetail() {
         {/* ── H. תמונות מהטיפוס ──────────────────── */}
         <section style={{ padding: isMobile ? '48px 0' : '72px 0' }}>
           <h2 style={{
-            fontFamily: "'Ploni', sans-serif", fontSize: 'clamp(22px, 3.5vw, 32px)',
+            fontFamily: "'Ploni', sans-serif", fontSize: 'clamp(26px, 3.5vw, 32px)',
             fontWeight: 700, color: '#0A0818', letterSpacing: '-0.02em', margin: '0 0 32px', direction: dir,
           }}>
             {isRtl ? `תמונות מה${exp.typeHe}` : t('expedition.gallery')}
@@ -2313,7 +2312,7 @@ export default function ExpeditionDetail() {
             <Separator />
             <section style={{ padding: isMobile ? '48px 0' : '72px 0' }}>
               <h2 style={{
-                fontFamily: "'Ploni', sans-serif", fontSize: 'clamp(22px, 3.5vw, 32px)',
+                fontFamily: "'Ploni', sans-serif", fontSize: 'clamp(26px, 3.5vw, 32px)',
                 fontWeight: 700, color: '#0A0818', letterSpacing: '-0.02em', margin: '0 0 8px', direction: dir,
               }}>
                 {isRtl ? 'עדכוני פסגה' : tx("Summit Updates")}
@@ -2782,7 +2781,7 @@ export default function ExpeditionDetail() {
       {/* ══════════════════════════════════
           CONTENT AREA
       ══════════════════════════════════ */}
-      <main style={{ maxWidth: '1100px', margin: '0 auto', padding: isMobile ? '0 5%' : '0' }}>
+      <main className={isSafariExp ? undefined : 'ha-polish'} style={{ maxWidth: '1100px', margin: '0 auto', padding: isMobile ? '0 5%' : '0' }}>
 
         {isSafariExp && (
           <SafariSummaryCard exp={exp} isRtl={isRtl} isMobile={isMobile} onEnquire={scrollToForm} />
@@ -2791,7 +2790,21 @@ export default function ExpeditionDetail() {
         {/* The section tabs come up when this marker leaves the top of the view. */}
         {isSafariExp && <div id={NAV_SENTINEL_ID} style={{ height: '1px' }} />}
 
-        {SECTION_ORDER.map(key => <Fragment key={key}>{sections[key]}</Fragment>)}
+        {/* Rhythm (owner, 12 Dec 2026: "הדף שלנו לא יפה"): on climbing and trekking pages the
+            sections alternate white and a pale lavender band instead of a hairline between them.
+            Only sections that actually show count, so two bands never touch. Safari keeps its look. */}
+        {isSafariExp
+          ? SECTION_ORDER.map(key => <Fragment key={key}>{sections[key]}</Fragment>)
+          : SECTION_ORDER.filter(key => ({
+              reviews: !!googleReviews,
+              programme: !!(itinerary && itinerary.length > 0),
+              videos: !!exp?.slug?.includes('kilimanjaro'),
+              summit: exp.summitUpdates?.length > 0,
+              photos: validGalleryImages.length > 0,
+              faq: expFaqItems.length > 0,
+            })[key] ?? true).map((key, i) => (
+              <div key={key} className={i % 2 ? 'ha-band' : undefined}>{sections[key]}</div>
+            ))}
 
 
 
@@ -3226,6 +3239,25 @@ export default function ExpeditionDetail() {
             >
               {ctaLabel}
             </button>
+            {/* WhatsApp lives in the bar while it shows, so the floating button can step aside
+                (index.html, body.ha-lead-bar-on; owner, 12 Dec 2026). Same link and event as the floating one. */}
+            <a
+              href={`https://wa.me/${contactFor(currentLang()).wa}?text=${encodeURIComponent(WA_GREETING[currentLang()] || WA_GREETING.en)}`}
+              target="_blank"
+              rel="noopener noreferrer"
+              tabIndex={barOn ? 0 : -1}
+              aria-label={isRtl ? 'צור קשר בוואטסאפ' : tx("Contact us on WhatsApp")}
+              onClick={() => Analytics.clickWhatsApp('lead_bar')}
+              style={{
+                flex: 'none', width: '46px', height: '46px', borderRadius: '50%',
+                background: '#25D366', display: 'flex', alignItems: 'center', justifyContent: 'center',
+                boxShadow: '0 3px 12px rgba(37,211,102,0.35)',
+              }}
+            >
+              <svg width="24" height="24" viewBox="0 0 16 16" fill="#FFFFFF" aria-hidden="true">
+                <path d="M13.601 2.326A7.854 7.854 0 0 0 7.994 0C3.627 0 .068 3.558.064 7.926c0 1.399.366 2.76 1.057 3.965L0 16l4.204-1.102a7.933 7.933 0 0 0 3.79.965h.004c4.368 0 7.926-3.558 7.93-7.93A7.898 7.898 0 0 0 13.6 2.326zM7.994 14.521a6.573 6.573 0 0 1-3.356-.92l-.24-.144-2.494.654.666-2.433-.156-.251a6.56 6.56 0 0 1-1.007-3.505c0-3.626 2.957-6.584 6.591-6.584a6.56 6.56 0 0 1 4.66 1.931 6.557 6.557 0 0 1 1.928 4.66c-.004 3.639-2.961 6.592-6.592 6.592zm3.615-4.934c-.197-.099-1.17-.578-1.353-.646-.182-.065-.315-.099-.445.099-.133.197-.513.646-.627.775-.114.133-.232.148-.43.05-.197-.1-.836-.308-1.592-.985-.59-.525-.985-1.175-1.103-1.372-.114-.198-.011-.304.088-.403.087-.088.197-.232.296-.346.1-.114.133-.198.198-.33.065-.134.034-.248-.015-.347-.05-.099-.445-1.076-.612-1.47-.16-.389-.323-.335-.445-.34-.114-.007-.247-.007-.38-.007a.729.729 0 0 0-.529.247c-.182.198-.691.677-.691 1.654 0 .977.71 1.916.81 2.049.098.133 1.394 2.132 3.383 2.992.47.205.84.326 1.129.418.475.152.904.129 1.246.08.38-.058 1.171-.48 1.338-.943.164-.464.164-.86.114-.943-.049-.084-.182-.133-.38-.232z"/>
+              </svg>
+            </a>
           </div>
 
           {sheetHoldsForm && (

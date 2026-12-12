@@ -224,16 +224,16 @@ export default function VideoTestimonials({ limit, seeAllHref, darkBg = false, n
       <div style={{ marginBottom: '28px', position: 'relative', display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '16px' }}>
         <div>
         <span style={{
-          fontSize: '11px', fontWeight: 700,
+          fontSize: isEn ? '11px' : '14px', fontWeight: 700,
           color: accentColor,
-          textTransform: 'uppercase', letterSpacing: '2px',
-          display: 'block', marginBottom: '8px',
+          textTransform: isEn ? 'uppercase' : 'none', letterSpacing: isEn ? '2px' : 0,
+          display: 'block', marginBottom: isEn ? '8px' : '6px',
         }}>
           {isEn ? 'Testimonials' : 'ממליצים'}
         </span>
         <h2 style={{
           fontFamily: "'Ploni', sans-serif",
-          fontSize: 'clamp(22px, 3.5vw, 32px)',
+          fontSize: 'clamp(26px, 3.5vw, 32px)',
           fontWeight: 700,
           color: textColor,
           letterSpacing: '-0.02em',

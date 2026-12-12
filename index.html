@@ -175,6 +175,24 @@
       body.ha-lead-bar-on:not(.ha-cookie-open) [id^="userwayAccessibilityIcon"] {
         bottom: calc(var(--ha-cta-clear) + 58px) !important;
       }
+      /* While the phone lead bar shows, WhatsApp is a button inside the bar, so the floating
+         one steps aside, and the accessibility button drops to a smaller circle just above the
+         bar (owner, 12 Dec 2026: the two floating buttons covered the page). */
+      body.ha-lead-bar-on:not(.ha-cookie-open) .ha-wa-float { display: none !important; }
+      body.ha-lead-bar-on:not(.ha-cookie-open) #userwayAccessibilityIcon,
+      body.ha-lead-bar-on:not(.ha-cookie-open) .userway_buttons_wrapper,
+      body.ha-lead-bar-on:not(.ha-cookie-open) [id^="userwayAccessibilityIcon"] {
+        bottom: calc(var(--ha-cta-clear) + 10px) !important;
+        left: 14px !important;
+        width: 40px !important;
+        height: 40px !important;
+      }
+      body.ha-lead-bar-on:not(.ha-cookie-open) #userwayAccessibilityIcon button,
+      body.ha-lead-bar-on:not(.ha-cookie-open) .userway_buttons_wrapper button,
+      body.ha-lead-bar-on:not(.ha-cookie-open) [id^="userwayAccessibilityIcon"] button {
+        width: 40px !important;
+        height: 40px !important;
+      }
       body.ha-lead-sheet #userwayAccessibilityIcon,
       body.ha-lead-sheet .userway_buttons_wrapper,
       body.ha-lead-sheet [id^="userwayAccessibilityIcon"],

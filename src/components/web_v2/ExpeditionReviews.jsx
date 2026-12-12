@@ -133,13 +133,13 @@ export default function ExpeditionReviews({ reviews, subtitle, isMobile }) {
       <div style={{ display: 'flex', alignItems: 'flex-end', justifyContent: 'space-between', gap: '16px', marginBottom: '28px' }}>
         <div>
           <span style={{
-            fontSize: '11px', fontWeight: 700, color: COLOR.primary,
-            textTransform: 'uppercase', letterSpacing: '2px', display: 'block', marginBottom: '8px',
+            fontSize: '14px', fontWeight: 700, color: COLOR.primary,
+            display: 'block', marginBottom: '6px',
           }}>
             ביקורות בגוגל
           </span>
           <h2 style={{
-            fontFamily: "'Ploni', sans-serif", fontSize: 'clamp(22px, 3.5vw, 32px)', fontWeight: 700,
+            fontFamily: "'Ploni', sans-serif", fontSize: 'clamp(26px, 3.5vw, 32px)', fontWeight: 700,
             color: '#0A0818', letterSpacing: '-0.02em', margin: 0, lineHeight: 1.1,
           }}>
             {`${ratingText(google.rating)} בגוגל, מתוך ${google.count.toLocaleString('en-US')} ביקורות`}
