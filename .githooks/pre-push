@@ -1,21 +1,37 @@
 #!/bin/sh
 # Every push to main is a production deploy (Vercel builds it), so the rule
-# tests run first. The webapp's drift tests run too when it sits next to this
-# repo: a rule copied into both (lead owners, the Kili queue, phone format, the
-# Outbox) can be broken from this side as easily as from that one. The programmes
-# (webapp tests/programme-sync.test.js) must also still match this site's lists,
-# days and prices, so a site change that leaves the programmes behind stops here.
+# tests run first. The webapp's drift tests run too: a rule copied into both
+# (lead owners, the Kili queue, phone format, the Outbox) can be broken from this
+# side as easily as from that one. The programmes (webapp tests/programme-sync.test.js)
+# must also still match this site's lists, days and prices, so a site change that
+# leaves the programmes behind stops here.
+# They are checked against the app AS IT IS LIVE (its origin/main, kept in
+# ~/Downloads/.highair-sync/webapp), never against the webapp folder next to this
+# repo: on 12 Dec 2026 shorter included lists passed against a copy 165 commits
+# old and the app and its programme PDFs stayed behind (owner, 13 Dec 2026:
+# "הכל אמור להיות מסונכרן פיקס בין האתר, תכנית ואפליקציה"). When both repos change
+# together, set WEBAPP_SYNC to the webapp copy that is pushed with this one.
 # Emergency only: git push --no-verify
 cd "$(git rev-parse --show-toplevel)" || exit 1
+# git hands a hook this repo through GIT_DIR and friends; left set, a `git -C <other repo>`
+# below acts on THIS repo (13 Dec 2026: it checked this repo out into the other copy).
+unset GIT_DIR GIT_WORK_TREE GIT_INDEX_FILE GIT_COMMON_DIR GIT_PREFIX GIT_OBJECT_DIRECTORY GIT_ALTERNATE_OBJECT_DIRECTORIES
 echo "[pre-push] rule tests…"
 npx --no-install vitest run --reporter=dot || { echo "[pre-push] a rule test failed — push stopped, nothing was deployed"; exit 1; }
-if [ -d ../HighAir-webapp ]; then
-  echo "[pre-push] cross-repo copies…"
-  # The copy being pushed is the one checked, also when it is pushed from a worktree.
-  # The day texts (webapp tests/day-texts-sync.test.js) are checked once the webapp has that test.
-  SITE="$(pwd)"
-  CROSS="tests/drift.test.js tests/programme-sync.test.js"
-  [ -f ../HighAir-webapp/tests/day-texts-sync.test.js ] && CROSS="$CROSS tests/day-texts-sync.test.js"
-  (cd ../HighAir-webapp && DRIFT_SITE="$SITE" PROGRAMME_SYNC_SITE="$SITE/src/data/mockData.js" DAY_TEXTS_SITE="$SITE/src/data" npx --no-install vitest run $CROSS --reporter=dot) \
-    || { echo "[pre-push] the two repos disagree — push stopped, nothing was deployed"; exit 1; }
+if [ -n "$WEBAPP_SYNC" ]; then APP="$WEBAPP_SYNC"
+else
+  APP_REPO="${HIGHAIR_APP_REPO:-$HOME/Downloads/HighAir-webapp}"
+  APP="$HOME/Downloads/.highair-sync/webapp"
+  echo "[pre-push] the live app (origin/main)…"
+  git -C "$APP_REPO" fetch -q origin main || { echo "[pre-push] cannot fetch the app: push stopped, nothing was deployed"; exit 1; }
+  if [ -d "$APP" ]; then git -C "$APP" checkout -q -f --detach origin/main
+  else mkdir -p "$(dirname "$APP")" && git -C "$APP_REPO" worktree add -q --detach "$APP" origin/main; fi \
+    || { echo "[pre-push] cannot prepare the live app copy: push stopped, nothing was deployed"; exit 1; }
+  [ -e "$APP/node_modules" ] || ln -s "$APP_REPO/node_modules" "$APP/node_modules"
 fi
+echo "[pre-push] cross-repo copies and programmes (app copy: $APP)…"
+# The copy being pushed is the one checked, also when it is pushed from a worktree.
+SITE="$(pwd)"
+(cd "$APP" && DRIFT_SITE="$SITE" PROGRAMME_SYNC_SITE="$SITE/src/data/mockData.js" DAY_TEXTS_SITE="$SITE/src/data" \
+  npx --no-install vitest run tests/drift.test.js tests/programme-sync.test.js tests/day-texts-sync.test.js --reporter=dot) \
+  || { echo "[pre-push] the site and the app disagree: bring the app along first (site-lists.mjs, program.mjs, publish.mjs) and push it with DRIFT_SITE=$SITE, then push this again. Push stopped, nothing was deployed"; exit 1; }
