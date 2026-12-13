@@ -115,7 +115,8 @@ export default async function handler(req, res) {
      two runs' windows and got two reminders. Written as 'true' now, and read
      as "empty". A reschedule in the Lead Center clears it, so the new time
      gets its own reminder. */
-  const formula = encodeURIComponent(`AND({Date}="${dateStr}",{Status}="confirmed",NOT({ReminderSent}))`);
+  /* DATESTR: {Date} is a real date column since 13 Dec 2026, and a date never equals a text; DATESTR reads the text column too. */
+  const formula = encodeURIComponent(`AND(DATESTR({Date})="${dateStr}",{Status}="confirmed",NOT({ReminderSent}))`);
   let records = [];
   try {
     const atRes  = await fetch(

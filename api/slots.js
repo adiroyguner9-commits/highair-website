@@ -174,7 +174,8 @@ export default async function handler(req, res) {
   const leadTok    = String(q.lead || '').trim().slice(0, 40);
   const custPhone  = String(q.phone || '').trim().slice(0, 30);
   try {
-    const formula = encodeURIComponent(`AND({Date}="${date}",{Status}="confirmed")`);
+    /* DATESTR: {Date} is a real date column since 13 Dec 2026, and a date never equals a text; DATESTR reads the text column too. */
+    const formula = encodeURIComponent(`AND(DATESTR({Date})="${date}",{Status}="confirmed")`);
     const [atRes, ownAgent] = await Promise.all([
       fetch(
         `https://api.airtable.com/v0/${BASE}/Appointments?filterByFormula=${formula}`

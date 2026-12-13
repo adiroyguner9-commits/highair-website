@@ -442,7 +442,8 @@ export default async function handler(req, res) {
        put at 09:55 is in the way of 09:30 and of 10:00. This asked for calls at
        exactly `time`, so those went unseen (11 Nov 2026). On the grid a call
        overlaps only its own slot, as before. */
-    const formula = encodeURIComponent(`AND({Date}="${date}",{Status}="confirmed")`);
+    /* DATESTR: {Date} is a real date column since 13 Dec 2026, and a date never equals a text; DATESTR reads the text column too. */
+    const formula = encodeURIComponent(`AND(DATESTR({Date})="${date}",{Status}="confirmed")`);
     const chk = await fetch(
       `https://api.airtable.com/v0/${BASE}/Appointments?filterByFormula=${formula}`
         + `&fields[]=Time&fields[]=Agent&fields[]=${encodeURIComponent('Expedition')}`,
