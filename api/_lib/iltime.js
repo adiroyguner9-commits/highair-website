@@ -66,6 +66,15 @@ export function israelCallStamps(dateStr, timeStr, minutes = 30) {
   const stamp = d => d.toISOString().replace(/[-:]/g, '').replace(/\.\d{3}Z$/, 'Z');
   return { dtStart: stamp(start), dtEnd: stamp(new Date(start.getTime() + minutes * 60000)) };
 }
+/** A date as people here read it, day first (owner, 13 Dec 2026: "שכל מקום שיכול להיות בו תאריך שיהיה
+    בתבנית הזו שלנו", 01/02/2027): '2027-02-01', or a stamp from israelStamp, -> '01/02/2027'. The date part
+    of an israelStamp is already the Israel day. Anything that is not a date comes back as it was. */
+export function dmy(v) {
+  const s = String(v ?? '');
+  const m = /^(\d{4})-(\d{2})-(\d{2})/.exec(s);
+  return m ? `${m[3]}/${m[2]}/${m[1]}` : s;
+}
+
 /** An instant written the way Israel reads it, with its own offset:
     '2027-03-26T10:00:00+03:00'. Sortable, and the same instant in any reader. */
 export function israelStamp(date = new Date()) {

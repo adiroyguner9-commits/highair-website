@@ -199,7 +199,7 @@ import { normalizePhone, phoneIsValid, phoneError, fieldPhone } from './_lib/pho
 import { destHe, destInfo, destEn } from './_lib/dest.js';
 import { withFlag } from './_lib/dest-flag.js';
 import { hiHe } from './_lib/name.js';   // WhatsApp greeting — first name only
-import { israelNow, yomTovName, halfDayName, HALF_DAY_END, israelCallStamps } from './_lib/iltime.js';
+import { israelNow, yomTovName, halfDayName, HALF_DAY_END, israelCallStamps, dmy } from './_lib/iltime.js';
 import { loadAvailability, dayGrid, isDefaultAvailability } from './slots.js';   // same hours and leadMin the slot list uses
 import { hookAllowed } from './_lib/hook-auth.js';
 import { greenFetch } from './_lib/green.js';
@@ -566,7 +566,7 @@ export default async function handler(req, res) {
           // Record the booking in the lead's Activity Log (newest first) so the
           // team can see who booked when, with full oversight.
           const stamp = new Date().toLocaleString('en-GB', { timeZone: 'Asia/Jerusalem', day: '2-digit', month: 'short', hour: '2-digit', minute: '2-digit', hour12: false });
-          const entry = `[${stamp}] Call scheduled · ${date} at ${time}`;
+          const entry = `[${stamp}] Call scheduled · ${dmy(date)} at ${time}`;
           const prevLog = rec.fields?.['Activity Log'] || '';
           /* Leaving "No Answer" by a booking re-arms the no-answer notice, as
              the Lead Center does on a drag: a booked call missed again was

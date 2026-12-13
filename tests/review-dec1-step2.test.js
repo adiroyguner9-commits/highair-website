@@ -115,7 +115,7 @@ describe('14. the handler', () => {
     expect(created()).toHaveLength(0);
     expect(patched()).toHaveLength(1);
     expect(patched()[0].u).toContain('/recOPEN');
-    expect(patched()[0].body.fields.Experience).toMatch(/^קודם\n---\n\[פנייה נוספת \d{4}-\d{2}-\d{2}\] Kilimanjaro: שאלה$/);
+    expect(patched()[0].body.fields.Experience).toMatch(/^קודם\n---\n\[פנייה נוספת \d{2}\/\d{2}\/\d{4}\] Kilimanjaro: שאלה$/);
   });
   it('a second person on the same number, the same trip: their own card, and the first card is not touched', async () => {
     cards = [card('recOPEN', 'דנה לוי', 'Kilimanjaro', 'Call Scheduled', { Experience: 'קודם' })];

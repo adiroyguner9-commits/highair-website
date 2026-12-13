@@ -21,7 +21,7 @@ import { normalizePhone, fieldPhone, phoneIsValid, phoneError } from './_lib/pho
 import { googleCampaignName } from './_lib/googleCampaigns.js';
 import { emailShell, p, heading, details } from './_lib/email-shell.js';
 import { withFlag } from './_lib/dest-flag.js';
-import { israelStamp } from './_lib/iltime.js';
+import { israelStamp, dmy as dayFirst } from './_lib/iltime.js';
 
 /* The Attribution line that lets the Lead Center send this lead's closing to PostHog (api of the
    webapp: api/_lib/posthog-closings.js reads the same words). */
@@ -282,7 +282,7 @@ export default async function handler(req, res) {
          gets its own card. cardToAppend returns none of those. */
       if (rec) {
         {
-          const note = `\n---\n[פנייה נוספת ${israelTime.slice(0, 10)}] ${sanitised['Expedition'] || sanitised['Source'] || ''}${sanitised['Experience'] ? ': ' + sanitised['Experience'] : ''}${departure ? ` | יציאה שנבחרה: ${departureText(departure)}` : ''}`;
+          const note = `\n---\n[פנייה נוספת ${dayFirst(israelTime)}] ${sanitised['Expedition'] || sanitised['Source'] || ''}${sanitised['Experience'] ? ': ' + sanitised['Experience'] : ''}${departure ? ` | יציאה שנבחרה: ${departureText(departure)}` : ''}`;
           const linked = await fetch(`${LEADS_URL}/${rec.id}`, {
             method: 'PATCH', headers: { Authorization: `Bearer ${TOKEN}`, 'Content-Type': 'application/json' },
             body: JSON.stringify({ fields: {
