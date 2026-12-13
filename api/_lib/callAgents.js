@@ -68,6 +68,8 @@ const EXCLUSIVE_DEST = {
   'mount kenya':   'Chen Shaked',   // 4,985m
   rwenzori:        'Chen Shaked',   // 5,109m
   scardus:         'Chen Shaked',   // trek
+  /* The Swiss alpine course is Chen Shaked's (owner, 7 Dec 2026: "חן שקד"). */
+  'swiss alps':    'Chen Shaked',   // course, 4,027m
 };
 const EXCLUSIVE_PREFIX = [['safari', 'Adir Oyguner']];
 

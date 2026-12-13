@@ -427,6 +427,20 @@ export const NAV_EXPS = [
     "typeHe": "טיפוס",
     "comingSoon": true,
     "teaser": true
+  },
+  {
+    "id": 30,
+    "slug": "swiss-alps",
+    "name": "Swiss Alps Alpine Course",
+    "nameHe": "קורס טיפוס אלפיני בשוויץ",
+    "nameEn": "Swiss Alps Alpine Course",
+    "country": "Switzerland",
+    "countryHe": "שוויץ",
+    "elev": "4027m",
+    "elevNum": 4027,
+    "continent": "europe",
+    "type": "Climbing",
+    "typeHe": "קורס"
   }
 ];
 
@@ -1059,6 +1073,30 @@ export const CARD_EXPS = [
     "continent": "africa",
     "comingSoon": true,
     "teaser": true
+  },
+  {
+    "id": 30,
+    "slug": "swiss-alps",
+    "name": "Swiss Alps Alpine Course",
+    "nameHe": "קורס טיפוס אלפיני בשוויץ",
+    "nameEn": "Swiss Alps Alpine Course",
+    "country": "Switzerland",
+    "countryHe": "שוויץ",
+    "flag": "🇨🇭",
+    "img": "/images/cards/swiss-alps.webp",
+    "grad": "linear-gradient(135deg,#1e40af,#0e7490,#0c1e3d)",
+    "elevNum": 4027,
+    "type": "Climbing",
+    "typeHe": "קורס",
+    "diff": "Moderate",
+    "diffHe": "בינוני",
+    "price": 3200,
+    "priceStr": "€3200",
+    "continent": "europe",
+    "airtableEvents": [
+      "Swiss_Alps"
+    ],
+    "groupCapacity": 8
   }
 ];
 

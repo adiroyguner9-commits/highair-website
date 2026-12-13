@@ -28,6 +28,7 @@ export const DEST = {
   'Mount Kenya':       { he: 'טיפוס להר קניה',               en: 'Mount Kenya', slug: 'mount-kenya' },
   'Rwenzori':          { he: 'טיפוס להרי הרוונזורי',         en: 'Rwenzori', slug: 'rwenzori' },
   'Ethiopia':          { he: 'טרק הרי סימיאן ומדבר דנקיל',   en: 'Ethiopia (Simien & Danakil)', slug: 'ethiopia' },
+  'Swiss Alps':        { he: 'קורס טיפוס אלפיני בשוויץ',     en: 'Swiss Alps alpine course', slug: 'swiss-alps' },
   // Canonical destinations without a classic expedition page — mapped so the
   // customer messages + staff pushes always show Hebrew, never "Sinai"/"Israel".
   // /book/sinai is a real pinned booking page (navData has the slug); the other
@@ -49,6 +50,7 @@ const KW = [
   ['אוורסט', 'Everest Base Camp'], ['everest', 'Everest Base Camp'], ['לובוצ', 'Lobuche Peak'], ['lobuche', 'Lobuche Peak'],
   ['איילנד', 'Island Peak'], ['island', 'Island Peak'], ['מרה', 'Mera Peak'], ['mera', 'Mera Peak'],
   ['לנין', 'Lenin Peak'], ['lenin', 'Lenin Peak'], ['סימיאן', 'Ethiopia'], ['אתיופ', 'Ethiopia'], ['ethiopia', 'Ethiopia'],
+  ['שוויץ', 'Swiss Alps'], ['שווייץ', 'Swiss Alps'], ['swiss', 'Swiss Alps'], ['switzerland', 'Swiss Alps'],
   // AFTER the multi-word destinations above, so "קילימנג׳רו וספארי" stays Kilimanjaro.
   ['סיני', 'Sinai'], ['sinai', 'Sinai'], ['ישראל', 'Israel'], ['israel', 'Israel'], ['ספארי', 'Safari'], ['safari', 'Safari'],
 ];

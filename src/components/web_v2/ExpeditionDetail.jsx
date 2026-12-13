@@ -460,7 +460,8 @@ export default function ExpeditionDetail() {
       /* Every value guarded: an unfilled draft would otherwise publish
          "[למילוי]" into the search result itself. */
       description:   isRtl
-        ? `${exp.nameHe} ב${exp.countryHe || ''}${[filled(exp.elev), filled(exp.days)].filter(Boolean).length ? ' - ' + [filled(exp.elev) && metresText(exp.elev, 'he'), filled(exp.days)].filter(Boolean).join(', ') : ''}. משלחת מלאה הכוללת מדריכים, לינה וציוד, מבית HighAir Expeditions.${filled(exp.priceStr) ? ` החל מ-${exp.priceStr}.` : ''}`
+        /* a name that already says the country ("קורס טיפוס אלפיני בשוויץ") is not followed by it again */
+        ? `${exp.nameHe}${exp.countryHe && !exp.nameHe.includes(exp.countryHe) ? ' ב' + exp.countryHe : ''}${[filled(exp.elev), filled(exp.days)].filter(Boolean).length ? ' - ' + [filled(exp.elev) && metresText(exp.elev, 'he'), filled(exp.days)].filter(Boolean).join(', ') : ''}. משלחת מלאה הכוללת מדריכים, לינה וציוד, מבית HighAir Expeditions.${filled(exp.priceStr) ? ` החל מ-${exp.priceStr}.` : ''}`
         : (filled(loc(exp, 'seoDescription')) || filled(loc(exp, 'desc')) || ''),
       image:         exp.img,
       url:           `/expedition/${exp.slug}`,

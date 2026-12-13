@@ -35,8 +35,10 @@ export const OWNED_FILES = [
 /* Unsplash / Pexels stock, not ours to claim:
    - the safari photos and the safari card + hero images (public/images/safari/SOURCES.md);
    - the Sinai gallery, card and hero (a curated Unsplash/Pexels set, 13 Jul 2026),
-     stamped by mistake on 23 Oct and restored unstamped on 25 Oct. */
-export const NOT_OURS = /safari|sinai/i;
+     stamped by mistake on 23 Oct and restored unstamped on 25 Oct;
+   - the Swiss alpine course card, hero, og and gallery (Unsplash/Pexels stock the
+     owner chose on 7 Dec 2026). */
+export const NOT_OURS = /safari|sinai|swiss-alps/i;
 
 const XMP = Buffer.from(
   '<?xpacket begin="﻿" id="W5M0MpCehiHzreSzNTczkc9d"?>' +

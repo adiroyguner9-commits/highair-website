@@ -20,6 +20,7 @@ const FLAGS = [
   ['🇫🇷', 'מון בלאן', 'mont blanc'],
   ['🇲🇦', 'טובקאל', 'toubkal'],
   ['🇧🇬', 'פירין', 'pirin'],
+  ['🇨🇭', 'שוויץ', 'שווייץ', 'swiss', 'switzerland'],
   // After the destinations above, so "קילימנג׳רו וספארי" stays Kilimanjaro.
   ['🇪🇬', 'סיני', 'sinai'],
   ['🇮🇱', 'ישראל', 'israel'],
