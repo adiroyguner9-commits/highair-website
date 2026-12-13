@@ -123,7 +123,7 @@ const PRE_HERO_CSS = [
   '#ha-pre .blog{margin-top:80px;height:440px}',
   '#ha-pre .diary{margin-top:80px;height:min(78vh,640px);min-height:440px}',
   '#ha-pre .diary-ev{margin-top:80px;height:min(78vh,640px);min-height:440px}',
-  '@media (max-width:767.98px){#ha-pre .sp{height:80px}#ha-pre .trip{height:65dvh;min-height:480px}#ha-pre .list{height:340px}#ha-pre .blog{height:300px}}',
+  '@media (max-width:767.98px){#ha-pre .sp{height:80px}#ha-pre .trip{height:65dvh;min-height:520px}#ha-pre .list{height:340px}#ha-pre .blog{height:300px}}',
 ].join('');
 const PRE_HERO_BG = {
   home: img => `linear-gradient(rgba(10,8,24,.72),rgba(10,8,24,.72)),url(${img}) center/cover no-repeat`,

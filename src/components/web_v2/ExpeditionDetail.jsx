@@ -2919,7 +2919,7 @@ export default function ExpeditionDetail() {
                     (owner, 12 Dec 2026: "תוסיף את התמונת שחר בין האזורים"). */}
                 {key === 'programme' && photoBand && (
                   <div className="ha-photo-band" aria-hidden="true">
-                    <img src={photoBand[0]} alt="" loading="lazy" decoding="async" style={{ objectPosition: photoBand[1] }} />
+                    <img loading="lazy" decoding="async" src={photoBand[0]} alt="" style={{ objectPosition: photoBand[1] }} />
                   </div>
                 )}
                 <div className={i % 2 ? 'ha-band' : undefined}>{sections[key]}</div>

@@ -9,7 +9,9 @@ const homePicks = list => list.filter(p => p.category === 'חדשות' && !p.own
 
 describe('the homepage shows news, not diaries', () => {
   it('the filter leaves out a page with its own text (a diary)', () => {
-    expect(src).toContain("p.category === 'חדשות' && !p.ownText && postInLang(p, blogLang(i18n.language))");
+    /* 12 Dec 2026 (owner): the Ama Dablam rescue story shows once on the home page, in the media strip,
+       so the news strip skips it (HOME_SKIP); still news only, still no diaries */
+    expect(src).toContain("p.category === 'חדשות' && !p.ownText && !HOME_SKIP.includes(p.slug) && postInLang(p, blogLang(i18n.language))");
   });
   it('the diaries are not among the three, and the three are news', () => {
     const picks = homePicks(POSTS);

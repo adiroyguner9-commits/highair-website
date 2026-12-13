@@ -28,14 +28,15 @@ describe('pre-hero matches the real hero', () => {
     expect(shells).toContain('linear-gradient(rgba(10,8,24,.72),rgba(10,8,24,.72))');
   });
 
+  /* phones: at least 520px since 12 Dec 2026 (room between the title and the rating pill, 08d4caa) */
   it('trip page: full screen (65% on phones), same gradient and backdrop', () => {
     has('src/components/web_v2/ExpeditionDetail.jsx',
       "height: isMobile ? '65dvh' : '100dvh'",
-      "minHeight: isMobile ? '480px' : '600px'",
+      "minHeight: isMobile ? '520px' : '600px'",
       "background: '#0A0818'",
       "background: 'linear-gradient(to bottom, rgba(0,0,0,0.35) 0%, rgba(0,0,0,0.65) 100%)'");
     expect(shells).toContain('#ha-pre .trip{height:100dvh;min-height:600px}');
-    expect(shells).toContain('#ha-pre .trip{height:65dvh;min-height:480px}');
+    expect(shells).toContain('#ha-pre .trip{height:65dvh;min-height:520px}');
     expect(shells).toContain('linear-gradient(to bottom,rgba(0,0,0,.35),rgba(0,0,0,.65))');
   });
 
