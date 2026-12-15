@@ -54,7 +54,7 @@ describe('what to email', () => {
     expect(up.email).toBe('up');
     expect(up.state.down).toBe(false);
     const mail = emailFor(up, [], T0 + 25 * 60000);
-    expect(mail.subject).toBe('HighAir - האפליקציה חזרה לעבוד');
+    expect(mail.subject).toBe('HighAir - האפליקציה חזרה לעבוד ✅');
     expect(mail.body).toContain('היא לא ענתה 25 דקות, מאז 16.11, 21:40');
   });
   it('unknown changes nothing', () => {
@@ -71,7 +71,7 @@ describe('what to email', () => {
   it('the down email names what failed; no dashes, dots or arrows in any letter', () => {
     const judged = [{ ...CHECKS[0], ok: true }, { ...CHECKS[1], ok: false, why: 'השיב בשגיאה (HTTP 500)' }];
     const down = emailFor({ email: 'down' }, judged, T0);
-    expect(down.subject).toBe('HighAir - האפליקציה לא עונה');
+    expect(down.subject).toBe('HighAir - האפליקציה לא עונה 🚨');
     expect(down.body).toContain('השרת של האפליקציה: השיב בשגיאה (HTTP 500)');
     expect(down.body).not.toContain('האפליקציה עצמה (הדף)');
     expect(down.body).toContain('בבדיקה האוטומטית של 16.11, 21:40');
@@ -160,7 +160,7 @@ describe('the run', () => {
     let r = await run(T0);
     expect(r.body).toMatchObject({ outcome: 'down', email: 'down', emailed: true });
     expect(mails).toHaveLength(1);
-    expect(mails[0].subject).toBe('HighAir - האפליקציה לא עונה');
+    expect(mails[0].subject).toBe('HighAir - האפליקציה לא עונה 🚨');
     expect(mails[0].to).toEqual(['info@highair-expeditions.com']);
     expect(mails[0].html).toContain('השרת של האפליקציה: השיב בשגיאה (HTTP 502)');
     expect(writes[0].method).toBe('POST');
@@ -173,13 +173,13 @@ describe('the run', () => {
 
     r = await run(T0 + REMIND_MS);
     expect(r.body.email).toBe('still');
-    expect(mails[1].subject).toBe('HighAir - האפליקציה עדיין לא עונה');
+    expect(mails[1].subject).toBe('HighAir - האפליקציה עדיין לא עונה 🚨');
     expect(writes[1].method).toBe('PATCH');
 
     app.api = API_OK;
     r = await run(T0 + REMIND_MS + 10 * 60000);
     expect(r.body).toMatchObject({ outcome: 'up', email: 'up' });
-    expect(mails[2].subject).toBe('HighAir - האפליקציה חזרה לעבוד');
+    expect(mails[2].subject).toBe('HighAir - האפליקציה חזרה לעבוד ✅');
     expect(stored.down).toBe(false);
 
     await run(T0 + REMIND_MS + 15 * 60000);

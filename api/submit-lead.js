@@ -519,7 +519,8 @@ export function foreignLeadEmail(f, language, utm = {}, chosen = '') {
       f['Message'] ? heading('Message') + p(escapeHtml(heFixedToEn(f['Message'])), 0) : '',
     ].join(''),
   });
-  const subject = `${withFlag(`New lead: ${escapeHtml(dest)}`, f['Expedition'] || '')} · ${escapeHtml(name)} (${language} site)`;
+  /* The flag last, the one emoji at the end of every subject (owner, 15 Dec 2026). */
+  const subject = withFlag(`New lead: ${escapeHtml(dest)} · ${escapeHtml(name)} (${language} site)`, f['Expedition'] || '');
   return { subject, html };
 }
 

@@ -204,7 +204,7 @@ describe('the cron', () => {
     const r = await run('2026-11-08T05:00:00Z');
     expect(r.body).toMatchObject({ weekly: true, status: 'תקין' });
     expect(mails).toHaveLength(1);
-    expect(mails[0].subject).toBe('HighAir - דוח מהירות שבועי (08/11): תקין');
+    expect(mails[0].subject).toBe('HighAir - דוח מהירות שבועי (08/11): תקין 📊');
     expect(mails[0].to).toEqual(['info@highair-expeditions.com']);
     expect(patches[0].method).toBe('PATCH');
     const saved = JSON.parse(patches[0].fields.Value);
@@ -225,7 +225,7 @@ describe('the cron', () => {
     stored = historyOf('2026-11-07', [70, 72, 74, 76, 78]);
     const r = await run('2026-11-08T05:00:00Z');
     expect(r.body).toMatchObject({ weekly: true, status: 'שים לב' });
-    expect(mails[0].subject).toBe('HighAir - דוח מהירות שבועי (08/11): שים לב');
+    expect(mails[0].subject).toBe('HighAir - דוח מהירות שבועי (08/11): שים לב 📊');
     expect(mails[0].html).toContain('לפי הסימולציה של Google');
     expect(mails[0].html).toContain('Google עדיין לא החזירה נתוני גולשים');
   });

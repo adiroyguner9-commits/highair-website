@@ -17,7 +17,7 @@ export function backupAlert(items) {
   const rows = items.map(i => `<li>${LABEL[i.kind] || i.kind} ל${esc(i.name || 'ליד')}${i.expedition ? ` (${esc(i.expedition)})` : ''}`
     + `${Number.isFinite(i.minutes) ? `, ${i.minutes} דקות אחרי שהכרטיס הועבר` : ''}</li>`).join('');
   return {
-    subject: `HighAir - הודעה ללקוח יצאה רק דרך הגיבוי (${items.length})`,
+    subject: `HighAir - הודעה ללקוח יצאה רק דרך הגיבוי (${items.length}) ⚠️`,
     html: emailShell({ title: 'הודעה ללקוח יצאה רק דרך הגיבוי', dark: false, body: `<div style="font-size:15px;line-height:1.7;color:#3F3B5C;">`
       + `<p>ההודעות האלה היו אמורות לצאת ברגע שהכרטיס הועבר במערכת הלידים, ויצאו רק דרך הגיבוי שרץ כל 5 דקות:</p>`
       + `<ul>${rows}</ul>`

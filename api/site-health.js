@@ -310,8 +310,8 @@ export default async function handler(req, res) {
   if (RESEND_KEY && regressions.length) {
     const first = regressions[0];
     const subject = regressions.length > 1
-      ? `HighAir - התרעת מהירות (${dd}): ${regressions.length} עמודים ירדו`
-      : `HighAir - התרעת מהירות (${dd}): ${first.label} ירד מ-${first.base} ל-${first.now}`;
+      ? `HighAir - התרעת מהירות (${dd}): ${regressions.length} עמודים ירדו ⚠️`
+      : `HighAir - התרעת מהירות (${dd}): ${first.label} ירד מ-${first.base} ל-${first.now} ⚠️`;
     alerted = await sendMail(RESEND_KEY, subject, alertHtml(regressions, dd));
     if (alerted) {
       const marks = Object.fromEntries(regressions.map(r => [r.path, ymd]));
@@ -336,7 +336,7 @@ export default async function handler(req, res) {
        2026); the lab median only when it has none. */
     const real = fieldStatus(history.field);
     status = real || weeklyStatus(table);
-    weekly = await sendMail(RESEND_KEY, `HighAir - דוח מהירות שבועי (${dd}): ${status}`,
+    weekly = await sendMail(RESEND_KEY, `HighAir - דוח מהירות שבועי (${dd}): ${status} 📊`,
       weeklyHtml(table, status, dd, history.field, history.fieldSent, !!real));
     /* Last week's phone numbers for next Sunday's comparison. */
     if (weekly) history = { ...history, weekly: ymd, ...(history.field?.site && { fieldSent: history.field.site }) };

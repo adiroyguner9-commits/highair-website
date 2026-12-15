@@ -11,7 +11,7 @@ describe('foreign lead email', () => {
   for (const lang of ['English', 'German', 'Spanish']) {
     it(`${lang}: English, names the destination and the site`, () => {
       const m = foreignLeadEmail(lead, lang, { source: 'facebook', campaign: 'intl' });
-      expect(m.subject).toBe(`New lead: Kilimanjaro 🇹🇿 · Hans Müller (${lang} site)`);
+      expect(m.subject).toBe(`New lead: Kilimanjaro · Hans Müller (${lang} site) 🇹🇿`);
       const text = strip(m.html);
       expect(text).not.toMatch(HEB);
       for (const s of ['New lead from the ' + lang + ' site', 'Reply in', lang, 'Destination', 'Kilimanjaro', 'Full name', 'Hans Müller', 'Preferred month', 'February', 'Group size', 'UTM (ad source)', 'Message']) expect(text).toContain(s);

@@ -208,7 +208,7 @@ export default async function handler(req, res) {
     const blog = allPages.filter(p => pagePath(p.key).startsWith('/blog/')).sort((a, b) => b.impressions - a.impressions).slice(0, 10);
 
     const delta = pctChange(now.clicks, before.clicks);
-    const subject = `HighAir - Search Console שבועי (${dmy(ymd)}): ${now.clicks} קליקים${delta ? ` (${delta})` : ''}`;
+    const subject = `HighAir - Search Console שבועי (${dmy(ymd)}): ${now.clicks} קליקים${delta ? ` (${delta})` : ''} 📊`;
     const sent = await sendMail(RESEND_KEY, subject, reportHtml({ now, before, queries, pages, blog, ranges, site, near, nb }));
     return res.status(200).json({ ok: sent, site, clicks: now.clicks, impressions: now.impressions });
   } catch (e) {

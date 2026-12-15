@@ -87,7 +87,7 @@ export function emailFor(step, judged, nowMs) {
   if (step.email === 'down') {
     const rows = judged.filter(j => j.ok === false).map(j => `<li>${esc(j.label)}: ${esc(j.why)}</li>`).join('');
     return {
-      subject: 'HighAir - האפליקציה לא עונה',
+      subject: 'HighAir - האפליקציה לא עונה 🚨',
       title: 'האפליקציה לא עונה',
       body: P(`בבדיקה האוטומטית של ${when} האפליקציה לא ענתה, וגם לא בניסיון חוזר אחרי ${RETRY_MS / 1000} שניות.`)
         + `<ul style="margin:0 0 12px">${rows}</ul>`
@@ -98,7 +98,7 @@ export function emailFor(step, judged, nowMs) {
   if (step.email === 'still') {
     const since = Date.parse(step.since || '') || nowMs;
     return {
-      subject: 'HighAir - האפליקציה עדיין לא עונה',
+      subject: 'HighAir - האפליקציה עדיין לא עונה 🚨',
       title: 'האפליקציה עדיין לא עונה',
       body: P(`האפליקציה לא עונה כבר ${lasted(since, nowMs)}, מאז ${israelDateTime(since)}. הבדיקה ממשיכה כל 5 דקות.`)
         + P('כשהאפליקציה תחזור לעבוד יגיע מייל נוסף.'),
@@ -107,7 +107,7 @@ export function emailFor(step, judged, nowMs) {
   if (step.email === 'up') {
     const since = Date.parse(step.since || '') || nowMs;
     return {
-      subject: 'HighAir - האפליקציה חזרה לעבוד',
+      subject: 'HighAir - האפליקציה חזרה לעבוד ✅',
       title: 'האפליקציה חזרה לעבוד',
       body: P(`האפליקציה עונה שוב, נכון ל-${when}. היא לא ענתה ${lasted(since, nowMs)}, מאז ${israelDateTime(since)}.`)
         + P('כדאי לעבור על לוח הלידים: הודעות ווצאפ שנשלחו בזמן הזה אולי לא נכנסו אליו.'),

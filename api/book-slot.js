@@ -913,7 +913,7 @@ export default async function handler(req, res) {
     //    (Green API → STAFF_NOTIFY_PHONES) instead. ──────────────────────────
     await sendEmail(RESEND_KEY, {
       to:          'info@highair-expeditions.com',
-      subject:     `נקבעה שיחה חדשה: ${name}`,
+      subject:     `נקבעה שיחה חדשה: ${name} 📞`,
       attachments: adminIcsAttachment,
       html: emailShell({
         title: 'שיחה חדשה נקבעה',
@@ -938,7 +938,7 @@ export default async function handler(req, res) {
           const ics = generateCancelICS({ date: pf.Date, time: pf.Time, name, uid: `appt-${prev.id}@highair-expeditions.com`, attendeeEmail: addr, attendeeName: who });
           await sendEmail(RESEND_KEY, {
             to:      addr,
-            subject: `השיחה הקודמת עם ${name} בוטלה`,
+            subject: `השיחה הקודמת עם ${name} בוטלה 🚫`,
             attachments: [{ filename: 'highair-meeting.ics', content: Buffer.from(ics, 'utf-8').toString('base64'), content_type: 'text/calendar; charset=utf-8; method=CANCEL' }],
             html: emailShell({
               title: 'השיחה הקודמת בוטלה',
@@ -962,7 +962,7 @@ export default async function handler(req, res) {
         });
         await sendEmail(RESEND_KEY, {
           to:      agentTo,
-          subject: `שיחה חדשה עם ${name}`,
+          subject: `שיחה חדשה עם ${name} 📞`,
           attachments: [{
             filename:     'highair-meeting.ics',
             content:      Buffer.from(agentIcs, 'utf-8').toString('base64'),
