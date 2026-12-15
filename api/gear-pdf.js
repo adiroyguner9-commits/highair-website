@@ -29,7 +29,7 @@ export function gearEmail({ first, dest }) {
   const g = GEAR_PDFS[dest];
   const url = `${SITE}${g.pdf}`;
   return {
-    subject: `רשימת הציוד ל${g.he} | HighAir Expeditions`,
+    subject: `רשימת הציוד ל${g.he} 🎒`,
     html: emailShell({
       title: `רשימת הציוד ל${g.he}`,
       subtitle: 'HighAir Expeditions',

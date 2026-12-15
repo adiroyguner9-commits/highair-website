@@ -34,7 +34,7 @@ describe('POST /api/gear-pdf', () => {
     expect(row).toMatchObject({ Name: 'נועה לוי', Email: 'noa@example.com', Destination: 'Kilimanjaro', Consent: true, 'UTM Source': 'facebook', 'UTM Campaign': 'kili', Referrer: 'https://www.google.com/' });
     const mail = calls.find(c => c.url === 'https://api.resend.com/emails').body;
     expect(mail.to).toEqual(['noa@example.com']);
-    expect(mail.subject).toBe('רשימת הציוד לקילימנג׳רו | HighAir Expeditions');
+    expect(mail.subject).toBe('רשימת הציוד לקילימנג׳רו 🎒');
     expect(mail.attachments).toEqual([{ filename: 'HighAir-Kilimanjaro-gear-list.pdf', path: 'https://www.highair-expeditions.com/docs/gear/kilimanjaro.pdf' }]);
     expect(calls.some(c => c.method === 'PATCH' && c.body.fields.Emailed === true)).toBe(true);
   });
