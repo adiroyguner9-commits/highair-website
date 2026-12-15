@@ -322,5 +322,8 @@
  "Please enter a valid phone number": "Bitte geben Sie eine gültige Telefonnummer ein",
  "Please enter a valid email": "Bitte geben Sie eine gültige E-Mail-Adresse ein",
  "Join the waitlist": "Auf die Warteliste",
- "Contact us on WhatsApp": "Kontaktieren Sie uns über WhatsApp"
+ "Contact us on WhatsApp": "Kontaktieren Sie uns über WhatsApp",
+ "Join the Waitlist →": "Auf die Warteliste →",
+ "Leave your details and we'll email you the moment dates open": "Hinterlassen Sie Ihre Daten, und wir schreiben Ihnen, sobald Termine feststehen",
+ "We'll email you the moment dates for {0} open.": "Wir schreiben Ihnen eine E-Mail, sobald Termine für {0} feststehen."
 }

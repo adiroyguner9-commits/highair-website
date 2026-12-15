@@ -77,6 +77,11 @@ const MAX_SENDS_PER_RUN = 3;
    deliberate choice and still goes. */
 const NOT_A_LEAD = `{Source}!='Contact',{Source}!='Contact Form',`;
 
+/* A waitlist lead asked for an email when dates open, not a call (owner, 15 Dec 2026: "לא לתת להם
+   לקבוע פגישה אלא רק להיכנס לרשימת המתנה"). Neither booking nudge goes to it; the email comes from
+   waitlist-notify the day a new group opens. */
+const NOT_WAITLIST = `NOT(FIND('Waitlist',{Source}&'')),`;
+
 /* Canonical lead Expedition (English) → Hebrew name + its own /book/<slug> link,
    so every destination gets its own booking widget + unique link. */
 /* destInfo() now lives in ./_lib/dest.js — the single source of truth shared with
@@ -330,6 +335,7 @@ export default async function handler(req, res) {
       +   `NOT(FIND('WhatsApp',{Source}&'')),`         // WhatsApp leads are handled by the AI
       +   `NOT(FIND('GHL import',{Source}&'')),`       // never the imported backlog
       +   NOT_A_LEAD                                   // contact forms are not leads
+      +   NOT_WAITLIST                                 // a waitlist asked for an email, not a call
       +   `IS_AFTER({Created Time},DATETIME_PARSE('${lowerIso}'))`
       + `),IS_AFTER({Reopened At},DATETIME_PARSE('${lowerIso}')))`
       + `)`;
@@ -405,6 +411,7 @@ export default async function handler(req, res) {
            it look like a form lead here (3 got "מתי יהיה לך נוח", 22 Oct 2026). */
         +   `{Source}!='Manual',`
         +   NOT_A_LEAD
+        +   NOT_WAITLIST
         +   `IS_AFTER({Created Time},DATETIME_PARSE('${lower96}'))`
         /* A reopened Not Relevant card: counted from {Reopened At}; the webapp
            closed both nudges on it unless the new enquiry was a form's. */

@@ -58,7 +58,7 @@ describe('the nudges ask for a reopened card too', () => {
     /* a new card still passes only the source tests, as before */
     for (const f of [n1, n2]) {
       expect(f).toContain("OR(AND(NOT(FIND('WhatsApp',{Source}&'')),NOT(FIND('GHL import',{Source}&''))");
-      expect(f).toContain("{Source}!='Contact Form',IS_AFTER({Created Time}");
+      expect(f).toContain("{Source}!='Contact Form',NOT(FIND('Waitlist',{Source}&'')),IS_AFTER({Created Time}");   // no waitlist (15 Dec 2026)
     }
     /* the parentheses close: one AND( per opening */
     for (const f of [n1, n2]) expect((f.match(/\(/g) || []).length).toBe((f.match(/\)/g) || []).length);

@@ -947,6 +947,13 @@ export default function ExpeditionDetail() {
   /* The phone sheet opens step 2 (the call booking) at its top, not where the send button was. */
   useEffect(() => { if (status === 'success') sheetRef.current?.scrollTo?.(0, 0); }, [status]);
   const [isWaitlist,  setIsWaitlist]  = useState(false);
+  /* A trip with no departure takes a waitlist, not a call (owner, 15 Dec 2026: "יעדים שאין להם כרגע
+     תאריך ... לא לתת להם לקבוע פגישה אלא רק להיכנס לרשימת המתנה והם יקבלו מייל ברגע שייפתחו
+     תאריכים"). Only once the dates have loaded: a list that failed to load is not "no dates". The
+     waitlist buttons (no dates, sold out) lead to the same: the lead is a Waitlist one, there is no
+     calendar after it, and the email goes when a new group opens (waitlist-notify). */
+  const datesKnown = !hasAirtable || (!groupsLoading && !groupsError);
+  const waitlistMode = isWaitlist || (noDates && datesKnown);
   /* Tags a lead as coming from the women's-group card so the team can tell it
      apart from a regular October lead. Cleared if the month is changed by hand. */
   const [womenGroup,  setWomenGroup]  = useState(false);
@@ -1035,7 +1042,7 @@ export default function ExpeditionDetail() {
             'Age': form.age ? Number(form.age) : undefined,
             'Group Size': Number(form.groupSize) || 1,
             'Experience': form.experience || undefined,
-            'Source': (isWaitlist ? 'Waitlist - ' : 'Expedition Page - ') + exp.nameHe + (womenGroup ? ' · קבוצת נשים (עדי טנא)' : ''),
+            'Source': (waitlistMode ? 'Waitlist - ' : 'Expedition Page - ') + exp.nameHe + (womenGroup ? ' · קבוצת נשים (עדי טנא)' : ''),
           },
           calendarId: exp.ghlCalendarId || '',
           expeditionTag: exp.tagHe || exp.name || '',
@@ -1055,14 +1062,14 @@ export default function ExpeditionDetail() {
       }
       identifyFromResponse(res);   // PostHog: this visitor = this lead, for its closing later (utils/posthog.js)
       /* ── Conversion tracking ── */
-      Analytics.leadSubmit({ source: (isWaitlist ? 'waitlist' : 'expedition_page'), expedition: exp.nameHe });
-      const leadTracked = trackLead({ source: isWaitlist ? 'waitlist' : 'expedition_page', slug: exp.slug, name: exp.nameHe, value: priceToUsd(exp) });
+      Analytics.leadSubmit({ source: (waitlistMode ? 'waitlist' : 'expedition_page'), expedition: exp.nameHe });
+      const leadTracked = trackLead({ source: waitlistMode ? 'waitlist' : 'expedition_page', slug: exp.slug, name: exp.nameHe, value: priceToUsd(exp) });
 
       /* Expeditions with a Deposit A link continue straight to checkout instead
          of the consultation calendar. The lead is already saved above, so an
          abandoned checkout still leaves us the record. Status stays 'loading'
          so the button keeps its sending state until the browser navigates. */
-      if (isPayFlow && !isWaitlist) {
+      if (isPayFlow && !waitlistMode) {
         await leadTracked; // let the Ads conversion fire before leaving the page
         window.location.href = exp.paymentUrl;
         return;
@@ -2717,7 +2724,9 @@ export default function ExpeditionDetail() {
               whiteSpace:    'nowrap',
             }}
           >
-            {isPayFlow
+            {waitlistMode
+              ? (isRtl ? 'להצטרפות לרשימת ההמתנה ←' : tx("Join the Waitlist →"))
+              : isPayFlow
               ? (isRtl ? 'להרשמה ותשלום מקדמה ←' : tx("Register & Pay Deposit →"))
               : (isRtl ? 'לתיאום שיחה עם מומחה ←' : tx("Get Dates & Prices →"))}
           </button>
@@ -2881,7 +2890,7 @@ export default function ExpeditionDetail() {
               fontFamily: "'Ploni', sans-serif", whiteSpace: 'nowrap',
             }}
           >
-            {t('expedition.registerBtn')}
+            {waitlistMode ? (isRtl ? 'לרשימת ההמתנה ←' : tx("Join the Waitlist →")) : t('expedition.registerBtn')}
           </button>
         </div>
       </div>
@@ -2955,7 +2964,9 @@ export default function ExpeditionDetail() {
             {isRtl ? 'עשו את הצעד הראשון' : tx("Take the First Step")}
           </h2>
           <p style={{ fontFamily: "'Ploni', sans-serif", fontSize: '16px', color: 'rgba(255,255,255,0.7)', margin: isPayFlow ? '0 0 16px' : '0 0 40px' }}>
-            {isPayFlow
+            {waitlistMode
+              ? (isRtl ? 'השאירו פרטים ונשלח לכם מייל ברגע שייפתחו תאריכים' : tx("Leave your details and we'll email you the moment dates open"))
+              : isPayFlow
               ? (isRtl ? 'השאירו פרטים והמשיכו לתשלום מקדמה' : tx("Leave your details and continue to the deposit payment"))
               : (isRtl ? 'השאירו פרטים לשיחת בדיקת התאמה ללא התחייבות' : tx("Leave your details and we'll email you the dates, prices and the full trip guide"))}
           </p>
@@ -3005,7 +3016,19 @@ export default function ExpeditionDetail() {
                     Spanish keep the thank-you, and so does a visitor of the Hebrew or the
                     English site who chose "Maybe later" (a WhatsApp with the booking link
                     follows). */}
-                {callSkipped || (!isRtl && currentLang() !== 'en') ? (
+                {waitlistMode ? (
+                  <div style={{ textAlign: 'center', color: 'white', padding: '8px 4px' }}>
+                    <div style={{ fontSize: '40px', marginBottom: '8px' }}>✓</div>
+                    <h3 style={{ fontFamily: "'Ploni', sans-serif", fontSize: '24px', fontWeight: 700, margin: '0 0 10px' }}>
+                      {isRtl ? 'נרשמתם לרשימת ההמתנה' : tx("You're on the waitlist")}
+                    </h3>
+                    <p style={{ fontFamily: "'Ploni', sans-serif", fontSize: '16px', lineHeight: 1.6, color: 'rgba(255,255,255,0.8)', margin: 0 }}>
+                      {isRtl
+                        ? `נשלח לכם מייל ברגע שייפתחו תאריכים ל${exp.nameHe}.`
+                        : tx("We'll email you the moment dates for {0} open.", [loc(exp, "name") || exp.name])}
+                    </p>
+                  </div>
+                ) : callSkipped || (!isRtl && currentLang() !== 'en') ? (
                   <div style={{ textAlign: 'center', color: 'white', padding: '8px 4px' }}>
                     <div style={{ fontSize: '40px', marginBottom: '8px' }}>✓</div>
                     <h3 style={{ fontFamily: "'Ploni', sans-serif", fontSize: '24px', fontWeight: 700, margin: '0 0 10px' }}>
@@ -3291,7 +3314,9 @@ export default function ExpeditionDetail() {
                   >
                     {status === 'loading'
                       ? (isPayFlow ? (isRtl ? 'מעביר לתשלום...' : tx("Continuing to payment...")) : (isRtl ? 'שולח...' : tx("Sending...")))
-                      : isPayFlow
+                      : waitlistMode
+                        ? (isRtl ? 'להצטרפות לרשימת ההמתנה ←' : tx("Join the Waitlist →"))
+                        : isPayFlow
                         ? (isRtl ? 'להרשמה ותשלום מקדמה ←' : tx("Register & Pay Deposit →"))
                         : (isRtl ? 'לתיאום שיחה עם מומחה ←' : tx("Send Me the Details →"))}
                   </button>
@@ -3310,9 +3335,11 @@ export default function ExpeditionDetail() {
         const barOn = leadBarOn;
         /* "Step 2 of 2" only where a call booking really follows the form: not on the
            deposit checkout, not on the German and Spanish sites (a thank-you there). */
-        const callFollows = !isPayFlow && (isRtl || currentLang() === 'en');
+        const callFollows = !waitlistMode && !isPayFlow && (isRtl || currentLang() === 'en');
         const atCall = status === 'success' && !callSkipped && callFollows;
-        const ctaLabel = isPayFlow
+        const ctaLabel = waitlistMode
+          ? (isRtl ? 'להצטרפות לרשימת ההמתנה ←' : tx("Join the Waitlist →"))
+          : isPayFlow
           ? (isRtl ? 'להרשמה ותשלום מקדמה ←' : tx("Register & Pay Deposit →"))
           : (isRtl ? 'לתיאום שיחה עם מומחה ←' : tx("Get Dates & Prices →"));
         const price = filled(exp.priceStr);
@@ -3412,7 +3439,9 @@ export default function ExpeditionDetail() {
                     {isRtl ? 'עשו את הצעד הראשון' : tx("Take the First Step")}
                   </h2>
                   <p style={{ fontFamily: "'Ploni', sans-serif", fontSize: '14px', color: 'rgba(255,255,255,0.7)', textAlign: 'center', margin: '0 0 14px' }}>
-                    {isPayFlow
+                    {waitlistMode
+                      ? (isRtl ? 'השאירו פרטים ונשלח לכם מייל ברגע שייפתחו תאריכים' : tx("Leave your details and we'll email you the moment dates open"))
+                      : isPayFlow
                       ? (isRtl ? 'השאירו פרטים והמשיכו לתשלום מקדמה' : tx("Leave your details and continue to the deposit payment"))
                       : (isRtl ? 'השאירו פרטים לשיחת בדיקת התאמה ללא התחייבות' : tx("Leave your details and we'll email you the dates, prices and the full trip guide"))}
                   </p>

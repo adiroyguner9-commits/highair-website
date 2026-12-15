@@ -168,7 +168,8 @@ describe('W3: the deposit checkout needs a departure to pay for', () => {
   it('a payment link alone is not enough', () => {
     const src = read('src/components/web_v2/ExpeditionDetail.jsx');
     expect(src).toContain('const isPayFlow = !!exp?.paymentUrl && futureGroups.length > 0;');
-    expect(src).toContain('if (isPayFlow && !isWaitlist) {');
+    /* a waitlist (a button, or a trip with no dates) never goes to the checkout (15 Dec 2026) */
+    expect(src).toContain('if (isPayFlow && !waitlistMode) {');
     expect(src).not.toContain('if (exp.paymentUrl && !isWaitlist)');
   });
 });
