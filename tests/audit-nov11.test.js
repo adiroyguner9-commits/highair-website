@@ -227,7 +227,7 @@ describe('W7: the first "important to know" note is kept where it is real conten
     const src = read('src/components/web_v2/ExpeditionDetail.jsx');
     expect(src).toContain(': [groupLine, ...importantToNote];');
     expect(src).toContain('firstNoteIsGroupSize(exp, isRtl) ? [groupLine, ...importantToNote.slice(1)]');
-    expect(GROUP_NOUN).toEqual({ Trekking: 'trek', Climbing: 'climb' });
+    expect(GROUP_NOUN).toEqual({ Trekking: 'trek', Climbing: 'climb', Course: 'course' });
     expect(src).not.toContain("exp.type?.toLowerCase() || 'expedition'");
   });
 });

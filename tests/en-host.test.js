@@ -22,7 +22,7 @@ describe('en. host routing', () => {
   });
 
   it('only runs on page paths', () => {
-    expect(config.matcher).toEqual(['/', '/expedition/:slug', '/about', '/blog', '/contact', '/app', '/annual-plan', '/treks', '/climbs',
+    expect(config.matcher).toEqual(['/', '/expedition/:slug', '/about', '/blog', '/contact', '/app', '/annual-plan', '/treks', '/climbs', '/courses',
       '/blog/:slug', '/terms', '/privacy', '/cancellation', '/accessibility', '/shop', '/safari', '/nepal', '/book', '/book/:path*',
       '/sitemap.xml', '/robots.txt']);
     /* a translated post has its own page now (de-es-sites.test.js); an unknown one still gets the app shell */

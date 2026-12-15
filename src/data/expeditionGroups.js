@@ -4,7 +4,9 @@
  * a destination to mockData.js makes it show up on the homepage, in the header
  * menu (desktop + mobile) and in the footer with no extra wiring.
  *
- * Classification: by `type` (Climbing / Trekking / Safari) and `continent`.
+ * Classification: by `type` (Climbing / Trekking / Course / Safari) and `continent`.
+ * A course (type Course, the Swiss alpine course) has its own section, menu link
+ * and page (/courses), and is in no climbs list (owner, 15 Dec 2026).
  * Only live expeditions flow through here (CARD_EXPS / NAV_EXPS already drop
  * live:false), and coming-soon teasers ride along like any other card — the
  * rendering layer decides they are not clickable.
@@ -48,6 +50,7 @@ export const CONTINENTS = [
 
 export const isClimb = e => /climb/i.test(e.type || '');
 export const isTrek  = e => /trek/i.test(e.type || '');
+export const isCourse = e => /course/i.test(e.type || '');
 
 const byElev = (a, b) => (a.elevNum || 0) - (b.elevNum || 0);
 
@@ -72,12 +75,15 @@ function grouped(list, pred) {
 /* Homepage cards (CARD_EXPS carries the card fields). */
 export const HOME_CLIMBS = flat(CARD_EXPS, isClimb);
 export const HOME_TREKS  = flat(CARD_EXPS, isTrek);
+export const HOME_COURSES = flat(CARD_EXPS, isCourse);
 
 /* Header menu, grouped by continent (NAV_EXPS carries the nav fields). */
 export const MENU_CLIMBS = grouped(NAV_EXPS, isClimb);
 export const MENU_TREKS  = grouped(NAV_EXPS, isTrek);
+export const MENU_COURSES = grouped(NAV_EXPS, isCourse);
 
 /* Footer, one flat list sorted low → high by altitude (same order as the
    homepage sliders). */
 export const FOOTER_CLIMBS = HOME_CLIMBS;
 export const FOOTER_TREKS  = HOME_TREKS;
+export const FOOTER_COURSES = HOME_COURSES;

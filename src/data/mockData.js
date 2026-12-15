@@ -3724,7 +3724,8 @@ Join us on a journey to your first 7000m peak and take a meaningful part in the 
        800/1000/1400, July to September. Photos are Unsplash stock (not ours, never stamped). */
     id: 30, slug: 'swiss-alps', name: 'Swiss Alps Alpine Course', nameHe: 'קורס טיפוס אלפיני בשוויץ', country: 'Switzerland', countryHe: 'שוויץ', flag: '🇨🇭',
     tagHe: 'שוויץ',
-    elev: '4027m', elevNum: 4027, days: '8 ימים', daysEn: '8 days', type: 'Climbing', typeHe: 'קורס',
+    /* type Course: its own section, menu link and page (/courses), not under the climbs (owner, 15 Dec 2026: "קורס טיפוס הרים") */
+    elev: '4027m', elevNum: 4027, days: '8 ימים', daysEn: '8 days', type: 'Course', typeHe: 'קורס',
     diff: 'Moderate', diffHe: 'בינוני', price: 3200, priceStr: '€3200', continent: 'europe',
     airtableEvents: ['Swiss_Alps'],
     groupCapacity: 8,

@@ -15,11 +15,16 @@ const { ISRAEL_TREKS_LIVE } = await import(path.join(ROOT, 'src/data/israelFlag.
 // ── Static routes ────────────────────────────────────────────────────────────
 
 const NEPAL_HIDDEN = (await import(path.join(ROOT, 'src/website/nepalTrips.js'))).NEPAL_COPY.hidden;
+const { EXPS: TRIPS } = await import(path.join(ROOT, 'src/data/mockData.js'));
+const isLiveCourse = e => e.live !== false && e.slug && !e.teaser && /course/i.test(e.type || '');
+const HAS_COURSE = TRIPS.some(isLiveCourse);
 const staticRoutes = [
   { path: '/',              priority: '1.0', changefreq: 'weekly'  },
   { path: '/israel',        priority: '0.9', changefreq: 'weekly'  },
   { path: '/treks',         priority: '0.9', changefreq: 'weekly'  },
   { path: '/climbs',        priority: '0.9', changefreq: 'weekly'  },
+  /* The mountaineering course (owner, 15 Dec 2026), while there is a live course */
+  ...(HAS_COURSE ? [{ path: '/courses', priority: '0.9', changefreq: 'weekly' }] : []),
   /* The Nepal landing page: listed unless it is a hidden page (src/website/nepalTrips.js NEPAL_COPY.hidden) */
   ...(NEPAL_HIDDEN ? [] : [{ path: '/nepal', priority: '0.9', changefreq: 'weekly' }]),
   { path: '/blog',          priority: '0.8', changefreq: 'weekly'  },
@@ -152,7 +157,8 @@ const SITES = await import(path.join(ROOT, 'src/website/sites.js'));
 const { BLOG_LANGS } = await import(path.join(ROOT, 'src/website/blogLangs.js'));
 const EN_HIDDEN = new Set(['sinai', 'elbrus']);
 const enTrips = EXPS.filter(e => e.live !== false && e.slug && !e.teaser && !EN_HIDDEN.has(e.slug) && e.seoTitleEn && e.descEn).map(e => `/expedition/${e.slug}`);
-const enPages = ['/', '/treks', '/climbs', '/blog', '/about', '/contact', '/app', '/annual-plan', ...enTrips,
+const EN_COURSE = EXPS.some(e => isLiveCourse(e) && !EN_HIDDEN.has(e.slug) && e.seoTitleEn && e.descEn);
+const enPages = ['/', '/treks', '/climbs', ...(EN_COURSE ? ['/courses'] : []), '/blog', '/about', '/contact', '/app', '/annual-plan', ...enTrips,
   ...BLOG_POSTS.filter(p => p.slug && p.titleEn && BLOG_LANGS[p.slug]?.includes('en')).map(p => `/blog/${p.slug}`), ...SITES.LEGAL_PATHS];
 /* German and Spanish: their core pages, and the magazine posts written for them. */
 const blogFor = l => { const s = Object.keys(BLOG_LANGS).filter(k => BLOG_LANGS[k].includes(l)); return s.length ? ['/blog', ...s.map(k => `/blog/${k}`)] : []; };
@@ -161,7 +167,7 @@ const foreignPages = {
   de: [...SITES.CORE_PATHS, ...blogFor('de')],
   es: [...SITES.CORE_PATHS, ...blogFor('es')],
 };
-const prio = p => (p === '/' ? '1.0' : p.startsWith('/expedition/') || p === '/treks' || p === '/climbs' ? '0.9' : SITES.LEGAL_PATHS.includes(p) ? '0.4' : '0.7');
+const prio = p => (p === '/' ? '1.0' : p.startsWith('/expedition/') || p === '/treks' || p === '/climbs' || p === '/courses' ? '0.9' : SITES.LEGAL_PATHS.includes(p) ? '0.4' : '0.7');
 for (const [lng, pages] of Object.entries(foreignPages)) {
   const base = SITES.BASE_URLS[lng];
   const body = [...new Set(pages)].map(p => urlEntry({ loc: `${base}${p}`, priority: prio(p), changefreq: SITES.LEGAL_PATHS.includes(p) ? 'yearly' : 'monthly' }));

@@ -9,12 +9,14 @@ Contact: +972-55-563-6975 · Tel Aviv, Israel
 
 - **Mountain climbing expeditions worldwide** (`/climbs`): Kilimanjaro, Elbrus, Aconcagua, Kazbek, Lobuche Peak, Island Peak, Mera Peak, Lenin Peak, Ama Dablam and more. Certified IFMGA guides, small groups, full support.
 - **Treks worldwide** (`/treks`): Everest Base Camp & Gokyo, Annapurna Circuit, Manaslu Circuit, Peaks of the Balkans, Simien Mountains & Danakil (Ethiopia), Mount Olympus and more.
+- **Mountaineering course** (`/courses`): an 8-day alpine climbing course in the Saas valley, Switzerland: glacier travel, ice axe and crampons, crevasse rescue and the Allalinhorn summit (4,027 m). No previous snow or ice experience needed.
 
 ## Key pages
 
 - [Home](https://www.highair-expeditions.com/): the company, its mission and featured trips.
 - [World treks](https://www.highair-expeditions.com/treks): all trekking expeditions abroad.
 - [Climbing expeditions](https://www.highair-expeditions.com/climbs): all mountain-climbing expeditions.
+- [Mountaineering course](https://www.highair-expeditions.com/courses): the alpine climbing course in Switzerland.
 - [Annual plan](https://www.highair-expeditions.com/annual-plan): the full schedule of departure dates.
 - [Our story](https://www.highair-expeditions.com/about): founders, mission and the cancer-donation commitment.
 - [Magazine](https://www.highair-expeditions.com/blog): complete guides to all our destinations, and news from the world of climbing and trekking.

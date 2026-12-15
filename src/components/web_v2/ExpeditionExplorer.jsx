@@ -1,6 +1,6 @@
 /**
  * ExpeditionExplorer.jsx - Section 02 Dream Site (src/components/web_v2/)
- * type="climbs" | type="treks"
+ * type="climbs" | type="treks" | type="courses" (the mountaineering course, owner 15 Dec 2026)
  * Cards sorted low→high elevation, horizontal native-scroll slider with snap.
  */
 
@@ -13,7 +13,7 @@ import { useTranslation } from 'react-i18next';
 import { COLOR, RADIUS, EASING, FS } from '../../website/theme.js';
 import { useBreakpoint } from '../../website/useBreakpoint.js';
 import { CARD_EXPS as EXPS } from '../../data/navData.js';
-import { HOME_CLIMBS, HOME_TREKS } from '../../data/expeditionGroups.js';
+import { HOME_CLIMBS, HOME_TREKS, HOME_COURSES } from '../../data/expeditionGroups.js';
 import { cardThumb } from '../../website/cardThumb.js';
 import { metresText } from '../../website/units.js';
 import { useNearView } from '../../website/useInView.js';
@@ -248,13 +248,13 @@ export default function ExpeditionExplorer({ type, hideHeading = false, stackOnM
   const baseCards = type === 'safari'
     ? SAFARI_IDS.map(id => EXPS.find(e => e.id === id)).filter(Boolean)
         .sort((a, b) => (parseInt(a.days, 10) || 0) - (parseInt(b.days, 10) || 0))
-    : type === 'treks' ? HOME_TREKS : HOME_CLIMBS;
+    : type === 'treks' ? HOME_TREKS : type === 'courses' ? HOME_COURSES : HOME_CLIMBS;
 
   /* Altitude tiers derived from whatever is on the shelf (climbs: 5,000-8,000m;
      treks: 2,000-5,000m), for the filter chips. A trip belongs to the tier of
      its thousands band. Safari has no altitude, so it gets no filter. */
   const tierOf     = e => Math.floor((e.elevNum || 0) / 1000) * 1000;
-  const filterable = type === 'climbs' || type === 'treks';
+  const filterable = type === 'climbs' || type === 'treks' || type === 'courses';
   const TIERS      = filterable
     ? [...new Set(baseCards.map(tierOf))].filter(m => m > 0).sort((a, b) => a - b)
     : [];
@@ -354,9 +354,11 @@ export default function ExpeditionExplorer({ type, hideHeading = false, stackOnM
   }
 
   /* Labels */
-  const sectionId = type === 'climbs' ? 'expeditions' : type === 'safari' ? 'safari' : 'treks';
+  const sectionId = type === 'climbs' ? 'expeditions' : type === 'safari' ? 'safari' : type === 'courses' ? 'courses' : 'treks';
   const heading   = type === 'safari'
     ? (isRtl ? 'ספארי בטנזניה' : tx("Tanzania Safari"))
+    : type === 'courses'
+      ? (isRtl ? 'קורס טיפוס הרים' : tx("Mountaineering Course"))
     : type === 'climbs'
       ? (isRtl ? 'טיפוס הרים בעולם'   : tx("Expeditions"))
       : (isRtl ? 'טרקים בעולם'        : tx("Trekking"));
@@ -364,6 +366,9 @@ export default function ExpeditionExplorer({ type, hideHeading = false, stackOnM
     ? (isRtl ? 'שלושה אורכים, אותן שמורות מהמרהיבות באפריקה - בחרו כמה ימים בטבע' : tx(
     "Three lengths, the same spectacular African reserves - choose how many days in the wild"
   ))
+    : type === 'courses'
+      ? (isRtl ? 'לומדים לטפס על הרים מושלגים, בקבוצה קטנה ועם מדריכי הרים מוסמכים'
+          : tx("Learn to climb snow-covered mountains, in a small group with certified mountain guides"))
     : type === 'climbs'
       ? (isRtl ? 'מקילימנג\'רו דרך אלברוס ועד לאקונקגואה - הטיפוסים שמשנים חיים'
           : PARTIAL_LANGS.includes(currentLang())

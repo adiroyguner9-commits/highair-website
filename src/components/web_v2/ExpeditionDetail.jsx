@@ -7,7 +7,7 @@
 import { scrollerProps } from '../../website/a11y.js';
 import { tx, loc, currentLang, PARTIAL_LANGS, localMonths, BASE_URLS } from '../../website/lang.js';
 import { groupSizeTyped, nameTyped, leadErrorKind, LEAD_ERROR_HE, LEAD_ERROR_EN, missingFields, revealField, FIELD_NEEDED_HE, FIELD_NEEDED_EN, MONTH_NEEDED_HE, MONTH_NEEDED_EN, CONSENT_NEEDED_HE, CONSENT_NEEDED_EN } from '../../website/formRules.js';
-import { firstNoteIsGroupSize, GROUP_NOUN } from '../../website/tripNotes.js';
+import { firstNoteIsGroupSize, GROUP_NOUN, activityEn } from '../../website/tripNotes.js';
 import { metresText } from '../../website/units.js';
 import { calendarDay } from '../../website/calendarDay.js';
 import { tripEvents, groupIsFull, departureCount } from '../../website/tripSchema.js';
@@ -159,7 +159,7 @@ const DEFAULT_IMPORTANT_EN = [
 ];
 
 const getWhyCards = (exp, isRtl) => {
-  const activity = isRtl ? (exp?.typeHe || 'טיפוס') : (exp?.type || 'Climbing');
+  const activity = isRtl ? (exp?.typeHe || 'טיפוס') : (activityEn(exp) || 'Climbing');
   const country  = isRtl ? (exp?.countryHe || '') : (loc(exp, 'country') || exp?.country || '');
 
   /* A safari keeps the perks that genuinely apply and drops the ones that only
@@ -875,8 +875,8 @@ export default function ExpeditionDetail() {
       if (n.includes('safari')) return `${exp.typeHe} + ספארי`;
       return `${exp.typeHe} בלבד`;
     } else {
-      if (n.includes('safari')) return `${exp.type || exp.typeHe} + Safari`;
-      return `${exp.type || exp.typeHe} Only`;
+      if (n.includes('safari')) return `${activityEn(exp) || exp.typeHe} + Safari`;
+      return `${activityEn(exp) || exp.typeHe} Only`;
     }
   }
 
@@ -1259,7 +1259,7 @@ export default function ExpeditionDetail() {
                     ? tx("Recommended seasons: {0}", [seasons.join(' | ')])
                     : tx("Recommended Season{0} for {1}: {2}", [
                     seasons.length === 1 ? '' : 's',
-                    exp.type || exp.typeHe,
+                    activityEn(exp) || exp.typeHe,
                     seasons.join(' | ')
                   ])}
                 </p>
@@ -1845,7 +1845,7 @@ export default function ExpeditionDetail() {
                 </svg>
               </div>
               <p style={{ fontFamily: "'Ploni', sans-serif", fontSize: '17px', fontWeight: 700, color: '#991B1B', margin: 0 }}>
-                {isRtl ? `ה${exp.typeHe} מלא - אין מקומות פנויים` : tx("{0} is Full - no available spots", [exp.type || exp.typeHe])}
+                {isRtl ? `ה${exp.typeHe} מלא - אין מקומות פנויים` : tx("{0} is Full - no available spots", [activityEn(exp) || exp.typeHe])}
               </p>
               <p style={{ fontFamily: "'Ploni', sans-serif", fontSize: '14px', color: '#6B6B8A', margin: 0, lineHeight: 1.6 }}>
                 {isRtl ? 'רוצים להירשם לרשימת ההמתנה ולקבל עדיפות ליציאה הבאה?' : tx("Want to join the waitlist and get priority for the next departure?")}

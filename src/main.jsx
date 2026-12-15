@@ -267,6 +267,8 @@ Promise.all([preHeroOnScreen(), foreignTexts()]).then(() => createRoot(document.
           <Route path="/israel/:slug" element={<IsraelTripRoute />} />
           <Route path="/treks"             element={<WorldExpeditionsPage type="treks" />} />
           <Route path="/climbs"            element={<WorldExpeditionsPage type="climbs" />} />
+          {/* The mountaineering course (owner, 15 Dec 2026); home on a site with no course */}
+          <Route path="/courses"           element={<WorldExpeditionsPage type="courses" />} />
           {/* The landing page of the Nepal ads (owner, 2 Dec 2026): every trek and climb in Nepal. Not in the menu. */}
           <Route path="/nepal"             element={<NepalPage />} />
           <Route path="/about"             element={<AboutUs />} />

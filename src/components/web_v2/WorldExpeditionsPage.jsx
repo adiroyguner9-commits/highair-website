@@ -1,6 +1,7 @@
 /**
  * WorldExpeditionsPage.jsx - dedicated landing page for the world expeditions.
- * Mounted twice: /treks (type="treks") and /climbs (type="climbs").
+ * Mounted three times: /treks (type="treks"), /climbs (type="climbs") and
+ * /courses (type="courses", the mountaineering course, owner 15 Dec 2026).
  *
  * Own <Header/> + <SiteFooter/> (no shared route shell, same as SafariPage and
  * IsraelTreksPage). A hero, then the full grid of that type's destinations -
@@ -10,15 +11,16 @@
 
 import { tx, loc } from '../../website/lang.js';
 import { useTranslation } from 'react-i18next';
+import { Navigate } from 'react-router-dom';
 import { useBreakpoint } from '../../website/useBreakpoint.js';
 import { usePhoneHero } from '../../website/phoneHero.js';
 import { usePageMeta, itemList, breadcrumbList } from '../../website/usePageMeta.js';
-import { HOME_TREKS, HOME_CLIMBS } from '../../data/expeditionGroups.js';
+import { HOME_TREKS, HOME_CLIMBS, HOME_COURSES } from '../../data/expeditionGroups.js';
 import Header from './Header.jsx';
 import SiteFooter from './SiteFooter.jsx';
 import ExpeditionExplorer from './ExpeditionExplorer.jsx';
 
-/* Per-type copy, hero image and SEO. Kept here so the two routes share one component. */
+/* Per-type copy, hero image and SEO. Kept here so the routes share one component. */
 const CONFIG = {
   treks: {
     heroImg:   '/images/cards/annapurna.webp',
@@ -44,7 +46,20 @@ const CONFIG = {
     seoDescHe:  'כל משלחות טיפוס ההרים של HighAir - קילימנג׳רו, אלברוס, אקונקגואה, אמה דבלאם ועוד. מדריכים מוסמכים, ליווי מלא ותרומה למאבק במחלת הסרטן. מעפילים לכל פסגה.',
     seoDescEn:  "All of HighAir's mountain climbing expeditions - Kilimanjaro, Aconcagua, Ama Dablam, Island Peak and more. Experienced local guides, full support, supporting the fight against cancer.",
   },
+  courses: {
+    heroImg:   '/images/cards/swiss-alps.webp',
+    heroPos:   'center',
+    h1He:      'קורס טיפוס הרים',
+    h1En:      'Mountaineering Course',
+    subHe:     'לומדים לטפס על הרים מושלגים, בקבוצה קטנה ועם מדריכי הרים מוסמכים.',
+    subEn:     'Learn to climb snow-covered mountains, in a small group with certified mountain guides.',
+    seoTitleHe: 'HighAir Expeditions | קורס טיפוס הרים',
+    seoTitleEn: 'Mountaineering Course | HighAir Expeditions',
+    seoDescHe:  'קורס טיפוס הרים של HighAir: קורס טיפוס אלפיני בשוויץ, הליכה על קרחון, גרזן קרח וקרמפונים, חילוץ מקרוואסים ופסגה של 4,027 מ׳. קבוצה קטנה ומדריכי הרים מוסמכים.',
+    seoDescEn:  "HighAir's mountaineering course: an alpine climbing course in Switzerland, with glacier travel, ice axe and crampons, crevasse rescue and a 4,027m summit. Small groups and certified mountain guides.",
+  },
 };
+const LIST = { treks: HOME_TREKS, climbs: HOME_CLIMBS, courses: HOME_COURSES };
 
 export default function WorldExpeditionsPage({ type = 'treks' }) {
   const { i18n } = useTranslation();
@@ -54,7 +69,7 @@ export default function WorldExpeditionsPage({ type = 'treks' }) {
   const heroImg = usePhoneHero(cfg.heroImg, 'list');   // a phone gets the slice it shows
 
   /* SEO + Schema.org (canonical, OG, hreflang, JSON-LD) via the shared hook. */
-  const list = (type === 'climbs' ? HOME_CLIMBS : HOME_TREKS).filter(e => e.slug && !e.teaser);
+  const list = (LIST[type] || HOME_TREKS).filter(e => e.slug && !e.teaser);
   usePageMeta({
     title:         isRtl ? cfg.seoTitleHe : tx(cfg.seoTitleEn),
     description:   isRtl ? cfg.seoDescHe  : tx(cfg.seoDescEn),
@@ -71,6 +86,10 @@ export default function WorldExpeditionsPage({ type = 'treks' }) {
       }))),
     ],
   });
+
+  /* A site with no course (German, Spanish) has no course page: home, same language,
+     like any address that is not a page there (main.jsx) */
+  if (type === 'courses' && !HOME_COURSES.length) return <Navigate to="/" replace />;
 
   return (
     <div style={{ direction: isRtl ? 'rtl' : 'ltr', background: '#FFFFFF' }}>

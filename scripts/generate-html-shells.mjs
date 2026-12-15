@@ -768,6 +768,8 @@ const WEBSITE_NODE = {
 const liveExps  = EXPS.filter(e => e.live !== false && e.slug && !e.teaser);
 const trekExps  = liveExps.filter(e => /trek/i.test(e.type  || ''));
 const climbExps = liveExps.filter(e => /climb/i.test(e.type || ''));
+/* The mountaineering course (type Course, owner 15 Dec 2026): its own page, /courses */
+const courseExps = liveExps.filter(e => /course/i.test(e.type || ''));
 const liveIsrael = ISRAEL_TRIPS.filter(t => t.live && t.slug);
 
 function listingGraph({ name, path, crumb, items }) {
@@ -791,6 +793,8 @@ const TREKS_JSONLD = listingGraph({ name: 'טרקים בעולם', path: '/treks
   items: trekExps.map(e => ({ name: e.nameHe, url: `${BASE_URL}/expedition/${e.slug}` })) });
 const CLIMBS_JSONLD = listingGraph({ name: 'משלחות טיפוס הרים', path: '/climbs', crumb: 'טיפוס הרים בעולם',
   items: climbExps.map(e => ({ name: e.nameHe, url: `${BASE_URL}/expedition/${e.slug}` })) });
+const COURSES_JSONLD = listingGraph({ name: 'קורס טיפוס הרים', path: '/courses', crumb: 'קורס טיפוס הרים',
+  items: courseExps.map(e => ({ name: e.nameHe, url: `${BASE_URL}/expedition/${e.slug}` })) });
 /* The Nepal landing page (/nepal, NepalPage.jsx): the same trips in the same three groups the page
    draws, read from the same rule (src/website/nepalTrips.js). */
 const NEPAL = await import(path.join(ROOT, 'src/website/nepalTrips.js'));
@@ -915,6 +919,17 @@ const staticPages = [
     desc:  'כל משלחות טיפוס ההרים של HighAir - קילימנג׳רו, אלברוס, אקונקגואה, אמה דבלאם ועוד. מדריכים מוסמכים, ליווי מלא ותרומה למאבק במחלת הסרטן.',
     jsonLd: CLIMBS_JSONLD,
   },
+  /* The mountaineering course (owner, 15 Dec 2026), while there is a course to list */
+  ...(courseExps.length ? [{
+    path:  'courses',
+    heroImage: '/images/cards/swiss-alps.webp',  // WorldExpeditionsPage.jsx CONFIG.courses.heroImg
+    textH1:  'קורס טיפוס הרים',                   // CONFIG.courses.h1He
+    textSub: 'לומדים לטפס על הרים מושלגים, בקבוצה קטנה ועם מדריכי הרים מוסמכים.',   // CONFIG.courses.subHe
+    textExps: () => courseExps,
+    title: 'HighAir Expeditions | קורס טיפוס הרים',
+    desc:  'קורס טיפוס הרים של HighAir: קורס טיפוס אלפיני בשוויץ, הליכה על קרחון, גרזן קרח וקרמפונים, חילוץ מקרוואסים ופסגה של 4,027 מ׳. קבוצה קטנה ומדריכי הרים מוסמכים.',
+    jsonLd: COURSES_JSONLD,
+  }] : []),
   /* The legal pages. They had no shell, so the raw HTML carried the homepage's
      title and description and no heading: Bing listed them as duplicate titles
      and missing h1 (24 Oct 2026). Title and description are the ones
@@ -936,7 +951,7 @@ const staticPages = [
 /* The Hebrew pages that exist on the other sites too name them (hreflang). The foreign pages
    already pointed here, and Google trusts the pair only when both sides say it; the Hebrew side
    was silent (review, 1 Dec 2026). */
-const HE_HAS_TRANSLATIONS = new Set(['about', 'contact', 'annual-plan', 'treks', 'climbs', 'app', 'blog']);
+const HE_HAS_TRANSLATIONS = new Set(['about', 'contact', 'annual-plan', 'treks', 'climbs', 'courses', 'app', 'blog']);
 for (const page of staticPages) {
   writeShell(page.path, {
     title:         page.title,
@@ -1030,6 +1045,10 @@ const EN_STATIC = [
     description: "All of HighAir's world treks - from the Balkans and Ethiopia to the Himalayas in Nepal. Professional guides, small groups, supporting the fight against cancer. Choose your next trek." },
   { path: 'climbs',      title: 'Mountain Climbing Expeditions | HighAir Expeditions',
     description: "All of HighAir's mountain climbing expeditions - Kilimanjaro, Elbrus, Aconcagua, Ama Dablam and more. Certified guides, full support, supporting the fight against cancer." },
+  /* The mountaineering course (WorldExpeditionsPage CONFIG.courses), while the English site has one.
+     Last in the list: the German and Spanish pages below read the others by their place. */
+  ...(liveExps.some(e => hasEnglish(e) && /course/i.test(e.type || '')) ? [{ path: 'courses', title: 'Mountaineering Course | HighAir Expeditions',
+    description: "HighAir's mountaineering course: an alpine climbing course in Switzerland, with glacier travel, ice axe and crampons, crevasse rescue and a 4,027m summit. Small groups and certified mountain guides." }] : []),
 ];
 /* What a reader without JavaScript gets on a foreign page: its heading (the title without the
    company's name), what the page is, and on the two listing pages the trips that site offers by
@@ -1041,7 +1060,7 @@ const tripsFor = lng => (lng === 'en' ? liveExps.filter(hasEnglish) : liveExps.f
 const listOn = (lng, kind) => tripsFor(lng).filter(e => kind.test(e.type || '')).map(e => ({ href: `/expedition/${e.slug}`, name: tripName(e, lng) }));
 const foreignText = (lng, pg) => wrapText(plainText({
   h1: headingOf(pg.title), sub: pg.description,
-  items: pg.path === 'treks' ? listOn(lng, /trek/i) : pg.path === 'climbs' ? listOn(lng, /climb/i) : [],
+  items: pg.path === 'treks' ? listOn(lng, /trek/i) : pg.path === 'climbs' ? listOn(lng, /climb/i) : pg.path === 'courses' ? listOn(lng, /course/i) : [],
 }));
 for (const pg of EN_STATIC) {
   writeShell(pg.path, { en: true, title: pg.title, description: pg.description, canonicalPath: `/${pg.path}`, alternatesPath: `/${pg.path}`, text: foreignText('en', pg) }, EN_DIST);

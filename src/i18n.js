@@ -19,6 +19,7 @@ const he = {
     expeditions: 'טרקים וטיפוסים',
     treks: 'טרקים בעולם',
     climbs: 'טיפוס הרים בעולם',
+    courses: 'קורס טיפוס הרים',
     israelTrips: 'טרקים בארץ',
     safari: 'ספארי בטנזניה',
     annualPlan: 'תכנית שנתית',
@@ -112,6 +113,7 @@ const he = {
   footer: {
     worldTreks: 'טרקים בעולם',
     worldClimbs: 'טיפוס הרים בעולם',
+    courses: 'קורס טיפוס הרים',
     israelTrips: 'טרקים בארץ',
     info: 'מידע',
     hermon: 'טרק לפסגת החרמון',
@@ -214,6 +216,7 @@ const en = {
     expeditions: 'Expeditions',
     treks: 'Trekking',
     climbs: 'Expeditions',
+    courses: 'Mountaineering Course',
     israelTrips: 'Israel Treks',
     safari: 'Tanzania Safari',
     annualPlan: 'Annual Plan',
@@ -307,6 +310,7 @@ const en = {
   footer: {
     worldTreks: 'Trekking',
     worldClimbs: 'Expeditions',
+    courses: 'Mountaineering Course',
     israelTrips: 'Israel Treks',
     info: 'Information',
     hermon: 'Mount Hermon Trek',

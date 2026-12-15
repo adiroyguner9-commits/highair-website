@@ -2,7 +2,12 @@
    the rule tests can run it against every trip record. */
 
 /* "The trek runs in groups...", not "The trekking runs in groups...". */
-export const GROUP_NOUN = { Trekking: 'trek', Climbing: 'climb' };
+export const GROUP_NOUN = { Trekking: 'trek', Climbing: 'climb', Course: 'course' };
+
+/* The activity word of the English trip page ("Gear List for Climbing", "Recommended Season for
+   Climbing", "Climbing is Full"). A course (type Course, the Swiss alpine course, 15 Dec 2026) is a
+   climbing course: it keeps the word it had, and only its group line says "course" (GROUP_NOUN). */
+export const activityEn = exp => (exp?.type === 'Course' ? 'Climbing' : exp?.type);
 
 /* Is the first "important to know" note the group-size line itself? Always in
    the Hebrew records and in the built-in defaults; in a trip's own English list

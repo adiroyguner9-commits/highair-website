@@ -149,7 +149,7 @@ export function blogText(post) {
     + '</article>';
 }
 
-/* A listing page (/treks, /climbs): what it is, then every trip with its facts. */
+/* A listing page (/treks, /climbs, /courses): what it is, then every trip with its facts. */
 export function listingText({ h1, sub, exps = [] }) {
   const items = exps.map(e => `<li>${link(`/expedition/${e.slug}`, e.nameHe || e.name)}`
     + `${[e.countryHe, e.elev, e.days, e.priceStr && `החל מ-${e.priceStr}`].filter(Boolean).map(x => `, ${esc(x)}`).join('')}</li>`).join('');
@@ -210,6 +210,7 @@ export function homeText({ description, exps = [], posts = [], stats = [] }) {
   return '<article><h1>HighAir Expeditions</h1>' + p(description) + figures
     + group('טיפוסי הרים', exps.filter(e => /climb/i.test(e.type || '')))
     + group('טרקים', exps.filter(e => /trek/i.test(e.type || '')))
+    + group('קורס טיפוס הרים', exps.filter(e => /course/i.test(e.type || '')))
     + group('ספארי', exps.filter(e => /safari/i.test(e.type || '')))
     + guides + '</article>';
 }

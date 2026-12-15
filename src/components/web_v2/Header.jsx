@@ -24,7 +24,7 @@ import { useGoogleRating } from '../../website/useGoogleRating.js';
 import { ratingText } from '../../data/googleRating.js';
 import { NAV_EXPS as EXPS, NAV_ISRAEL as ISRAEL_TRIPS } from '../../data/navData.js';
 import { ISRAEL_TREKS_LIVE } from '../../data/israelFlag.js';
-import { MENU_CLIMBS, MENU_TREKS, SITE_EXPS } from '../../data/expeditionGroups.js';
+import { MENU_CLIMBS, MENU_TREKS, MENU_COURSES, SITE_EXPS } from '../../data/expeditionGroups.js';
 import FlagImg from './FlagImg.jsx';
 import { LOGO_SRC } from '../../website/imageVariants.js';
 
@@ -960,7 +960,7 @@ export default function Header() {
   const google = useGoogleRating();   /* the top bar's rating, live from Google */
  const [searchOpen, setSearchOpen] = useState(false);
  const [menuOpen, setMenuOpen] = useState(false);
- const [megaType, setMegaType] = useState(null); // null | 'treks' | 'climbs'
+ const [megaType, setMegaType] = useState(null); // null | 'treks' | 'climbs' (the courses link has no dropdown)
  const megaTimeout = useRef(null);
  const { isMobile } = useBreakpoint();
  const navigate = useNavigate();
@@ -975,6 +975,9 @@ export default function Header() {
  { key: 'home', href: '#hero' },
  { key: 'climbs', href: '/climbs', isPage: true, hasMega: true, megaType: 'climbs' },
  { key: 'treks', href: '/treks', isPage: true, hasMega: true, megaType: 'treks' },
+ /* The mountaineering course, its own page after the treks (owner, 15 Dec 2026). One course
+    today, so a plain link to /courses with no dropdown; only on a site that offers a course. */
+ ...(MENU_COURSES.length ? [{ key: 'courses', href: '/courses', isPage: true }] : []),
  /* Israel treks hidden by the owner (23 Oct 2026) via ISRAEL_TREKS_LIVE */
  ...(ISRAEL_TREKS_LIVE ? [{ key: 'israelTrips', href: '/israel', isPage: true, hasMega: true, megaType: 'israel' }] : []),
  /* Tanzania Safari hidden from the menu (owner, 2026-08-08) until told to show it.
@@ -1006,9 +1009,12 @@ export default function Header() {
     narrows, gaps, link type and button shrink together toward NAV_MIN, which
     still fits the Hebrew menu at the 768px tablet edge. The amount is solved
     from hidden copies of the labels, so it holds in both languages and after
-    menu changes; below NAV_MIN it may shrink a little further rather than wrap. */
+    menu changes; below NAV_MIN it may shrink a little further rather than wrap.
+    NAV_MIN was 13/16/16/13/16 for seven links; the eighth, the course (15 Dec
+    2026), needs 11.5/10/12/12/12 to keep the Hebrew row whole at 768px. Even at
+    the -0.3 floor the link type stays above 10px. */
  const NAV_MAX = { font: 16, gap: 40, side: 32, ctaFont: 14, ctaPadX: 22 };
- const NAV_MIN = { font: 13, gap: 16, side: 16, ctaFont: 13, ctaPadX: 16 };
+ const NAV_MIN = { font: 11.5, gap: 10, side: 12, ctaFont: 12, ctaPadX: 12 };
  const headerRef = useRef(null);
  const logoRef = useRef(null);
  const measureRef = useRef(null);

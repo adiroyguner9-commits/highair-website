@@ -223,9 +223,12 @@ describe('12. what a search engine reads', () => {
   });
   it('the Hebrew pages that have translations name them', () => {
     const src = read('scripts/generate-html-shells.mjs');
-    expect(src).toContain("const HE_HAS_TRANSLATIONS = new Set(['about', 'contact', 'annual-plan', 'treks', 'climbs', 'app', 'blog']);");
+    expect(src).toContain("const HE_HAS_TRANSLATIONS = new Set(['about', 'contact', 'annual-plan', 'treks', 'climbs', 'courses', 'app', 'blog']);");
     expect(src).toContain("...(HE_HAS_TRANSLATIONS.has(page.path) ? { alternatesPath: `/${page.path}` } : {}),");
     /* every one of them is a page the other sites really have */
     for (const p of ['about', 'contact', 'annual-plan', 'treks', 'climbs', 'app']) expect(SITES.CORE_PATHS, p).toContain(`/${p}`);
+    /* the course page (15 Dec 2026) is on the English site only: German and Spanish carry no course */
+    expect(SITES.CORE_PATHS).not.toContain('/courses');
+    expect(src).toContain("{ path: 'courses', title: 'Mountaineering Course | HighAir Expeditions',");
   });
 });

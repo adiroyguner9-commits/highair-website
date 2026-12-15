@@ -1,6 +1,7 @@
 /**
  * SiteFooter.jsx - Dream Site footer (web_v2)
  * 4 columns: טרקים בעולם · טיפוסים בעולם · טרקים בארץ · מידע
+ * The course (קורס טיפוס הרים) is its own group under the treks, in the same column.
  */
 
 import { openWaitlist } from '../../website/waitlist.js';
@@ -13,7 +14,7 @@ import { COLOR, RADIUS, EASING, FS } from '../../website/theme.js';
 import { useBreakpoint } from '../../website/useBreakpoint.js';
 import { ISRAEL_TRIPS as ALL_ISRAEL_TRIPS } from '../../data/israelData.js';
 import { ISRAEL_TREKS_LIVE } from '../../data/israelFlag.js';
-import { FOOTER_CLIMBS, FOOTER_TREKS } from '../../data/expeditionGroups.js';
+import { FOOTER_CLIMBS, FOOTER_TREKS, FOOTER_COURSES } from '../../data/expeditionGroups.js';
 import { APP_PAGE } from '../../data/appData.js';
 import { StoreBadges, AppQr } from './StoreBadges.jsx';
 import { LOGO_SRC } from '../../website/imageVariants.js';
@@ -23,6 +24,9 @@ import { LOGO_SRC } from '../../website/imageVariants.js';
    shows up here on its own. */
 const TREKS  = FOOTER_TREKS;
 const CLIMBS = FOOTER_CLIMBS;
+/* The mountaineering course (owner, 15 Dec 2026): its own heading and list, under the treks in
+   their column, so the grid keeps its columns; none on a site with no course */
+const COURSES = FOOTER_COURSES;
 
 /* The site's own WhatsApp number (website/contact.js) */
 const WA_HREF = `https://api.whatsapp.com/send?phone=${contactFor().wa}`;
@@ -212,6 +216,12 @@ export default function SiteFooter() {
             <div>
               {TREKS.length > 0 && <ColHeading>{t('footer.worldTreks')}</ColHeading>}
               {TREKS.map(e => <FooterLink key={e.id} label={isEn ? (loc(e, "name") || e.name) : e.nameHe} href={`/expedition/${e.slug}`} teaser={e.teaser ? e : null} />)}
+              {COURSES.length > 0 && (
+              <div style={{ marginTop: TREKS.length ? '32px' : 0 }}>
+                <ColHeading>{t('footer.courses')}</ColHeading>
+                {COURSES.map(e => <FooterLink key={e.id} label={isEn ? (loc(e, "name") || e.name) : e.nameHe} href={`/expedition/${e.slug}`} teaser={e.teaser ? e : null} />)}
+              </div>
+              )}
             </div>
             <div>
               <ColHeading>{t('footer.worldClimbs')}</ColHeading>
@@ -281,6 +291,12 @@ export default function SiteFooter() {
           <div>
             {TREKS.length > 0 && <ColHeading>{t('footer.worldTreks')}</ColHeading>}
             {TREKS.map(e => <FooterLink key={e.id} label={isEn ? (loc(e, "name") || e.name) : e.nameHe} href={`/expedition/${e.slug}`} teaser={e.teaser ? e : null} />)}
+            {COURSES.length > 0 && (
+            <div style={{ marginTop: TREKS.length ? '22px' : 0 }}>{/* + the last link's 10px: the 32px between groups */}
+              <ColHeading>{t('footer.courses')}</ColHeading>
+              {COURSES.map(e => <FooterLink key={e.id} label={isEn ? (loc(e, "name") || e.name) : e.nameHe} href={`/expedition/${e.slug}`} teaser={e.teaser ? e : null} />)}
+            </div>
+            )}
           </div>
 
           {ISRAEL_TREKS_LIVE && (

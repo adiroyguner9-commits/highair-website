@@ -439,7 +439,7 @@ export const NAV_EXPS = [
     "elev": "4027m",
     "elevNum": 4027,
     "continent": "europe",
-    "type": "Climbing",
+    "type": "Course",
     "typeHe": "קורס"
   }
 ];
@@ -1086,7 +1086,7 @@ export const CARD_EXPS = [
     "img": "/images/cards/swiss-alps.webp",
     "grad": "linear-gradient(135deg,#1e40af,#0e7490,#0c1e3d)",
     "elevNum": 4027,
-    "type": "Climbing",
+    "type": "Course",
     "typeHe": "קורס",
     "diff": "Moderate",
     "diffHe": "בינוני",

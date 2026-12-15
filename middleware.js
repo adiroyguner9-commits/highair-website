@@ -16,13 +16,13 @@ import { CORE_PATHS, LEGAL_PATHS } from './src/website/sites.js';
 import { BLOG_LANGS } from './src/website/blogLangs.js';
 
 export const config = {
-  matcher: ['/', '/expedition/:slug', '/about', '/blog', '/contact', '/app', '/annual-plan', '/treks', '/climbs',
+  matcher: ['/', '/expedition/:slug', '/about', '/blog', '/contact', '/app', '/annual-plan', '/treks', '/climbs', '/courses',
     '/blog/:slug', '/terms', '/privacy', '/cancellation', '/accessibility', '/shop', '/safari', '/nepal', '/book', '/book/:path*',
     '/sitemap.xml', '/robots.txt'],
 };
 
 const SLUG = /^\/expedition\/[a-z0-9-]+\/?$/;
-const STATIC = new Set(['about', 'blog', 'contact', 'app', 'annual-plan', 'treks', 'climbs']);
+const STATIC = new Set(['about', 'blog', 'contact', 'app', 'annual-plan', 'treks', 'climbs', 'courses']);
 const LEGAL = new Set(LEGAL_PATHS.map(p => p.slice(1)));
 
 /* German and Spanish (de. / es.) carry the core pages (src/website/sites.js);

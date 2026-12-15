@@ -15,6 +15,7 @@ import StatsSection       from './StatsSection.jsx';
 import PartnersSection    from './PartnersSection.jsx';
 import MountainBackdrop   from './MountainBackdrop.jsx';
 import { ISRAEL_TREKS_LIVE } from '../../data/israelFlag.js';
+import { HOME_COURSES } from '../../data/expeditionGroups.js';
 
 /* ── Lazy-loaded (below the fold) ── */
 const ExpeditionExplorer  = lazy(() => import('./ExpeditionExplorer.jsx'));
@@ -182,6 +183,13 @@ export default function HomeV2() {
 
           <Divider />
           <FadeIn><ExpeditionExplorer type="treks" /></FadeIn>
+
+          {/* The mountaineering course, its own section after the treks (owner, 15 Dec 2026);
+              only on a site that offers a course (expeditionGroups.js) */}
+          {HOME_COURSES.length > 0 && (<>
+          <Divider />
+          <FadeIn><ExpeditionExplorer type="courses" /></FadeIn>
+          </>)}
 
           {ISRAEL_TREKS_LIVE && (<>
           <Divider />
