@@ -150,7 +150,7 @@ One row per query we want to rank for; `GSC` = average position and clicks in th
 | טרק האוורסט בייס קמפ | /blog/everest-base-camp-trek-guide | 7.1, 1 click, 11 impr (08/11) | seo-fix-ebc published 29/11 |
 | בייס קמפ אוורסט | /blog/everest-base-camp-trek-guide | 6.0, 0 clicks, 11 impr (08/11) | seo-fix-ebc published 29/11 |
 | הר אלברוס | /expedition/elbrus, /blog/elbrus-climbing-guide | 7.4, 1 click, 14 impr (29/11) | rising; comparison #15 and cost guide #38 queued |
-| אלברוס | /expedition/elbrus, /blog/elbrus-climbing-guide | 9.4 (11.5), 0 clicks, 23 impr (13/12) | quick-win fix seo-fix-elbrus ready 13 Dec 2026 (opening says what and where Elbrus is, 2 FAQ, links from Kazbek and Seven Summits); NOT published: npm test fails on main (4 tests, not from this fix); publish once main is green |
+| אלברוס | /expedition/elbrus, /blog/elbrus-climbing-guide | 9.4 (11.5), 0 clicks, 23 impr (13/12) | quick-win fix seo-fix-elbrus published 16 Dec 2026 (opening says what and where Elbrus is, 2 FAQ, links from Kazbek and Seven Summits); watch |
 | טיפוס הרים | /climbs | 8.1 (7.5), 0 clicks, 26 impr (13/12) | which URL ranks is not in the email; check in GSC; first-trek guide (#17) |
 | מנסלו | /expedition/manaslu, /blog/manaslu-expedition-guide | 8.4 (9.2), 0 clicks, 23 impr (06/12) | strengthen the guide's opening |
 | הר לנין | /blog/lenin-peak-climbing-guide, /expedition/lenin-peak | 7.4, 0 clicks, 46 impr (15/11) | not in the 22/11 table; seo-fix-lenin published 29/11 |
