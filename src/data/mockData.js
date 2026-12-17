@@ -2879,7 +2879,7 @@ Join us for a once-in-a-lifetime adventure and take part in the fight against ca
     /* Deposit A checkout — presence of this field replaces the consultation
        calendar with a direct payment redirect after the lead is saved.
        Deposit is charged in ILS via Grow; the balance is paid in USD on arrival. */
-    paymentUrl: 'https://pay.grow.link/ODI3ODY~e02318e7d61981d0f369fd9d4e024023-MzcwMzI0Ng',
+    paymentUrl: 'https://app.highair-expeditions.com/pay/sinai',
     paymentNote:   'מדיניות תשלום: מקדמה $300 בהרשמה · $650 בהגעה ליעד',
     paymentNoteEn: 'Payment policy: $300 deposit at registration · $650 on arrival',
     itineraryNote:   'כל ימי ההליכה כוללים בין 10 ל-15 ק״מ בשטח הררי',

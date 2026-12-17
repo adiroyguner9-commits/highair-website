@@ -18,7 +18,7 @@ export const PRODUCTS = [
     price:         449,
     currency:      '₪',
     img:           '/images/shop/duffel-bag.webp',
-    buyLink:       'https://pay.grow.link/31ff850cdd92840ef433220f971195fc-MTY4MDIyNA',
+    buyLink:       'https://app.highair-expeditions.com/pay/duffel',
     badge:         null,
   },
   {
