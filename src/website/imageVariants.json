@@ -559,6 +559,26 @@
   "h": 800,
   "s": "/images/safari/w800/ngorongoro.webp"
  },
+ "/images/safari/safari-5-jeep.webp": {
+  "w": 1120,
+  "h": 1400,
+  "s": "/images/safari/w800/safari-5-jeep.webp"
+ },
+ "/images/safari/safari-6-calving-jeep.webp": {
+  "w": 1300,
+  "h": 1000,
+  "s": "/images/safari/w800/safari-6-calving-jeep.webp"
+ },
+ "/images/safari/safari-6-mara-jeep.webp": {
+  "w": 1120,
+  "h": 1400,
+  "s": "/images/safari/w800/safari-6-mara-jeep.webp"
+ },
+ "/images/safari/safari-7-jeep.webp": {
+  "w": 1120,
+  "h": 1400,
+  "s": "/images/safari/w800/safari-7-jeep.webp"
+ },
  "/images/safari/serengeti.webp": {
   "w": 1200,
   "h": 902,
@@ -809,10 +829,34 @@
   "s": "/images/cards/thumbs/safari-5-days.webp",
   "sw": 760
  },
+ "/images/cards/safari-5.webp": {
+  "w": 1400,
+  "h": 1050,
+  "s": "/images/cards/thumbs/safari-5.webp",
+  "sw": 760
+ },
+ "/images/cards/safari-6-calving.webp": {
+  "w": 1400,
+  "h": 1050,
+  "s": "/images/cards/thumbs/safari-6-calving.webp",
+  "sw": 760
+ },
+ "/images/cards/safari-6-mara.webp": {
+  "w": 1400,
+  "h": 1050,
+  "s": "/images/cards/thumbs/safari-6-mara.webp",
+  "sw": 760
+ },
  "/images/cards/safari-7-days.webp": {
   "w": 900,
   "h": 600,
   "s": "/images/cards/thumbs/safari-7-days.webp",
+  "sw": 760
+ },
+ "/images/cards/safari-7.webp": {
+  "w": 1400,
+  "h": 1050,
+  "s": "/images/cards/thumbs/safari-7.webp",
   "sw": 760
  },
  "/images/cards/scardus.webp": {
@@ -825,6 +869,12 @@
   "w": 1300,
   "h": 903,
   "s": "/images/cards/thumbs/sodom.webp",
+  "sw": 760
+ },
+ "/images/cards/swiss-alps.webp": {
+  "w": 1400,
+  "h": 1050,
+  "s": "/images/cards/thumbs/swiss-alps.webp",
   "sw": 760
  },
  "/images/cards/toubkal.webp": {

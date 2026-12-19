@@ -1,7 +1,8 @@
 /**
  * WorldExpeditionsPage.jsx - dedicated landing page for the world expeditions.
- * Mounted three times: /treks (type="treks"), /climbs (type="climbs") and
- * /courses (type="courses", the mountaineering course, owner 15 Dec 2026).
+ * Mounted four times: /treks (type="treks"), /climbs (type="climbs"),
+ * /courses (type="courses", the mountaineering course, owner 15 Dec 2026) and
+ * /safari (type="safari", the private Tanzania safaris, owner 19 Dec 2026).
  *
  * Own <Header/> + <SiteFooter/> (no shared route shell, same as SafariPage and
  * IsraelTreksPage). A hero, then the full grid of that type's destinations -
@@ -15,7 +16,7 @@ import { Navigate } from 'react-router-dom';
 import { useBreakpoint } from '../../website/useBreakpoint.js';
 import { usePhoneHero } from '../../website/phoneHero.js';
 import { usePageMeta, itemList, breadcrumbList } from '../../website/usePageMeta.js';
-import { HOME_TREKS, HOME_CLIMBS, HOME_COURSES } from '../../data/expeditionGroups.js';
+import { HOME_TREKS, HOME_CLIMBS, HOME_COURSES, HOME_SAFARIS } from '../../data/expeditionGroups.js';
 import Header from './Header.jsx';
 import SiteFooter from './SiteFooter.jsx';
 import ExpeditionExplorer from './ExpeditionExplorer.jsx';
@@ -58,8 +59,20 @@ const CONFIG = {
     seoDescHe:  'קורס טיפוס הרים של HighAir: קורס טיפוס אלפיני בשוויץ, הליכה על קרחון, גרזן קרח וקרמפונים, חילוץ מקרוואסים ופסגה של 4,027 מ׳. קבוצה קטנה ומדריכי הרים מוסמכים.',
     seoDescEn:  "HighAir's mountaineering course: an alpine climbing course in Switzerland, with glacier travel, ice axe and crampons, crevasse rescue and a 4,027m summit. Small groups and certified mountain guides.",
   },
+  safari: {
+    heroImg:   '/images/cards/safari-5.webp',
+    heroPos:   'center',
+    h1He:      'ספארי בטנזניה',
+    h1En:      'Tanzania Safari',
+    subHe:     'ספארי פרטי בסרנגטי, בנגורונגורו ובטרנגירי. אתם בוחרים כמה ימים ומתי יוצאים.',
+    subEn:     'A private safari in the Serengeti, Ngorongoro and Tarangire. You choose how long and when.',
+    seoTitleHe: 'HighAir Expeditions | ספארי בטנזניה',
+    seoTitleEn: 'Tanzania Safari | HighAir Expeditions',
+    seoDescHe:  'ספארי פרטי בטנזניה עם HighAir: 5 או 6 ימים בסרנגטי, במכתש נגורונגורו ובטרנגירי, עם ג׳יפ ונהג-מדריך שלכם בלבד ובתאריך שאתם בוחרים. החל מ-$2800 לאדם.',
+    seoDescEn:  'A private Tanzania safari with HighAir: the Serengeti, the Ngorongoro crater and Tarangire, with your own jeep and driver-guide, on the date you choose.',
+  },
 };
-const LIST = { treks: HOME_TREKS, climbs: HOME_CLIMBS, courses: HOME_COURSES };
+const LIST = { treks: HOME_TREKS, climbs: HOME_CLIMBS, courses: HOME_COURSES, safari: HOME_SAFARIS };
 
 export default function WorldExpeditionsPage({ type = 'treks' }) {
   const { i18n } = useTranslation();
@@ -90,6 +103,7 @@ export default function WorldExpeditionsPage({ type = 'treks' }) {
   /* A site with no course (German, Spanish) has no course page: home, same language,
      like any address that is not a page there (main.jsx) */
   if (type === 'courses' && !HOME_COURSES.length) return <Navigate to="/" replace />;
+  if (type === 'safari' && !HOME_SAFARIS.length) return <Navigate to="/" replace />;   // Hebrew site only
 
   return (
     <div style={{ direction: isRtl ? 'rtl' : 'ltr', background: '#FFFFFF' }}>

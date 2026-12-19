@@ -18,6 +18,7 @@ const NEPAL_HIDDEN = (await import(path.join(ROOT, 'src/website/nepalTrips.js'))
 const { EXPS: TRIPS } = await import(path.join(ROOT, 'src/data/mockData.js'));
 const isLiveCourse = e => e.live !== false && e.slug && !e.teaser && /course/i.test(e.type || '');
 const HAS_COURSE = TRIPS.some(isLiveCourse);
+const HAS_SAFARI = TRIPS.some(e => e.live !== false && e.slug && !e.teaser && /safari/i.test(e.type || ''));
 const staticRoutes = [
   { path: '/',              priority: '1.0', changefreq: 'weekly'  },
   { path: '/israel',        priority: '0.9', changefreq: 'weekly'  },
@@ -25,6 +26,8 @@ const staticRoutes = [
   { path: '/climbs',        priority: '0.9', changefreq: 'weekly'  },
   /* The mountaineering course (owner, 15 Dec 2026), while there is a live course */
   ...(HAS_COURSE ? [{ path: '/courses', priority: '0.9', changefreq: 'weekly' }] : []),
+  /* The private Tanzania safaris (owner, 19 Dec 2026), while there is a live one */
+  ...(HAS_SAFARI ? [{ path: '/safari', priority: '0.9', changefreq: 'weekly' }] : []),
   /* The Nepal landing page: listed unless it is a hidden page (src/website/nepalTrips.js NEPAL_COPY.hidden) */
   ...(NEPAL_HIDDEN ? [] : [{ path: '/nepal', priority: '0.9', changefreq: 'weekly' }]),
   { path: '/blog',          priority: '0.8', changefreq: 'weekly'  },
@@ -155,7 +158,7 @@ console.log(`    Israel      : ${israelSlugs.length}`);
    magazine; German and Spanish carry their core pages (src/website/sites.js). */
 const SITES = await import(path.join(ROOT, 'src/website/sites.js'));
 const { BLOG_LANGS } = await import(path.join(ROOT, 'src/website/blogLangs.js'));
-const EN_HIDDEN = new Set(['sinai', 'elbrus']);
+const EN_HIDDEN = new Set(['sinai', 'elbrus', 'safari-5-days', 'safari-6-days', 'safari-6-days-calving', 'safari-7-days']);
 const enTrips = EXPS.filter(e => e.live !== false && e.slug && !e.teaser && !EN_HIDDEN.has(e.slug) && e.seoTitleEn && e.descEn).map(e => `/expedition/${e.slug}`);
 const EN_COURSE = EXPS.some(e => isLiveCourse(e) && !EN_HIDDEN.has(e.slug) && e.seoTitleEn && e.descEn);
 const enPages = ['/', '/treks', '/climbs', ...(EN_COURSE ? ['/courses'] : []), '/blog', '/about', '/contact', '/app', '/annual-plan', ...enTrips,

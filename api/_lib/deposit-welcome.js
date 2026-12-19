@@ -37,7 +37,7 @@ export function msgDepositA(name) {
    (owner, 15 Nov 2026). The lead's Expedition finds its trip the way every
    message does (./dest.js), so the kosher Kilimanjaro is valued as itself and
    the Manaslu climb is not valued as the circuit. A trip with no price on the
-   site (a safari page still "[למילוי]", Israel) reports no Purchase, as before.
+   site (the 3-day safari added to a climb, Israel) reports no Purchase, as before.
    The trip list is loaded only when a closing fires, never on a plain cron tick. */
 let tripsOnce = null;
 const siteTrips = () => (tripsOnce ||= import('../../src/data/mockData.js').then(m => m.EXPS || []));

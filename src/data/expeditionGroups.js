@@ -22,7 +22,7 @@ import { PARTIAL_LANGS, CORE_TRIPS as CORE_TRIP_LIST } from '../website/sites.js
 /* Not offered abroad: Sinai (Israeli border crossing) and Elbrus (Russia: the US,
    UK and German governments advise against travel, so standard travel insurance
    does not cover it; owner, 6 Nov 2026). Hebrew site only. */
-export const HIDDEN_ON_EN = new Set(['sinai', 'elbrus']);
+export const HIDDEN_ON_EN = new Set(['sinai', 'elbrus', 'safari-5-days', 'safari-6-days', 'safari-6-days-calving', 'safari-7-days']);
 /* German and Spanish carry the core trips only (src/website/lang.js). */
 const CORE_ONLY = PARTIAL_LANGS;
 const CORE_TRIPS = new Set(CORE_TRIP_LIST);
@@ -51,6 +51,7 @@ export const CONTINENTS = [
 export const isClimb = e => /climb/i.test(e.type || '');
 export const isTrek  = e => /trek/i.test(e.type || '');
 export const isCourse = e => /course/i.test(e.type || '');
+export const isSafariTrip = e => /safari/i.test(e.type || '');   // the private safaris: own menu link and page, /safari (owner, 19 Dec 2026)
 
 const byElev = (a, b) => (a.elevNum || 0) - (b.elevNum || 0);
 
@@ -76,14 +77,17 @@ function grouped(list, pred) {
 export const HOME_CLIMBS = flat(CARD_EXPS, isClimb);
 export const HOME_TREKS  = flat(CARD_EXPS, isTrek);
 export const HOME_COURSES = flat(CARD_EXPS, isCourse);
+export const HOME_SAFARIS = flat(CARD_EXPS, isSafariTrip);   // no altitude: the order of mockData, short to long
 
 /* Header menu, grouped by continent (NAV_EXPS carries the nav fields). */
 export const MENU_CLIMBS = grouped(NAV_EXPS, isClimb);
 export const MENU_TREKS  = grouped(NAV_EXPS, isTrek);
 export const MENU_COURSES = grouped(NAV_EXPS, isCourse);
+export const MENU_SAFARIS = grouped(NAV_EXPS, isSafariTrip);
 
 /* Footer, one flat list sorted low → high by altitude (same order as the
    homepage sliders). */
 export const FOOTER_CLIMBS = HOME_CLIMBS;
 export const FOOTER_TREKS  = HOME_TREKS;
 export const FOOTER_COURSES = HOME_COURSES;
+export const FOOTER_SAFARIS = HOME_SAFARIS;

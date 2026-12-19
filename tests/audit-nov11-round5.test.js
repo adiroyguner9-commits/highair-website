@@ -497,13 +497,6 @@ describe('W33: photos nobody has scrolled to', () => {
     }
     expect(offenders).toEqual([]);
   });
-  it('the Safari cards take the lighter copy, once the card is near', () => {
-    const page = read('src/components/web_v2/SafariPage.jsx');
-    expect(page).toContain('const [ref, near] = useNearView();');
-    expect(page).toContain("...(near && img ? { backgroundImage: `url(${smallOf(img)})` } : null),");
-    expect(page.match(/<CardPhoto img=/g)).toHaveLength(2);
-    expect(page).not.toMatch(/backgroundImage: `url\(\$\{(d\.)?img\}\)`/);
-  });
   it('every Safari photo has its lighter copy on disk, lighter than the original', () => {
     const safari = fs.readdirSync('public/images/safari').filter(f => f.endsWith('.webp'));
     expect(safari.length).toBeGreaterThanOrEqual(10);

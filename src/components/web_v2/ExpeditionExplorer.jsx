@@ -1,6 +1,7 @@
 /**
  * ExpeditionExplorer.jsx - Section 02 Dream Site (src/components/web_v2/)
  * type="climbs" | type="treks" | type="courses" (the mountaineering course, owner 15 Dec 2026)
+ * | type="safari" (the private safaris, /safari)
  * Cards sorted low→high elevation, horizontal native-scroll slider with snap.
  */
 
@@ -12,8 +13,7 @@ import { useNavigate } from 'react-router-dom';
 import { useTranslation } from 'react-i18next';
 import { COLOR, RADIUS, EASING, FS } from '../../website/theme.js';
 import { useBreakpoint } from '../../website/useBreakpoint.js';
-import { CARD_EXPS as EXPS } from '../../data/navData.js';
-import { HOME_CLIMBS, HOME_TREKS, HOME_COURSES } from '../../data/expeditionGroups.js';
+import { HOME_CLIMBS, HOME_TREKS, HOME_COURSES, HOME_SAFARIS } from '../../data/expeditionGroups.js';
 import { cardThumb } from '../../website/cardThumb.js';
 import { metresText } from '../../website/units.js';
 import { useNearView } from '../../website/useInView.js';
@@ -239,15 +239,9 @@ export default function ExpeditionExplorer({ type, hideHeading = false, stackOnM
   const isRtl   = textDir === 'rtl';
   const stacked = stackOnMobile && isMobile;
 
-  /* Climbs and treks are derived automatically from the data and already sorted
-     low → high by altitude (expeditionGroups.js). Safari is a special case: its
-     groups are live:false (shown only on /safari), so it keeps an explicit id
-     list and sorts by DURATION (3 → 5 → 7), which is what a game drive cares
-     about, not altitude. */
-  const SAFARI_IDS = [18, 19, 20];
-  const baseCards = type === 'safari'
-    ? SAFARI_IDS.map(id => EXPS.find(e => e.id === id)).filter(Boolean)
-        .sort((a, b) => (parseInt(a.days, 10) || 0) - (parseInt(b.days, 10) || 0))
+  /* Derived automatically from the data (expeditionGroups.js): climbs and treks low → high by
+     altitude, the safaris from the shortest to the longest. */
+  const baseCards = type === 'safari' ? HOME_SAFARIS
     : type === 'treks' ? HOME_TREKS : type === 'courses' ? HOME_COURSES : HOME_CLIMBS;
 
   /* Altitude tiers derived from whatever is on the shelf (climbs: 5,000-8,000m;
@@ -363,7 +357,7 @@ export default function ExpeditionExplorer({ type, hideHeading = false, stackOnM
       ? (isRtl ? 'טיפוס הרים בעולם'   : tx("Expeditions"))
       : (isRtl ? 'טרקים בעולם'        : tx("Trekking"));
   const subtitle  = type === 'safari'
-    ? (isRtl ? 'שלושה אורכים, אותן שמורות מהמרהיבות באפריקה - בחרו כמה ימים בטבע' : tx(
+    ? (isRtl ? 'ספארי פרטי בסרנגטי, בנגורונגורו ובטרנגירי - בוחרים כמה ימים ומתי יוצאים' : tx(
     "Three lengths, the same spectacular African reserves - choose how many days in the wild"
   ))
     : type === 'courses'

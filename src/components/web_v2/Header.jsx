@@ -24,7 +24,7 @@ import { useGoogleRating } from '../../website/useGoogleRating.js';
 import { ratingText } from '../../data/googleRating.js';
 import { NAV_EXPS as EXPS, NAV_ISRAEL as ISRAEL_TRIPS } from '../../data/navData.js';
 import { ISRAEL_TREKS_LIVE } from '../../data/israelFlag.js';
-import { MENU_CLIMBS, MENU_TREKS, MENU_COURSES, SITE_EXPS } from '../../data/expeditionGroups.js';
+import { MENU_CLIMBS, MENU_TREKS, MENU_COURSES, MENU_SAFARIS, SITE_EXPS } from '../../data/expeditionGroups.js';
 import FlagImg from './FlagImg.jsx';
 import { LOGO_SRC } from '../../website/imageVariants.js';
 
@@ -220,13 +220,9 @@ function MegaMenu({ type, onClose, onKeepOpen }) {
  const MEGA_TREKS  = MENU_TREKS.map(g => ({ label: t('explorer.continents.' + g.i18n), flag: g.flag, exps: g.exps }));
  const MEGA_CLIMBS = MENU_CLIMBS.map(g => ({ label: t('explorer.continents.' + g.i18n), flag: g.flag, exps: g.exps }));
 
- /* Safari: one Tanzania group listing the three lengths, so the header opens
-    straight onto a specific trip (owner, Jul 30 2026). The heading itself still
-    links to /safari — on desktop a CLICK opens the hub page and a HOVER opens
-    this menu, which is why the nav entry carries both isPage and hasMega. */
- const MEGA_SAFARI = [
- { label: isEn ? tx("Tanzania") : 'טנזניה', flag: '🌍', expIds: [18, 19, 20] },
- ];
+ /* The private safaris, from the data like the rest. The heading links to /safari: on desktop a
+    click opens that page and a hover opens this menu (isPage + hasMega). */
+ const MEGA_SAFARI = MENU_SAFARIS.map(g => ({ label: isEn ? tx("Tanzania") : 'טנזניה', flag: g.flag, exps: g.exps }));
 
 
  /* Israel trips – same layout as international menus */
@@ -561,9 +557,7 @@ function MobileMenu({ navigate, closeMenu, handleNavigation, links }) {
  const MEGA_BY_TYPE = {
  treks:  MENU_TREKS.map(g  => ({ label: t('explorer.continents.' + g.i18n), flag: g.flag, exps: g.exps })),
  climbs: MENU_CLIMBS.map(g => ({ label: t('explorer.continents.' + g.i18n), flag: g.flag, exps: g.exps })),
- safari: [
- { label: isEn ? tx("Tanzania") : 'טנזניה', flag: '🌍', expIds: [18, 19, 20] },
- ],
+ safari: MENU_SAFARIS.map(g => ({ label: isEn ? tx("Tanzania") : 'טנזניה', flag: g.flag, exps: g.exps })),
  israel: [
  { label: isEn ? tx("Israel") : 'ישראל', isIsrael: true, trips: ISRAEL_TRIPS.filter(isNavTripCurrent).sort(byDeparture) },
  ],
@@ -980,9 +974,8 @@ export default function Header() {
  ...(MENU_COURSES.length ? [{ key: 'courses', href: '/courses', isPage: true }] : []),
  /* Israel treks hidden by the owner (23 Oct 2026) via ISRAEL_TREKS_LIVE */
  ...(ISRAEL_TREKS_LIVE ? [{ key: 'israelTrips', href: '/israel', isPage: true, hasMega: true, megaType: 'israel' }] : []),
- /* Tanzania Safari hidden from the menu (owner, 2026-08-08) until told to show it.
-    The /safari page still works by direct link; re-add this line to restore it. */
- // { key: 'safari', href: '/safari', isPage: true, hasMega: true, megaType: 'safari' },
+ /* The private Tanzania safaris (owner, 19 Dec 2026), back after the course; only on a site that offers them */
+ ...(MENU_SAFARIS.length ? [{ key: 'safari', href: '/safari', isPage: true, hasMega: true, megaType: 'safari' }] : []),
  { key: 'annualPlan', href: '/annual-plan', isPage: true },
  /* Magazine -> the blog, back in the header now that Israel + Safari are hidden (owner, 23 Oct 2026) */
  { key: 'news', href: '/blog', isPage: true },

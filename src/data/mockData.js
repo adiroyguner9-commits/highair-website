@@ -1,4 +1,7 @@
 import { applyTripI18n } from './tripI18n.js';
+/* Israeli holidays of 2027, shown on the month they fall in (private safaris: the traveller picks the month) */
+const SAFARI_MONTH_NOTES = { '2027-4': 'פסח', '2027-7': 'החופש הגדול', '2027-8': 'החופש הגדול', '2027-10': 'חגי תשרי', '2027-12': 'חנוכה' };
+
 export const EXPS = [
   {
     id: 2, slug: 'olympus', name: 'Olympus', nameHe: 'טיפוס לאולימפוס', nameEn: 'Olympus', country: 'Greece', countryHe: 'יוון', flag: '🇬🇷',
@@ -3079,120 +3082,148 @@ Join us on this incredible Sinai adventure and make a meaningful contribution to
       { day: 3, title: 'The Hadzabe and Datoga Tribes', desc: 'An early start to Lake Eyasi to meet the Hadzabe, one of the last hunter-gatherer communities in Africa. We join them on a morning hunt, learn how they make fire and find food, and also visit their Datoga neighbors, blacksmiths who still work by traditional methods. A cultural experience with no substitute, after which we return to Arusha or continue on a longer safari.' , meals: 'Breakfast and lunch' },
     ],
   },
+  /* ── The private Tanzania safaris, sold on their own to people who do not climb (owner, 19 Dec 2026):
+     a page for each programme, in the template of every other trip. `prices` (by number of
+     travellers) and `months` take the place of the group departures. Texts, lists and prices are the
+     approved programme PDFs' (webapp programs.js safari-5, safari-6, safari-6-feb): change them there
+     and here together. ── */
   {
-    /* ── SAFARI 5 DAYS — TEMPLATE, NOT LIVE ──────────────────────────
-       Structure is complete and matches the other expeditions field for field.
-       Every value marked [למילוי] is a placeholder waiting for the owner's real
-       content (prices, itinerary, reserves, photos). live:false keeps it out of
-       the menu, the footer, the sitemap and the pre-rendered HTML shells, but
-       /expedition/safari-5-days still opens directly so we can review it together.
-       TO GO LIVE: fill the placeholders, drop the images at the paths below,
-       flip live to true, and run `npm run build`. */
-    id: 19, slug: 'safari-5-days', name: 'Safari 5 Days', nameHe: 'ספארי 5 ימים', country: 'Tanzania', countryHe: 'טנזניה', flag: '🇹🇿', live: false,
+    id: 19, slug: 'safari-5-days', name: "5-Day Tanzania Safari", nameHe: "ספארי 5 ימים בטנזניה", country: 'Tanzania', countryHe: 'טנזניה', flag: '🇹🇿', live: true,
     tagHe: 'ספארי',
-    elev: '—', elevNum: 0, days: '5 ימים', daysEn: '5 days', type: 'Safari', typeHe: 'ספארי',
-    diff: 'Easy', diffHe: 'קלה', price: 0, priceStr: '[למילוי]', continent: 'africa',
-    cardDesc: 'טרנגירי, מרכז סרנגטי, צפון סרנגטי, מכתש נגורונגורו וביקור אצל שבטי ההדזבה והדטוגה. המסלול המלא, עם לילות בתוך השמורות עצמן.',
-    cardDescEn: 'Tarangire, central Serengeti, northern Serengeti, the Ngorongoro Crater and a visit to the Hadzabe and Datoga tribes. The full route, with nights inside the reserves themselves.',
-    reserves: '3 שמורות + 2 שבטים', reservesEn: '3 reserves + 2 tribes', reservesDe: '3 Parks + 2 Stämme', reservesEs: '3 reservas + 2 tribus',            // e.g. '3 שמורות' — shown in the safari stats row
-    wildlife: 'החמישייה הגדולה והנדידה', wildlifeEn: 'The Big Five and the migration',   // e.g. 'החמישייה הגדולה' / 'The Big Five'
-    airtableEvents: ['Safari'],   // confirm the Airtable Event value per length
-    img: '/images/cards/safari-5-days.webp',        // TODO: image does not exist yet
-    heroImg: '/images/hero/safari-5-days.webp',     // TODO: image does not exist yet
-    paymentNote:   '',
-    paymentNoteEn: '',
-    itineraryNote:   'טרנגירי · מרכז וצפון הסרנגטי · נגורונגורו · אגם אייסי',
-    itineraryNoteEn: 'Tarangire · Central and northern Serengeti · Ngorongoro · Lake Eyasi',
-    seoTitle:       'HighAir Expeditions | ספארי 5 ימים בטנזניה',
-    seoTitleEn:     '5-Day Tanzania Safari | HighAir Expeditions',
-    seoDescription: 'ספארי פרטי של 5 ימים בטנזניה: טרנגירי, מרכז וצפון הסרנגטי, מכתש נגורונגורו ושבטי ההדזבה והדטוגה. לינה בתוך השמורות, ג׳יפ ומדריך פרטיים.',
-    seoDescriptionEn: 'A private 5-day safari in Tanzania: Tarangire, the central and northern Serengeti, the Ngorongoro Crater and the Hadzabe and Datoga tribes. Nights inside the reserves.',
+    elev: '', elevNum: 0, days: '5 ימים', type: 'Safari', typeHe: 'ספארי',
+    diff: 'Easy', diffHe: 'קלה', price: 2800, priceStr: '$2800', continent: 'africa',
+    reserves: '3 שמורות',
+    wildlife: 'חמשת הגדולים',
+    airtableEvents: [],   // private: no group departures, the traveller picks the month
+    groupCapacity: 6,
+    img: '/images/cards/safari-5.webp',
+    heroImg: '/images/hero/safari-5.webp',
+    introImg: '/images/safari/safari-5-jeep.webp',
+    seoTitle: "HighAir Expeditions | ספארי 5 ימים בטנזניה",
+    seoDescription: "ספארי פרטי של 5 ימים בטנזניה: טרנגירי, מכתש נגורונגורו, מרכז הסרנגטי ושבטי ההדזבה. ג׳יפ ונהג-מדריך שלכם בלבד, בתאריך שאתם בוחרים. החל מ-$2800 לאדם.",
+    tagline: "ספארי פרטי בסרנגטי, בנגורונגורו ובטרנגירי\nבתאריך שאתם בוחרים",
     grad: 'linear-gradient(135deg,#78350f,#b45309,#422006)',
-    desc: `חמישה ימים שמכסים את כל צפון טנזניה, כולל שני האזורים של הסרנגטי. מתחילים בטרנגירי, ממשיכים למרכז הסרנגטי שבו ריכוז הטורפים הגבוה ביותר לאורך כל השנה, ועולים לצפון הסרנגטי, לאזור שבו העדרים חוצים את נהר המארה. משם יורדים למכתש נגורונגורו, ומסיימים אצל שבטי ההדזבה והדטוגה באגם אייסי. הלינה היא בתוך השמורות עצמן, וזה מה שמאפשר להיות בשטח בשעות שבהן באמת קורים דברים. הספארי פרטי לחלוטין ותאריך היציאה נקבע לפי היומן שלכם.`,
-    highlights: ['מרכז וצפון הסרנגטי', 'מכתש נגורונגורו', 'שמורת טרנגירי', 'שבטי ההדזבה והדטוגה'],
-    nameEn: 'Safari 5 Days',
-    descEn: `Five days across the whole of northern Tanzania, including both regions of the Serengeti. It starts in Tarangire, continues to the central Serengeti where predator density is highest year round, and climbs to the northern Serengeti, where the herds cross the Mara River. From there it drops into the Ngorongoro Crater and ends with the Hadzabe and Datoga tribes at Lake Eyasi. Nights are inside the reserves themselves, which is what makes it possible to be out at the hours when things actually happen. The safari is entirely private and the departure date is set by your calendar.`,
-    highlightsEn: ['Central and northern Serengeti', 'Ngorongoro Crater', 'Tarangire National Park', 'The Hadzabe and Datoga tribes'],
-    included: ['קיט מתנה - כובע וחולצת דרייפיט!', 'אזור אישי לכל לקוח באפליקציית HighAir', 'רכב ספארי 4X4 עם גג פתוח עד 6 מקומות', 'מקרר ושקעי טעינה בג׳יפ', 'מדריך ספארי מקומי מקצועי דובר אנגלית', 'לינה בלודג׳ים ובקמפים לפי המסלול', '3 ארוחות ביום ומים מינרליים לכל אורך ימי הספארי', 'אישורי כניסה לכל השמורות בספארי', 'עדכונים לייב למשפחות בוואטסאפ במהלך הספארי', 'העברות מנמל התעופה קילימנג׳רו ואליו'],
-    includedEn: ['Gift kit - cap and dry-fit shirt!', 'A personal area for every customer in the HighAir app', 'Private 4x4 safari vehicle with open roof (up to 6 seats)', 'Fridge and charging points in the jeep', 'Professional local English-speaking safari guide', 'Lodges and camps as per the itinerary', '3 meals per day and mineral water throughout the safari days', 'Entry permits for all safari reserves', 'Live WhatsApp updates for families during the safari', 'Transfers to and from Kilimanjaro International Airport'],
-    notIncluded: ['כרטיסי טיסה בינלאומיים (דרך סוכני הנסיעות שלנו)', 'ויזה לטנזניה', 'ביטוח נסיעות וביטוח רפואי (דרך סוכני הביטוח שלנו)', 'ביטוח ממשלתי מקומי - 44$ לאדם', 'טיפים לנהג-מדריך ולצוותי הלודג׳ים', 'שתייה חריפה ומשקאות מחוץ לארוחות', 'הוצאות אישיות: שתייה, כביסה, מתנות, אינטרנט', 'פעילויות בתוספת תשלום כמו טיסת כדור פורח'],
-    notIncludedEn: ['International flights', 'Tanzania visa', 'Travel insurance', 'Local government insurance - $44 per person', 'Tips for the driver-guide and lodge staff', 'Alcohol and drinks outside of meals', 'Personal expenses', 'Paid extras such as a hot-air balloon flight'],
-    safety: ['בשמורות אסור לצאת מהרכב אלא בנקודות המסומנות לכך, וההנחיה הזאת אינה נתונה לפרשנות.','הנהג-המדריך אחראי על המרחק מהחיות. הוא זה שקובע כמה מתקרבים ומתי ממשיכים.','אין להאכיל חיות ואין להוציא איברים מהרכב בזמן נסיעה.','ביטוח נסיעות הוא תנאי ליציאה, ועליו לכסול פינוי רפואי.','בקמפים שבתוך השמורות התנועה בשטח בשעות החשיכה נעשית בליווי צוות הקמפ בלבד.'],
-    // importantToNote left EMPTY on purpose: the page falls back to the shared
-    // safari list in ExpeditionDetail. Fill these only to override per length.
-    importantToNote: [],
-    importantToNoteEn: [],
-    groupCapacity: 6,     // seats in the safari jeep
-    dates: [],
-    datesEn: [],
-    videoUrl: null,
-    seasons: [],
-    seasonsEn: [],
-    itineraryEn: [
-      { day: 1, title: 'Safari in Tarangire', desc: 'A morning departure to Tarangire, the park of baobabs and elephants. In the dry season exceptionally large elephant herds gather at the Tarangire River, alongside zebra, antelope and giraffe. A full day driving through the reserve with a packed lunch in the field, and a night in Karatu.', accommodation: 'Kudu Lodge Karatu' , meals: 'Breakfast, packed lunch in the field and dinner' },
-      { day: 2, title: 'Safari in the central Serengeti', desc: 'We drive to the Serengeti and enter the central area, which holds the highest year-round wildlife concentration. This is big-cat country, especially lions and the leopards draped along acacia branches. We keep viewing through the afternoon until sunset, and spend the night at a camp in the heart of the reserve.', accommodation: 'Heritage Luxury Tented Camp' , meals: 'Breakfast, packed lunch in the field and dinner' },
-      { day: 3, title: 'Safari in the northern Serengeti', desc: 'We head north to the Mara River area. In migration season this is where the herds cross the river, one of the most dramatic encounters nature offers. Outside the season it is an exceptionally wild and quiet area, with fewer vehicles and open horizons.', accommodation: 'Baobab Mara Luxury Camp' , meals: 'Breakfast, packed lunch in the field and dinner' },
-      { day: 4, title: 'Safari in the Ngorongoro Crater', desc: 'Descending into the Ngorongoro Crater, a 19 km wide volcanic caldera holding a complete, self-contained ecosystem. Its wildlife density is among the highest in Africa, and it is the best place in Tanzania to see a black rhino. We look for the Big Five on the crater floor and climb back to Karatu toward evening.', accommodation: 'Kudu Lodge Karatu' , meals: 'Breakfast, packed lunch in the field and dinner' },
-      { day: 5, title: 'The Hadzabe and Datoga Tribes', desc: 'An early start to Lake Eyasi to meet the Hadzabe, one of the last hunter-gatherer communities in Africa. We join them on a morning hunt, learn how they make fire and find food, and also visit their Datoga neighbors, blacksmiths who still work by traditional methods. After the visit we return to Arusha.' , meals: 'Breakfast and lunch' },
+    desc: "ספארי פרטי של חמישה ימים בצפון טנזניה, בשלוש מהשמורות המרשימות באפריקה: טרנגירי עם עדרי הפילים ועצי הבאובב, מכתש נגורונגורו שבתחתיתו חיים כ-25 אלף בעלי חיים, ומרכז הסרנגטי, ממלכת החתולים הגדולים. ביום האחרון פוגשים את שבטי ההדזבה והדטוגה באגם אייסי.\n\nהג׳יפ שלכם בלבד, עם גג פתוח ונהג-מדריך מקומי דובר אנגלית. אתם בוחרים את התאריך, קובעים את קצב היום ונשארים ליד האריות כמה זמן שתרצו. אין בספארי מאמץ גופני, ולא צריך שום ניסיון קודם.\n\nהתכנית מתאימה לכל חודש בשנה, והיא הקצרה ביותר שלנו: בערך שבוע מהבית לבית, כולל הטיסות ולילה במושי לפני היציאה.\n\nהצטרפו אלינו לספארי בטנזניה וקחו חלק משמעותי במאבק במחלת הסרטן!",
+    highlights: ["שמורת טרנגירי", "מכתש נגורונגורו", "מרכז הסרנגטי", "שבטי ההדזבה והדטוגה"],
+    seasons: ["ינואר-פברואר", "יוני-אוקטובר"],
+    months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], seasonNote: "אפשר לצאת בכל חודש בשנה.",
+    monthNotes: SAFARI_MONTH_NOTES,
+    prices: [[2, 3000], [3, 2950], [4, 2900], [5, 2850], [6, 2800]],   // [travellers, $ per person]
+    priceNote: "לא כולל טיסה: העלות המוערכת היא 1200$ עד 1600$, והמחיר המדויק נקבע בהזמנת הכרטיס דרך סוכני הנסיעות שלנו.",
+    included: ["אזור אישי לכל לקוח באפליקציית HighAir", "העברות משדה התעופה ובחזרה", "העברות פנימיות בין השמורות", "רכב ספארי 4X4 פרטי עם גג פתוח עד 6 מקומות", "מקרר ושקעי טעינה בג׳יפ", "מדריך ספארי מקומי מקצועי דובר אנגלית", "4 לילות בלודג׳ים מפנקים", "3 ארוחות ביום ומים מינרליים לכל אורך ימי הספארי", "כל אישורי הכניסה לשמורות בספארי", "תרומה משמעותית למאבק במחלת הסרטן!"],
+    notIncluded: ["כרטיסי טיסה בינלאומיים (דרך סוכני הנסיעות שלנו)", "ביטוח נסיעות וביטוח רפואי (דרך סוכני הביטוח שלנו)", "טיפים למדריך בספארי - 75$ לאדם (לפי 15$ ליום לאדם)", "עלויות ויזה לטנזניה - 50$ לאדם", "ביטוח ממשלתי מקומי - 44$ לאדם", "לילה במלון במושי לפני הספארי", "הוצאות אישיות במהלך הספארי", "כל מה שלא צוין בחלק הכלול בתכנית"],
+    itinerary: [
+      { day: 1, title: "ספארי בשמורת טרנגירי ולינה בקראטו", desc: "איסוף בבוקר מהמלון במושי ונסיעה לשמורת טרנגירי, המפורסמת בעצי הבאובב העתיקים שלה. בשמורה נוכל ליהנות מספארי שונה מיתר השמורות במדינה, לצפות בעדרים גדולים של פילים אפריקאים, להתרשם מנדידת הציפורים ולראות מגוון בעלי חיים: אריות, נמרים, צ׳יטות, ג׳ירפות, באפלו, זברות, קופים ועוד.", accommodation: "Kudu Lodge Karatu או דומה לו" },
+      { day: 2, title: "ספארי במכתש נגורונגורו ולינה במרכז סרנגטי", desc: "מכתש נגורונגורו נוצר כתוצאה מקריסה של הר הגעש. בתחתית הלוע מצויים מישורי עשב עצומים, יערות ומעיינות, אשר מאפשרים את נוכחותם של כ-25 אלף בעלי חיים, ובהם חמשת הגדולים: אריה, נמר, פיל, באפלו וקרנף. אחר הצהריים ממשיכים צפון-מערבה אל מישורי הסרנגטי האינסופיים, כשהנוף משתנה מצמחייה סבוכה למישורים הפתוחים המפורסמים של מזרח אפריקה.", accommodation: "Heritage Luxury Tented Camp או דומה לו" },
+      { day: 3, title: "ספארי בשמורת מרכז סרנגטי", desc: "יום שלם במרכז הסרנגטי, האזור שבו ריכוז חיות הבר הגבוה ביותר לאורך כל השנה. זו ממלכת החתולים הגדולים: אריות, צ׳יטות ונמרים שמתמקמים על ענפי עצי השיטה. ממשיכים בתצפיות לאורך כל היום ועד השקיעה, וחוזרים ללילה נוסף בקמפ בלב השמורה.", accommodation: "Heritage Luxury Tented Camp או דומה לו" },
+      { day: 4, title: "ספארי בשמורת סרנגטי ולינה בקראטו", desc: "ספארי בוקר אחרון במרכז השמורה ונסיעה לכיוון דרום מזרח, דרך מישורי הסרנגטי ורמות נגורונגורו, אל אזור קראטו. הנוף הופך פתוח ומישורי יותר, מה שמאפשר איתור קל של בעלי חיים בתנועה, ובעונה גם תצפיות רחבות על העדרים הנודדים.", accommodation: "Kudu Lodge Karatu או דומה לו" },
+      { day: 5, title: "ביקור שבטי הדזבה ודטוגה באגם אייסי והסעה לשדה התעופה", desc: "באזור אגם אייסי חיים שני שבטים שונים מאוד זה מזה. שבט ההדזבה הוא מהקהילות האחרונות בעולם שחיות כציידים ולקטים, ומדבר בשפה ייחודית של ״קליקים״. מצטרפים לבני השבט בסביבה הטבעית שלהם, וממשיכים לשבט הדטוגה, רועים ונפחים שמייצרים תכשיטים וראשי חצים ממתכת. בצהריים נוסעים לשדה התעופה קילימנג׳רו, לטיסה הביתה." },
     ],
   },
   {
-    /* ── SAFARI 7 DAYS — TEMPLATE, NOT LIVE ──────────────────────────
-       Structure is complete and matches the other expeditions field for field.
-       Every value marked [למילוי] is a placeholder waiting for the owner's real
-       content (prices, itinerary, reserves, photos). live:false keeps it out of
-       the menu, the footer, the sitemap and the pre-rendered HTML shells, but
-       /expedition/safari-7-days still opens directly so we can review it together.
-       TO GO LIVE: fill the placeholders, drop the images at the paths below,
-       flip live to true, and run `npm run build`. */
-    id: 20, slug: 'safari-7-days', name: 'Safari 7 Days', nameHe: 'ספארי 7 ימים', country: 'Tanzania', countryHe: 'טנזניה', flag: '🇹🇿', live: false,
+    id: 31, slug: 'safari-6-days', name: "6-Day Tanzania Safari, Mara River", nameHe: "ספארי 6 ימים ונהר המארה", country: 'Tanzania', countryHe: 'טנזניה', flag: '🇹🇿', live: true,
     tagHe: 'ספארי',
-    elev: '—', elevNum: 0, days: '7 ימים', daysEn: '7 days', type: 'Safari', typeHe: 'ספארי',
-    diff: 'Easy', diffHe: 'קלה', price: 0, priceStr: '[למילוי]', continent: 'africa',
-    cardDesc: 'המסלול הארוך שלנו. יותר ימים בשמורות, פחות שעות נסיעה ביום, וזמן אמיתי לעקוב אחרי החיות במקום למהר לנקודה הבאה.',
-    cardDescEn: 'Our longest route. More days in the reserves, fewer hours on the road each day, and real time to follow the animals instead of rushing to the next stop.',
-    reserves: '[למילוי]',            // e.g. '3 שמורות' — shown in the safari stats row
-    wildlife: '[למילוי]', wildlifeEn: '[TO FILL]',   // e.g. 'החמישייה הגדולה' / 'The Big Five'
-    airtableEvents: ['Safari 7 Days'],   // confirm the Airtable Event value per length
-    img: '/images/cards/safari-7-days.webp',        // TODO: image does not exist yet
-    heroImg: '/images/hero/safari-7-days.webp',     // TODO: image does not exist yet
-    paymentNote:   '',
-    paymentNoteEn: '',
-    itineraryNote:   'צפון טנזניה, שבעה ימים',
-    itineraryNoteEn: 'Northern Tanzania, seven days',
-    seoTitle:       'HighAir Expeditions | ספארי 7 ימים בטנזניה',
-    seoTitleEn:     '7-Day Tanzania Safari | HighAir Expeditions',
-    seoDescription: 'ספארי פרטי של 7 ימים בצפון טנזניה. יותר ימים בשמורות, פחות נסיעות ביום, ג׳יפ ומדריך פרטיים ותאריך יציאה לפי היומן שלכם.',
-    seoDescriptionEn: 'A private 7-day safari in northern Tanzania. More days in the reserves, less driving each day, a private jeep and guide, any departure date.',
+    elev: '', elevNum: 0, days: '6 ימים', type: 'Safari', typeHe: 'ספארי',
+    diff: 'Easy', diffHe: 'קלה', price: 2950, priceStr: '$2950', continent: 'africa',
+    reserves: '3 שמורות',
+    wildlife: 'חמשת הגדולים',
+    airtableEvents: [],   // private: no group departures, the traveller picks the month
+    groupCapacity: 6,
+    img: '/images/cards/safari-6-mara.webp',
+    heroImg: '/images/hero/safari-6-mara.webp',
+    introImg: '/images/safari/safari-6-mara-jeep.webp',
+    seoTitle: "HighAir Expeditions | ספארי 6 ימים ונהר המארה",
+    seoDescription: "ספארי פרטי של 6 ימים בטנזניה בעונת הנדידה הגדולה: נהר המארה בצפון הסרנגטי, מכתש נגורונגורו וטרנגירי. ג׳יפ ונהג-מדריך שלכם בלבד, יולי עד אוקטובר. החל מ-$2950 לאדם.",
+    tagline: "הנדידה הגדולה וחציית נהר המארה\nבתאריך שאתם בוחרים, יולי עד אוקטובר",
     grad: 'linear-gradient(135deg,#78350f,#b45309,#422006)',
-    desc: `שבעה ימים בצפון טנזניה, המסלול הארוך שלנו. יותר ימים בתוך השמורות, פחות שעות נסיעה ביום, וזמן אמיתי להישאר עם מה שקורה בשטח במקום למהר לנקודה הבאה. הספארי פרטי לחלוטין: ג׳יפ משלכם, נהג-מדריך משלכם, ותאריך יציאה לפי היומן שלכם. המסלול המפורט יום אחר יום יעלה לכאן בקרוב.`,
-    highlights: ['[למילוי] שמורה 1', '[למילוי] שמורה 2', '[למילוי] שיא 3', '[למילוי] שיא 4'],
-    nameEn: 'Safari 7 Days',
-    descEn: `Seven days in northern Tanzania, our longest route. More days inside the reserves, fewer hours on the road each day, and real time to stay with whatever is unfolding in the field instead of rushing to the next stop. The safari is entirely private: your own jeep, your own driver-guide, and a departure date set by your calendar. The detailed day-by-day itinerary will be published here shortly.`,
-    highlightsEn: ['[TO FILL] Reserve 1', '[TO FILL] Reserve 2', '[TO FILL] Highlight 3', '[TO FILL] Highlight 4'],
-    included: ['קיט מתנה - כובע וחולצת דרייפיט!', 'אזור אישי לכל לקוח באפליקציית HighAir', 'רכב ספארי 4X4 עם גג פתוח עד 6 מקומות', 'מקרר ושקעי טעינה בג׳יפ', 'מדריך ספארי מקומי מקצועי דובר אנגלית', 'לינה בלודג׳ים ובקמפים לפי המסלול', '3 ארוחות ביום ומים מינרליים לכל אורך ימי הספארי', 'אישורי כניסה לכל השמורות בספארי', 'עדכונים לייב למשפחות בוואטסאפ במהלך הספארי', 'העברות מנמל התעופה קילימנג׳רו ואליו'],
-    includedEn: ['Gift kit - cap and dry-fit shirt!', 'A personal area for every customer in the HighAir app', 'Private 4x4 safari vehicle with open roof (up to 6 seats)', 'Fridge and charging points in the jeep', 'Professional local English-speaking safari guide', 'Lodges and camps as per the itinerary', '3 meals per day and mineral water throughout the safari days', 'Entry permits for all safari reserves', 'Live WhatsApp updates for families during the safari', 'Transfers to and from Kilimanjaro International Airport'],
-    notIncluded: ['כרטיסי טיסה בינלאומיים (דרך סוכני הנסיעות שלנו)', 'ויזה לטנזניה', 'ביטוח נסיעות וביטוח רפואי (דרך סוכני הביטוח שלנו)', 'ביטוח ממשלתי מקומי - 44$ לאדם', 'טיפים לנהג-מדריך ולצוותי הלודג׳ים', 'שתייה חריפה ומשקאות מחוץ לארוחות', 'הוצאות אישיות: שתייה, כביסה, מתנות, אינטרנט', 'פעילויות בתוספת תשלום כמו טיסת כדור פורח'],
-    notIncludedEn: ['International flights', 'Tanzania visa', 'Travel insurance', 'Local government insurance - $44 per person', 'Tips for the driver-guide and lodge staff', 'Alcohol and drinks outside of meals', 'Personal expenses', 'Paid extras such as a hot-air balloon flight'],
-    safety: ['בשמורות אסור לצאת מהרכב אלא בנקודות המסומנות לכך, וההנחיה הזאת אינה נתונה לפרשנות.','הנהג-המדריך אחראי על המרחק מהחיות. הוא זה שקובע כמה מתקרבים ומתי ממשיכים.','אין להאכיל חיות ואין להוציא איברים מהרכב בזמן נסיעה.','ביטוח נסיעות הוא תנאי ליציאה, ועליו לכסול פינוי רפואי.','בקמפים שבתוך השמורות התנועה בשטח בשעות החשיכה נעשית בליווי צוות הקמפ בלבד.'],
-    // importantToNote left EMPTY on purpose: the page falls back to the shared
-    // safari list in ExpeditionDetail. Fill these only to override per length.
-    importantToNote: [],
-    importantToNoteEn: [],
-    groupCapacity: 6,     // seats in the safari jeep
-    dates: [],
-    datesEn: [],
-    videoUrl: null,
-    seasons: [],
-    seasonsEn: [],
-    itineraryEn: [
-      { day: 1, title: '[TO FILL] Day 1', desc: '[TO FILL] Day description.', accommodation: '[TO FILL] Accommodation' },
-      { day: 2, title: '[TO FILL] Day 2', desc: '[TO FILL] Day description.', accommodation: '[TO FILL] Accommodation' },
-      { day: 3, title: '[TO FILL] Day 3', desc: '[TO FILL] Day description.', accommodation: '[TO FILL] Accommodation' },
-      { day: 4, title: '[TO FILL] Day 4', desc: '[TO FILL] Day description.', accommodation: '[TO FILL] Accommodation' },
-      { day: 5, title: '[TO FILL] Day 5', desc: '[TO FILL] Day description.', accommodation: '[TO FILL] Accommodation' },
-      { day: 6, title: '[TO FILL] Day 6', desc: '[TO FILL] Day description.', accommodation: '[TO FILL] Accommodation' },
-      { day: 7, title: '[TO FILL] Day 7', desc: '[TO FILL] Day description.', accommodation: '[TO FILL] Accommodation' },
+    desc: "ספארי פרטי של שישה ימים בעונת הנדידה הגדולה. בין יולי לאוקטובר חוצים עדרי ענק של גנו וזברות את נהר המארה שבצפון הסרנגטי, מול התנינים שממתינים במים. זה אחד המחזות המרשימים בעולם הטבע, ואנחנו ישנים בקמפ בצפון השמורה כדי להיות קרובים אליו.\n\nבדרך עוברים גם בטרנגירי עם עדרי הפילים ועצי הבאובב, במכתש נגורונגורו שבתחתיתו חיים כ-25 אלף בעלי חיים, ובמרכז הסרנגטי. ביום האחרון פוגשים את שבטי ההדזבה והדטוגה באגם אייסי.\n\nהג׳יפ שלכם בלבד, עם גג פתוח ונהג-מדריך מקומי דובר אנגלית. אתם בוחרים את התאריך, קובעים את קצב היום ונשארים ליד האריות כמה זמן שתרצו. אין בספארי מאמץ גופני, ולא צריך שום ניסיון קודם.\n\nהצטרפו אלינו לספארי בטנזניה וקחו חלק משמעותי במאבק במחלת הסרטן!",
+    highlights: ["שמורת טרנגירי", "מכתש נגורונגורו", "מרכז הסרנגטי", "נהר המארה"],
+    seasons: ["יולי-אוקטובר"],
+    months: [7, 8, 9, 10], seasonNote: "התכנית יוצאת ביולי עד אוקטובר, עונת חציית הנהר.",
+    monthNotes: SAFARI_MONTH_NOTES,
+    prices: [[2, 3150], [3, 3100], [4, 3050], [5, 3000], [6, 2950]],   // [travellers, $ per person]
+    priceNote: "לא כולל טיסה: העלות המוערכת היא 1200$ עד 1600$, והמחיר המדויק נקבע בהזמנת הכרטיס דרך סוכני הנסיעות שלנו.",
+    included: ["אזור אישי לכל לקוח באפליקציית HighAir", "העברות משדה התעופה ובחזרה", "העברות פנימיות בין השמורות", "רכב ספארי 4X4 פרטי עם גג פתוח עד 6 מקומות", "מקרר ושקעי טעינה בג׳יפ", "מדריך ספארי מקומי מקצועי דובר אנגלית", "5 לילות בלודג׳ים מפנקים", "3 ארוחות ביום ומים מינרליים לכל אורך ימי הספארי", "כל אישורי הכניסה לשמורות בספארי", "תרומה משמעותית למאבק במחלת הסרטן!"],
+    notIncluded: ["כרטיסי טיסה בינלאומיים (דרך סוכני הנסיעות שלנו)", "ביטוח נסיעות וביטוח רפואי (דרך סוכני הביטוח שלנו)", "טיפים למדריך בספארי - 90$ לאדם (לפי 15$ ליום לאדם)", "עלויות ויזה לטנזניה - 50$ לאדם", "ביטוח ממשלתי מקומי - 44$ לאדם", "לילה במלון במושי לפני הספארי", "הוצאות אישיות במהלך הספארי", "כל מה שלא צוין בחלק הכלול בתכנית"],
+    itinerary: [
+      { day: 1, title: "ספארי בשמורת טרנגירי ולינה בקראטו", desc: "איסוף בבוקר מהמלון במושי ונסיעה לשמורת טרנגירי, המפורסמת בעצי הבאובב העתיקים שלה. בשמורה נוכל ליהנות מספארי שונה מיתר השמורות במדינה, לצפות בעדרים גדולים של פילים אפריקאים, להתרשם מנדידת הציפורים ולראות מגוון בעלי חיים: אריות, נמרים, צ׳יטות, ג׳ירפות, באפלו, זברות, קופים ועוד.", accommodation: "Kudu Lodge Karatu או דומה לו" },
+      { day: 2, title: "ספארי במכתש נגורונגורו ולינה במרכז סרנגטי", desc: "מכתש נגורונגורו נוצר כתוצאה מקריסה של הר הגעש. בתחתית הלוע מצויים מישורי עשב עצומים, יערות ומעיינות, אשר מאפשרים את נוכחותם של כ-25 אלף בעלי חיים, ובהם חמשת הגדולים: אריה, נמר, פיל, באפלו וקרנף. אחר הצהריים ממשיכים צפון-מערבה אל מישורי הסרנגטי האינסופיים, כשהנוף משתנה מצמחייה סבוכה למישורים הפתוחים המפורסמים של מזרח אפריקה.", accommodation: "Heritage Luxury Tented Camp או דומה לו" },
+      { day: 3, title: "ספארי בשמורת מרכז סרנגטי", desc: "יום שלם במרכז הסרנגטי, האזור שבו ריכוז חיות הבר הגבוה ביותר לאורך כל השנה. זו ממלכת החתולים הגדולים: אריות, צ׳יטות ונמרים שמתמקמים על ענפי עצי השיטה. ממשיכים בתצפיות לאורך כל היום ועד השקיעה, וחוזרים ללילה נוסף בקמפ בלב השמורה.", accommodation: "Heritage Luxury Tented Camp או דומה לו" },
+      { day: 4, title: "ספארי בצפון הסרנגטי והנדידה הגדולה בנהר המארה", desc: "נסיעה צפונה לאורך מישורי הסרנגטי אל אזור קוגטנדה ונהר המארה. בעונת הנדידה, בין יולי לאוקטובר, חוצים כאן את הנהר עדרי ענק של גנו וזברות, מול התנינים שממתינים במים, באחד המחזות המרשימים בעולם הטבע. ממשיכים בתצפיות לאורך הנהר ועד השקיעה, ולינה בקמפ בצפון השמורה.", accommodation: "Baobab Serengeti Camp או דומה לו" },
+      { day: 5, title: "ספארי בשמורת סרנגטי ולינה בקראטו", desc: "ספארי בוקר אחרון בצפון השמורה ונסיעה ארוכה לכיוון דרום מזרח, לאורך מישורי הסרנגטי ודרך רמות נגורונגורו, אל אזור קראטו. לאורך הדרך ממשיכים בתצפיות על בעלי החיים, ובעונה גם על העדרים הנודדים.", accommodation: "Kudu Lodge Karatu או דומה לו" },
+      { day: 6, title: "ביקור שבטי הדזבה ודטוגה באגם אייסי והסעה לשדה התעופה", desc: "באזור אגם אייסי חיים שני שבטים שונים מאוד זה מזה. שבט ההדזבה הוא מהקהילות האחרונות בעולם שחיות כציידים ולקטים, ומדבר בשפה ייחודית של ״קליקים״. מצטרפים לבני השבט בסביבה הטבעית שלהם, וממשיכים לשבט הדטוגה, רועים ונפחים שמייצרים תכשיטים וראשי חצים ממתכת. בצהריים נוסעים לשדה התעופה קילימנג׳רו, לטיסה הביתה." },
+    ],
+  },
+  {
+    id: 32, slug: 'safari-6-days-calving', name: "6-Day Tanzania Safari, Calving Season", nameHe: "ספארי 6 ימים בעונת ההמלטות", country: 'Tanzania', countryHe: 'טנזניה', flag: '🇹🇿', live: true,
+    tagHe: 'ספארי',
+    elev: '', elevNum: 0, days: '6 ימים', type: 'Safari', typeHe: 'ספארי',
+    diff: 'Easy', diffHe: 'קלה', price: 2950, priceStr: '$2950', continent: 'africa',
+    reserves: '3 שמורות',
+    wildlife: 'חמשת הגדולים',
+    airtableEvents: [],   // private: no group departures, the traveller picks the month
+    groupCapacity: 6,
+    img: '/images/cards/safari-6-calving.webp',
+    heroImg: '/images/hero/safari-6-calving.webp',
+    introImg: '/images/safari/safari-6-calving-jeep.webp',
+    seoTitle: "HighAir Expeditions | ספארי 6 ימים בעונת ההמלטות",
+    seoDescription: "ספארי פרטי של 6 ימים בטנזניה בעונת ההמלטות: שני לילות בנדוטו, מרכז הסרנגטי, מכתש נגורונגורו וטרנגירי. ג׳יפ ונהג-מדריך שלכם בלבד, ינואר ופברואר. החל מ-$2950 לאדם.",
+    tagline: "עונת ההמלטות בדרום הסרנגטי\nבתאריך שאתם בוחרים, ינואר ופברואר",
+    grad: 'linear-gradient(135deg,#78350f,#b45309,#422006)',
+    desc: "ספארי פרטי של שישה ימים בעונת ההמלטות. בינואר ובפברואר מתרכזים בנדוטו, בדרום הסרנגטי, עדרי ענק של גנו וזברות, ובתוך שבועות ספורים נולדים מאות אלפי גורים. השפע הזה מושך אליו אריות, צ׳יטות וצבועים, ולכן אנחנו ישנים שם שני לילות.\n\nבדרך עוברים גם בטרנגירי, במכתש נגורונגורו ובמרכז הסרנגטי. יוצאים לספארי ישר משדה התעופה, ומסיימים בטיסה במטוס קל מהסרנגטי לזנזיבר, שם אפשר להישאר לחופשה על הים.\n\nהג׳יפ שלכם בלבד, עם גג פתוח ונהג-מדריך מקומי דובר אנגלית. אתם בוחרים את התאריך, קובעים את קצב היום ונשארים ליד האריות כמה זמן שתרצו. אין בספארי מאמץ גופני, ולא צריך שום ניסיון קודם.\n\nהצטרפו אלינו לספארי בטנזניה וקחו חלק משמעותי במאבק במחלת הסרטן!",
+    highlights: ["שמורת טרנגירי", "מכתש נגורונגורו", "נדוטו", "מרכז הסרנגטי"],
+    seasons: ["ינואר-פברואר"],
+    months: [1, 2], seasonNote: "התכנית יוצאת בינואר ובפברואר, עונת ההמלטות.",
+    monthNotes: SAFARI_MONTH_NOTES,
+    prices: [[2, 3150], [3, 3100], [4, 3050], [5, 3000], [6, 2950]],   // [travellers, $ per person]
+    priceNote: "לא כולל טיסות: לטיסה הבינלאומית העלות המוערכת היא 1200$ עד 1600$, והיא והטיסה מהסרנגטי לזנזיבר נקבעות בהזמנה דרך סוכני הנסיעות שלנו.",
+    included: ["אזור אישי לכל לקוח באפליקציית HighAir", "העברה משדה התעופה בהגעה, ולמנחת בסרנגטי ביום האחרון", "העברות פנימיות בין השמורות", "רכב ספארי 4X4 פרטי עם גג פתוח עד 6 מקומות", "מקרר ושקעי טעינה בג׳יפ", "מדריך ספארי מקומי מקצועי דובר אנגלית", "5 לילות בלודג׳ים מפנקים", "3 ארוחות ביום ומים מינרליים לכל אורך ימי הספארי", "כל אישורי הכניסה לשמורות בספארי", "תרומה משמעותית למאבק במחלת הסרטן!"],
+    notIncluded: ["כרטיסי טיסה בינלאומיים (דרך סוכני הנסיעות שלנו)", "הטיסה מהסרנגטי לזנזיבר (דרך סוכני הנסיעות שלנו)", "ביטוח נסיעות וביטוח רפואי (דרך סוכני הביטוח שלנו)", "טיפים למדריך בספארי - 90$ לאדם (לפי 15$ ליום לאדם)", "עלויות ויזה לטנזניה - 50$ לאדם", "ביטוח ממשלתי מקומי - 44$ לאדם", "הוצאות אישיות במהלך הספארי", "כל מה שלא צוין בחלק הכלול בתכנית"],
+    itinerary: [
+      { day: 1, title: "ספארי בשמורת טרנגירי ולינה בקראטו", desc: "איסוף משדה התעופה קילימנג׳רו ונסיעה לשמורת טרנגירי, המפורסמת בעצי הבאובב העתיקים שלה. בשמורה נוכל ליהנות מספארי שונה מיתר השמורות במדינה, לצפות בעדרים גדולים של פילים אפריקאים, להתרשם מנדידת הציפורים ולראות מגוון בעלי חיים: אריות, נמרים, צ׳יטות, ג׳ירפות, באפלו, זברות, קופים ועוד.", accommodation: "Kudu Lodge Karatu או דומה לו" },
+      { day: 2, title: "ספארי במכתש נגורונגורו ולינה בנדוטו", desc: "מכתש נגורונגורו נוצר כתוצאה מקריסה של הר הגעש. בתחתית הלוע מצויים מישורי עשב עצומים, יערות ומעיינות, אשר מאפשרים את נוכחותם של כ-25 אלף בעלי חיים, ובהם חמשת הגדולים: אריה, נמר, פיל, באפלו וקרנף. אחר הצהריים ממשיכים מערבה אל אזור נדוטו, בקצה הדרומי של מישורי הסרנגטי, שבו מתרכזים בעונה הזו העדרים הגדולים.", accommodation: "Ndutu Heritage Camp או דומה לו" },
+      { day: 3, title: "ספארי בנדוטו בעונת ההמלטות", desc: "יום שלם במישורי הדשא הקצר של נדוטו ודרום הסרנגטי. בינואר ובפברואר מתרכזים כאן עדרי ענק של גנו וזברות, ובתוך שבועות ספורים נולדים מאות אלפי גורים. השפע הזה מושך אליו את הטורפים: אריות, צ׳יטות וצבועים, ולעיתים קרובות אפשר לצפות בהם בציד מקרוב. ממשיכים בתצפיות סביב אגמי נדוטו ומסק ועד השקיעה, וחוזרים ללילה נוסף בלודג׳.", accommodation: "Ndutu Heritage Camp או דומה לו" },
+      { day: 4, title: "ספארי בנדוטו ולינה במרכז סרנגטי", desc: "ספארי בוקר אחרון בנדוטו, בשעות שבהן הטורפים פעילים במיוחד, ונסיעה צפונה לאורך מישורי הסרנגטי אל אזור סרונרה, במרכז השמורה. לאורך הדרך ממשיכים בתצפיות על העדרים ועל בעלי החיים שמלווים אותם, ומגיעים לקמפ לקראת השקיעה.", accommodation: "Heritage Luxury Tented Camp או דומה לו" },
+      { day: 5, title: "ספארי בשמורת מרכז סרנגטי", desc: "יום שלם במרכז הסרנגטי, האזור שבו ריכוז חיות הבר הגבוה ביותר לאורך כל השנה. זו ממלכת החתולים הגדולים: אריות, צ׳יטות ונמרים שמתמקמים על ענפי עצי השיטה. ממשיכים בתצפיות לאורך כל היום ועד השקיעה, וחוזרים ללילה נוסף בקמפ בלב השמורה.", accommodation: "Heritage Luxury Tented Camp או דומה לו" },
+      { day: 6, title: "ספארי בוקר וטיסה מהסרנגטי לזנזיבר", desc: "ספארי בוקר אחרון במרכז הסרנגטי ונסיעה אל מנחת המטוסים בסרונרה. משם ממריאים במטוס קל מהסרנגטי לזנזיבר, בלי לחזור ברכב לארושה." },
+    ],
+  },
+  {
+    /* HIDDEN DRAFT: days and price are the parked 7-day programme's (webapp programs.js safari-7). Still needed from
+       the owner before live:true: what day 6 holds, the price for 3 to 6 travellers, the deposit. */
+    id: 20, slug: 'safari-7-days', name: "7-Day Tanzania Safari", nameHe: "ספארי 7 ימים בטנזניה", country: 'Tanzania', countryHe: 'טנזניה', flag: '🇹🇿', live: false,
+    tagHe: 'ספארי',
+    elev: '', elevNum: 0, days: '7 ימים', type: 'Safari', typeHe: 'ספארי',
+    diff: 'Easy', diffHe: 'קלה', price: 3500, priceStr: '$3500', continent: 'africa',
+    reserves: '3 שמורות',
+    wildlife: 'חמשת הגדולים',
+    airtableEvents: [],   // private: no group departures, the traveller picks the month
+    groupCapacity: 6,
+    img: '/images/cards/safari-7.webp',
+    heroImg: '/images/hero/safari-7.webp',
+    introImg: '/images/safari/safari-7-jeep.webp',
+    seoTitle: "HighAir Expeditions | ספארי 7 ימים בטנזניה",
+    seoDescription: "ספארי פרטי של 7 ימים בטנזניה: טרנגירי, צפון הסרנגטי ומרכזו, מכתש נגורונגורו ושבטי ההדזבה. ג׳יפ ונהג-מדריך שלכם בלבד, בתאריך שאתם בוחרים. $3500 לאדם בזוג.",
+    tagline: "הספארי הארוך שלנו, עם יום בצפון הסרנגטי\nבתאריך שאתם בוחרים",
+    grad: 'linear-gradient(135deg,#78350f,#b45309,#422006)',
+    desc: "ספארי פרטי של שבעה ימים בצפון טנזניה, התכנית הארוכה שלנו: טרנגירי עם עדרי הפילים ועצי הבאובב, יום שלם בצפון הסרנגטי, מרכז הסרנגטי ומכתש נגורונגורו שבתחתיתו חיים כ-25 אלף בעלי חיים. ביום האחרון של הספארי פוגשים את שבטי ההדזבה והדטוגה באגם אייסי.\n\nהג׳יפ שלכם בלבד, עם גג פתוח ונהג-מדריך מקומי דובר אנגלית. אתם בוחרים את התאריך, קובעים את קצב היום ונשארים ליד האריות כמה זמן שתרצו. אין בספארי מאמץ גופני, ולא צריך שום ניסיון קודם.\n\nהצטרפו אלינו לספארי בטנזניה וקחו חלק משמעותי במאבק במחלת הסרטן!",
+    highlights: ["שמורת טרנגירי", "צפון הסרנגטי", "מרכז הסרנגטי", "מכתש נגורונגורו"],
+    seasons: ["ינואר-פברואר", "יוני-אוקטובר"],
+    months: [1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11, 12], seasonNote: "אפשר לצאת בכל חודש בשנה.",
+    monthNotes: SAFARI_MONTH_NOTES,
+    prices: [[2, 3500]],   // [travellers, $ per person]
+    priceNote: "לא כולל טיסה: העלות המוערכת היא 1200$ עד 1600$, והמחיר המדויק נקבע בהזמנת הכרטיס דרך סוכני הנסיעות שלנו.",
+    included: ["אזור אישי לכל לקוח באפליקציית HighAir", "העברות משדה התעופה ובחזרה", "העברות פנימיות בין השמורות", "לילה אחד במלון 4 כוכבים בארושה על בסיס ארוחת בוקר", "רכב ספארי 4X4 פרטי עם גג פתוח עד 6 מקומות", "מקרר ושקעי טעינה בג׳יפ", "מדריך ספארי מקומי מקצועי דובר אנגלית", "6 לילות בלודג׳ים מפנקים", "3 ארוחות ביום ומים מינרליים לכל אורך ימי הספארי", "כל אישורי הכניסה לשמורות בספארי", "תרומה משמעותית למאבק במחלת הסרטן!"],
+    notIncluded: ["כרטיסי טיסה בינלאומיים (דרך סוכני הנסיעות שלנו)", "ביטוח נסיעות וביטוח רפואי (דרך סוכני הביטוח שלנו)", "טיפים למדריך בספארי - 105$ לאדם (לפי 15$ ליום לאדם)", "עלויות ויזה לטנזניה - 50$ לאדם", "ביטוח ממשלתי מקומי - 44$ לאדם", "הוצאות אישיות במהלך הספארי", "כל מה שלא צוין בחלק הכלול בתכנית"],
+    itinerary: [
+      { day: 1, title: "נחיתה בטנזניה וספארי בשמורת טרנגירי", desc: "טרנגירי מפורסמת בעצי הבאובב העתיקים שלה. בשמורה נוכל ליהנות מספארי שונה מיתר השמורות במדינה, לצפות בעדרים גדולים של פילים אפריקאים, להתרשם מנדידת הציפורים ולראות מגוון בעלי חיים: אריות, נמרים, צ׳יטות, ג׳ירפות, באפלו, זברות, קופים ועוד.", accommodation: "Farm of Dream Lodge או דומה לו" },
+      { day: 2, title: "ספארי בשמורת נגורונגורו ולינה במרכז סרנגטי", desc: "נסיעה לכיוון צפון-מערב אל עבר מישורי הסרנגטי האינסופיים. הדרך רצופה בתצפיות על חיות בר המסתובבות חופשי בשטחי המרעה העצומים המקשרים בין השמורות, כשהנוף משתנה מצמחייה סבוכה למישורים הפתוחים המפורסמים של מזרח אפריקה.", accommodation: "Heritage Luxury Tented Camp או דומה לו" },
+      { day: 3, title: "ספארי בשמורת צפון סרנגטי ולינה במרכז סרנגטי", desc: "יום שלם המוקדש לאזור צפון הסרנגטי, וצפייה בנדידה הגדולה. האזור עשיר במקורות מים כל השנה, מה שמבטיח נוכחות גבוהה של חיות בר: אריות, נמרים וצ׳יטות העוקבים אחר עדרים גדולים של גנו וזברות. חוויה עוצמתית של טבע פראי בשיאו.", accommodation: "Heritage Luxury Tented Camp או דומה לו" },
+      { day: 4, title: "ספארי בשמורת מרכז סרנגטי ולינה בקראטו", desc: "ספארי בוקר אחרון במרכז השמורה ונסיעה לכיוון דרום מזרח, דרך מישורי הסרנגטי ורמות נגורונגורו, אל אזור קראטו. הנוף הופך פתוח ומישורי יותר, מה שמאפשר איתור קל של בעלי חיים בתנועה, ובעונה גם תצפיות רחבות על העדרים הנודדים.", accommodation: "Farm of Dream Lodge או דומה לו" },
+      { day: 5, title: "ספארי במכתש נגורונגורו ולינה בקראטו", desc: "מכתש נגורונגורו נוצר כתוצאה מקריסה של הר הגעש. בתחתית הלוע מצויים מישורי עשב עצומים, יערות ומעיינות, אשר מאפשרים את נוכחותם של כ-25 אלף בעלי חיים שונים ש״נכלאו״ בתוך הלוע. מדובר במרבית מיני בעלי החיים האופייניים למזרח אפריקה: אריה, נמר, פיל, באפלו וקרנף.", accommodation: "Farm of Dream Lodge או דומה לו" },
+      { day: 6, title: "יום מנוחה בקראטו", desc: "יום חופשי ומנוחה בלודג׳ בקראטו, נהנים מהשקט ומהנוף לפני היום האחרון של הטיול.", accommodation: "Farm of Dream Lodge או דומה לו" },
+      { day: 7, title: "ביקור שבטים הדזבה ודטוגה באגם אייסי וחזרה לארושה", desc: "שבט ההדזבה הוא אחד מהקהילות האחרונות בעולם שחיות אורח חיים של ציידים. התזונה שלהם מבוססת בעיקר על ציד בעלי חיים, פירות יער, דבש וצמחים. החיים של ההדזבה מהווים דוגמה נדירה ומרתקת לאורח חיים אנושי קדום, ומעוררים עניין רב בקרב חוקרים ואנתרופולוגים.", accommodation: "מלון Palace Hotel בארושה או דומה לו" },
+      { day: 8, title: "הסעה לשדה וטיסה חזרה לישראל", desc: "מתחילים את היום עם ארוחת בוקר במלון, לאחר מכן, אורזים את המזוודות ועושים צ׳ק-אאוט מהמלון. עולים להסעה שתקח אתכם לשדה התעופה קילימנג׳רו, חזרה הביתה. במהלך הטיסה, תוכלו לשתף זכרונות וחוויות מהספארי הנהדר, מלאים בתמונות וסיפורים לספר." },
     ],
   },
 

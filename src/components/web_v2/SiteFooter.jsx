@@ -14,7 +14,7 @@ import { COLOR, RADIUS, EASING, FS } from '../../website/theme.js';
 import { useBreakpoint } from '../../website/useBreakpoint.js';
 import { ISRAEL_TRIPS as ALL_ISRAEL_TRIPS } from '../../data/israelData.js';
 import { ISRAEL_TREKS_LIVE } from '../../data/israelFlag.js';
-import { FOOTER_CLIMBS, FOOTER_TREKS, FOOTER_COURSES } from '../../data/expeditionGroups.js';
+import { FOOTER_CLIMBS, FOOTER_TREKS, FOOTER_COURSES, FOOTER_SAFARIS } from '../../data/expeditionGroups.js';
 import { APP_PAGE } from '../../data/appData.js';
 import { StoreBadges, AppQr } from './StoreBadges.jsx';
 import { LOGO_SRC } from '../../website/imageVariants.js';
@@ -27,6 +27,7 @@ const CLIMBS = FOOTER_CLIMBS;
 /* The mountaineering course (owner, 15 Dec 2026): its own heading and list, under the treks in
    their column, so the grid keeps its columns; none on a site with no course */
 const COURSES = FOOTER_COURSES;
+const SAFARIS = FOOTER_SAFARIS;
 
 /* The site's own WhatsApp number (website/contact.js) */
 const WA_HREF = `https://api.whatsapp.com/send?phone=${contactFor().wa}`;
@@ -222,6 +223,12 @@ export default function SiteFooter() {
                 {COURSES.map(e => <FooterLink key={e.id} label={isEn ? (loc(e, "name") || e.name) : e.nameHe} href={`/expedition/${e.slug}`} teaser={e.teaser ? e : null} />)}
               </div>
               )}
+              {SAFARIS.length > 0 && (
+              <div style={{ marginTop: '32px' }}>
+                <ColHeading>{t('footer.safari')}</ColHeading>
+                {SAFARIS.map(e => <FooterLink key={e.id} label={isEn ? (loc(e, "name") || e.name) : e.nameHe} href={`/expedition/${e.slug}`} teaser={e.teaser ? e : null} />)}
+              </div>
+              )}
             </div>
             <div>
               <ColHeading>{t('footer.worldClimbs')}</ColHeading>
@@ -295,6 +302,12 @@ export default function SiteFooter() {
             <div style={{ marginTop: TREKS.length ? '22px' : 0 }}>{/* + the last link's 10px: the 32px between groups */}
               <ColHeading>{t('footer.courses')}</ColHeading>
               {COURSES.map(e => <FooterLink key={e.id} label={isEn ? (loc(e, "name") || e.name) : e.nameHe} href={`/expedition/${e.slug}`} teaser={e.teaser ? e : null} />)}
+            </div>
+            )}
+            {SAFARIS.length > 0 && (
+            <div style={{ marginTop: '22px' }}>
+              <ColHeading>{t('footer.safari')}</ColHeading>
+              {SAFARIS.map(e => <FooterLink key={e.id} label={isEn ? (loc(e, "name") || e.name) : e.nameHe} href={`/expedition/${e.slug}`} teaser={e.teaser ? e : null} />)}
             </div>
             )}
           </div>

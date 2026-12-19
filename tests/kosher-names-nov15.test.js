@@ -75,6 +75,10 @@ describe('the Meta Purchase is valued at the site\'s price today', () => {
       expect(v, exp).toEqual({ slug, value: price(slug).price, currency: 'USD' });
     }
     for (const exp of ['Kazbek', 'Olympus', 'Peaks of Balkan']) expect((await purchaseValue(exp)).currency, exp).toBe('EUR');
+    /* the private safaris, each with its own page and price (19 Dec 2026) */
+    for (const [exp, slug] of [['Safari 5 Days', 'safari-5-days'], ['Safari 6 Days', 'safari-6-days'], ['Safari 6 Days Calving', 'safari-6-days-calving']]) {
+      expect(await purchaseValue(exp), exp).toEqual({ slug, value: price(slug).price, currency: 'USD' });
+    }
   });
   it('a trip with no price on the site reports none', async () => {
     expect(await purchaseValue('Israel')).toBeNull();

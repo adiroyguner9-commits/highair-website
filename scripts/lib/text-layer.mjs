@@ -56,6 +56,8 @@ export function expeditionText(exp, faq = []) {
     `<h3>${esc(`יום ${d.day}: ${d.title || ''}`)}</h3>${p(d.desc)}${d.accommodation ? p(`לינה: ${d.accommodation}`) : ''}`).join('');
   const safari = (exp.safariItinerary || []).map(d =>
     `<h3>${esc(`ספארי, יום ${d.day}: ${d.title || ''}`)}</h3>${p(d.desc)}`).join('');
+  /* a private trip (the safaris): its season and the price by number of travellers */
+  const prices = exp.prices?.length ? h2('תאריכים ומחירים') + p(exp.seasonNote) + ul(exp.prices.map(([n, usd]) => `${n} משתתפים: $${usd} לאדם`)) + p(exp.priceNote) : '';
   const qa = (faq || []).filter(f => f?.q && f?.a).map(f => `<h3>${esc(f.q)}</h3>${p(f.a)}`).join('');
   const reviews = (exp.reviews || []).map(r => `<blockquote>${p(r.text)}<p>${esc(r.name)}${r.date ? `, ${esc(r.date)}` : ''}</p></blockquote>`).join('');
   return '<article>'
@@ -65,6 +67,7 @@ export function expeditionText(exp, faq = []) {
     + (exp.highlights?.length ? h2('נקודות שיא') + ul(exp.highlights) : '')
     + (days ? h2('תוכנית המסע יום אחר יום') + days : '')
     + (safari ? h2('תוכנית הספארי') + safari : '')
+    + prices
     + (exp.included?.length ? h2('מה כלול') + ul(exp.included) : '')
     + (exp.notIncluded?.length ? h2('מה לא כלול') + ul(exp.notIncluded) : '')
     + (exp.safety?.length ? h2('בטיחות') + ul(exp.safety) : '')

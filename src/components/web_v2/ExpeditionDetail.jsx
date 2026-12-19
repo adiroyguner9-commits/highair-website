@@ -399,6 +399,9 @@ export default function ExpeditionDetail() {
   const [searchParams] = useSearchParams();
   const isPreview = searchParams.get('preview') === '1';
   const exp = EXPS.find(e => e.slug === slug && (isPreview || !e.teaser));
+  /* A private trip (the Tanzania safaris): no group departures. The traveller picks the month, and
+     the price goes by how many they are (mockData `prices`, `months`). */
+  const programme = exp?.prices ? exp : null;
   /* What the hero paints first: a hero video's poster, else the hero image.
      A phone gets the slice it shows (scripts/gen-phone-heroes.mjs). */
   const heroImage = usePhoneHero(exp?.heroVideo ? exp.heroVideo.replace('.mp4', '-poster.jpg') : (exp?.heroImg || exp?.img), 'trip');
@@ -899,7 +902,12 @@ export default function ExpeditionDetail() {
   const groupsForYear = (isMobile || !activeYear) ? liveGroups : liveGroups.filter(g => calendarDay(g.departure).getFullYear() === activeYear);
   const months = [...new Map(groupsForYear.map(g => [monthKey(g.departure), monthLabel(g.departure)])).entries()];
   const today = new Date(); today.setHours(0, 0, 0, 0);
-  const allMonths = [...new Map(liveGroups.filter(g => new Date(g.departure) >= today).map(g => [monthKey(g.departure), monthLabel(g.departure)])).entries()];
+  /* A private programme has no group dates: its months are the next twelve, kept to its own season */
+  const privateMonths = !programme ? [] : Array.from({ length: 13 }, (_, i) => new Date(today.getFullYear(), today.getMonth() + i, 1))
+    .filter(d => programme.months.includes(d.getMonth() + 1) && (new Date(d.getFullYear(), d.getMonth() + 1, 0) - today) / 86400000 >= 30)
+    .slice(0, 12)
+    .map(d => [`${d.getFullYear()}-${d.getMonth()}`, monthLabel(`${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-01`)]);
+  const allMonths = programme ? privateMonths : [...new Map(liveGroups.filter(g => new Date(g.departure) >= today).map(g => [monthKey(g.departure), monthLabel(g.departure)])).entries()];
   const visibleGroups = groupsForYear.filter(g => monthKey(g.departure) === activeMonth);
   const monthRow = isMobile || groupsForYear.length > 2;
   /* Any month that has a women's-group departure gets its own "(נשים)" option
@@ -919,7 +927,7 @@ export default function ExpeditionDetail() {
   const isPayFlow = !!exp?.paymentUrl && futureGroups.length > 0;
   const isWomensGroup = g => (g.groupName || '').toLowerCase().includes('women');
   const womenMonths   = [...new Set(futureGroups.filter(isWomensGroup).map(g => monthLabel(g.departure)))];
-  const regularMonths = [...new Set(futureGroups.filter(g => !isWomensGroup(g)).map(g => monthLabel(g.departure)))];
+  const regularMonths = programme ? allMonths.map(([, label]) => label) : [...new Set(futureGroups.filter(g => !isWomensGroup(g)).map(g => monthLabel(g.departure)))];
   const capacity = exp?.groupCapacity || 15;
   /* Nepal climbs above 6000m run at a 1:1 guiding ratio (a personal Sherpa per
      climber), NOT a group of up to N — so the "important to know" line about group
@@ -932,7 +940,7 @@ export default function ExpeditionDetail() {
   const [copied, setCopied] = useState(false);
 
   /* ── Form state ── */
-  const [form, setForm] = useState({ name: '', month: '', age: '', groupSize: '1', dial: defaultDial(), phone: '', email: '', experience: '', privacy: false });
+  const [form, setForm] = useState({ name: '', month: '', age: '', groupSize: programme ? '2' : '1', dial: defaultDial(), phone: '', email: '', experience: '', privacy: false });
 
   /* Origin travels with the lead — see utils/attribution.js. */
   const [status, setStatus] = useState('idle'); // 'idle' | 'loading' | 'success' | 'error'
@@ -1135,7 +1143,7 @@ export default function ExpeditionDetail() {
   /* ── Derived data ── */
   const reviews = exp.reviews?.length ? exp.reviews : (isRtl ? DEFAULT_REVIEWS : DEFAULT_REVIEWS_EN);
   /* Real Google reviews for this trip, Hebrew site only (owner, 12 Dec 2026) */
-  const googleReviews = isRtl ? (GOOGLE_REVIEWS_BY_SLUG[exp.slug] || null) : null;
+  const googleReviews = isRtl ? (GOOGLE_REVIEWS_BY_SLUG[exp.slug]?.filter(r => !(programme && r.kosher)) || null) : null;
 
   const notIncludedRaw = isRtl
     ? (exp.notIncluded?.length ? exp.notIncluded : DEFAULT_NOT_INCLUDED)
@@ -1144,10 +1152,12 @@ export default function ExpeditionDetail() {
   const extrasIdx = notIncludedRaw.indexOf(extrasMarker);
   const notIncluded = extrasIdx === -1 ? notIncludedRaw : notIncludedRaw.slice(0, extrasIdx);
   const extrasItems = extrasIdx === -1 ? [] : notIncludedRaw.slice(extrasIdx + 1);
-  const isSafariExp = exp.type === 'Safari';
+  /* The older safari drafts (3 / 5 / 7 days) keep their own blocks; the private safaris are
+     shown in the template of every other trip (owner, 19 Dec 2026). */
+  const isSafariExp = isSafari && !programme;
   const importantToNote = isRtl
-    ? notesWithExperience(exp.importantToNote?.length ? exp.importantToNote : (isSafariExp ? DEFAULT_IMPORTANT_SAFARI : DEFAULT_IMPORTANT), exp.experienceHe)
-    : notesWithExperience(loc(exp, "importantToNote")?.length ? loc(exp, "importantToNote") : (isSafariExp ? DEFAULT_IMPORTANT_SAFARI_EN : DEFAULT_IMPORTANT_EN).map(x => tx(x)), loc(exp, "experience"));
+    ? notesWithExperience(exp.importantToNote?.length ? exp.importantToNote : (isSafari ? DEFAULT_IMPORTANT_SAFARI : DEFAULT_IMPORTANT), exp.experienceHe)
+    : notesWithExperience(loc(exp, "importantToNote")?.length ? loc(exp, "importantToNote") : (isSafari ? DEFAULT_IMPORTANT_SAFARI_EN : DEFAULT_IMPORTANT_EN).map(x => tx(x)), loc(exp, "experience"));
   /* The group-size line that opens the list. In the Hebrew records the first
      note IS that line, so it takes its place. In the English records (which the
      German and Spanish sites translate) the first note is real content on most
@@ -1168,7 +1178,7 @@ export default function ExpeditionDetail() {
   const groupLine = oneToOne
     ? (personalGuideLine || null)
     : !capacity ? null
-    : isSafariExp
+    : isSafari
       ? (isRtl
           ? `הספארי מתבצע בג׳יפ עד ${capacity} מקומות בלבד!`
           : tx("The safari runs in a jeep with up to {0} seats only!", [capacity]))
@@ -1826,10 +1836,95 @@ export default function ExpeditionDetail() {
             fontFamily: "'Ploni', sans-serif", fontSize: 'clamp(26px, 3.5vw, 32px)',
             fontWeight: 700, color: '#0A0818', letterSpacing: '-0.02em', margin: '0 0 24px',
           }}>
-            {isRtl ? `תאריכי יציאה ל${exp.typeHe}` : tx("Departure Dates")}
+            {programme
+              ? (isRtl ? `תאריכים ומחירים ל${exp.typeHe}` : tx("Dates and prices"))
+              : (isRtl ? `תאריכי יציאה ל${exp.typeHe}` : tx("Departure Dates"))}
           </h2>
 
-          {exp.soldOut ? (
+          {programme ? (
+            /* A private trip: the month that suits you, and the price per person by how many you are. The rows are the departure rows of the other trips. */
+            <div style={{ display: 'flex', flexDirection: 'column', gap: '20px' }}>
+              <div>
+                <p style={{ fontFamily: "'Ploni', sans-serif", fontSize: '15px', color: '#6B6B8A', margin: '0 0 12px', lineHeight: 1.6 }}>
+                  {`הספארי פרטי ויוצא בתאריך שתבחרו. ${programme.seasonNote}`}
+                </p>
+                <div {...scrollerProps('Months')} style={{
+                  display: 'flex', gap: '8px', overflowX: 'auto', flexWrap: isMobile ? 'nowrap' : 'wrap', paddingBottom: '4px',
+                  scrollbarWidth: 'none', msOverflowStyle: 'none',
+                }}>
+                  {allMonths.map(([key, label]) => {
+                    const [y, m] = key.split('-').map(Number);
+                    const isActive = form.month === label;
+                    const note = exp.monthNotes?.[`${y}-${m + 1}`];
+                    const manyYears = new Set(allMonths.map(([k]) => k.split('-')[0])).size > 1;
+                    return (
+                      <button key={key} type="button" aria-pressed={isActive}
+                        onClick={() => setForm(f => ({ ...f, month: isActive ? '' : label }))}
+                        style={{
+                          flexShrink: 0, display: 'flex', alignItems: 'center', gap: '6px',
+                          padding: '8px 20px', borderRadius: RADIUS.full,
+                          border: `1.5px solid ${isActive ? COLOR.primary : '#ECEAF8'}`,
+                          background: isActive ? COLOR.primary : '#fff',
+                          color: isActive ? 'white' : '#3D3B5A',
+                          fontFamily: "'Ploni', sans-serif", fontSize: '14px', fontWeight: 600,
+                          cursor: 'pointer', whiteSpace: 'nowrap', transition: `all 0.2s ${EASING.smooth}`,
+                        }}
+                      >
+                        {manyYears ? label : label.replace(/\s*\d{4}$/, '')}
+                        {note && (
+                          <span style={{
+                            fontSize: '11px', fontWeight: 700, lineHeight: 1.6, borderRadius: '999px', padding: '1px 8px',
+                            background: isActive ? 'rgba(255,255,255,0.25)' : '#ECEAF8', color: isActive ? 'white' : '#6B6B8A',
+                          }}>{note}</span>
+                        )}
+                      </button>
+                    );
+                  })}
+                </div>
+              </div>
+              <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, 1fr)', gap: '12px' }}>
+                {programme.prices.map(([n, usd]) => (
+                  <div key={n} style={{
+                    display: isMobile ? 'flex' : 'grid', justifyContent: isMobile ? 'space-between' : undefined,
+                    gap: isMobile ? '10px' : undefined, gridTemplateColumns: '1fr 1fr 1fr', alignItems: 'center',
+                    border: '1px solid #E9E7F3', borderRadius: RADIUS.lg, padding: isMobile ? '14px 16px' : '12px 20px',
+                    background: '#fff', direction: dir, boxShadow: '0 1px 4px rgba(0,0,0,0.04)', transition: 'box-shadow 0.2s',
+                  }}
+                  onMouseEnter={e => { e.currentTarget.style.boxShadow = '0 4px 20px rgba(109,40,217,0.10)'; }}
+                  onMouseLeave={e => { e.currentTarget.style.boxShadow = '0 1px 4px rgba(0,0,0,0.04)'; }}
+                  >
+                    <span style={{ fontFamily: "'Ploni', sans-serif", fontSize: isMobile ? '15px' : '17px', fontWeight: 800, color: '#0A0818', lineHeight: 1.1, whiteSpace: 'nowrap' }}>
+                      {isRtl ? `${n} משתתפים` : tx("{0} travelers", [n])}
+                    </span>
+                    <div style={{ display: 'flex', justifyContent: 'center' }}>
+                      <span style={{
+                        background: '#F3EFFE', color: '#5B21B6', fontFamily: "'Ploni', sans-serif", fontSize: '13px', fontWeight: 700,
+                        padding: '3px 12px', borderRadius: '999px', whiteSpace: 'nowrap', minWidth: '96px', textAlign: 'center',
+                      }}>
+                        {isRtl ? <><bdi>{`$${usd}`}</bdi> לאדם</> : tx("{0} per person", [`$${usd}`])}
+                      </span>
+                    </div>
+                    <div style={{ display: 'flex', justifyContent: 'flex-end' }}>
+                      <button type="button"
+                        onClick={() => { setIsWaitlist(false); setForm(f => ({ ...f, groupSize: String(n) })); goToForm('departure_details'); }}
+                        style={{
+                          background: COLOR.primary, color: 'white', border: 'none', borderRadius: RADIUS.full,
+                          padding: isMobile ? '10px 14px' : '12px 22px', minWidth: isMobile ? '92px' : undefined,
+                          fontFamily: "'Ploni', sans-serif", fontSize: '14px', fontWeight: 700, cursor: 'pointer',
+                          whiteSpace: 'nowrap', transition: 'background 0.2s',
+                        }}
+                      >
+                        {isRtl ? 'לפרטים ←' : tx("Details →")}
+                      </button>
+                    </div>
+                  </div>
+                ))}
+              </div>
+              <p style={{ fontFamily: "'Ploni', sans-serif", fontSize: '14px', color: '#6B6B8A', margin: 0, lineHeight: 1.7 }}>
+                {programme.priceNote}
+              </p>
+            </div>
+          ) : exp.soldOut ? (
             <div style={{
               display: 'flex', flexDirection: 'column', alignItems: 'center', justifyContent: 'center',
               gap: '12px', padding: '40px 24px', borderRadius: RADIUS.xl,
@@ -2528,6 +2623,10 @@ export default function ExpeditionDetail() {
     'mera-peak': ['/images/gallery/mera-peak/3.webp', '50% 50%'],
     'ama-dablam': ['/images/gallery/ama-dablam/1.webp', '50% 50%'],
     scardus: ['/images/gallery/scardus/3.webp', '50% 50%'],
+    'safari-5-days': ['/images/gallery/safari-5-days/3.webp', '50% 62%'],
+    'safari-6-days': ['/images/gallery/safari-6-days/3.webp', '50% 50%'],
+    'safari-6-days-calving': ['/images/gallery/safari-6-days-calving/2.webp', '50% 60%'],
+    'safari-7-days': ['/images/gallery/safari-7-days/2.webp', '50% 62%'],
   };
   const photoBand = (() => {
     if (isSafariExp) return null;
@@ -2897,7 +2996,7 @@ export default function ExpeditionDetail() {
 
       {/* Section tabs sit under the floating bar. They only appear past the
           first section, by which point the bar is guaranteed to be up too. */}
-      {isSafari && <SafariSectionNav sections={SAFARI_NAV} isRtl={isRtl} isMobile={isMobile} />}
+      {isSafariExp && <SafariSectionNav sections={SAFARI_NAV} isRtl={isRtl} isMobile={isMobile} />}
 
       {/* ══════════════════════════════════
           CONTENT AREA
@@ -3181,7 +3280,7 @@ export default function ExpeditionDetail() {
                            the 1 back. */
                         onFocus={e => { trackFieldFocus('group_size'); try { e.target.select(); } catch { /* not selectable here */ } }}
                         onChange={e => { const v = groupSizeTyped(e.target.value); setForm(f => ({ ...f, groupSize: v })); if (v) fieldDone('lead-group'); }}
-                        onBlur={() => { setForm(f => ({ ...f, groupSize: f.groupSize || '1' })); fieldDone('lead-group'); }}
+                        onBlur={() => { setForm(f => ({ ...f, groupSize: f.groupSize || (programme ? '2' : '1') })); fieldDone('lead-group'); }}
                         style={{ ...inputStyle, borderColor: edge('lead-group') }}
                         onMouseEnter={e => { e.target.style.borderColor = COLOR.primary; }}
                         onMouseLeave={e => { e.target.style.borderColor = edge('lead-group'); }}

@@ -7,7 +7,7 @@ import { readFileSync } from 'fs';
 import { missingFields, CONSENT_NEEDED_HE, CONSENT_NEEDED_EN } from '../src/website/formRules.js';
 
 const read = p => readFileSync(p, 'utf8');
-const FORMS = ['src/components/web_v2/ExpeditionDetail.jsx', 'src/components/web_v2/CTASection.jsx', 'src/components/web_v2/SafariPage.jsx'];
+const FORMS = ['src/components/web_v2/ExpeditionDetail.jsx', 'src/components/web_v2/CTASection.jsx'];
 
 describe('the consent box is asked for, the button is not disabled for it', () => {
   it('no lead form disables or greys its button over the box', () => {
@@ -23,8 +23,6 @@ describe('the consent box is asked for, the button is not disabled for it', () =
     expect(read(FORMS[0])).toContain("['lead-privacy', true, form.privacy ? 'yes' : '']");
     expect(read(FORMS[1])).toContain('id="cta-privacy"');
     expect(read(FORMS[1])).toContain("revealField('cta-privacy')");
-    expect(read(FORMS[2])).toContain('id="safari-privacy"');
-    expect(read(FORMS[2])).toContain("revealField('safari-privacy')");
     for (const f of FORMS) expect(read(f), f).toContain('isRtl ? CONSENT_NEEDED_HE : tx(CONSENT_NEEDED_EN)');
   });
   it('on the trip page the box comes after every empty field, so the fields are shown first', () => {

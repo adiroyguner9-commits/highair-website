@@ -16,8 +16,10 @@
   "/images/cards/leninPeak.webp": "/images/phone/trip/cards/leninPeak.webp",
   "/images/hero/sinai.webp": "/images/phone/trip/hero/sinai.webp",
   "/images/hero/safari-3-days.webp": "/images/phone/trip/hero/safari-3-days.webp",
-  "/images/hero/safari-5-days.webp": "/images/phone/trip/hero/safari-5-days.webp",
-  "/images/hero/safari-7-days.webp": "/images/phone/trip/hero/safari-7-days.webp",
+  "/images/hero/safari-5.webp": "/images/phone/trip/hero/safari-5.webp",
+  "/images/hero/safari-6-mara.webp": "/images/phone/trip/hero/safari-6-mara.webp",
+  "/images/hero/safari-6-calving.webp": "/images/phone/trip/hero/safari-6-calving.webp",
+  "/images/hero/safari-7.webp": "/images/phone/trip/hero/safari-7.webp",
   "/images/cards/manaslu-climb.webp": "/images/phone/trip/cards/manaslu-climb.webp",
   "/images/cards/ama-dablam.webp": "/images/phone/trip/cards/ama-dablam.webp",
   "/images/cards/himlung-himal.webp": "/images/phone/trip/cards/himlung-himal.webp",
@@ -27,6 +29,7 @@
   "/images/cards/annapurna.webp": "/images/phone/list/cards/annapurna.webp",
   "/images/cards/kilimanjaro.webp": "/images/phone/list/cards/kilimanjaro.webp",
   "/images/cards/swiss-alps.webp": "/images/phone/list/cards/swiss-alps.webp",
+  "/images/cards/safari-5.webp": "/images/phone/list/cards/safari-5.webp",
   "/images/cards/EBC.webp": "/images/phone/list/cards/EBC.webp"
  },
  "blog": {

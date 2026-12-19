@@ -90,7 +90,7 @@ describe('the page', () => {
     expect(ph).not.toMatch(/ph\.identify\([^)]*,/);   // the ID alone, never with person properties
   });
   it('every lead form identifies the visitor after a saved lead, and the forms send the flag', () => {
-    for (const f of ['ExpeditionDetail', 'ContactPage', 'SafariPage', 'CTASection', 'WaitlistDialog', 'TrekMatchPage']) {
+    for (const f of ['ExpeditionDetail', 'ContactPage', 'CTASection', 'WaitlistDialog', 'TrekMatchPage']) {
       const s = readFileSync(new URL(`../src/components/web_v2/${f}.jsx`, import.meta.url), 'utf8');
       expect(s, f).toMatch(/identifyFromResponse\(res\);/);
       expect(s, f).toMatch(/getAttribution\(\)/);

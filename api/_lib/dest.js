@@ -38,6 +38,8 @@ export const DEST = {
   'Safari':            { he: 'ספארי בטנזניה',                en: 'Tanzania safari', slug: 'safari' },
   'Safari 3 Days':     { he: 'ספארי 3 ימים',                 en: 'Safari (3 days)', slug: 'safari-3-days' },
   'Safari 5 Days':     { he: 'ספארי 5 ימים',                 en: 'Safari (5 days)', slug: 'safari-5-days' },
+  'Safari 6 Days':     { he: 'ספארי 6 ימים ונהר המארה',      en: 'Safari (6 days, Mara River)', slug: 'safari-6-days' },
+  'Safari 6 Days Calving': { he: 'ספארי 6 ימים בעונת ההמלטות', en: 'Safari (6 days, calving season)', slug: 'safari-6-days-calving' },
   'Safari 7 Days':     { he: 'ספארי 7 ימים',                 en: 'Safari (7 days)', slug: 'safari-7-days' },
 };
 

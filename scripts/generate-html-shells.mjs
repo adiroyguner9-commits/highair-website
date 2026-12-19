@@ -306,7 +306,7 @@ const { FAQ_BY_SLUG, makeDefaultFaq, makeDefaultFaqEn, notesWithExperience } = a
 const faqFor = exp => (FAQ_BY_SLUG[exp.slug]?.he?.length ? FAQ_BY_SLUG[exp.slug].he : makeDefaultFaq(exp.groupCapacity || 15, exp.experienceHe, exp));
 const faqForEn = exp => (FAQ_BY_SLUG[exp.slug]?.en?.length ? FAQ_BY_SLUG[exp.slug].en : makeDefaultFaqEn(exp.groupCapacity || 15, exp.experienceEn, exp));
 /* A trip has an English page when it is live and its English copy exists */
-const EN_HIDDEN = new Set(['sinai', 'elbrus']);   /* = HIDDEN_ON_EN in src/data/expeditionGroups.js */
+const EN_HIDDEN = new Set(['sinai', 'elbrus', 'safari-5-days', 'safari-6-days', 'safari-6-days-calving', 'safari-7-days']);   /* = HIDDEN_ON_EN in src/data/expeditionGroups.js */
 const hasEnglish = exp => exp.live !== false && !EN_HIDDEN.has(exp.slug) && Boolean(exp.seoTitleEn && exp.descEn);
 let expCount = 0;
 let enCount = 0;
@@ -770,6 +770,7 @@ const trekExps  = liveExps.filter(e => /trek/i.test(e.type  || ''));
 const climbExps = liveExps.filter(e => /climb/i.test(e.type || ''));
 /* The mountaineering course (type Course, owner 15 Dec 2026): its own page, /courses */
 const courseExps = liveExps.filter(e => /course/i.test(e.type || ''));
+const safariExps = liveExps.filter(e => /safari/i.test(e.type || ''));   // the private safaris, /safari
 const liveIsrael = ISRAEL_TRIPS.filter(t => t.live && t.slug);
 
 function listingGraph({ name, path, crumb, items }) {
@@ -795,6 +796,8 @@ const CLIMBS_JSONLD = listingGraph({ name: 'משלחות טיפוס הרים', p
   items: climbExps.map(e => ({ name: e.nameHe, url: `${BASE_URL}/expedition/${e.slug}` })) });
 const COURSES_JSONLD = listingGraph({ name: 'קורס טיפוס הרים', path: '/courses', crumb: 'קורס טיפוס הרים',
   items: courseExps.map(e => ({ name: e.nameHe, url: `${BASE_URL}/expedition/${e.slug}` })) });
+const SAFARI_JSONLD = listingGraph({ name: 'ספארי בטנזניה', path: '/safari', crumb: 'ספארי בטנזניה',
+  items: safariExps.map(e => ({ name: e.nameHe, url: `${BASE_URL}/expedition/${e.slug}` })) });
 /* The Nepal landing page (/nepal, NepalPage.jsx): the same trips in the same three groups the page
    draws, read from the same rule (src/website/nepalTrips.js). */
 const NEPAL = await import(path.join(ROOT, 'src/website/nepalTrips.js'));
@@ -929,6 +932,17 @@ const staticPages = [
     title: 'HighAir Expeditions | קורס טיפוס הרים',
     desc:  'קורס טיפוס הרים של HighAir: קורס טיפוס אלפיני בשוויץ, הליכה על קרחון, גרזן קרח וקרמפונים, חילוץ מקרוואסים ופסגה של 4,027 מ׳. קבוצה קטנה ומדריכי הרים מוסמכים.',
     jsonLd: COURSES_JSONLD,
+  }] : []),
+  /* The private Tanzania safaris (owner, 19 Dec 2026), while there is one to list */
+  ...(safariExps.length ? [{
+    path:  'safari',
+    heroImage: '/images/cards/safari-5.webp',    // WorldExpeditionsPage.jsx CONFIG.safari.heroImg
+    textH1:  'ספארי בטנזניה',                     // CONFIG.safari.h1He
+    textSub: 'ספארי פרטי בסרנגטי, בנגורונגורו ובטרנגירי. אתם בוחרים כמה ימים ומתי יוצאים.',   // CONFIG.safari.subHe
+    textExps: () => safariExps,
+    title: 'HighAir Expeditions | ספארי בטנזניה',
+    desc:  'ספארי פרטי בטנזניה עם HighAir: 5 או 6 ימים בסרנגטי, במכתש נגורונגורו ובטרנגירי, עם ג׳יפ ונהג-מדריך שלכם בלבד ובתאריך שאתם בוחרים. החל מ-$2800 לאדם.',
+    jsonLd: SAFARI_JSONLD,
   }] : []),
   /* The legal pages. They had no shell, so the raw HTML carried the homepage's
      title and description and no heading: Bing listed them as duplicate titles

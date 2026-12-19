@@ -1,0 +1,82 @@
+/* The private Tanzania safaris, sold on their own (owner, 19 Dec 2026): a page for each programme,
+   in the template of every other trip, and /safari lists them like /treks and /climbs. */
+import { describe, it, expect, vi } from 'vitest';
+import { readFileSync } from 'node:fs';
+import { EXPS } from '../src/data/mockData.js';
+import { destKey, destInfo } from '../api/_lib/dest.js';
+import { FAQ_BY_SLUG } from '../src/data/faqData.js';
+import { GOOGLE_REVIEWS_BY_SLUG } from '../src/data/googleReviews.js';
+
+const read = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
+const SAFARIS = EXPS.filter(e => e.prices);
+const live = SAFARIS.filter(e => e.live !== false);
+
+/* expeditionGroups.js reads the site's language once, when it loads */
+async function groupsFor(language) {
+  vi.resetModules();
+  vi.doMock('../src/i18n.js', () => ({ default: { language } }));
+  const g = await import('../src/data/expeditionGroups.js');
+  vi.doUnmock('../src/i18n.js');
+  return g;
+}
+
+describe('the private safaris', () => {
+  it('each programme is its own trip, short to long, in the safari lists only', async () => {
+    expect(live.map(e => e.slug)).toEqual(['safari-5-days', 'safari-6-days', 'safari-6-days-calving']);
+    const g = await groupsFor('he');
+    expect(g.HOME_SAFARIS.map(e => e.slug)).toEqual(live.map(e => e.slug));
+    expect(g.MENU_SAFARIS.flatMap(x => x.exps.map(e => e.slug))).toEqual(live.map(e => e.slug));
+    for (const e of [...g.HOME_CLIMBS, ...g.HOME_TREKS, ...g.HOME_COURSES]) expect(e.type).not.toBe('Safari');
+  });
+  it('the page is complete: days, lists, months, questions, reviews, and nothing left to fill in', () => {
+    for (const e of live) {
+      expect(e.itinerary, e.slug).toHaveLength(parseInt(e.days, 10));
+      for (const k of ['included', 'notIncluded', 'months', 'highlights', 'seasons']) expect(e[k].length, `${e.slug} ${k}`).toBeGreaterThan(0);
+      expect(FAQ_BY_SLUG[e.slug].he.length, e.slug).toBeGreaterThan(4);
+      expect(GOOGLE_REVIEWS_BY_SLUG[e.slug], e.slug).toBeTruthy();
+      expect(JSON.stringify(e), e.slug).not.toMatch(/למילוי|TO FILL|undefined/);
+    }
+  });
+  it('the price goes down as the jeep fills, and "from" is the lowest of them', () => {
+    for (const e of live) {
+      expect(e.prices.map(p => p[0]), e.slug).toEqual([2, 3, 4, 5, 6]);
+      const usd = e.prices.map(p => p[1]);
+      expect([...usd].sort((a, b) => b - a), e.slug).toEqual(usd);
+      expect(e.price, e.slug).toBe(Math.min(...usd));
+      expect(e.priceStr, e.slug).toBe(`$${e.price}`);
+    }
+  });
+  it('a lead keeps the programme it asked about', () => {
+    for (const e of SAFARIS) expect(destInfo(e.nameHe).slug, e.slug).toBe(e.slug);
+    expect(destKey('ספארי בטנזניה')).toBe('Safari');
+  });
+  it('Hebrew site only, until there is an English text', async () => {
+    for (const lang of ['en', 'de', 'es']) {
+      const g = await groupsFor(lang);
+      for (const e of SAFARIS) expect(g.HIDDEN_ON_EN.has(e.slug), e.slug).toBe(true);
+      expect(g.HOME_SAFARIS, lang).toEqual([]);
+      expect(g.MENU_SAFARIS, lang).toEqual([]);
+    }
+  });
+  it('/safari is a list page like /treks, with the same hero in the page and in its static copy', () => {
+    expect(read('src/main.jsx')).toContain('<Route path="/safari"            element={<WorldExpeditionsPage type="safari" />} />');
+    const inPage = read('src/components/web_v2/WorldExpeditionsPage.jsx').match(/safari: \{\s*heroImg:\s*'([^']+)'/)?.[1];
+    const inShell = read('scripts/generate-html-shells.mjs').match(/path:\s*'safari',\s*heroImage:\s*'([^']+)'/)?.[1];
+    expect(inPage).toBeTruthy();
+    expect(inShell).toBe(inPage);
+    const v = JSON.parse(read('vercel.json'));   // no longer kept out of search, nor served by the app shell
+    for (const x of [...v.headers, ...v.rewrites]) expect(x.source, x.source).not.toContain('safari');
+  });
+});
+
+describe('the reviews on the safari pages', () => {
+  it('leave out the one about kosher food, and keep at least two', () => {
+    for (const e of live) expect(GOOGLE_REVIEWS_BY_SLUG[e.slug].filter(r => !r.kosher).length, e.slug).toBeGreaterThan(1);
+    expect(GOOGLE_REVIEWS_BY_SLUG['safari-5-days'].filter(r => /כשר/.test(r.text)).every(r => r.kosher)).toBe(true);
+    expect(read('src/components/web_v2/ExpeditionDetail.jsx')).toContain('filter(r => !(programme && r.kosher))');
+  });
+  it('a general safari link opens the list page', () => {
+    const r = JSON.parse(read('vercel.json')).redirects.find(x => x.source === '/expedition/safari');
+    expect(r?.destination).toBe('/safari');
+  });
+});

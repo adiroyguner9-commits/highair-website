@@ -140,11 +140,14 @@ const ANNAPURNA = [
   }
 ];
 
+/* kosher: a review that tells of kosher food. The safaris sold on their own are regular, so their
+   pages leave it out (owner, 19 Dec 2026); the home page still shows it. */
 const SAFARI = [
   {
     "name": "Galit M.",
     "text": "היי-אייר ארגנו לנו טיול ספארי זוגי מושלם בטנזניה. לא היינו צריכים לדאוג לכלום, החל מהמסלול, מקומות הלינה המפנקים, נהג-מדריך מקומי מעולה, וכלים ומצרכים כשרים שטיילו איתנו כדי שיכינו לנו ארוחות ערב, בוקר ולאנצ'בוקס כשרות (צמחוני ודגים) בכל לודג' אליו הגענו בסוף כל יום. תוך כדי הטיול נציגי היי-אייר התעניינו לאורך הדרך, ווידאו שהכל לשביעות רצוננו. כל בעיה טופלה במיידי, תמיד באווירה טובה וחברית. ממליצים בחום רב ומחפשים את ההזדמנות לפעם הבאה...",
-    "rating": 5
+    "rating": 5,
+    "kosher": true
   },
   {
     "name": "Asaf Y.",
@@ -167,6 +170,8 @@ export const GOOGLE_REVIEWS_BY_SLUG = {
   olympus: OLYMPUS,
   kazbek: KAZBEK,
   annapurna: ANNAPURNA,
+  'safari-6-days': SAFARI,
+  'safari-6-days-calving': SAFARI,
   'safari-3-days': SAFARI,
   'safari-5-days': SAFARI,
   'safari-7-days': SAFARI,
@@ -182,6 +187,8 @@ export const GOOGLE_REVIEWS_SUBTITLE = {
   olympus: 'מה כתבו בגוגל מי שטיפסו איתנו לאולימפוס',
   kazbek: 'מה כתבו בגוגל מי שטיפסו איתנו לקזבק',
   annapurna: 'מה כתבו בגוגל מי שהלכו איתנו בסובב אנאפורנה',
+  'safari-6-days': 'מה כתבו בגוגל מי שיצאו איתנו לספארי בטנזניה',
+  'safari-6-days-calving': 'מה כתבו בגוגל מי שיצאו איתנו לספארי בטנזניה',
   'safari-3-days': 'מה כתבו בגוגל מי שיצאו איתנו לספארי בטנזניה',
   'safari-5-days': 'מה כתבו בגוגל מי שיצאו איתנו לספארי בטנזניה',
   'safari-7-days': 'מה כתבו בגוגל מי שיצאו איתנו לספארי בטנזניה',

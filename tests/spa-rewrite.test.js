@@ -2,7 +2,7 @@
 
    Every real page has its own static shell (dist/<path>/index.html, written by
    scripts/generate-html-shells.mjs), so the SPA fallback answers only for the
-   booking pages and the hidden safari hub, both kept out of search. Any other
+   booking pages, kept out of search. Any other
    path gets dist/404.html with a 404 status.
    24 Oct 2026: the fallback used to answer every path with 200, so old Wix URLs
    (/langtang, /post/magnus) looked like real pages with the homepage's title
@@ -24,12 +24,12 @@ const shells = readFileSync('scripts/generate-html-shells.mjs', 'utf8');
 const sitemap = readFileSync('scripts/generate-sitemap.mjs', 'utf8');
 
 describe('SPA fallback rewrite', () => {
-  it('serves the app shell for the booking pages and the hidden safari hub', () => {
-    for (const p of ['/book', '/book/kilimanjaro', '/book/kilimanjaro/rec123', '/safari']) expect(spa(p), p).toBe(true);
+  it('serves the app shell for the booking pages', () => {
+    for (const p of ['/book', '/book/kilimanjaro', '/book/kilimanjaro/rec123']) expect(spa(p), p).toBe(true);
   });
 
   it('does not answer for unknown paths, so they are a real 404', () => {
-    for (const p of ['/langtang', '/pirin', '/post/magnus', '/expedition/no-such-trip', '/blog/no-such-post', '/booking', '/safari-x', '/israel']) {
+    for (const p of ['/langtang', '/pirin', '/post/magnus', '/expedition/no-such-trip', '/blog/no-such-post', '/booking', '/safari-x', '/safari', '/israel']) {
       expect(spa(p), p).toBe(false);
     }
   });
@@ -48,7 +48,7 @@ describe('SPA fallback rewrite', () => {
   it('what the fallback serves is kept out of search, and never listed in the sitemap', () => {
     const rule = VERCEL.headers.find(h => h.source === fallback.source);
     expect(rule.headers.find(x => x.key === 'X-Robots-Tag').value).toBe('noindex, follow');
-    expect(sitemap).not.toMatch(/path: '\/(book|safari)'/);
+    expect(sitemap).not.toMatch(/path: '\/book'/);
   });
 
   it('a 404 page is generated, out of search', () => {

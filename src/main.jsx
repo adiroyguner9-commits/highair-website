@@ -134,7 +134,6 @@ const EverestDiary       = lazy(() => import('./components/web_v2/EverestDiary.j
 const AboutUs            = lazy(() => import('./components/web_v2/AboutUs.jsx'));
 const Shop               = lazy(() => import('./components/web_v2/Shop.jsx'));
 const ContactPage        = lazy(() => import('./components/web_v2/ContactPage.jsx'));
-const SafariPage         = lazy(() => withTrips(import('./components/web_v2/SafariPage.jsx')));
 const BookCall           = lazy(() => import('./components/web_v2/BookCall.jsx'));
 /* Call booking is the Hebrew site's sales path. Abroad the sale runs by e-mail
    and WhatsApp (owner, 5 Nov 2026), so /book on en./de./es. opens the contact
@@ -283,7 +282,7 @@ Promise.all([preHeroOnScreen(), foreignTexts()]).then(() => createRoot(document.
           <Route path="/shop"              element={<Shop />} />
           <Route path="/contact"           element={<ContactPage />} />
           <Route path="/app"               element={<AppPage />} />
-          <Route path="/safari"            element={<SafariPage />} />
+          <Route path="/safari"            element={<WorldExpeditionsPage type="safari" />} />
           <Route path="/trek-match"        element={<TrekMatchRoute />} />
           <Route path="/book"              element={<BookRoute />} />
           <Route path="/book/:slug"        element={<BookRoute />} />
