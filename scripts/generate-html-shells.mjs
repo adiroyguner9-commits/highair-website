@@ -383,7 +383,9 @@ for (const exp of EXPS) {
         '@type':           'BreadcrumbList',
         itemListElement: [
           { '@type': 'ListItem', position: 1, name: 'Home',        item: BASE_URL },
-          { '@type': 'ListItem', position: 2, name: 'Expeditions', item: `${BASE_URL}/expeditions` },
+          exp.type === 'Safari'
+            ? { '@type': 'ListItem', position: 2, name: 'ספארי בטנזניה', item: `${BASE_URL}/safari` }
+            : { '@type': 'ListItem', position: 2, name: 'Expeditions', item: `${BASE_URL}/expeditions` },
           { '@type': 'ListItem', position: 3, name: exp.nameEn || exp.name || exp.nameHe, item: expUrl },
         ],
       },

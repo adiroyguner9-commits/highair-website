@@ -26,7 +26,7 @@ export const config = { api: { bodyParser: false } };
 import { setSecurityHeaders } from './_security.js';
 import { sendDepositWelcome } from './_lib/deposit-welcome.js';
 import { sendBackupAlert } from './_lib/backup-alert.js';   // a safety-net send means the instant one failed
-import { destInfo } from './_lib/dest.js';   // single source of truth for destination → Hebrew name + slug
+import { destInfo, tripIcon } from './_lib/dest.js';   // single source of truth for destination → Hebrew name + slug
 import { tripKey } from './_lib/active-lead.js';   // same-trip test — a call booked for a DIFFERENT destination must not suppress this enquiry's link
 import { isEmailOnlyLead, isEnglishLead, NOT_EMAIL_ONLY_FORMULA } from './_lib/lead-channel.js';   // German/Spanish site: email only; English site: WhatsApp in English
 import { msgNudgeEn, msgNudge2En, msgFollowUpEn, inLeadWindow } from './_lib/lead-en.js';
@@ -105,7 +105,7 @@ function msgNudge(name, expedition, code) {
   /* An unknown destination falls back to "המשלחות שלנו", and "ב" + that read
      "בהמשלחות שלנו". */
   const about = slug !== 'call' ? he : 'המשלחות שלנו';
-  return `${hiHe(name)}, ראינו שהתעניינת ${slug !== 'call' ? 'ב' + about : 'במשלחות שלנו'} עם HighAir 🏔️\n\n`
+  return `${hiHe(name)}, ראינו שהתעניינת ${slug !== 'call' ? 'ב' + about : 'במשלחות שלנו'} עם HighAir ${tripIcon(expedition)}\n\n`
     + `כדי שנוכל לתת לך את כל הפרטים ולבדוק התאמה, נשמח לתאם שיחה קצרה (ללא התחייבות).\n\n`
     + `אפשר לבחור תאריך ושעה שנוחים לך בקישור כאן 👇\n${url}`;
 }

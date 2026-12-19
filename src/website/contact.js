@@ -40,7 +40,7 @@ export const WA_GREETING = {
   es: '¡Hola! Me gustaría saber más sobre las expediciones de HighAir 🏔️',
 };
 export const WA_TRIP = {
-  he: n => `היי! אני מעוניין/ת לשמוע עוד על ${n} 🏔️`,
+  he: n => `היי! אני מעוניין/ת לשמוע עוד על ${n} ${n.startsWith('ספארי') ? '🦁' : '🏔️'}`,   // no mountain on a safari
   en: n => `Hi! I'd love to hear more about ${n} with HighAir 🏔️`,
   de: n => `Hallo! Ich würde gern mehr über ${n} mit HighAir erfahren 🏔️`,
   es: n => `¡Hola! Me gustaría saber más sobre ${n} con HighAir 🏔️`,

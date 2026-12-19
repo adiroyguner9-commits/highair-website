@@ -12,6 +12,7 @@
 
 import { setSecurityHeaders } from './_security.js';
 import { israelCallStamps } from './_lib/iltime.js';
+import { callAbout } from './_lib/dest.js';
 
 /* RFC 5545 §3.3.11 TEXT escaping. Order matters: escape backslash first. */
 function icsEscape(s, max = 200) {
@@ -41,7 +42,7 @@ export default function handler(req, res) {
   const safeExpedition = icsEscape(expedition);
   const desc = en
     ? (safeExpedition ? `Call about: ${safeExpedition}` : 'Call with HighAir Expeditions')
-    : (safeExpedition ? `שיחה לגבי משלחת: ${safeExpedition}` : 'שיחה עם HighAir Expeditions');
+    : (safeExpedition ? callAbout(safeExpedition) : 'שיחה עם HighAir Expeditions');
   const uid  = `${date}T${String(time).replace(':', '')}@highair-expeditions.com`;
 
   const ics = [

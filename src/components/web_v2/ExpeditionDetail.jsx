@@ -464,7 +464,7 @@ export default function ExpeditionDetail() {
          "[למילוי]" into the search result itself. */
       description:   isRtl
         /* a name that already says the country ("קורס טיפוס אלפיני בשוויץ") is not followed by it again */
-        ? `${exp.nameHe}${exp.countryHe && !exp.nameHe.includes(exp.countryHe) ? ' ב' + exp.countryHe : ''}${[filled(exp.elev), filled(exp.days)].filter(Boolean).length ? ' - ' + [filled(exp.elev) && metresText(exp.elev, 'he'), filled(exp.days)].filter(Boolean).join(', ') : ''}. משלחת מלאה הכוללת מדריכים, לינה וציוד, מבית HighAir Expeditions.${filled(exp.priceStr) ? ` החל מ-${exp.priceStr}.` : ''}`
+        ? `${exp.nameHe}${exp.countryHe && !exp.nameHe.includes(exp.countryHe) ? ' ב' + exp.countryHe : ''}${[filled(exp.elev), filled(exp.days)].filter(Boolean).length ? ' - ' + [filled(exp.elev) && metresText(exp.elev, 'he'), filled(exp.days)].filter(Boolean).join(', ') : ''}. ${programme ? 'ספארי פרטי הכולל ג׳יפ, נהג-מדריך, לינה וארוחות' : 'משלחת מלאה הכוללת מדריכים, לינה וציוד'}, מבית HighAir Expeditions.${filled(exp.priceStr) ? ` החל מ-${exp.priceStr}.` : ''}`
         : (filled(loc(exp, 'seoDescription')) || filled(loc(exp, 'desc')) || ''),
       image:         exp.img,
       url:           `/expedition/${exp.slug}`,
@@ -478,7 +478,8 @@ export default function ExpeditionDetail() {
     }),
     breadcrumbList([
       { name: isRtl ? 'בית'       : tx('Home'),        url: '/' },
-      { name: isRtl ? 'משלחות'   : tx('Expeditions'), url: '/#expeditions' },
+      programme ? { name: 'ספארי בטנזניה', url: '/safari' }
+        : { name: isRtl ? 'משלחות'   : tx('Expeditions'), url: '/#expeditions' },
       { name: isRtl ? exp.nameHe : (loc(exp, 'name') || exp.name), url: `/expedition/${exp.slug}` },
     ]),
     faqPage(expFaqItems.slice(0, 8)),

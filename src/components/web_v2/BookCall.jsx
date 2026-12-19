@@ -94,7 +94,7 @@ export default function BookCall() {
       ? tx(
       "Pick a time that works for you and our team will call to answer every question about your expedition."
     )
-      : 'בחרו זמן שנוח לכם והצוות שלנו יחזור אליכם בשיחה לענות על כל שאלה לגבי המשלחת.',
+      : `בחרו זמן שנוח לכם והצוות שלנו יחזור אליכם בשיחה לענות על כל שאלה לגבי ${exp?.type === 'Safari' ? 'הספארי' : 'המשלחת'}.`,
     canonicalPath: exp ? `/book/${exp.slug}` : '/book',
   });
 

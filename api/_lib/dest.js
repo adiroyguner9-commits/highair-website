@@ -98,6 +98,13 @@ export function destHe(expedition) {
   return info.slug === 'call' ? (String(expedition || '').trim() || 'HighAir Expeditions') : info.he;
 }
 
+/* A safari on its own (19 Dec 2026) is not an expedition and has no mountain: the customer messages
+   took their words from the climbs. `expedition` in any form, our key or the Hebrew name. */
+export const isSafari = expedition => /^Safari/.test(destKey(expedition));
+export const tripIcon = expedition => (isSafari(expedition) ? '🦁' : '🏔️');
+/* "שיחה לגבי משלחת: טיפוס לקזבק", "שיחה לגבי ספארי 5 ימים": the call in the customer's calendar */
+export const callAbout = name => (isSafari(name) ? `שיחה לגבי ${name}` : `שיחה לגבי משלחת: ${name}`);
+
 /* English name, for the staff email about a lead from abroad (owner, 6 Nov
    2026: "רק לידים מחו״ל באנגלית"). '' when nothing names a known destination
    and the value is Hebrew; an unmapped English value is shown as is. */

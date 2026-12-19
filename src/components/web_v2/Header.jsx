@@ -643,6 +643,8 @@ function MobileMenu({ navigate, closeMenu, handleNavigation, links }) {
        ? (isEn ? tx("View all treks in Israel") : 'צפו בכל הטרקים בארץ')
        : link.megaType === 'climbs'
          ? (isEn ? tx("View all expeditions") : 'צפו בכל המשלחות')
+         : link.megaType === 'safari'
+         ? 'צפו בכל טיולי הספארי'   /* Hebrew site only (HIDDEN_ON_EN) */
          : (isEn ? tx("View all world treks") : 'צפו בכל הטרקים בעולם')}
      </a>
      )}
@@ -795,6 +797,9 @@ function MobileMenu({ navigate, closeMenu, handleNavigation, links }) {
  );
 }
 
+/* A safari is searched by its parks, which its name does not say */
+const SAFARI_PARKS = 'סרנגטי נגורונגורו טרנגירי serengeti ngorongoro tarangire';
+
 function SearchModal({ onClose }) {
  const [query, setQuery] = useState('');
  const { i18n } = useTranslation();
@@ -832,7 +837,8 @@ function SearchModal({ onClose }) {
  return (exp.name?.toLowerCase().includes(q) ||
  exp.nameHe?.includes(query) ||
  loc(exp, "name")?.toLowerCase().includes(q) ||
- exp.country?.toLowerCase().includes(q) || exp.countryHe?.includes(query));
+ exp.country?.toLowerCase().includes(q) || exp.countryHe?.includes(query) ||
+ (exp.type === 'Safari' && SAFARI_PARKS.includes(q)));
  }),
  ...israelResults,
  ].slice(0, 7);
@@ -917,7 +923,7 @@ function SearchModal({ onClose }) {
    fontSize: '13px', color: '#6B6B8A',
    fontFamily: "'Ploni', sans-serif", marginTop: '1px',
    }}>
-   {isRtl ? exp.countryHe : (loc(exp, 'country') || exp.country)} · {metresText(exp.elev, isRtl ? 'he' : 'en') || exp.elev}
+   {isRtl ? exp.countryHe : (loc(exp, 'country') || exp.country)}{exp.elev ? ` · ${metresText(exp.elev, isRtl ? 'he' : 'en') || exp.elev}` : ''}
    </div>
    </div>
    <span style={{ fontSize: '13px', color: '#A78BFA', flexShrink: 0 }}>

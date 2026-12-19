@@ -69,7 +69,7 @@ function generateICS({ date, time, name, expedition, en = false }) {
   const safeExpedition = icsEscape(expedition);
   const desc = en
     ? (safeExpedition ? `Call about: ${safeExpedition}` : 'Call with HighAir Expeditions')
-    : (safeExpedition ? `שיחה לגבי משלחת: ${safeExpedition}` : 'שיחה עם HighAir Expeditions');
+    : (safeExpedition ? callAbout(safeExpedition) : 'שיחה עם HighAir Expeditions');
   return [
     'BEGIN:VCALENDAR',
     'VERSION:2.0',
@@ -137,7 +137,7 @@ function googleCalUrl({ date, time, name, expedition, en = false }) {
     text:    en ? 'Call with HighAir Expeditions' : 'שיחה עם HighAir Expeditions',
     dates:   `${dtStart}/${dtEnd}`,
     ctz:     'Asia/Jerusalem',
-    details: expedition ? (en ? `Expedition: ${expedition}` : `משלחת: ${expedition}`) : 'HighAir Expeditions',
+    details: expedition ? (en ? `Expedition: ${expedition}` : isSafari(expedition) ? callAbout(expedition) : `משלחת: ${expedition}`) : 'HighAir Expeditions',
   });
   return `https://calendar.google.com/calendar/render?${params}`;
 }
@@ -196,7 +196,7 @@ import { whatsappVerdict, isEnglishLead, siteLanguageOf, ENGLISH_LEAD_AGENT, CHA
 import { msgBookedEn, formatDateEn } from './_lib/lead-en.js';
 import { KILI_ROTA_FIELD, nextKiliAgent, kiliRotaStamp, callsAgentFor } from './_lib/kiliRota.js';
 import { normalizePhone, phoneIsValid, phoneError, fieldPhone } from './_lib/phone.js';
-import { destHe, destInfo, destEn } from './_lib/dest.js';
+import { destHe, destInfo, destEn, tripIcon, callAbout, isSafari } from './_lib/dest.js';
 import { withFlag } from './_lib/dest-flag.js';
 import { hiHe } from './_lib/name.js';   // WhatsApp greeting — first name only
 import { israelNow, yomTovName, halfDayName, HALF_DAY_END, israelCallStamps, dmy } from './_lib/iltime.js';
@@ -779,7 +779,7 @@ export default async function handler(req, res) {
       const clientNum = toIntlIL(phone);
       const waMessage = englishLead
         ? msgBookedEn(name, expedition, date, time)   // names only a destination it knows (./_lib/lead-en.js)
-        : `${hiHe(name)} 👋🏼\n\nהשיחה שלך לגבי ${expeditionHe} שוריינה בהצלחה! 🏔️\n\n🗓️ מתי? ${formatDateHe(date)}\n⏰ שעה: ${time}\n\nאנחנו נתקשר אליך בזמן שנקבע. מצפים לשוחח איתך! 😁`;
+        : `${hiHe(name)} 👋🏼\n\nהשיחה שלך לגבי ${expeditionHe} שוריינה בהצלחה! ${tripIcon(expeditionHe)}\n\n🗓️ מתי? ${formatDateHe(date)}\n⏰ שעה: ${time}\n\nאנחנו נתקשר אליך בזמן שנקבע. מצפים לשוחח איתך! 😁`;
       const gaRes = await greenFetch(
         'sendMessage',
         {

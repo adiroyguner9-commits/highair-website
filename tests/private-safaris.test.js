@@ -3,7 +3,8 @@
 import { describe, it, expect, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { EXPS } from '../src/data/mockData.js';
-import { destKey, destInfo } from '../api/_lib/dest.js';
+import { destKey, destInfo, tripIcon, callAbout } from '../api/_lib/dest.js';
+import { waTripMessage } from '../src/utils/waIntent.js';
 import { FAQ_BY_SLUG } from '../src/data/faqData.js';
 import { GOOGLE_REVIEWS_BY_SLUG } from '../src/data/googleReviews.js';
 
@@ -66,6 +67,32 @@ describe('the private safaris', () => {
     expect(inShell).toBe(inPage);
     const v = JSON.parse(read('vercel.json'));   // no longer kept out of search, nor served by the app shell
     for (const x of [...v.headers, ...v.rewrites]) expect(x.source, x.source).not.toContain('safari');
+  });
+});
+
+/* Owner, 19 Dec 2026: the phone menu said "צפו בכל הטרקים בעולם" over the safaris */
+describe('a safari is never called a trek or an expedition', () => {
+  it('the phone menu has a line of its own for every section', () => {
+    const line = read('src/components/web_v2/Header.jsx').match(/link\.megaType === 'safari'\s*\? '([^']+)'/)?.[1];
+    expect(line).toBe('צפו בכל טיולי הספארי');
+  });
+  it('what Google reads: its own description, under the safari list', () => {
+    const page = read('src/components/web_v2/ExpeditionDetail.jsx');
+    expect(page).toContain("programme ? 'ספארי פרטי הכולל ג׳יפ, נהג-מדריך, לינה וארוחות'");
+    expect(page).toContain("programme ? { name: 'ספארי בטנזניה', url: '/safari' }");
+    expect(read('scripts/generate-html-shells.mjs')).toContain("position: 2, name: 'ספארי בטנזניה', item: `${BASE_URL}/safari`");
+  });
+  it('the messages: no mountain, and the call is about the safari', () => {
+    for (const e of live) {
+      expect(tripIcon(e.nameHe), e.slug).toBe('🦁');
+      expect(tripIcon(destKey(e.nameHe)), e.slug).toBe('🦁');
+      expect(callAbout(destInfo(e.nameHe).he), e.slug).toMatch(/^שיחה לגבי ספארי/);
+      expect(waTripMessage(`/expedition/${e.slug}`), e.slug).toBe(`היי! אני מעוניין/ת לשמוע עוד על ${e.nameHe} 🦁`);
+    }
+    expect(waTripMessage('/safari')).toBe('היי! אני מעוניין/ת לשמוע עוד על ספארי בטנזניה 🦁');
+    for (const k of ['Kilimanjaro', 'טיפוס לקזבק', 'Swiss Alps', '']) expect(tripIcon(k), k).toBe('🏔️');
+    expect(callAbout('טיפוס לקזבק')).toBe('שיחה לגבי משלחת: טיפוס לקזבק');
+    expect(waTripMessage('/expedition/kazbek')).toContain('🏔️');
   });
 });
 

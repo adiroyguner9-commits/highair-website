@@ -115,6 +115,7 @@ export function reportWaIntent(token = '') {
 const WA_GENERIC = Object.values(WA_GREETING);
 
 export function waTripMessage(pathname, lang = 'he') {
+  if (lang === 'he' && /^\/safari\/?$/.test(String(pathname || ''))) return WA_TRIP.he('ספארי בטנזניה');   // the safari list page
   const m = String(pathname || '').match(/^\/(?:expedition|book)\/([^/?#]+)/);
   const exp = m ? NAV_EXPS.find(e => e.slug === m[1]) : null;
   if (!exp) return '';
