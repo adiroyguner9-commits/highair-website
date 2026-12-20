@@ -496,7 +496,13 @@ export default async function handler(req, res) {
          Refused only when we can PROVE the clash: a destination nobody covers
          (an unusual expedition string, a lead with none) tells us nothing about
          who is free, so it goes through exactly as before. */
-      if (isStaffBooking && !anyoneFree && coversFor(callAgents, expedition).length) {
+      /* The lead's own agent being free is enough, as it is for a customer just above: an agent may
+         hold a call about a trip they are not on the list for. Eldar Solomon is out of the Kilimanjaro
+         queue, and a lead of his who turns to Kilimanjaro stays his (owner, 20 Dec 2026). */
+      const staffOwn = isStaffBooking && !anyoneFree
+        ? await bookingAgent({ base: BASE, token: TOKEN, phone }).catch(() => '') : '';
+      const ownFree = !!staffOwn && !busyNow.get(time)?.unknown && !busyNow.get(time)?.owners.has(agentKey(staffOwn));
+      if (isStaffBooking && !anyoneFree && !ownFree && coversFor(callAgents, expedition).length) {
         console.warn(`[book-slot] staff booking refused: every agent covering ${expedition} is on a call at ${date} ${time}`);
         return res.status(409).json({ error: 'agents_all_busy' });
       }
