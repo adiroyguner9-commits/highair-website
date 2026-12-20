@@ -108,6 +108,12 @@ export function msgDepositAEn(name, personalArea) {
     + `To move ahead, sign in to your personal area here, choose the destination and dates you registered for, and upload a photo of a valid passport 👇\n${personalArea}`;
 }
 
+/* A day after the deposit, still not registered in the app (./register-reminder.js). */
+export function msgRegisterReminderEn(name, registerUrl) {
+  return `Hi ${firstName(name)}, how are you?\n\n`
+    + `A quick reminder to complete your registration here, so we can move ahead 👇🏼\n${registerUrl}`;
+}
+
 export function msgBookedEn(name, expedition, date, time) {
   return `Hi ${firstName(name)} 👋🏼\n\nYour call about ${about(expedition)} is booked! 🏔️\n\n`
     + `🗓️ When? ${formatDateEn(date)}\n⏰ Time: ${time} (Israel time)\n\n`

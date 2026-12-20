@@ -6,6 +6,7 @@
  *   #3  Nudge      — a form lead that hasn't booked a call, 10 min after submit
  *   #4  Follow-up  — 4 days after a lead is moved to Stage "Call Done"
  *   #5  Deposit A  — a lead moved to Stage "Deposit A Paid" (closing)
+ *   #6  Register   — paid Deposit A a day ago and has not registered in the app
  *
  * Each send flips a per-lead flag so nobody is messaged twice:
  *   Nudge Sent / Follow-Up Sent / Deposit A Notified   (checkboxes)
@@ -25,6 +26,7 @@ export const config = { api: { bodyParser: false } };
 
 import { setSecurityHeaders } from './_security.js';
 import { sendDepositWelcome } from './_lib/deposit-welcome.js';
+import { runRegisterReminder } from './_lib/register-reminder.js';   // paid, and a day later still not registered
 import { sendBackupAlert } from './_lib/backup-alert.js';   // a safety-net send means the instant one failed
 import { destInfo, tripIcon } from './_lib/dest.js';   // single source of truth for destination → Hebrew name + slug
 import { tripKey } from './_lib/active-lead.js';   // same-trip test — a call booked for a DIFFERENT destination must not suppress this enquiry's link
@@ -600,6 +602,14 @@ export default async function handler(req, res) {
       if (out.waSent) backupSends.push(backupItem('deposit', rec));
     }
   } catch (e) { result.errors.push('depositA: ' + e.message); }
+
+  /* ── #6 REGISTRATION REMINDER ── paid a day ago, no registration in the app ── */
+  try {
+    const reg = await runRegisterReminder({ queryLeads, patchLead, base: BASE, token: TOKEN, nowMs, max: MAX_SENDS_PER_RUN });
+    const { errors, ...counts } = reg;
+    if (Object.values(counts).some(Boolean)) result.registerReminder = counts;
+    result.errors.push(...errors.map(e => 'registerReminder: ' + e));
+  } catch (e) { result.errors.push('registerReminder: ' + e.message); }
 
   /* Every message above that only the safety net sent: the instant path failed. */
   if (backupSends.length) result.backupAlert = (await sendBackupAlert(backupSends)) ? backupSends.length : 'not sent';
