@@ -23,7 +23,7 @@ async function groupsFor(language) {
 
 describe('the private safaris', () => {
   it('each programme is its own trip, short to long, in the safari lists only', async () => {
-    expect(live.map(e => e.slug)).toEqual(['safari-5-days', 'safari-6-days', 'safari-6-days-calving']);
+    expect(live.map(e => e.slug)).toEqual(['safari-5-days', 'safari-7-days-calving']);
     const g = await groupsFor('he');
     expect(g.HOME_SAFARIS.map(e => e.slug)).toEqual(live.map(e => e.slug));
     expect(g.MENU_SAFARIS.flatMap(x => x.exps.map(e => e.slug))).toEqual(live.map(e => e.slug));
@@ -40,6 +40,8 @@ describe('the private safaris', () => {
   });
   it('the price goes down as the jeep fills, and "from" is the lowest of them', () => {
     for (const e of live) {
+      /* the 7 days went up before the supplier's price (owner, 20 Dec 2026): then no price is written anywhere */
+      if (!e.prices.length) { expect([e.price, e.priceStr], e.slug).toEqual([0, '']); expect(JSON.stringify([e.desc, e.seoDescription]), e.slug).not.toContain('$'); continue; }
       expect(e.prices.map(p => p[0]), e.slug).toEqual([2, 3, 4, 5, 6]);
       const usd = e.prices.map(p => p[1]);
       expect([...usd].sort((a, b) => b - a), e.slug).toEqual(usd);

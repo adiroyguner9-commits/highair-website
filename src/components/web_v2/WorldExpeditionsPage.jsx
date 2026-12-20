@@ -68,7 +68,7 @@ const CONFIG = {
     subEn:     'A private safari in the Serengeti, Ngorongoro and Tarangire. You choose how long and when.',
     seoTitleHe: 'HighAir Expeditions | ספארי בטנזניה',
     seoTitleEn: 'Tanzania Safari | HighAir Expeditions',
-    seoDescHe:  'ספארי פרטי בטנזניה עם HighAir: 5 או 6 ימים בסרנגטי, במכתש נגורונגורו ובטרנגירי, עם ג׳יפ ונהג-מדריך שלכם בלבד ובתאריך שאתם בוחרים. החל מ-$2800 לאדם.',
+    seoDescHe:  'ספארי פרטי בטנזניה עם HighAir: 5 או 7 ימים בסרנגטי, במכתש נגורונגורו ובטרנגירי, עם ג׳יפ ונהג-מדריך שלכם בלבד ובתאריך שאתם בוחרים. החל מ-$2800 לאדם.',
     seoDescEn:  'A private Tanzania safari with HighAir: the Serengeti, the Ngorongoro crater and Tarangire, with your own jeep and driver-guide, on the date you choose.',
   },
 };

@@ -1735,150 +1735,162 @@
    "h": 1400
   }
  ],
- "safari-6-days-calving": [
+ "safari-7-days": [
   {
-   "src": "/images/gallery/safari-6-days-calving/1.webp",
-   "thumb": "/images/gallery/safari-6-days-calving/thumbs/1.webp",
+   "src": "/images/gallery/safari-7-days/21.webp",
+   "thumb": "/images/gallery/safari-7-days/thumbs/21.webp",
+   "w": 1400,
+   "h": 933
+  },
+  {
+   "src": "/images/gallery/safari-7-days/22.webp",
+   "thumb": "/images/gallery/safari-7-days/thumbs/22.webp",
+   "w": 1400,
+   "h": 933
+  },
+  {
+   "src": "/images/gallery/safari-7-days/23.webp",
+   "thumb": "/images/gallery/safari-7-days/thumbs/23.webp",
+   "w": 1400,
+   "h": 933
+  },
+  {
+   "src": "/images/gallery/safari-7-days/24.webp",
+   "thumb": "/images/gallery/safari-7-days/thumbs/24.webp",
+   "w": 1400,
+   "h": 933
+  },
+  {
+   "src": "/images/gallery/safari-7-days/25.webp",
+   "thumb": "/images/gallery/safari-7-days/thumbs/25.webp",
+   "w": 1400,
+   "h": 933
+  },
+  {
+   "src": "/images/gallery/safari-7-days/26.webp",
+   "thumb": "/images/gallery/safari-7-days/thumbs/26.webp",
+   "w": 1400,
+   "h": 788
+  },
+  {
+   "src": "/images/gallery/safari-7-days/27.webp",
+   "thumb": "/images/gallery/safari-7-days/thumbs/27.webp",
+   "w": 1400,
+   "h": 933
+  },
+  {
+   "src": "/images/gallery/safari-7-days/28.webp",
+   "thumb": "/images/gallery/safari-7-days/thumbs/28.webp",
    "w": 1400,
    "h": 904
   },
   {
-   "src": "/images/gallery/safari-6-days-calving/2.webp",
-   "thumb": "/images/gallery/safari-6-days-calving/thumbs/2.webp",
+   "src": "/images/gallery/safari-7-days/29.webp",
+   "thumb": "/images/gallery/safari-7-days/thumbs/29.webp",
    "w": 1400,
    "h": 933
   },
   {
-   "src": "/images/gallery/safari-6-days-calving/3.webp",
-   "thumb": "/images/gallery/safari-6-days-calving/thumbs/3.webp",
-   "w": 1400,
-   "h": 1120
-  },
-  {
-   "src": "/images/gallery/safari-6-days-calving/4.webp",
-   "thumb": "/images/gallery/safari-6-days-calving/thumbs/4.webp",
-   "w": 1374,
-   "h": 1206
-  },
-  {
-   "src": "/images/gallery/safari-6-days-calving/5.webp",
-   "thumb": "/images/gallery/safari-6-days-calving/thumbs/5.webp",
+   "src": "/images/gallery/safari-7-days/30.webp",
+   "thumb": "/images/gallery/safari-7-days/thumbs/30.webp",
    "w": 1400,
    "h": 935
   },
   {
-   "src": "/images/gallery/safari-6-days-calving/6.webp",
-   "thumb": "/images/gallery/safari-6-days-calving/thumbs/6.webp",
-   "w": 1400,
-   "h": 935
-  },
-  {
-   "src": "/images/gallery/safari-6-days-calving/7.webp",
-   "thumb": "/images/gallery/safari-6-days-calving/thumbs/7.webp",
-   "w": 1400,
-   "h": 933
-  },
-  {
-   "src": "/images/gallery/safari-6-days-calving/8.webp",
-   "thumb": "/images/gallery/safari-6-days-calving/thumbs/8.webp",
-   "w": 1400,
-   "h": 933
-  },
-  {
-   "src": "/images/gallery/safari-6-days-calving/9.webp",
-   "thumb": "/images/gallery/safari-6-days-calving/thumbs/9.webp",
+   "src": "/images/gallery/safari-7-days/31.webp",
+   "thumb": "/images/gallery/safari-7-days/thumbs/31.webp",
    "w": 933,
    "h": 1400
   },
   {
-   "src": "/images/gallery/safari-6-days-calving/10.webp",
-   "thumb": "/images/gallery/safari-6-days-calving/thumbs/10.webp",
-   "w": 934,
-   "h": 1400
-  },
-  {
-   "src": "/images/gallery/safari-6-days-calving/11.webp",
-   "thumb": "/images/gallery/safari-6-days-calving/thumbs/11.webp",
+   "src": "/images/gallery/safari-7-days/32.webp",
+   "thumb": "/images/gallery/safari-7-days/thumbs/32.webp",
    "w": 933,
    "h": 1400
   },
   {
-   "src": "/images/gallery/safari-6-days-calving/12.webp",
-   "thumb": "/images/gallery/safari-6-days-calving/thumbs/12.webp",
+   "src": "/images/gallery/safari-7-days/33.webp",
+   "thumb": "/images/gallery/safari-7-days/thumbs/33.webp",
+   "w": 933,
+   "h": 1400
+  },
+  {
+   "src": "/images/gallery/safari-7-days/34.webp",
+   "thumb": "/images/gallery/safari-7-days/thumbs/34.webp",
    "w": 933,
    "h": 1400
   }
  ],
- "safari-7-days": [
+ "safari-7-days-calving": [
   {
-   "src": "/images/gallery/safari-7-days/1.webp",
-   "thumb": "/images/gallery/safari-7-days/thumbs/1.webp",
+   "src": "/images/gallery/safari-7-days-calving/1.webp",
+   "thumb": "/images/gallery/safari-7-days-calving/thumbs/1.webp",
+   "w": 1400,
+   "h": 904
+  },
+  {
+   "src": "/images/gallery/safari-7-days-calving/2.webp",
+   "thumb": "/images/gallery/safari-7-days-calving/thumbs/2.webp",
    "w": 1400,
    "h": 933
   },
   {
-   "src": "/images/gallery/safari-7-days/2.webp",
-   "thumb": "/images/gallery/safari-7-days/thumbs/2.webp",
+   "src": "/images/gallery/safari-7-days-calving/3.webp",
+   "thumb": "/images/gallery/safari-7-days-calving/thumbs/3.webp",
    "w": 1400,
-   "h": 933
+   "h": 1120
   },
   {
-   "src": "/images/gallery/safari-7-days/3.webp",
-   "thumb": "/images/gallery/safari-7-days/thumbs/3.webp",
-   "w": 1400,
-   "h": 933
+   "src": "/images/gallery/safari-7-days-calving/4.webp",
+   "thumb": "/images/gallery/safari-7-days-calving/thumbs/4.webp",
+   "w": 1374,
+   "h": 1206
   },
   {
-   "src": "/images/gallery/safari-7-days/4.webp",
-   "thumb": "/images/gallery/safari-7-days/thumbs/4.webp",
-   "w": 1400,
-   "h": 933
-  },
-  {
-   "src": "/images/gallery/safari-7-days/5.webp",
-   "thumb": "/images/gallery/safari-7-days/thumbs/5.webp",
+   "src": "/images/gallery/safari-7-days-calving/5.webp",
+   "thumb": "/images/gallery/safari-7-days-calving/thumbs/5.webp",
    "w": 1400,
    "h": 935
   },
   {
-   "src": "/images/gallery/safari-7-days/6.webp",
-   "thumb": "/images/gallery/safari-7-days/thumbs/6.webp",
+   "src": "/images/gallery/safari-7-days-calving/6.webp",
+   "thumb": "/images/gallery/safari-7-days-calving/thumbs/6.webp",
+   "w": 1400,
+   "h": 935
+  },
+  {
+   "src": "/images/gallery/safari-7-days-calving/7.webp",
+   "thumb": "/images/gallery/safari-7-days-calving/thumbs/7.webp",
    "w": 1400,
    "h": 933
   },
   {
-   "src": "/images/gallery/safari-7-days/7.webp",
-   "thumb": "/images/gallery/safari-7-days/thumbs/7.webp",
+   "src": "/images/gallery/safari-7-days-calving/8.webp",
+   "thumb": "/images/gallery/safari-7-days-calving/thumbs/8.webp",
+   "w": 1400,
+   "h": 933
+  },
+  {
+   "src": "/images/gallery/safari-7-days-calving/9.webp",
+   "thumb": "/images/gallery/safari-7-days-calving/thumbs/9.webp",
    "w": 933,
    "h": 1400
   },
   {
-   "src": "/images/gallery/safari-7-days/8.webp",
-   "thumb": "/images/gallery/safari-7-days/thumbs/8.webp",
+   "src": "/images/gallery/safari-7-days-calving/10.webp",
+   "thumb": "/images/gallery/safari-7-days-calving/thumbs/10.webp",
+   "w": 934,
+   "h": 1400
+  },
+  {
+   "src": "/images/gallery/safari-7-days-calving/11.webp",
+   "thumb": "/images/gallery/safari-7-days-calving/thumbs/11.webp",
    "w": 933,
    "h": 1400
   },
   {
-   "src": "/images/gallery/safari-7-days/9.webp",
-   "thumb": "/images/gallery/safari-7-days/thumbs/9.webp",
-   "w": 933,
-   "h": 1400
-  },
-  {
-   "src": "/images/gallery/safari-7-days/10.webp",
-   "thumb": "/images/gallery/safari-7-days/thumbs/10.webp",
-   "w": 933,
-   "h": 1400
-  },
-  {
-   "src": "/images/gallery/safari-7-days/11.webp",
-   "thumb": "/images/gallery/safari-7-days/thumbs/11.webp",
-   "w": 933,
-   "h": 1400
-  },
-  {
-   "src": "/images/gallery/safari-7-days/12.webp",
-   "thumb": "/images/gallery/safari-7-days/thumbs/12.webp",
+   "src": "/images/gallery/safari-7-days-calving/12.webp",
+   "thumb": "/images/gallery/safari-7-days-calving/thumbs/12.webp",
    "w": 933,
    "h": 1400
   }

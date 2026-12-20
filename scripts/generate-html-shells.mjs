@@ -306,7 +306,7 @@ const { FAQ_BY_SLUG, makeDefaultFaq, makeDefaultFaqEn, notesWithExperience } = a
 const faqFor = exp => (FAQ_BY_SLUG[exp.slug]?.he?.length ? FAQ_BY_SLUG[exp.slug].he : makeDefaultFaq(exp.groupCapacity || 15, exp.experienceHe, exp));
 const faqForEn = exp => (FAQ_BY_SLUG[exp.slug]?.en?.length ? FAQ_BY_SLUG[exp.slug].en : makeDefaultFaqEn(exp.groupCapacity || 15, exp.experienceEn, exp));
 /* A trip has an English page when it is live and its English copy exists */
-const EN_HIDDEN = new Set(['sinai', 'elbrus', 'safari-5-days', 'safari-6-days', 'safari-6-days-calving', 'safari-7-days']);   /* = HIDDEN_ON_EN in src/data/expeditionGroups.js */
+const EN_HIDDEN = new Set(['sinai', 'elbrus', 'safari-5-days', 'safari-6-days', 'safari-7-days-calving', 'safari-7-days']);   /* = HIDDEN_ON_EN in src/data/expeditionGroups.js */
 const hasEnglish = exp => exp.live !== false && !EN_HIDDEN.has(exp.slug) && Boolean(exp.seoTitleEn && exp.descEn);
 let expCount = 0;
 let enCount = 0;
@@ -943,7 +943,7 @@ const staticPages = [
     textSub: 'ספארי פרטי בסרנגטי, בנגורונגורו ובטרנגירי. אתם בוחרים כמה ימים ומתי יוצאים.',   // CONFIG.safari.subHe
     textExps: () => safariExps,
     title: 'HighAir Expeditions | ספארי בטנזניה',
-    desc:  'ספארי פרטי בטנזניה עם HighAir: 5 או 6 ימים בסרנגטי, במכתש נגורונגורו ובטרנגירי, עם ג׳יפ ונהג-מדריך שלכם בלבד ובתאריך שאתם בוחרים. החל מ-$2800 לאדם.',
+    desc:  'ספארי פרטי בטנזניה עם HighAir: 5 או 7 ימים בסרנגטי, במכתש נגורונגורו ובטרנגירי, עם ג׳יפ ונהג-מדריך שלכם בלבד ובתאריך שאתם בוחרים. החל מ-$2800 לאדם.',
     jsonLd: SAFARI_JSONLD,
   }] : []),
   /* The legal pages. They had no shell, so the raw HTML carried the homepage's

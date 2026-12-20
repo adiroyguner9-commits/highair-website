@@ -158,7 +158,7 @@ console.log(`    Israel      : ${israelSlugs.length}`);
    magazine; German and Spanish carry their core pages (src/website/sites.js). */
 const SITES = await import(path.join(ROOT, 'src/website/sites.js'));
 const { BLOG_LANGS } = await import(path.join(ROOT, 'src/website/blogLangs.js'));
-const EN_HIDDEN = new Set(['sinai', 'elbrus', 'safari-5-days', 'safari-6-days', 'safari-6-days-calving', 'safari-7-days']);
+const EN_HIDDEN = new Set(['sinai', 'elbrus', 'safari-5-days', 'safari-6-days', 'safari-7-days-calving', 'safari-7-days']);
 const enTrips = EXPS.filter(e => e.live !== false && e.slug && !e.teaser && !EN_HIDDEN.has(e.slug) && e.seoTitleEn && e.descEn).map(e => `/expedition/${e.slug}`);
 const EN_COURSE = EXPS.some(e => isLiveCourse(e) && !EN_HIDDEN.has(e.slug) && e.seoTitleEn && e.descEn);
 const enPages = ['/', '/treks', '/climbs', ...(EN_COURSE ? ['/courses'] : []), '/blog', '/about', '/contact', '/app', '/annual-plan', ...enTrips,

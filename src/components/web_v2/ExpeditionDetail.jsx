@@ -1883,7 +1883,24 @@ export default function ExpeditionDetail() {
                   })}
                 </div>
               </div>
-              <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, 1fr)', gap: '12px' }}>
+              {programme.prices.length === 0 && (
+                /* The programme is on sale before its price is set (owner, 20 Dec 2026): the same row, with the way to ask */
+                <div style={{
+                  display: 'flex', flexDirection: isMobile ? 'column' : 'row', alignItems: isMobile ? 'stretch' : 'center', justifyContent: 'space-between', gap: '14px',
+                  border: '1px solid #E9E7F3', borderRadius: RADIUS.lg, padding: isMobile ? '16px' : '16px 20px', background: '#fff', direction: dir, boxShadow: '0 1px 4px rgba(0,0,0,0.04)',
+                }}>
+                  <div>
+                    <div style={{ fontFamily: "'Ploni', sans-serif", fontSize: isMobile ? '15px' : '17px', fontWeight: 800, color: '#0A0818', lineHeight: 1.3 }}>המחיר לעונה הקרובה יתפרסם בקרוב</div>
+                    <div style={{ fontFamily: "'Ploni', sans-serif", fontSize: '14px', color: '#6B6B8A', lineHeight: 1.6, marginTop: '4px' }}>השאירו פרטים ונחזור אליכם עם המחיר לפי מספר המשתתפים והתאריך שבחרתם.</div>
+                  </div>
+                  <button type="button" onClick={() => goToForm('departure_details')}
+                    style={{
+                      background: COLOR.primary, color: 'white', border: 'none', borderRadius: RADIUS.full, padding: '12px 22px', flexShrink: 0,
+                      fontFamily: "'Ploni', sans-serif", fontSize: '14px', fontWeight: 700, cursor: 'pointer', whiteSpace: 'nowrap',
+                    }}>לפרטים ←</button>
+                </div>
+              )}
+              <div style={{ display: programme.prices.length ? 'grid' : 'none', gridTemplateColumns: isMobile ? '1fr' : 'repeat(2, 1fr)', gap: '12px' }}>
                 {programme.prices.map(([n, usd]) => (
                   <div key={n} style={{
                     display: isMobile ? 'flex' : 'grid', justifyContent: isMobile ? 'space-between' : undefined,
@@ -2626,8 +2643,8 @@ export default function ExpeditionDetail() {
     scardus: ['/images/gallery/scardus/3.webp', '50% 50%'],
     'safari-5-days': ['/images/gallery/safari-5-days/3.webp', '50% 62%'],
     'safari-6-days': ['/images/gallery/safari-6-days/3.webp', '50% 50%'],
-    'safari-6-days-calving': ['/images/gallery/safari-6-days-calving/2.webp', '50% 60%'],
-    'safari-7-days': ['/images/gallery/safari-7-days/2.webp', '50% 62%'],
+    'safari-7-days-calving': ['/images/gallery/safari-7-days-calving/2.webp', '50% 60%'],
+    'safari-7-days': ['/images/gallery/safari-7-days/22.webp', '50% 50%'],
   };
   const photoBand = (() => {
     if (isSafariExp) return null;
@@ -2869,7 +2886,7 @@ export default function ExpeditionDetail() {
               { IconComp: ClockIcon, label: isRtl ? 'משך התכנית' : tx("Duration"),  value: isRtl ? filled(exp.days) : (filled(loc(exp, "days")) || filled(exp.days)) },
               { IconComp: TreeIcon,  label: isRtl ? 'שמורות טבע' : tx("Reserves"),  value: filled(isRtl ? exp.reserves : (loc(exp, 'reserves') || exp.reserves)) },
               { IconComp: LionIcon,  label: isRtl ? 'חיות בר' : tx("Wildlife"),     value: filled(isRtl ? exp.wildlife : loc(exp, "wildlife")) },
-              { IconComp: TagIcon,   label: isRtl ? 'עלות' : tx("Price"),           value: filled(exp.priceStr) ? (isRtl ? `החל מ-${exp.priceStr}` : tx("From {0}", [exp.priceStr])) : null, go: !!filled(exp.priceStr) },
+              { IconComp: TagIcon,   label: isRtl ? 'עלות' : tx("Price"),           value: filled(exp.priceStr) ? (isRtl ? `החל מ-${exp.priceStr}` : tx("From {0}", [exp.priceStr])) : programme ? 'בקרוב' : null, go: !!filled(exp.priceStr) || !!programme },
             ].filter(x => x.value)
             : [
             /* A draft with no altitude yet has elevNum 0, and `${0}m` renders
