@@ -75,6 +75,7 @@ export const POST_DEST = {
   /* no one destination */
   'trek-training-guide': 'prep',
   'seven-summits-guide': 'prep',
+  'elbrus-kazbek-or-kilimanjaro': 'prep',
 };
 
 const GUIDES = 'מדריכים';

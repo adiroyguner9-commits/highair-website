@@ -36,6 +36,10 @@ export const BLOG_LANGS = {
   "he",
   "en"
  ],
+ "elbrus-kazbek-or-kilimanjaro": [
+  "he",
+  "en"
+ ],
  "trek-training-guide": [
   "he",
   "en"
