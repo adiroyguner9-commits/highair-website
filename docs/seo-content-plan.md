@@ -133,7 +133,7 @@ One row per query we want to rank for; `GSC` = average position and clicks in th
 | Query | Page that should rank | GSC (date) | Next step |
 |-------|-----------------------|------------|-----------|
 | קלימנגרו | /expedition/kilimanjaro, /blog/kilimanjaro-climbing-guide | 17.7 (18.1), 0 clicks, 119 impr (20/12) | guide 12.1, 0 clicks, 306 impr; /expedition/kilimanjaro 8.7, 5 clicks, 460 impr (20/12); the quick-win fix of 20/12 names this spelling in the guide |
-| קילימנג'רו | /expedition/kilimanjaro, /blog/kilimanjaro-climbing-guide | 12.9 (12.9), 0 clicks, 118 impr (20/12) | quick-win fix seo-fix-kili-guide (opening answers what and where Kilimanjaro is, spellings, FAQ, links from the difficulty and Machame posts): in progress 20/12 |
+| קילימנג'רו | /expedition/kilimanjaro, /blog/kilimanjaro-climbing-guide | 12.9 (12.9), 0 clicks, 118 impr (20/12) | quick-win fix seo-fix-kili-guide (opening answers what and where Kilimanjaro is, spellings, FAQ, links from the difficulty and Machame posts) published 20 Dec 2026, production READY; watch |
 | קילימנג'רו טרק | /expedition/kilimanjaro, /blog/kilimanjaro-climbing-guide | 16.0 (17.7), 0 clicks, 29 impr (13/12) | same work as above |
 | קילימנגרו | /expedition/kilimanjaro | 13.4 (14.0), 0 clicks, 30 impr (06/12) | same spelling work as above |
 | קילימנג'רו גובה | /blog/kilimanjaro-climbing-guide | 9.9 (10.7), 0 clicks, 39 impr (22/11) | not in the 29/11 table; next quick-win fix now that the queue is clear: the guide's first sentence gives the height |
