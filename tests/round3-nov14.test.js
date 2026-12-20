@@ -150,11 +150,13 @@ describe('the booking page sends the name the server knows, for every trip on ev
     expect(NAV_EXPS.find(e => e.slug === 'kilimanjaro').nameDe).toBe('Kilimandscharo');
     expect(NAV_EXPS.find(e => e.slug === 'ethiopia').nameEn).toBe('Simien & Danakil Desert');
   });
-  it('a trip the server has no row for is never read as another trip (three trips that are not on sale yet)', () => {
-    expect(unlisted.map(e => e.slug).sort()).toEqual(['mestia-ushguli', 'mont-blanc', 'toubkal']);
-    for (const e of unlisted) {
-      expect(e.teaser || e.comingSoon, e.slug).toBeTruthy();
-      expect(destKey(savedTripName(e)), e.slug).toBe('');
+  it('the server has a row for every trip, the three "coming soon" ones too: their waitlists open lead cards (owner, 20 Dec 2026)', () => {
+    expect(unlisted.map(e => e.slug)).toEqual([]);
+    const soon = { 'mont-blanc': 'Mont Blanc', 'mestia-ushguli': 'Mestia Ushguli', toubkal: 'Toubkal' };
+    for (const [slug, key] of Object.entries(soon)) {
+      const e = NAV_EXPS.find(x => x.slug === slug);
+      expect(destKey(savedTripName(e)), slug).toBe(key);
+      expect(coversFor([], key), slug).toEqual(['Chen Shaked']);
     }
   });
 });

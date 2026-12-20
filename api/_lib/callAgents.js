@@ -70,6 +70,10 @@ const EXCLUSIVE_DEST = {
   scardus:         'Chen Shaked',   // trek
   /* The Swiss alpine course is Chen Shaked's (owner, 7 Dec 2026: "חן שקד"). */
   'swiss alps':    'Chen Shaked',   // course, 4,027m
+  /* The three "coming soon" pages: their waitlists bring leads already (owner, 20 Dec 2026). */
+  'mont blanc':    'Chen Shaked',
+  'mestia ushguli': 'Chen Shaked',
+  toubkal:         'Chen Shaked',
 };
 const EXCLUSIVE_PREFIX = [['safari', 'Adir Oyguner']];
 

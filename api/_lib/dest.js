@@ -29,6 +29,11 @@ export const DEST = {
   'Rwenzori':          { he: 'טיפוס להרי הרוונזורי',         en: 'Rwenzori', slug: 'rwenzori' },
   'Ethiopia':          { he: 'טרק הרי סימיאן ומדבר דנקיל',   en: 'Ethiopia (Simien & Danakil)', slug: 'ethiopia' },
   'Swiss Alps':        { he: 'קורס טיפוס אלפיני בשוויץ',     en: 'Swiss Alps alpine course', slug: 'swiss-alps' },
+  /* The three "coming soon" pages (owner, 20 Dec 2026: every destination on the site, coming soon
+     included, "כי נכנסים שם לידים"): a waitlist lead is stored by its key, like any other. */
+  'Mont Blanc':        { he: 'טיפוס למון בלאן',              en: 'Mont Blanc', slug: 'mont-blanc' },
+  'Mestia Ushguli':    { he: 'טרק מסטיה אושגולי',            en: 'Mestia to Ushguli trek', slug: 'mestia-ushguli' },
+  'Toubkal':           { he: 'טיפוס לטובקאל',                en: 'Mount Toubkal', slug: 'toubkal' },
   // Canonical destinations without a classic expedition page — mapped so the
   // customer messages + staff pushes always show Hebrew, never "Sinai"/"Israel".
   // /book/sinai is a real pinned booking page (navData has the slug); the other
@@ -53,6 +58,8 @@ const KW = [
   ['איילנד', 'Island Peak'], ['island', 'Island Peak'], ['מרה', 'Mera Peak'], ['mera', 'Mera Peak'],
   ['לנין', 'Lenin Peak'], ['lenin', 'Lenin Peak'], ['סימיאן', 'Ethiopia'], ['אתיופ', 'Ethiopia'], ['ethiopia', 'Ethiopia'],
   ['שוויץ', 'Swiss Alps'], ['שווייץ', 'Swiss Alps'], ['swiss', 'Swiss Alps'], ['switzerland', 'Swiss Alps'],
+  ['מון בלאן', 'Mont Blanc'], ['mont blanc', 'Mont Blanc'], ['מסטיה', 'Mestia Ushguli'], ['אושגולי', 'Mestia Ushguli'], ['mestia', 'Mestia Ushguli'], ['ushguli', 'Mestia Ushguli'],
+  ['טובקאל', 'Toubkal'], ['toubkal', 'Toubkal'],
   // AFTER the multi-word destinations above, so "קילימנג׳רו וספארי" stays Kilimanjaro.
   ['סיני', 'Sinai'], ['sinai', 'Sinai'], ['ישראל', 'Israel'], ['israel', 'Israel'], ['ספארי', 'Safari'], ['safari', 'Safari'],
 ];
