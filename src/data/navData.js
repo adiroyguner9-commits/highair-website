@@ -978,6 +978,9 @@ export const CARD_EXPS = [
     "price": 15000,
     "priceStr": "$15,000",
     "continent": "asia",
+    "airtableEvents": [
+      "Manaslu_Climb"
+    ],
     "groupCapacity": 10
   },
   {
@@ -1003,6 +1006,9 @@ export const CARD_EXPS = [
     "price": 8000,
     "priceStr": "$8000",
     "continent": "asia",
+    "airtableEvents": [
+      "Ama_Dablam"
+    ],
     "groupCapacity": 10
   },
   {
@@ -1028,6 +1034,9 @@ export const CARD_EXPS = [
     "price": 8000,
     "priceStr": "$8000",
     "continent": "asia",
+    "airtableEvents": [
+      "Himlung"
+    ],
     "groupCapacity": 10
   },
   {

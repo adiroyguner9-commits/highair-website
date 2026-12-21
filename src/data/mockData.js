@@ -3248,6 +3248,8 @@ Join us on this incredible Sinai adventure and make a meaningful contribution to
     country: 'Nepal', countryHe: 'נפאל', flag: '🇳🇵',
     elev: '8163m', elevNum: 8163, type: 'Climbing', typeHe: 'טיפוס',
     diff: 'Extreme', diffHe: 'אקסטרים', price: 15000, priceStr: '$15,000', successRate: '60-70', continent: 'asia',
+    /* its departures, opened 21 Dec 2026 (owner: "כן תחבר ותפתח") */
+    airtableEvents: ['Manaslu_Climb'],
     groupCapacity: 10,
     days: '30 ימים', daysEn: '30 days', seasons: ['ספטמבר'], seasonsEn: ['September'],
     seoTitle:       'HighAir Expeditions | טיפוס למנסלו',
@@ -3408,6 +3410,8 @@ Join us on the journey to your first mountain above 8000 meters, and take a mean
     country: 'Nepal', countryHe: 'נפאל', flag: '🇳🇵',
     elev: '6812m', elevNum: 6812, type: 'Climbing', typeHe: 'טיפוס',
     diff: 'Extreme', diffHe: 'אקסטרים', price: 8000, priceStr: '$8000', successRate: 65, continent: 'asia',
+    /* its departures, opened 21 Dec 2026 (owner: "כן תחבר ותפתח") */
+    airtableEvents: ['Ama_Dablam'],
     groupCapacity: 10,
     days: '30 ימים', daysEn: '30 days', seasons: ['אוקטובר'], seasonsEn: ['October'],
     seoTitle:       'HighAir Expeditions | טיפוס לאמא דאבלם',
@@ -3570,6 +3574,8 @@ Join us on a journey to one of the most beautiful peaks in the world and take a 
     country: 'Nepal', countryHe: 'נפאל', flag: '🇳🇵',
     elev: '7126m', elevNum: 7126, type: 'Climbing', typeHe: 'טיפוס',
     diff: 'Extreme', diffHe: 'אקסטרים', price: 8000, priceStr: '$8000', successRate: 80, continent: 'asia',
+    /* its departures, opened 21 Dec 2026 (owner: "כן תחבר ותפתח") */
+    airtableEvents: ['Himlung'],
     groupCapacity: 10,
     days: '30 ימים', daysEn: '30 days', seasons: ['אוקטובר'], seasonsEn: ['October'],
     seoTitle:       'HighAir Expeditions | טיפוס להימלונג',
