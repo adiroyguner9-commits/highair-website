@@ -111,8 +111,13 @@ describe('the reviews on the safari pages', () => {
     expect(GOOGLE_REVIEWS_BY_SLUG['safari-5-days'].filter(r => /כשר/.test(r.text)).every(r => r.kosher)).toBe(true);
     expect(read('src/components/web_v2/ExpeditionDetail.jsx')).toContain('filter(r => !(programme && r.kosher))');
   });
-  it('a general safari link opens the list page', () => {
-    const r = JSON.parse(read('vercel.json')).redirects.find(x => x.source === '/expedition/safari');
-    expect(r?.destination).toBe('/safari');
+  /* While the safari is hidden, /safari is gone, so the old addresses go home (owner, 21 Dec 2026: "כן").
+     When the safari goes back up, point both back to /safari. */
+  it('a general safari link opens the list page, or the home page while the safari is hidden', () => {
+    const redirects = JSON.parse(read('vercel.json')).redirects;
+    for (const source of ['/expedition/safari', '/expedition/safari-6-days']) {
+      const r = redirects.find(x => x.source === source);
+      expect(r?.destination, source).toBe(live.length ? '/safari' : '/');
+    }
   });
 });
