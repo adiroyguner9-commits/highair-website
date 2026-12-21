@@ -56,6 +56,7 @@ import {
   SafariPacking, SafariPricing, SafariInclusions, SafariVisa, SafariSection,
   NAV_SENTINEL_ID,
 } from './SafariDetailSections.jsx';
+import EmailHint from './EmailHint.jsx';
 
 /* The gear line in the included list stays plain text, no link to the article (owner, 13 Dec 2026). */
 const SHOW_GEAR_LINK = false;
@@ -3362,6 +3363,8 @@ export default function ExpeditionDetail() {
                       onMouseEnter={e => { e.target.style.borderColor = emailError ? '#DC2626' : COLOR.primary; }}
                       onMouseLeave={e => { e.target.style.borderColor = edge('lead-email', emailError); }}
                     />
+                    <EmailHint inputId="lead-email" value={form.email}
+                      onPick={v => { setForm(f => ({ ...f, email: v })); validateEmail(v); fieldDone('lead-email'); }} />
                     {(emailError || isMissing('lead-email')) && (
                       <p style={{ fontFamily: "'Ploni', sans-serif", fontSize: '13px', color: '#DC2626', margin: '4px 0 0' }}>
                         {emailError || neededMsg('lead-email')}

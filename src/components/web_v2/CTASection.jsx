@@ -13,6 +13,7 @@ import { tx } from '../../website/lang.js';
 import PhoneField, { defaultDial, formatFullPhone, validatePhone } from './PhoneField.jsx';
 import { Analytics, trackLead } from '../../utils/analytics.js';
 import { identifyFromResponse } from '../../utils/posthog.js';
+import EmailHint from './EmailHint.jsx';
 
 /* ── Submit lead ── */
 async function submitLead({ name, dial, phone, email, message }) {
@@ -224,6 +225,8 @@ export default function CTASection() {
                   onMouseLeave={e => { e.target.style.borderColor = 'rgba(255,255,255,0.15)'; }}
                   style={{ ...INPUT_STYLE, direction: 'ltr', ...(emailError ? { borderColor: 'rgba(248,113,113,0.9)' } : {}) }}
                 />
+                <EmailHint inputId="cta-email" value={form.email} style={{ color: COLOR.lighter }}
+                  onPick={v => { handleChange('email', v); setEmailError(false); }} />
                 {emailError && (
                   <p role="alert" style={{ fontFamily: 'Ploni, sans-serif', fontSize: '12px', color: 'rgba(248,113,113,0.9)', margin: '6px 0 0', textAlign: 'start' }}>
                     {tx("Please enter a valid email address.")}

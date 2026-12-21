@@ -19,6 +19,7 @@ import Header from './Header.jsx';
 import SiteFooter from './SiteFooter.jsx';
 import PhoneField, { defaultDial, formatFullPhone, validatePhone as checkPhone } from './PhoneField.jsx';
 import BookingWidget from './BookingWidget.jsx';
+import EmailHint from './EmailHint.jsx';
 
 /* What the phone may offer for this field (owner, 8 Nov 2026: autofill) */
 const AUTOFILL = { name: 'name', email: 'email' };
@@ -203,9 +204,12 @@ export default function BookCall() {
                   errorMsg={phoneError}
                 />
 
+                <div style={{ display: 'flex', flexDirection: 'column' }}>
                 <Field id="email" label={T.email} type="email" value={form.email}
                   onChange={e => { setForm(f => ({ ...f, email: e.target.value })); if (emailError) setEmailError(''); }}
                   placeholder={T.emailPH} error={!!emailError} errorMsg={emailError} />
+                <EmailHint inputId="email" value={form.email} onPick={v => { setForm(f => ({ ...f, email: v })); setEmailError(''); }} />
+                </div>
 
                 <button
                   type="submit"

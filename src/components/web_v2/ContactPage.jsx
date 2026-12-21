@@ -12,6 +12,7 @@ import Header from './Header.jsx';
 import SiteFooter from './SiteFooter.jsx';
 import PhoneField, { defaultDial, formatFullPhone, validatePhone as checkPhone } from './PhoneField.jsx';
 import { emailLooksRight, revealField } from '../../website/formRules.js';
+import EmailHint from './EmailHint.jsx';
 
 /* Phone and WhatsApp follow the site (website/contact.js): the Israeli line
    on the Hebrew site, the country's local number abroad once it exists. */
@@ -417,8 +418,11 @@ export default function ContactPage() {
    </div>
    </div>
 
+   <div style={{ display: 'flex', flexDirection: 'column' }}>
    <Field id="email" label={T.email} type="email" value={form.email} onChange={e => { set('email')(e); if (emailError) setEmailError(''); }}
    placeholder={T.emailPH} error={!!emailError} errorMsg={emailError} />
+   <EmailHint inputId="email" value={form.email} onPick={v => { setForm(f => ({ ...f, email: v })); setEmailError(''); }} />
+   </div>
 
    <Field id="message" label={T.message} value={form.message} onChange={set('message')}
    placeholder={T.messagePH} multiline />

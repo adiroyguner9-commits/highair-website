@@ -16,6 +16,7 @@ import { nameTyped, emailLooksRight, leadErrorKind, LEAD_ERROR_HE, LEAD_ERROR_EN
          FIELD_NEEDED_HE, FIELD_NEEDED_EN, CONSENT_NEEDED_HE, CONSENT_NEEDED_EN } from '../../website/formRules.js';
 import { waitlistFields } from '../../website/waitlist.js';
 import PhoneField, { defaultDial, formatFullPhone, validatePhone } from './PhoneField.jsx';
+import EmailHint from './EmailHint.jsx';
 
 const FONT = "'Ploni', sans-serif";
 
@@ -180,6 +181,8 @@ export default function WaitlistDialog({ trip, onClose }) {
                 <label htmlFor="wl-email" style={label}>{isRtl ? 'אימייל' : tx("Email")}</label>
                 <input {...input('email')} type="email" inputMode="email" autoComplete="email" dir="ltr" value={form.email}
                   onChange={e => { const v = e.target.value; setForm(f => ({ ...f, email: v })); setBad(b => ({ ...b, email: false })); }} />
+                <EmailHint inputId="wl-email" value={form.email} style={{ color: COLOR.lighter }}
+                  onPick={v => { setForm(f => ({ ...f, email: v })); setBad(b => ({ ...b, email: false })); }} />
                 {bad.email && need(isRtl ? 'נא להזין אימייל תקין' : tx("Please enter a valid email"))}
               </div>
               <label style={{ display: 'flex', gap: '10px', alignItems: 'flex-start', cursor: 'pointer' }}>

@@ -22,6 +22,7 @@ import { Analytics, trackLead }         from '../../utils/analytics.js';
 import MobilePhotoCarousel            from './MobilePhotoCarousel.jsx';
 import FlagImg                        from './FlagImg.jsx';
 import { Sk, SkDepartures, ViewerImg } from './Skeleton.jsx';
+import EmailHint from './EmailHint.jsx';
 
 /* ─── helpers ─── */
 function scrollToForm() {
@@ -1355,6 +1356,8 @@ export default function IsraelDetail() {
                     style={{ ...inputStyle, direction: 'ltr', borderColor: edge('israel-email', emailError) }}
                     onMouseEnter={e => { e.target.style.borderColor = COLOR.primary; }}
                     onMouseLeave={e => { e.target.style.borderColor = edge('israel-email', emailError); }} />
+                  <EmailHint inputId="israel-email" value={form.email}
+                    onPick={v => { setForm(f => ({ ...f, email: v })); setEmailError(''); fieldDone('israel-email'); }} />
                   {(emailError || isMissing('israel-email')) && <p style={NEEDED_STYLE}>{emailError || neededMsg}</p>}
                 </div>
 

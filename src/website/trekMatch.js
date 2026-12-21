@@ -6,6 +6,8 @@
    /api/submit-lead (owner's choice), with the consent line every form on the site carries.
    mountTrekMatch() draws into the page's markup (TrekMatchPage.jsx) and returns a cleanup. */
 
+import { suggestEmail } from './emailTypo.js';
+
 export const ASSETS = '/images/trek-match/';
 /* The home page's hero video (the artifact's own copy was the same file): loaded as the home page
    loads it, never on a phone, on a wider screen only once the page is idle (QA 10 Nov 2026). */
@@ -353,6 +355,7 @@ export function mountTrekMatch(root,{wa,onLead,checkPhone}={}){
      <label class="field">שם פרטי<input id="name" autocomplete="given-name" value="${esc(lead.name)}"></label>
      <label class="field">מספר וואטסאפ<input id="phone" type="tel" autocomplete="tel" placeholder="050-1234567" value="${esc(lead.phone)}"></label>
      <label class="field">אימייל (לא חובה)<input id="email" type="email" autocomplete="email" value="${esc(lead.email)}"></label>
+     <button type="button" id="email-hint" hidden style="align-self:flex-start;margin-top:-10px;padding:0;border:0;background:none;cursor:pointer;font:inherit;font-size:13px;font-weight:700;color:#6D28D9;text-decoration:underline;text-underline-offset:2px"></button>
      <fieldset><legend>עם מי אתם יוצאים? (לא חובה)</legend><div class="pills">
        ${WITH.map((w,i)=>`<label class="pill"><input type="radio" name="with" id="w${i}" value="${w}" ${lead.with===w?"checked":""}>${w}</label>`).join("")}
      </div></fieldset>
@@ -362,6 +365,13 @@ export function mountTrekMatch(root,{wa,onLead,checkPhone}={}){
      <div class="row"><button type="button" class="ghost" id="back">חזרה</button><button class="primary" type="submit">הראו לי את ההמלצות</button></div>
     </form>`;
     $("back").onclick=()=>{step--;render()};
+    /* "Did you mean …?" once the field is left (owner, 21 Dec 2026; the site's EmailHint.jsx rule) */
+    const hint=$("email-hint"), mail=$("email");
+    const showHint=()=>{const fix=suggestEmail(mail.value);hint.hidden=!fix;if(fix){hint.textContent="";hint.append("התכוונת ל-");const b=document.createElement("bdi");b.dir="ltr";b.textContent=fix;hint.append(b,"?");hint.dataset.fix=fix;}};
+    mail.addEventListener("blur",showHint);
+    mail.addEventListener("focus",()=>{hint.hidden=true});
+    hint.onclick=()=>{mail.value=hint.dataset.fix||mail.value;hint.hidden=true};
+    showHint();
     $("f").onsubmit=e=>{
       e.preventDefault();
       lead.name=$("name").value.trim();
