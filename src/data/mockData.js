@@ -301,7 +301,9 @@ Join us for a once-in-a-lifetime adventure, and make a meaningful contribution t
 
      Card and OG images still point at the Balkans files until real ones exist. */
   {
-    id: 21, slug: 'scardus', name: 'Scardus Ridge Trek', nameHe: 'טרק רכס הסקארדוס', live: true, comingSoon: true, teaser: true, country: 'North Macedonia', countryHe: 'צפון מקדוניה', flag: '🇲🇰',
+    id: 21, slug: 'scardus', name: 'Scardus Ridge Trek', nameHe: 'טרק רכס הסקארדוס',
+    /* Hidden from the site for now (owner, 21 Dec 2026: "סקרדוס נראלי נסתיר כרגע מהאתר"). */
+    live: false, comingSoon: true, teaser: true, country: 'North Macedonia', countryHe: 'צפון מקדוניה', flag: '🇲🇰',
     ghlCalendarId: '', tagHe: 'רכס הסקארדוס',
     imgPosition: 'center 55%',
     heroVideo: '',

@@ -139,7 +139,7 @@ describe('the booking page sends the name the server knows, for every trip on ev
   });
   it('the names the foreign sites show would not do: these are the ones that used to be sent', () => {
     const shown = slug => { const e = NAV_EXPS.find(x => x.slug === slug); return { en: e.nameEn, de: e.nameDe, es: e.nameEs }; };
-    for (const name of [shown('ethiopia').en, shown('himlung-himal').en, shown('scardus').en, shown('kilimanjaro').de, shown('kilimanjaro-kosher').de, shown('kazbek').de, shown('olympus').de, shown('olympus').es, shown('ethiopia').de, shown('ethiopia').es]) {
+    for (const name of [shown('ethiopia').en, shown('himlung-himal').en, shown('kilimanjaro').de, shown('kilimanjaro-kosher').de, shown('kazbek').de, shown('olympus').de, shown('olympus').es, shown('ethiopia').de, shown('ethiopia').es]) {
       expect(name).toBeTruthy();
       expect(destKey(name), name).toBe('');
     }
