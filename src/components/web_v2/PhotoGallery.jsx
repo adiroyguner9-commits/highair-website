@@ -22,6 +22,7 @@ import { tx } from '../../website/lang.js';
 import { useState, useEffect, useRef } from 'react';
 import { RADIUS } from '../../website/theme.js';
 import MobilePhotoCarousel from './MobilePhotoCarousel.jsx';
+import { SK_LIGHT, SK_DARK } from './Skeleton.jsx';
 
 export default function PhotoGallery({ images, orientations = {}, thumbOf = src => src, altPrefix = '', altOf = i => `${altPrefix} ${i + 1}`.trim(), hint, isRtl, isMobile, mobileCarousel = false }) {
   const [lightboxIdx, setLightboxIdx] = useState(null);
@@ -69,7 +70,8 @@ export default function PhotoGallery({ images, orientations = {}, thumbOf = src 
             <button key={src} type="button" onClick={() => setLightboxIdx(i)}
               aria-label={altOf(i)}
               style={{ position: 'relative', padding: 0, border: 'none', overflow: 'hidden', cursor: 'zoom-in',
-                       background: '#ECEAF8', borderRadius: RADIUS.md, display: 'block', width: '100%', ...style }}>
+                       background: SK_LIGHT, backgroundSize: '400% 100%', animation: 'shimmer 1.6s ease-in-out infinite',
+                       borderRadius: RADIUS.md, display: 'block', width: '100%', ...style }}>
               <img loading="lazy" decoding="async" src={thumbOf(src)} alt={altOf(i)}
                 style={{ width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
                 onError={e => { e.currentTarget.style.visibility = 'hidden'; }} />
@@ -121,6 +123,9 @@ export default function PhotoGallery({ images, orientations = {}, thumbOf = src 
                   cursor: 'zoom-in',
                   position: 'relative',
                   aspectRatio: ratio,
+                  /* the tile shimmers until its photo covers it (owner, 21 Dec 2026) */
+                  background: SK_LIGHT, backgroundSize: '400% 100%',
+                  animation: `shimmer 1.6s ease-in-out ${(i % 3) * 0.1}s infinite`,
                 }}
                 onMouseEnter={e => e.currentTarget.querySelector('div')?.style && (e.currentTarget.querySelector('div').style.opacity = '1')}
                 onMouseLeave={e => e.currentTarget.querySelector('div')?.style && (e.currentTarget.querySelector('div').style.opacity = '0')}
@@ -211,15 +216,17 @@ export default function PhotoGallery({ images, orientations = {}, thumbOf = src 
             }}
           >
             {arrow('left', leftOn, leftAction, isRtl ? 'התמונה הבאה' : tx("Previous photo"), leftArrow)}
-            {/* Until the full photo arrives, a spinner says it is on its way */}
+            {/* Until the full photo arrives, the photo's own frame shimmers in its place, never a
+                spinner (owner, 21 Dec 2026) */}
             {!ready && (
               <span aria-hidden="true" style={{
-                position: 'absolute', top: '50%', left: '50%', width: '36px', height: '36px', margin: '-18px 0 0 -18px',
-                border: '3px solid rgba(255,255,255,0.25)', borderTopColor: '#fff', borderRadius: '50%',
-                animation: 'ha-lb-spin 0.8s linear infinite', pointerEvents: 'none',
+                position: 'absolute', top: '50%', left: '50%', transform: 'translate(-50%, -50%)',
+                width: orient(lightboxIdx) === 'portrait' ? 'min(64vh, 86vw)' : 'min(1100px, 86vw)',
+                aspectRatio: orient(lightboxIdx) === 'portrait' ? '3 / 4' : '4 / 3', maxHeight: '86vh',
+                borderRadius: RADIUS.xl, pointerEvents: 'none',
+                background: SK_DARK, backgroundSize: '400% 100%', animation: 'shimmer 1.6s ease-in-out infinite',
               }} />
             )}
-            <style>{'@keyframes ha-lb-spin{to{transform:rotate(360deg)}}'}</style>
             <img
               key={lightboxIdx}
               src={images[lightboxIdx]}

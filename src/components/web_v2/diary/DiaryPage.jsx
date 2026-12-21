@@ -31,6 +31,7 @@ import { srcSetOf } from '../../../website/imageVariants.js';
 import { blogLang } from '../../../data/blogLang.js';
 import Header from '../Header.jsx';
 import SiteFooter from '../SiteFooter.jsx';
+import { ViewerImg } from '../Skeleton.jsx';
 import './diary.css';
 
 const SITE = 'https://www.highair-expeditions.com';
@@ -485,7 +486,7 @@ export default function DiaryPage({ trip }) {
             <button className="x" onClick={() => setOpen(-1)} aria-label={lb.close} autoFocus>✕</button>
             <button className="pv" onClick={() => setOpen(i => (i - 1 + photos.length) % photos.length)} aria-label={lb.prev}>{prevMark}</button>
             <button className="nx" onClick={() => setOpen(i => (i + 1) % photos.length)} aria-label={lb.next}>{nextMark}</button>
-            <img src={trip.img(photos[open][0])} alt={photos[open][1]} />
+            <ViewerImg src={trip.img(photos[open][0])} alt={photos[open][1]} />
             <div className="cap">{photos[open][1]}</div>
           </div>
         )}

@@ -10,6 +10,7 @@ import { COLOR, RADIUS, EASING, FS } from '../../website/theme.js';
 import { useBreakpoint } from '../../website/useBreakpoint.js';
 import { usePhoneHero } from '../../website/phoneHero.js';
 import { useNearView } from '../../website/useInView.js';
+import { SK_LIGHT } from './Skeleton.jsx';
 import { srcSetOf, smallOf } from '../../website/imageVariants.js';
 import { usePageMeta } from '../../website/usePageMeta.js';
 import { POSTS, isNewsPost } from 'virtual:blog-index';   // titles and covers only (scripts/lib/vite-blog-split.mjs)
@@ -100,17 +101,25 @@ function EmptyPhoto({ src, n, style }) {
 function PostImage({ block }) {
   const [ref, near] = useNearView();
   const srcSet = srcSetOf(block.src);
+  /* Until the photo is in, its frame holds a photo's usual shape in shimmer: the box had no
+     height, so the text below jumped down when each photo landed (owner, 21 Dec 2026). */
+  const [loaded, setLoaded] = useState(false);
+  const imgRef = useRef(null);
+  useEffect(() => { if (imgRef.current?.complete && imgRef.current.naturalWidth) setLoaded(true); }, []);
   return (
     <div ref={ref} style={{
       position:     'relative',
       width:        '100%',
       maxHeight:    '560px',
+      aspectRatio:  loaded ? undefined : '16 / 10',
       borderRadius: RADIUS.xl,
       overflow:     'hidden',
       display:      'flex',
       alignItems:   'center',
       justifyContent: 'center',
-      background:   '#000',
+      background:   loaded ? '#000' : SK_LIGHT,
+      backgroundSize: loaded ? undefined : '400% 100%',
+      animation:    loaded ? undefined : 'shimmer 1.6s ease-in-out infinite',
     }}>
       {/* Blurred background fill */}
       {near && (
@@ -129,10 +138,13 @@ function PostImage({ block }) {
       <img
         loading="lazy"
         src={block.src}
+        ref={imgRef}
         srcSet={srcSet}
         sizes={srcSet ? '(max-width: 768px) 100vw, 960px' : undefined}
         alt={block.alt || block.caption || ''}
         decoding="async"
+        onLoad={() => setLoaded(true)}
+        onError={() => setLoaded(true)}
         style={{
           position:  'relative',
           zIndex:    1,

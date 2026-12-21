@@ -2,6 +2,7 @@
    waitlist form. The form itself is a separate chunk, loaded on the first tap only. */
 import { useState, useEffect, lazy, Suspense } from 'react';
 import { WAITLIST_EVENT } from '../../website/waitlist.js';
+import { SkDialog } from './Skeleton.jsx';
 
 const WaitlistDialog = lazy(() => import('./WaitlistDialog.jsx'));
 
@@ -14,7 +15,7 @@ export default function WaitlistHost() {
   }, []);
   if (!trip) return null;
   return (
-    <Suspense fallback={null}>
+    <Suspense fallback={<SkDialog />}>
       <WaitlistDialog key={trip.slug} trip={trip} onClose={() => setTrip(null)} />
     </Suspense>
   );

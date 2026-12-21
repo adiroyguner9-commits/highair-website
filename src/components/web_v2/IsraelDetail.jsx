@@ -21,6 +21,7 @@ import { ISRAEL_TRIPS }                from '../../data/israelData.js';
 import { Analytics, trackLead }         from '../../utils/analytics.js';
 import MobilePhotoCarousel            from './MobilePhotoCarousel.jsx';
 import FlagImg                        from './FlagImg.jsx';
+import { Sk, SkDepartures, ViewerImg } from './Skeleton.jsx';
 
 /* ─── helpers ─── */
 function scrollToForm() {
@@ -400,7 +401,9 @@ export default function IsraelDetail() {
   /* ── Live groups from Airtable ── */
   const hasAirtable = !!(trip?.airtableEvents?.length);
   const [liveGroups, setLiveGroups]       = useState([]);
-  const [groupsLoading, setGroupsLoading] = useState(false);
+  /* starts as loading when there are dates to fetch: the first paint said "dates soon" for a
+     moment before the dates came (owner, 21 Dec 2026: a skeleton wherever something loads) */
+  const [groupsLoading, setGroupsLoading] = useState(hasAirtable);
   const [groupsError, setGroupsError]     = useState(null);
   const [activeMonth, setActiveMonth]     = useState(null);
   const [galleryUrls, setGalleryUrls]           = useState([]);
@@ -986,6 +989,19 @@ export default function IsraelDetail() {
         )}
 
         {/* ── ג3. גלריה ── */}
+        {/* while the photos are being looked up: the gallery's own frame, so the page does
+            not jump when they land (owner, 21 Dec 2026) */}
+        {!validGalleryImages.length && resolvedGallery === null && (
+          <>
+            <Separator />
+            <section role="status" aria-busy="true" aria-label="Loading" style={{ padding: isMobile ? '48px 0' : '72px 0' }}>
+              <Sk w={isMobile ? '58%' : '30%'} h={isMobile ? 26 : 32} r={10} style={{ marginBottom: '32px' }} />
+              <div style={{ display: 'grid', gridTemplateColumns: isMobile ? '1fr' : 'repeat(3, 1fr)', gap: '12px' }}>
+                {Array.from({ length: isMobile ? 1 : 6 }, (_, i) => <Sk key={i} h="auto" r={RADIUS.lg} delay={(i % 3) * 0.1} style={{ aspectRatio: '4 / 3' }} />)}
+              </div>
+            </section>
+          </>
+        )}
         {validGalleryImages.length > 0 && (
           <>
             <Separator />
@@ -1093,7 +1109,7 @@ export default function IsraelDetail() {
                       {leftArrow}
                     </button>
                   )}
-                  <img
+                  <ViewerImg
                     src={validGalleryImages[lightboxIdx]}
                     alt={`${displayName} - תמונה ${lightboxIdx + 1}`}
                     onClick={e => e.stopPropagation()}
@@ -1138,9 +1154,7 @@ export default function IsraelDetail() {
           </h2>
 
           {groupsLoading ? (
-            <div style={{ color: '#6B6B8A', fontFamily: "'Ploni', sans-serif", fontSize: '15px', padding: '8px 0' }}>
-              {isRtl ? 'טוען תאריכים...' : 'Loading dates...'}
-            </div>
+            <SkDepartures isMobile={isMobile} />
 
           ) : dateGroups.length > 0 ? (
             <>

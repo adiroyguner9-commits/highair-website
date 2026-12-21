@@ -25,6 +25,7 @@ import { usePageMeta, tourSchema, breadcrumbList, faqPage } from '../../website/
 import FaqAccordion from './FaqAccordion.jsx';
 import { FAQ_BY_SLUG, makeDefaultFaq, makeDefaultFaqEn, notesWithExperience } from '../../data/faqData.js';
 import { COLOR, RADIUS, EASING, FS, SHADOW, BTN, glass } from '../../website/theme.js';
+import { SkDepartures, Sk, ViewerImg } from './Skeleton.jsx';
 import { useBreakpoint } from '../../website/useBreakpoint.js';
 import { usePhoneHero } from '../../website/phoneHero.js';
 import Header from './Header.jsx';
@@ -963,6 +964,10 @@ export default function ExpeditionDetail() {
      calendar after it, and the email goes when a new group opens (waitlist-notify). */
   const datesKnown = !hasAirtable || (!groupsLoading && !groupsError);
   const waitlistMode = isWaitlist || (noDates && datesKnown);
+  /* The dates are still on their way: what depends on them (the hero button's words, the
+     form's line, the month list) is drawn as a shape, not as the "no dates" version that
+     changed a second later (owner, 21 Dec 2026). */
+  const datesPending = hasAirtable && groupsLoading;
   /* Tags a lead as coming from the women's-group card so the team can tell it
      apart from a regular October lead. Cleared if the month is changed by hand. */
   const [womenGroup,  setWomenGroup]  = useState(false);
@@ -1973,9 +1978,8 @@ export default function ExpeditionDetail() {
               </button>
             </div>
           ) : groupsLoading ? (
-            <div style={{ color: '#6B6B8A', fontFamily: "'Ploni', sans-serif", fontSize: '15px', padding: '8px 0' }}>
-              {isRtl ? 'טוען תאריכים...' : tx("Loading dates...")}
-            </div>
+            /* the departures on their way: the rows they are about to become (owner, 21 Dec 2026) */
+            <SkDepartures isMobile={isMobile} />
           ) : liveGroups.length > 0 ? (
             <>
               {/* Year filter — segmented control, only when the dates run into a second year (owner,
@@ -2596,7 +2600,7 @@ export default function ExpeditionDetail() {
                         fontSize: '24px', lineHeight: 1, cursor: 'pointer',
                       }}
                     >×</button>
-                    <img
+                    <ViewerImg
                       src={z.img} alt={zName}
                       onClick={e => e.stopPropagation()}
                       style={{ maxWidth: '100%', maxHeight: 'calc(100% - 56px)', objectFit: 'contain', borderRadius: RADIUS.lg }}
@@ -2841,7 +2845,9 @@ export default function ExpeditionDetail() {
               whiteSpace:    'nowrap',
             }}
           >
-            {waitlistMode
+            {datesPending
+              ? <Sk inline dark w={isMobile ? 150 : 180} h={15} />
+              : waitlistMode
               ? (isRtl ? 'להצטרפות לרשימת ההמתנה ←' : tx("Join the Waitlist →"))
               : isPayFlow
               ? (isRtl ? 'להרשמה ותשלום מקדמה ←' : tx("Register & Pay Deposit →"))
@@ -3081,7 +3087,9 @@ export default function ExpeditionDetail() {
             {isRtl ? 'עשו את הצעד הראשון' : tx("Take the First Step")}
           </h2>
           <p style={{ fontFamily: "'Ploni', sans-serif", fontSize: '16px', color: 'rgba(255,255,255,0.7)', margin: isPayFlow ? '0 0 16px' : '0 0 40px' }}>
-            {waitlistMode
+            {datesPending
+              ? <Sk inline dark w={isMobile ? 240 : 360} h={15} />
+              : waitlistMode
               ? (isRtl ? 'השאירו פרטים ונשלח לכם מייל ברגע שייפתחו תאריכים' : tx("Leave your details and we'll email you the moment dates open"))
               : isPayFlow
               ? (isRtl ? 'השאירו פרטים והמשיכו לתשלום מקדמה' : tx("Leave your details and continue to the deposit payment"))
@@ -3205,7 +3213,10 @@ export default function ExpeditionDetail() {
                   {/* חודש */}
                   <div>
                     <label htmlFor="lead-month" style={labelStyle}>{isRtl ? 'באיזה חודש תרצו לטייל? *' : tx("Which month would you like to travel? *")}</label>
-                    {noDates ? (
+                    {datesPending ? (
+                      /* the months come with the dates: the field's own box until then */
+                      <Sk h={48} r={RADIUS.lg} style={{ border: '1.5px solid #E5E3F0', boxSizing: 'border-box' }} />
+                    ) : noDates ? (
                       <select
                         id="lead-month" name="month"
                         required value={form.month}

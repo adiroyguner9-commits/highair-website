@@ -15,6 +15,7 @@ import { postBadge } from '../../data/blogSections.js';
 import { tx } from '../../website/lang.js';
 import { openPost } from '../../data/blogContent.js';
 import { srcSetOf } from '../../website/imageVariants.js';
+import { SK_LIGHT } from './Skeleton.jsx';
 
 /* ─────────────── BlogCard ─────────────── (also the guide cards of the Nepal page, NepalPage.jsx) */
 export function BlogCard({ post, isEn, dir }) {
@@ -56,6 +57,8 @@ export function BlogCard({ post, isEn, dir }) {
           aspectRatio: '16/9',
           width:      '100%',
           overflow:   'hidden',
+          /* the cover's frame shimmers until the photo covers it (owner, 21 Dec 2026) */
+          background: SK_LIGHT, backgroundSize: '400% 100%', animation: 'shimmer 1.6s ease-in-out infinite',
         }}
       >
         <img

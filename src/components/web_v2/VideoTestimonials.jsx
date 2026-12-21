@@ -12,6 +12,7 @@ import { useTranslation } from 'react-i18next';
 import { COLOR, RADIUS, EASING } from '../../website/theme.js';
 import { useBreakpoint } from '../../website/useBreakpoint.js';
 import { Analytics } from '../../utils/analytics.js';
+import { SK_DARK } from './Skeleton.jsx';
 
 export const KILI_TESTIMONIALS = [
   { id: 'k4F_rx8JBWk', name: 'צחי',   pos: 'center top' },
@@ -142,7 +143,8 @@ function Modal({ video, onClose }) {
           position: 'relative',
         }}
       >
-        <div style={{ aspectRatio: '9/16', position: 'relative' }}>
+        {/* the player's frame shimmers until YouTube draws over it (owner, 21 Dec 2026) */}
+        <div style={{ aspectRatio: '9/16', position: 'relative', background: SK_DARK, backgroundSize: '400% 100%', animation: 'shimmer 1.6s ease-in-out infinite' }}>
           <iframe
             src={`https://www.youtube.com/embed/${video.id}?autoplay=1&rel=0`}
             title={video.name}

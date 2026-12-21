@@ -35,6 +35,7 @@ import Header from './Header.jsx';
 import SiteFooter from './SiteFooter.jsx';
 import { ExpCard } from './ExpeditionExplorer.jsx';
 import { BlogCard } from './BlogPreview.jsx';
+import { SkReviews } from './Skeleton.jsx';
 
 const ReviewsSection = lazy(() => import('./ReviewsSection.jsx'));
 
@@ -131,7 +132,7 @@ export default function NepalPage() {
       </div>
 
       {/* ── What our travellers say: the homepage's section, with the live Google rating ── */}
-      <Suspense fallback={null}><ReviewsSection /></Suspense>
+      <Suspense fallback={<SkReviews isMobile={isMobile} />}><ReviewsSection /></Suspense>
 
       {/* ── For a visitor who is still choosing: three guides from the magazine ── */}
       {guides.length > 0 && (

@@ -146,6 +146,23 @@ function preHeroHtml(kind, img, pos) {
     + `<div class="h ${kind}"></div></div>`;
 }
 const EMPTY_ROOT = '<div id="root"></div>';
+/* A page with no pre-hero (about, the blog, contact, the legal pages, the booking page, every
+   spa.html route) was a blank white screen until the code ran. It now paints the page's shape
+   in shimmer at once: the header bar, a title, a line and cards, in the colours of the site's
+   skeletons (src/components/web_v2/Skeleton.jsx). React's first render replaces it with the
+   same shapes (main.jsx BootFallback), then the page (owner, 21 Dec 2026: a skeleton wherever
+   something loads). Plain blocks, no image, so it never becomes the measured largest paint. */
+const SKELETON_SHELL = '<div id="ha-sk" aria-hidden="true"><style>'
+  + '#ha-sk .b{position:fixed;top:0;left:0;right:0;height:80px;background:#fff;border-bottom:1px solid #ECEAF8;z-index:10}'
+  + '#ha-sk i{display:block;border-radius:10px;background:linear-gradient(90deg,#ECEAF8 25%,#F5F3FF 50%,#ECEAF8 75%);background-size:400% 100%;animation:ha-sk 1.6s ease-in-out infinite}'
+  + '#ha-sk .lg{position:absolute;top:23px;inset-inline-start:5%;width:130px;height:34px}'
+  + '#ha-sk .w{box-sizing:border-box;max-width:1280px;margin:0 auto;padding:140px 5% 0}'
+  + '#ha-sk .t{width:40%;height:36px;margin:0 auto 14px}#ha-sk .s{width:58%;height:14px;margin:0 auto 36px}'
+  + '#ha-sk .g{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}#ha-sk .c{height:340px;border-radius:16px}'
+  + '@media (max-width:767.98px){#ha-sk .w{padding-top:112px}#ha-sk .t{width:70%;height:28px}#ha-sk .s{width:86%}#ha-sk .g{grid-template-columns:1fr}#ha-sk .c:nth-child(n+2){display:none}}'
+  + '@keyframes ha-sk{0%{background-position:200% 0}100%{background-position:-200% 0}}'
+  + '</style><div class="b"><i class="lg"></i></div><div class="w"><i class="t"></i><i class="s"></i>'
+  + '<div class="g"><i class="c"></i><i class="c"></i><i class="c"></i></div></div></div>';
 if (!template.includes('<html lang="he" dir="rtl">')) throw new Error('generate-html-shells: <html lang="he" dir="rtl"> not found in index.html (the English shells swap it)');
 if (!template.includes(EMPTY_ROOT)) throw new Error('generate-html-shells: <div id="root"></div> not found in index.html');
 
@@ -274,8 +291,8 @@ function writeShell(routePath, meta, outRoot = DIST) {
   let html = injectMeta(template, meta).replace(HOME_HERO_PRELOAD, heroPreload(meta.heroImage, meta.heroKind));
   /* #root starts with the pre-hero (what the eye sees first) and the page's text
      (what a reader without JavaScript gets, see scripts/lib/text-layer.mjs). */
-  const rootInner = (meta.preHero || '') + (meta.text || '');
-  if (rootInner) html = html.replace(EMPTY_ROOT, `<div id="root">${rootInner}</div>`);
+  const rootInner = (meta.preHero || SKELETON_SHELL) + (meta.text || '');
+  html = html.replace(EMPTY_ROOT, `<div id="root">${rootInner}</div>`);
   // Inject JSON-LD before </head>
   if (meta.jsonLd) {
     html = html.replace('</head>', `${buildJsonLd(meta)}\n</head>`);
@@ -1011,7 +1028,7 @@ for (const page of staticPages) {
      dist/spa.html (vercel.json rewrite), the plain app shell: no home hero, no
      home text. Before this, those routes got index.html, and a reader without
      JavaScript would have read the homepage's text on the privacy page. */
-  fs.writeFileSync(path.join(DIST, 'spa.html'), template.replace(HOME_HERO_PRELOAD, ''), 'utf8');
+  fs.writeFileSync(path.join(DIST, 'spa.html'), template.replace(HOME_HERO_PRELOAD, '').replace(EMPTY_ROOT, `<div id="root">${SKELETON_SHELL}</div>`), 'utf8');
   /* The trek matching tool (/trek-match, owner 10 Nov 2026) is a hidden page shared by its link,
      so a link preview (WhatsApp, Facebook) reads this shell: its own title, text and share image,
      noindex, no hreflang, never in the sitemap. Hebrew site only (main.jsx). */
@@ -1147,7 +1164,7 @@ for (const lng of ['en', ...SITES.PARTIAL_LANGS]) {
     canonicalPath: '/',
   });
   fs.mkdirSync(path.join(DIST, lng), { recursive: true });
-  fs.writeFileSync(path.join(DIST, lng, 'spa.html'), shell, 'utf8');
+  fs.writeFileSync(path.join(DIST, lng, 'spa.html'), shell.replace(EMPTY_ROOT, `<div id="root">${SKELETON_SHELL}</div>`), 'utf8');
   /* The same shell for an address that does not exist on this site, answered
      by middleware.js with a real 404: its own language and direction, a title
      that says so, and out of search. The magazine address of a post that was

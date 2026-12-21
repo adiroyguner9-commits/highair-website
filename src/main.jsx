@@ -1,4 +1,4 @@
-import { StrictMode, lazy, Suspense } from 'react';
+import { StrictMode, lazy, Suspense, useState, useEffect, useRef } from 'react';
 import { loadForeign } from './i18n/foreign.js';
 import { loadTrips } from './data/trips.js';
 import './global.css';
@@ -17,6 +17,7 @@ import CookieBanner        from './components/web_v2/CookieBanner.jsx';
 import FloatingWA          from './components/web_v2/FloatingWA.jsx';
 import WaitlistHost        from './components/web_v2/WaitlistHost.jsx';
 import SocialProofTicker   from './components/web_v2/SocialProofTicker.jsx';
+import { SkPage, SkArticle, SkNavLine } from './components/web_v2/Skeleton.jsx';
 import { ISRAEL_TREKS_LIVE, ISRAEL_DIRECT_LINK_SLUGS } from './data/israelFlag.js';
 /* Scroll depth is now tracked per-page via useScrollDepth() hook in each component */
 
@@ -189,15 +190,46 @@ if ('scrollRestoration' in history) {
    this code runs (#ha-pre, scripts/generate-html-shells.mjs). React's first
    render replaces #root, and every page is a lazy chunk, so the first Suspense
    fallback repeats that same markup: the hero stays on screen until the real
-   page takes its place. Any other wait (a later navigation) keeps the plain
-   blank fallback, so one page's hero never shows on another. */
+   page takes its place. Any other wait draws the page's shape (SkPage, SkArticle),
+   so one page's hero never shows on another. */
 const bootPre = document.getElementById('ha-pre');
 const BOOT_HTML = bootPre && getComputedStyle(bootPre).display !== 'none' ? bootPre.outerHTML : '';
 const BOOT_PATH = location.pathname;
 function BootFallback() {
   const { pathname } = useLocation();
   if (BOOT_HTML && pathname === BOOT_PATH) return <div dangerouslySetInnerHTML={{ __html: BOOT_HTML }} />;
-  return <div style={{ minHeight: '100vh' }} />;
+  /* any other wait: the page's shape, never a blank screen (owner, 21 Dec 2026), an article's
+     for the magazine, the header, hero and cards for every other page */
+  return pathname.startsWith('/blog/') ? <SkArticle /> : <SkPage />;
+}
+
+/* A move to another page keeps the current one on screen until the next is ready (React
+   Router runs it as a transition). The line along the top says the click was taken. The
+   router writes the new address at once and draws the page later, so while the address and
+   the drawn page differ, a page is on its way. */
+const NAV_EVENT = 'ha:navstart';
+for (const k of ['pushState', 'replaceState']) {
+  const orig = history[k];
+  history[k] = function (...args) { const r = orig.apply(this, args); window.dispatchEvent(new Event(NAV_EVENT)); return r; };
+}
+function NavProgress() {
+  const { pathname } = useLocation();
+  const shown = useRef(pathname);
+  const [on, setOn] = useState(false);
+  useEffect(() => { shown.current = pathname; setOn(false); }, [pathname]);
+  useEffect(() => {
+    let cap;
+    const check = () => {
+      const waiting = window.location.pathname !== shown.current;
+      setOn(waiting);
+      clearTimeout(cap);
+      if (waiting) cap = setTimeout(() => setOn(false), 10000);
+    };
+    window.addEventListener(NAV_EVENT, check);
+    window.addEventListener('popstate', check);
+    return () => { window.removeEventListener(NAV_EVENT, check); window.removeEventListener('popstate', check); clearTimeout(cap); };
+  }, []);
+  return <SkNavLine on={on} />;
 }
 
 /* Lab tests (PageSpeed) replay a fast load. There React could finish before the
@@ -250,6 +282,7 @@ Promise.all([preHeroOnScreen(), foreignTexts()]).then(() => createRoot(document.
     <ErrorBoundary>
     <BrowserRouter>
       <RouteTracker />
+      <NavProgress />
       <CookieBanner />
       <FloatingWA />
       <WaitlistHost />

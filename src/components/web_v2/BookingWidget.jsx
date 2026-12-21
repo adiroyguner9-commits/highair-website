@@ -10,6 +10,7 @@ import { useTranslation } from 'react-i18next';
 import i18n from '../../i18n.js';
 import { RADIUS, FS, COLOR, EASING } from '../../website/theme.js';
 import { Analytics } from '../../utils/analytics.js';
+import { SkTimes, SK_DARK } from './Skeleton.jsx';
 
 /* ── Hebrew locale ── */
 const HE_DAY_SHORT  = ['א׳','ב׳','ג׳','ד׳','ה׳','ו׳','ש׳'];
@@ -119,7 +120,9 @@ export default function BookingWidget({ name, phone, email, expedition, expediti
   /* The dates in the month on view that we are shut on — closed weekdays, the
      admin's blackout list and the Jewish festivals. Comes from the server so
      the calendar cannot drift from what /api/slots would actually answer. */
-  const [closedDates, setClosedDates] = useState([]);
+  /* Kept with the month it answers for: until the month on view has its answer, its open
+     days shimmer and wait instead of looking open and then closing (owner, 21 Dec 2026). */
+  const [closedFor, setClosedFor] = useState({ ym: '', dates: [] });
 
   /* The destination decides which agent would take the call, and a time is
      closed only when every agent who covers it is already busy — so two
@@ -157,9 +160,12 @@ export default function BookingWidget({ name, phone, email, expedition, expediti
     const ym = `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}`;
     fetch(`/api/slots?month=${ym}`)
       .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(d => { if (live) setClosedDates(Array.isArray(d.closed) ? d.closed : []); })
-      .catch(() => { if (live) setClosedDates([]); });
-    return () => { live = false; };
+      .then(d => { if (live) setClosedFor({ ym, dates: Array.isArray(d.closed) ? d.closed : [] }); })
+      .catch(() => { if (live) setClosedFor({ ym, dates: [] }); });
+    /* a server that never answers must not leave the days shimmering: after 6s they open, as
+       a failed request does; a late answer still closes its days */
+    const cap = setTimeout(() => { if (live) setClosedFor(c => (c.ym === ym ? c : { ym, dates: [] })); }, 6000);
+    return () => { live = false; clearTimeout(cap); };
   }, [viewYear, viewMonth]);
 
   /* Calendar grid helpers */
@@ -174,8 +180,12 @@ export default function BookingWidget({ name, phone, email, expedition, expediti
   /* Saturday stays hardcoded so the grid is right on the very first paint,
      before the month's closed list has landed; everything else — Friday, a
      festival, a one-off blackout — comes from the server. */
+  const closedKnown = closedFor.ym === `${viewYear}-${String(viewMonth + 1).padStart(2, '0')}`;
+  const closedDates = closedFor.dates;
   const isClosed   = d => d && closedDates.includes(toDateStr(new Date(viewYear, viewMonth, d)));
-  const isDisabled = d => !d || isSat(d) || isPast(d) || isClosed(d);
+  /* an open-looking day whose month has no answer yet: drawn as a shape, not clickable */
+  const isPending  = d => !!d && !closedKnown && !isSat(d) && !isPast(d);
+  const isDisabled = d => !d || isSat(d) || isPast(d) || isClosed(d) || isPending(d);
   const isSelected = d => d && selDate === toDateStr(new Date(viewYear, viewMonth, d));
 
   function selectDate(d) {
@@ -382,9 +392,13 @@ export default function BookingWidget({ name, phone, email, expedition, expediti
                   fontFamily:     'Ploni, sans-serif',
                   fontSize:       '13px',
                   cursor:         d && !disabled ? 'pointer' : 'default',
-                  background:     selected ? COLOR.primary : 'transparent',
+                  background:     selected ? COLOR.primary : isPending(d) ? SK_DARK : 'transparent',
+                  backgroundSize: isPending(d) ? '400% 100%' : undefined,
+                  animation:      isPending(d) ? `shimmer 1.6s ease-in-out ${(i % 7) * 0.06}s infinite` : undefined,
                   color: !d
                     ? 'transparent'
+                    : isPending(d)
+                    ? 'rgba(255,255,255,0.35)'
                     : disabled
                     ? 'rgba(255,255,255,0.15)'
                     : selected
@@ -408,12 +422,8 @@ export default function BookingWidget({ name, phone, email, expedition, expediti
       {selDate && (
         <div style={{ marginBottom: '14px' }}>
           {slotsLoad ? (
-            <p style={{
-              textAlign: 'center', fontFamily: 'Ploni, sans-serif',
-              color: 'rgba(255,255,255,0.35)', fontSize: '14px', margin: '12px 0',
-            }}>
-              {isRtl ? 'טוען שעות...' : tx("Loading times...")}
-            </p>
+            /* the day's times on their way: the grid they arrive in (owner, 21 Dec 2026) */
+            <SkTimes />
           ) : slotsFailed ? (
             <p role="alert" style={{
               textAlign: 'center', fontFamily: 'Ploni, sans-serif',

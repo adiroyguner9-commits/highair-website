@@ -1,6 +1,7 @@
 import { Component } from 'react';
 import * as Sentry from '@sentry/react';
 import { langForHost } from '../website/sites.js';
+import { SkPage } from './web_v2/Skeleton.jsx';
 
 /* The error screen, in the site's own language. German and Spanish visitors
    saw it in English (owner, 14 Nov 2026). The texts are written here in full
@@ -102,8 +103,9 @@ export default class ErrorBoundary extends Component {
   }
 
   render() {
-    // Reload is on its way; don't re-render the failing tree meanwhile
-    if (this.state.recovering) return null;
+    // Reload is on its way; don't re-render the failing tree meanwhile. The page's shape
+    // holds the screen until it lands, never a blank one (owner, 21 Dec 2026).
+    if (this.state.recovering) return <SkPage />;
 
     if (!this.state.hasError) {
       return this.props.children;

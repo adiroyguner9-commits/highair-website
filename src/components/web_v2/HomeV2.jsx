@@ -16,6 +16,7 @@ import PartnersSection    from './PartnersSection.jsx';
 import MountainBackdrop   from './MountainBackdrop.jsx';
 import { ISRAEL_TREKS_LIVE } from '../../data/israelFlag.js';
 import { HOME_COURSES } from '../../data/expeditionGroups.js';
+import { SkCardsSection } from './Skeleton.jsx';
 
 /* ── Lazy-loaded (below the fold) ── */
 const ExpeditionExplorer  = lazy(() => import('./ExpeditionExplorer.jsx'));
@@ -174,7 +175,9 @@ export default function HomeV2() {
         <StatsSection />
         <PartnersSection />
 
-        <Suspense fallback={null}>
+        {/* the sections below the fold on their way: their shape holds the page, so the footer
+            does not show first and then get pushed away (owner, 21 Dec 2026) */}
+        <Suspense fallback={<SkCardsSection isMobile={isMobile} />}>
 
           <FadeIn><FounderSection /></FadeIn>
 
