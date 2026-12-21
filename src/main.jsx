@@ -6,7 +6,7 @@ import i18nInstance from './i18n.js';
 import { createRoot } from 'react-dom/client';
 import { BrowserRouter, Routes, Route, useLocation, useParams, Navigate } from 'react-router-dom';
 import * as Sentry from '@sentry/react';
-import { scrubEvent, scrubBreadcrumb, scrubTransaction } from './utils/sentryScrub.js';
+import { scrubEvent, scrubBreadcrumb, scrubTransaction, widgetNetworkFailure } from './utils/sentryScrub.js';
 import { Analytics } from '@vercel/analytics/react';
 import { captureAttribution } from './utils/attribution.js';
 import { startPostHog } from './utils/posthog.js';
@@ -88,6 +88,9 @@ if (import.meta.env.VITE_SENTRY_DSN) {
       // from mail in a headless browser and rejects with its own bridge message
       // (HIGHAIR-WEBSITE-1A, a Dublin data centre, 16 Nov 2026)
       'Object Not Found Matching Id',
+      // A script iOS in-app browsers inject into the page (HIGHAIR-WEBSITE-1E, 15
+      // times in one visit, 24 Nov 2026; the same in the app as HIGHAIR-APP-9)
+      "Can't find variable: EmptyRanges",
     ],
     // Third-party scripts we load but do not write: the accessibility widget and
     // the ad and analytics tags. Their own network failures are not our errors
@@ -100,6 +103,7 @@ if (import.meta.env.VITE_SENTRY_DSN) {
     // Don't send errors in development; scrub everything else
     beforeSend(event) {
       if (import.meta.env.DEV) return null;
+      if (widgetNetworkFailure(event)) return null;
       return scrubEvent(event);
     },
     beforeSendTransaction: scrubTransaction,

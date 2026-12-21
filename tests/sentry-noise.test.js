@@ -5,6 +5,7 @@
 import { describe, it, expect } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { isChunkError, shouldReport } from '../src/components/ErrorBoundary.jsx';
+import { widgetNetworkFailure } from '../src/utils/sentryScrub.js';
 
 const stale = new TypeError('Failed to fetch dynamically imported module: https://www.highair-expeditions.com/assets/base-BZX3k7YU.js');
 
@@ -49,5 +50,30 @@ describe('the Sentry filters in main.jsx', () => {
     expect(denied('https://www.highair-expeditions.com/_vercel/speed-insights/script.js')).toBe(true);
     expect(denied('https://www.highair-expeditions.com/assets/index-ZLuPSN8F.js')).toBe(false);
     expect(denied('https://www.highair-expeditions.com/expedition/olympus')).toBe(false);
+  });
+});
+
+/* 21 Dec 2026, the owner: "I keep getting Sentry mails". The accessibility widget's
+   failed request, with our fetch wrapper on top of its stack (HIGHAIR-WEBSITE-1F). */
+describe("the accessibility widget's own failed requests", () => {
+  const ours = { abs_path: 'https://www.highair-expeditions.com/assets/index-BCMcUen3.js' };
+  const widget = { abs_path: 'https://cdn.userway.org/widgetapp/2026-12-16-18-32-32/widget_app_base_1797445952413.js' };
+  const ev = (value, frames) => ({ exception: { values: [{ type: 'TypeError', value, stacktrace: { frames } }] } });
+  it('are left out, in Chrome, Safari and Firefox wording', () => {
+    expect(widgetNetworkFailure(ev('Failed to fetch (api.userway.org)', [ours, widget, ours]))).toBe(true);
+    expect(widgetNetworkFailure(ev('Load failed', [ours, widget, ours]))).toBe(true);
+    expect(widgetNetworkFailure(ev('NetworkError when attempting to fetch resource.', [widget, ours]))).toBe(true);
+    expect(widgetNetworkFailure(ev('Failed to fetch (api.userway.org)', []))).toBe(true);
+  });
+  it('our own failed request and a bug of ours still report, even through the widget', () => {
+    expect(widgetNetworkFailure(ev('Failed to fetch', [ours]))).toBe(false);
+    expect(widgetNetworkFailure(ev('Failed to fetch (en.highair-expeditions.com)', [ours]))).toBe(false);
+    expect(widgetNetworkFailure(ev("Cannot read properties of undefined (reading 'map')", [ours, widget, ours]))).toBe(false);
+    expect(widgetNetworkFailure({})).toBe(false);
+  });
+  it('main.jsx drops them before sending, and the injected EmptyRanges script', () => {
+    const src = readFileSync(new URL('../src/main.jsx', import.meta.url), 'utf8');
+    expect(src).toMatch(/if \(widgetNetworkFailure\(event\)\) return null;/);
+    expect(src).toContain(`"Can't find variable: EmptyRanges"`);
   });
 });

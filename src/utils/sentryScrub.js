@@ -56,3 +56,20 @@ export function scrubTransaction(event) {
   }
   return event;
 }
+
+/* The accessibility widget's own failed request (HIGHAIR-WEBSITE-C/1C/1F/1G, Nov to
+   Dec 2026, an alert mail each time). Sentry's fetch wrapper sits on top of the stack,
+   and denyUrls reads only the top frame, so it never saw the widget below it; and each
+   new widget version opened a new issue, and a new mail. Left out only when it is a
+   network failure AND the widget is named in it or is in its stack, so a bug of ours
+   that merely passes through the widget still reports, and so does our own failed
+   request (HIGHAIR-WEBSITE-1H). */
+const WIDGET  = /userway\.org/i;
+const NETWORK = /Failed to fetch|Load failed|NetworkError when attempting to fetch/i;
+export function widgetNetworkFailure(event) {
+  return (event?.exception?.values || []).some(ex => {
+    const said = ex?.value || '';
+    if (!NETWORK.test(said)) return false;
+    return WIDGET.test(said) || (ex?.stacktrace?.frames || []).some(f => WIDGET.test(f?.abs_path || f?.filename || ''));
+  });
+}
