@@ -11,6 +11,12 @@ import { GOOGLE_REVIEWS_BY_SLUG } from '../src/data/googleReviews.js';
 const read = f => readFileSync(new URL(`../${f}`, import.meta.url), 'utf8');
 const SAFARIS = EXPS.filter(e => e.prices);
 const live = SAFARIS.filter(e => e.live !== false);
+/* The two programmes on sale, 5 days and the 7 days in Ndutu. Both are HIDDEN from the site
+   for now (owner, 21 Dec 2026: "תסתיר בבקשה את הספארי באתר עד שנסיים אותו כמו שצריך ואגיד
+   לך שאפשר לעלות חזרה"). Their pages are still checked here, so they are ready on the day he says
+   they go back up: then set live: true on both, run sync-nav + split-trips, and put
+   ['safari-5-days', 'safari-7-days-calving'] back as the live list below. */
+const READY = ['safari-5-days', 'safari-7-days-calving'].map(slug => SAFARIS.find(e => e.slug === slug));
 
 /* expeditionGroups.js reads the site's language once, when it loads */
 async function groupsFor(language) {
@@ -23,14 +29,14 @@ async function groupsFor(language) {
 
 describe('the private safaris', () => {
   it('each programme is its own trip, short to long, in the safari lists only', async () => {
-    expect(live.map(e => e.slug)).toEqual(['safari-5-days', 'safari-7-days-calving']);
+    expect(live.map(e => e.slug)).toEqual([]);   // hidden for now, see READY
     const g = await groupsFor('he');
     expect(g.HOME_SAFARIS.map(e => e.slug)).toEqual(live.map(e => e.slug));
     expect(g.MENU_SAFARIS.flatMap(x => x.exps.map(e => e.slug))).toEqual(live.map(e => e.slug));
     for (const e of [...g.HOME_CLIMBS, ...g.HOME_TREKS, ...g.HOME_COURSES]) expect(e.type).not.toBe('Safari');
   });
   it('the page is complete: days, lists, months, questions, reviews, and nothing left to fill in', () => {
-    for (const e of live) {
+    for (const e of READY) {
       expect(e.itinerary, e.slug).toHaveLength(parseInt(e.days, 10));
       for (const k of ['included', 'notIncluded', 'months', 'highlights', 'seasons']) expect(e[k].length, `${e.slug} ${k}`).toBeGreaterThan(0);
       expect(FAQ_BY_SLUG[e.slug].he.length, e.slug).toBeGreaterThan(4);
@@ -39,7 +45,7 @@ describe('the private safaris', () => {
     }
   });
   it('the price goes down as the jeep fills, and "from" is the lowest of them', () => {
-    for (const e of live) {
+    for (const e of READY) {
       /* the 7 days went up before the supplier's price (owner, 20 Dec 2026): then no price is written anywhere */
       if (!e.prices.length) { expect([e.price, e.priceStr], e.slug).toEqual([0, '']); expect(JSON.stringify([e.desc, e.seoDescription]), e.slug).not.toContain('$'); continue; }
       expect(e.prices.map(p => p[0]), e.slug).toEqual([2, 3, 4, 5, 6]);
@@ -85,11 +91,12 @@ describe('a safari is never called a trek or an expedition', () => {
     expect(read('scripts/generate-html-shells.mjs')).toContain("position: 2, name: 'ספארי בטנזניה', item: `${BASE_URL}/safari`");
   });
   it('the messages: no mountain, and the call is about the safari', () => {
-    for (const e of live) {
+    for (const e of READY) {
       expect(tripIcon(e.nameHe), e.slug).toBe('🦁');
       expect(tripIcon(destKey(e.nameHe)), e.slug).toBe('🦁');
       expect(callAbout(destInfo(e.nameHe).he), e.slug).toMatch(/^שיחה לגבי ספארי/);
-      expect(waTripMessage(`/expedition/${e.slug}`), e.slug).toBe(`היי! אני מעוניין/ת לשמוע עוד על ${e.nameHe} 🦁`);
+      /* the WhatsApp text names a trip only while its page is live (a hidden page gets the general one) */
+      if (e.live !== false) expect(waTripMessage(`/expedition/${e.slug}`), e.slug).toBe(`היי! אני מעוניין/ת לשמוע עוד על ${e.nameHe} 🦁`);
     }
     expect(waTripMessage('/safari')).toBe('היי! אני מעוניין/ת לשמוע עוד על ספארי בטנזניה 🦁');
     for (const k of ['Kilimanjaro', 'טיפוס לקזבק', 'Swiss Alps', '']) expect(tripIcon(k), k).toBe('🏔️');
@@ -100,7 +107,7 @@ describe('a safari is never called a trek or an expedition', () => {
 
 describe('the reviews on the safari pages', () => {
   it('leave out the one about kosher food, and keep at least two', () => {
-    for (const e of live) expect(GOOGLE_REVIEWS_BY_SLUG[e.slug].filter(r => !r.kosher).length, e.slug).toBeGreaterThan(1);
+    for (const e of READY) expect(GOOGLE_REVIEWS_BY_SLUG[e.slug].filter(r => !r.kosher).length, e.slug).toBeGreaterThan(1);
     expect(GOOGLE_REVIEWS_BY_SLUG['safari-5-days'].filter(r => /כשר/.test(r.text)).every(r => r.kosher)).toBe(true);
     expect(read('src/components/web_v2/ExpeditionDetail.jsx')).toContain('filter(r => !(programme && r.kosher))');
   });

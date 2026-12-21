@@ -3090,7 +3090,7 @@ Join us on this incredible Sinai adventure and make a meaningful contribution to
      approved programme PDFs' (webapp programs.js safari-5, safari-7): change them there
      and here together. ── */
   {
-    id: 19, slug: 'safari-5-days', name: "5-Day Tanzania Safari", nameHe: "ספארי 5 ימים בטנזניה", country: 'Tanzania', countryHe: 'טנזניה', flag: '🇹🇿', live: true,
+    id: 19, slug: 'safari-5-days', name: "5-Day Tanzania Safari", nameHe: "ספארי 5 ימים בטנזניה", country: 'Tanzania', countryHe: 'טנזניה', flag: '🇹🇿', live: false,   // hidden by the owner, 21 Dec 2026: "תסתיר בבקשה את הספארי באתר עד שנסיים אותו כמו שצריך ואגיד לך שאפשר לעלות חזרה"
     tagHe: 'ספארי',
     elev: '', elevNum: 0, days: '5 ימים', type: 'Safari', typeHe: 'ספארי',
     diff: 'Easy', diffHe: 'קלה', price: 2800, priceStr: '$2800', continent: 'africa',
@@ -3163,7 +3163,7 @@ Join us on this incredible Sinai adventure and make a meaningful contribution to
        האחרון טיסה לארושה או לזנזיבר, ולילה בארושה, ולמחרת בבוקר טיסה חזרה לישראל". Up without a price ("אני
        רוצה באתר שיהיה רק 5 ימי ספארי ו-7 ימי ספארי זהו"): an empty `prices` says the price is on its way and
        sends to the form. When the supplier answers: prices, price, priceStr, and "החל מ-" in seoDescription. */
-    id: 32, slug: 'safari-7-days-calving', name: "7-Day Tanzania Safari, Calving Season", nameHe: "ספארי 7 ימים בעונת ההמלטות", country: 'Tanzania', countryHe: 'טנזניה', flag: '🇹🇿', live: true,
+    id: 32, slug: 'safari-7-days-calving', name: "7-Day Tanzania Safari, Calving Season", nameHe: "ספארי 7 ימים בעונת ההמלטות", country: 'Tanzania', countryHe: 'טנזניה', flag: '🇹🇿', live: false,   // hidden by the owner, 21 Dec 2026: "תסתיר בבקשה את הספארי באתר עד שנסיים אותו כמו שצריך ואגיד לך שאפשר לעלות חזרה"
     tagHe: 'ספארי',
     elev: '', elevNum: 0, days: '7 ימים', type: 'Safari', typeHe: 'ספארי',
     diff: 'Easy', diffHe: 'קלה', price: 0, priceStr: '', continent: 'africa',
