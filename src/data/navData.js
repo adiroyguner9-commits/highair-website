@@ -899,8 +899,8 @@ export const CARD_EXPS = [
     "typeHe": "טיפוס",
     "diff": "Extreme",
     "diffHe": "אקסטרים",
-    "price": 15000,
-    "priceStr": "$15,000",
+    "price": 14000,
+    "priceStr": "$14,000",
     "continent": "asia",
     "airtableEvents": [
       "Manaslu_Climb"

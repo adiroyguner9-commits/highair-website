@@ -3247,7 +3247,7 @@ Join us on this incredible Sinai adventure and make a meaningful contribution to
     name: 'Manaslu', nameHe: 'טיפוס למנסלו', nameEn: 'Manaslu',
     country: 'Nepal', countryHe: 'נפאל', flag: '🇳🇵',
     elev: '8163m', elevNum: 8163, type: 'Climbing', typeHe: 'טיפוס',
-    diff: 'Extreme', diffHe: 'אקסטרים', price: 15000, priceStr: '$15,000', successRate: '60-70', continent: 'asia',
+    diff: 'Extreme', diffHe: 'אקסטרים', price: 14000, priceStr: '$14,000', successRate: '60-70', continent: 'asia',
     /* its departures, opened 21 Dec 2026 (owner: "כן תחבר ותפתח") */
     airtableEvents: ['Manaslu_Climb'],
     groupCapacity: 10,

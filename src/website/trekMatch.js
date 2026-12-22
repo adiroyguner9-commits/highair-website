@@ -37,7 +37,7 @@ export const TRIPS = [
  {id:"lenin-peak",name:"טיפוס ללנין פיק",country:"קירגיזסטן",alt:7134,days:20,price:6200,cur:"$",type:"summit",region:"far",mot:["summit"],snow:2,stay:"tents",stayL:"אוהלים זוגיים ומחנות גובה",fit:5,tech:2,techReq:1,altReq:3,months:[7,8],success:68,blurb:"ה-7,000 הנגיש בעולם, מול רכס הפמיר."},
  {id:"himlung-himal",name:"טיפוס להימלונג הימאל",country:"נפאל",alt:7126,days:30,price:8500,cur:"$",type:"summit",region:"hi",mot:["summit"],snow:2,stay:"mixed",stayL:"בקתות ואוהלים",fit:5,tech:2,techReq:2,altReq:3,months:[10],success:80,blurb:"ה-7,000 הראשון שלכם, והכנה לשמיניות."},
  {id:"ama-dablam",name:"טיפוס לאמא דאבלם",country:"נפאל",alt:6812,days:30,price:7000,cur:"$",type:"summit",region:"hi",mot:["summit"],snow:2,stay:"mixed",stayL:"בקתות ואוהלים",fit:5,tech:3,techReq:3,altReq:3,months:[10],success:65,blurb:"סלע, קרח וטיפוס משולב על \"המטרהורן של ההימלאיה\"."},
- {id:"manaslu",name:"משלחת למנסלו",country:"נפאל",alt:8163,days:30,price:15000,cur:"$",type:"summit",region:"hi",mot:["summit"],snow:2,stay:"mixed",stayL:"בקתות ואוהלים",fit:5,tech:2,techReq:2,altReq:4,months:[9],success:null,blurb:"שמינייה עם שרפה אישי וחמצן."}
+ {id:"manaslu",name:"משלחת למנסלו",country:"נפאל",alt:8163,days:30,price:14000,cur:"$",type:"summit",region:"hi",mot:["summit"],snow:2,stay:"mixed",stayL:"בקתות ואוהלים",fit:5,tech:2,techReq:2,altReq:4,months:[9],success:null,blurb:"שמינייה עם שרפה אישי וחמצן."}
 ];
 
 const ALT_LEVELS=[2500,3500,5000,6000,7000];
