@@ -1052,7 +1052,7 @@ export const CARD_EXPS = [
     "country": "Switzerland",
     "countryHe": "שוויץ",
     "flag": "🇨🇭",
-    "img": "/images/cards/swiss-alps.webp",
+    "img": "/images/cards/swiss-alps-ice.webp",
     "grad": "linear-gradient(135deg,#1e40af,#0e7490,#0c1e3d)",
     "elevNum": 4027,
     "type": "Course",

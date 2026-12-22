@@ -229,6 +229,6 @@ describe('12. what a search engine reads', () => {
     for (const p of ['about', 'contact', 'annual-plan', 'treks', 'climbs', 'app']) expect(SITES.CORE_PATHS, p).toContain(`/${p}`);
     /* the course page (15 Dec 2026) is on the English site only: German and Spanish carry no course */
     expect(SITES.CORE_PATHS).not.toContain('/courses');
-    expect(src).toContain("{ path: 'courses', title: 'Mountaineering Course | HighAir Expeditions',");
+    expect(src).toContain("{ path: 'courses', title: 'Mountaineering Courses & Training | HighAir Expeditions',");
   });
 });

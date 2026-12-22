@@ -813,7 +813,7 @@ const TREKS_JSONLD = listingGraph({ name: 'טרקים בעולם', path: '/treks
   items: trekExps.map(e => ({ name: e.nameHe, url: `${BASE_URL}/expedition/${e.slug}` })) });
 const CLIMBS_JSONLD = listingGraph({ name: 'משלחות טיפוס הרים', path: '/climbs', crumb: 'טיפוס הרים בעולם',
   items: climbExps.map(e => ({ name: e.nameHe, url: `${BASE_URL}/expedition/${e.slug}` })) });
-const COURSES_JSONLD = listingGraph({ name: 'קורס טיפוס הרים', path: '/courses', crumb: 'קורס טיפוס הרים',
+const COURSES_JSONLD = listingGraph({ name: 'קורסים והכשרות', path: '/courses', crumb: 'קורסים והכשרות',
   items: courseExps.map(e => ({ name: e.nameHe, url: `${BASE_URL}/expedition/${e.slug}` })) });
 const SAFARI_JSONLD = listingGraph({ name: 'ספארי בטנזניה', path: '/safari', crumb: 'ספארי בטנזניה',
   items: safariExps.map(e => ({ name: e.nameHe, url: `${BASE_URL}/expedition/${e.slug}` })) });
@@ -944,11 +944,11 @@ const staticPages = [
   /* The mountaineering course (owner, 15 Dec 2026), while there is a course to list */
   ...(courseExps.length ? [{
     path:  'courses',
-    heroImage: '/images/cards/swiss-alps.webp',  // WorldExpeditionsPage.jsx CONFIG.courses.heroImg
-    textH1:  'קורס טיפוס הרים',                   // CONFIG.courses.h1He
+    heroImage: '/images/hero/swiss-alps-ice.webp',   // WorldExpeditionsPage.jsx CONFIG.courses.heroImg
+    textH1:  'קורסים והכשרות',                   // CONFIG.courses.h1He
     textSub: 'לומדים לטפס על הרים מושלגים, בקבוצה קטנה ועם מדריכי הרים מוסמכים.',   // CONFIG.courses.subHe
     textExps: () => courseExps,
-    title: 'HighAir Expeditions | קורס טיפוס הרים',
+    title: 'HighAir Expeditions | קורסים והכשרות בטיפוס הרים',
     desc:  'קורס טיפוס הרים של HighAir: קורס טיפוס אלפיני בשוויץ, הליכה על קרחון, גרזן קרח וקרמפונים, חילוץ מקרוואסים ופסגה של 4,027 מ׳. קבוצה קטנה ומדריכי הרים מוסמכים.',
     jsonLd: COURSES_JSONLD,
   }] : []),
@@ -1080,7 +1080,7 @@ const EN_STATIC = [
     description: "All of HighAir's mountain climbing expeditions - Kilimanjaro, Elbrus, Aconcagua, Ama Dablam and more. Certified guides, full support, supporting the fight against cancer." },
   /* The mountaineering course (WorldExpeditionsPage CONFIG.courses), while the English site has one.
      Last in the list: the German and Spanish pages below read the others by their place. */
-  ...(liveExps.some(e => hasEnglish(e) && /course/i.test(e.type || '')) ? [{ path: 'courses', title: 'Mountaineering Course | HighAir Expeditions',
+  ...(liveExps.some(e => hasEnglish(e) && /course/i.test(e.type || '')) ? [{ path: 'courses', title: 'Mountaineering Courses & Training | HighAir Expeditions',
     description: "HighAir's mountaineering course: an alpine climbing course in Switzerland, with glacier travel, ice axe and crampons, crevasse rescue and a 4,027m summit. Small groups and certified mountain guides." }] : []),
 ];
 /* What a reader without JavaScript gets on a foreign page: its heading (the title without the

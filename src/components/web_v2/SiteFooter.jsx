@@ -1,7 +1,7 @@
 /**
  * SiteFooter.jsx - Dream Site footer (web_v2)
  * 4 columns: טרקים בעולם · טיפוסים בעולם · טרקים בארץ · מידע
- * The course (קורס טיפוס הרים) is its own group under the treks, in the same column.
+ * The course (קורסים והכשרות) is its own group under the treks, in the same column.
  */
 
 import { openWaitlist } from '../../website/waitlist.js';

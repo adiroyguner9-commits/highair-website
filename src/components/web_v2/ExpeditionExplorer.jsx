@@ -352,7 +352,7 @@ export default function ExpeditionExplorer({ type, hideHeading = false, stackOnM
   const heading   = type === 'safari'
     ? (isRtl ? 'ספארי בטנזניה' : tx("Tanzania Safari"))
     : type === 'courses'
-      ? (isRtl ? 'קורס טיפוס הרים' : tx("Mountaineering Course"))
+      ? (isRtl ? 'קורסים והכשרות' : tx("Courses & Training"))
     : type === 'climbs'
       ? (isRtl ? 'טיפוס הרים בעולם'   : tx("Expeditions"))
       : (isRtl ? 'טרקים בעולם'        : tx("Trekking"));

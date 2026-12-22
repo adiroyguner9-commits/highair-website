@@ -1,5 +1,5 @@
 /* The mountaineering course gets its own section (owner, 15 Dec 2026: the alpine course is not
-   under "טיפוס הרים" but in a new section, "קורס טיפוס הרים"): a header link, a home page section
+   under "טיפוס הרים" but in a new section, "קורס טיפוס הרים", called "קורסים והכשרות" since 22 Dec): a header link, a home page section
    and its own page, /courses, like the climbs and the treks. The Swiss course (swiss-alps) is
    type Course, so it is in no climbs list anywhere. */
 import { describe, it, expect, vi } from 'vitest';
@@ -79,9 +79,9 @@ describe('where the course shows', () => {
     expect(courses).toBeGreaterThan(treks);
     expect(annual).toBeGreaterThan(courses);
     const { default: i18n } = await vi.importActual('../src/i18n.js');
-    expect(i18n.getResource('he', 'translation', 'nav.courses')).toBe('קורס טיפוס הרים');
-    expect(i18n.getResource('en', 'translation', 'nav.courses')).toBe('Mountaineering Course');
-    expect(i18n.getResource('he', 'translation', 'footer.courses')).toBe('קורס טיפוס הרים');
+    expect(i18n.getResource('he', 'translation', 'nav.courses')).toBe('קורסים והכשרות');
+    expect(i18n.getResource('en', 'translation', 'nav.courses')).toBe('Courses & Training');
+    expect(i18n.getResource('he', 'translation', 'footer.courses')).toBe('קורסים והכשרות');
   });
 
   it('the desktop header still has room at 768px: the link type never drops under 10px', () => {
@@ -101,18 +101,18 @@ describe('where the course shows', () => {
     expect(courses).toBeGreaterThan(treks);
     expect(home).toContain('{HOME_COURSES.length > 0 && (<>');
     const explorer = read('src/components/web_v2/ExpeditionExplorer.jsx');
-    expect(explorer).toContain("(isRtl ? 'קורס טיפוס הרים' : tx(\"Mountaineering Course\"))");
+    expect(explorer).toContain("(isRtl ? 'קורסים והכשרות' : tx(\"Courses & Training\"))");
     expect(explorer).toContain("type === 'courses' ? HOME_COURSES");
   });
 
   it('/courses is a page like /treks: route, hero, static page, English page, sitemap', async () => {
     expect(read('src/main.jsx')).toContain('<Route path="/courses"           element={<WorldExpeditionsPage type="courses" />} />');
     const page = read('src/components/web_v2/WorldExpeditionsPage.jsx');
-    expect(page).toContain("h1He:      'קורס טיפוס הרים',");
+    expect(page).toContain("h1He:      'קורסים והכשרות',");
     const shells = read('scripts/generate-html-shells.mjs');
     const inPage = page.match(/courses: \{\s*heroImg:\s*'([^']+)'/)?.[1];
     const inShell = shells.match(/path:\s*'courses',\s*heroImage:\s*'([^']+)'/)?.[1];
-    expect(inPage).toBe('/images/cards/swiss-alps.webp');
+    expect(inPage).toBe('/images/hero/swiss-alps-ice.webp');
     expect(inShell).toBe(inPage);
     expect(JSON.parse(read('src/website/phoneHeroes.json')).list[inPage]).toBeTruthy();
     const { englishShellPath, config } = await import('../middleware.js');

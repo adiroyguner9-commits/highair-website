@@ -213,7 +213,7 @@ export function homeText({ description, exps = [], posts = [], stats = [] }) {
   return '<article><h1>HighAir Expeditions</h1>' + p(description) + figures
     + group('טיפוסי הרים', exps.filter(e => /climb/i.test(e.type || '')))
     + group('טרקים', exps.filter(e => /trek/i.test(e.type || '')))
-    + group('קורס טיפוס הרים', exps.filter(e => /course/i.test(e.type || '')))
+    + group('קורסים והכשרות', exps.filter(e => /course/i.test(e.type || '')))
     + group('ספארי', exps.filter(e => /safari/i.test(e.type || '')))
     + guides + '</article>';
 }
