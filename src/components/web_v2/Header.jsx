@@ -22,6 +22,7 @@ import { SHADOW, FS } from '../../website/theme.js';
 import { useBreakpoint } from '../../website/useBreakpoint.js';
 import { useGoogleRating } from '../../website/useGoogleRating.js';
 import { ratingText } from '../../data/googleRating.js';
+import { carryAttribution } from '../../utils/attribution.js';
 import { NAV_EXPS as EXPS, NAV_ISRAEL as ISRAEL_TRIPS } from '../../data/navData.js';
 import { ISRAEL_TREKS_LIVE } from '../../data/israelFlag.js';
 import { MENU_CLIMBS, MENU_TREKS, MENU_COURSES, MENU_SAFARIS, SITE_EXPS } from '../../data/expeditionGroups.js';
@@ -144,7 +145,7 @@ function LangSwitcher() {
  const host = window.location.hostname;
  if (host === 'highair-expeditions.com' || host.endsWith('.highair-expeditions.com')) {
  const target = LANGS.find(l => l.code === next).sub + '.highair-expeditions.com';
- window.location.href = `https://${target}${keep ? pathname + search : '/'}`;
+ window.location.href = `https://${target}${keep ? pathname + search : '/'}${carryAttribution()}`;   // where they came from goes along
  return;
  }
  try { localStorage.setItem('HA_lang', next); } catch {}
