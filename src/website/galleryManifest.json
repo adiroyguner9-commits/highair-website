@@ -1443,6 +1443,98 @@
    "h": 1600
   }
  ],
+ "mestia-ushguli": [
+  {
+   "src": "/images/gallery/mestia-ushguli/1.webp",
+   "thumb": "/images/gallery/mestia-ushguli/thumbs/1.webp",
+   "w": 1500,
+   "h": 1125
+  },
+  {
+   "src": "/images/gallery/mestia-ushguli/2.webp",
+   "thumb": "/images/gallery/mestia-ushguli/thumbs/2.webp",
+   "w": 1500,
+   "h": 1000
+  },
+  {
+   "src": "/images/gallery/mestia-ushguli/3.webp",
+   "thumb": "/images/gallery/mestia-ushguli/thumbs/3.webp",
+   "w": 1500,
+   "h": 1000
+  },
+  {
+   "src": "/images/gallery/mestia-ushguli/4.webp",
+   "thumb": "/images/gallery/mestia-ushguli/thumbs/4.webp",
+   "w": 1500,
+   "h": 995
+  },
+  {
+   "src": "/images/gallery/mestia-ushguli/5.webp",
+   "thumb": "/images/gallery/mestia-ushguli/5.webp",
+   "w": 1000,
+   "h": 563
+  },
+  {
+   "src": "/images/gallery/mestia-ushguli/6.webp",
+   "thumb": "/images/gallery/mestia-ushguli/thumbs/6.webp",
+   "w": 1500,
+   "h": 1000
+  },
+  {
+   "src": "/images/gallery/mestia-ushguli/7.webp",
+   "thumb": "/images/gallery/mestia-ushguli/thumbs/7.webp",
+   "w": 1500,
+   "h": 1000
+  },
+  {
+   "src": "/images/gallery/mestia-ushguli/8.webp",
+   "thumb": "/images/gallery/mestia-ushguli/thumbs/8.webp",
+   "w": 1500,
+   "h": 1000
+  },
+  {
+   "src": "/images/gallery/mestia-ushguli/9.webp",
+   "thumb": "/images/gallery/mestia-ushguli/thumbs/9.webp",
+   "w": 1500,
+   "h": 1055
+  },
+  {
+   "src": "/images/gallery/mestia-ushguli/10.webp",
+   "thumb": "/images/gallery/mestia-ushguli/thumbs/10.webp",
+   "w": 1500,
+   "h": 1000
+  },
+  {
+   "src": "/images/gallery/mestia-ushguli/11.webp",
+   "thumb": "/images/gallery/mestia-ushguli/thumbs/11.webp",
+   "w": 1500,
+   "h": 966
+  },
+  {
+   "src": "/images/gallery/mestia-ushguli/12.webp",
+   "thumb": "/images/gallery/mestia-ushguli/thumbs/12.webp",
+   "w": 1500,
+   "h": 1000
+  },
+  {
+   "src": "/images/gallery/mestia-ushguli/13.webp",
+   "thumb": "/images/gallery/mestia-ushguli/thumbs/13.webp",
+   "w": 1500,
+   "h": 1000
+  },
+  {
+   "src": "/images/gallery/mestia-ushguli/15.webp",
+   "thumb": "/images/gallery/mestia-ushguli/thumbs/15.webp",
+   "w": 1500,
+   "h": 1000
+  },
+  {
+   "src": "/images/gallery/mestia-ushguli/14.webp",
+   "thumb": "/images/gallery/mestia-ushguli/thumbs/14.webp",
+   "w": 1000,
+   "h": 1500
+  }
+ ],
  "mount-kenya": [
   {
    "src": "/images/gallery/mount-kenya/1.webp",
