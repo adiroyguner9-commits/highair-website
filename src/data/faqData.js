@@ -122,6 +122,26 @@ export const FAQ_BY_SLUG = {
     ],
   },
 
+  /* ── Svaneti: Mestia to Ushguli (22 Dec 2026) ── */
+  'mestia-ushguli': {
+    he: [
+      { q: 'כמה קשה טרק מסטיה אושגולי?', a: 'הטרק ברמת קושי בינונית. ברוב הימים הולכים בין 4 ל-6 שעות, והיום הארוך, שבו חוצים את מעבר צ׳כונדרי, הוא 17 עד 19 ק״מ ו-7 עד 9 שעות. אין בו טיפוס טכני, והולכים עם תיק יום קל, כי התיקים הגדולים נוסעים מכפר לכפר.' },
+      { q: 'איפה ישנים במהלך הטרק?', a: 'לילה ראשון במלון בזוגדידי, ואחריו 6 לילות בבתי הארחה משפחתיים בכפרים של סוואנטי, בחדרים משותפים של עד 3 אנשים, עם מקלחת ושירותים בכל לילה. חדר יחיד אפשרי רק בלילה במלון, בתוספת תשלום.' },
+      { q: 'אילו ארוחות כלולות?', a: 'כל הארוחות, מארוחת הערב ביום הראשון ועד ארוחת הצהריים ביום האחרון. בימי ההליכה ארוחת הצהריים ארוזה, ואוכלים אותה בדרך.' },
+      { q: 'איך חוצים את נהר אדישי?', a: 'על סוסים, והם כלולים במחיר. החצייה היא ביום השישי, בדרך אל מעבר צ׳כונדרי, מול קרחון אדישי.' },
+      { q: 'מה העונה הטובה לטרק בסוואנטי?', a: 'יולי עד ספטמבר. בחודשים האלה השבילים והמעבר הגבוה בדרך כלל פנויים משלג, והכפרים פעילים. אנחנו יוצאים ביולי ובספטמבר.' },
+      { q: 'צריך ויזה לגאורגיה?', a: 'לא. בעלי דרכון ישראלי נכנסים לגאורגיה בלי ויזה. צריך דרכון בתוקף וביטוח נסיעות שמכסה טרקים בהרים ופינוי.' },
+    ],
+    en: [
+      { q: 'How hard is the Mestia to Ushguli trek?', a: 'The trek is moderate. Most days are 4 to 6 hours of walking, and the long day, when you cross the Chkhunderi Pass, is 17 to 19 km and 7 to 9 hours. There is no technical climbing, and you walk with a light day pack, because the big bags travel from village to village.' },
+      { q: 'Where do we sleep during the trek?', a: 'The first night is at a hotel in Zugdidi, followed by 6 nights in family guesthouses in the villages of Svaneti, in shared rooms for up to 3 people, with a shower and toilets every night. A single room is possible only on the hotel night, at extra cost.' },
+      { q: 'Which meals are included?', a: 'All meals, from dinner on the first day to lunch on the last day. On walking days lunch is packed and eaten on the trail.' },
+      { q: 'How do we cross the Adishi river?', a: 'On horseback, and the horses are included in the price. The crossing is on day six, on the way to the Chkhunderi Pass, opposite the Adishi Glacier.' },
+      { q: 'What is the best season for trekking in Svaneti?', a: 'July to September. In these months the trails and the high pass are usually free of snow and the villages are active. Our groups leave in July and in September.' },
+      { q: 'Do I need a visa for Georgia?', a: 'Many nationalities, including most European, American and Israeli passport holders, enter Georgia without a visa. Check the current rules for your passport before booking a flight. You also need travel insurance that covers mountain trekking and evacuation.' },
+    ],
+  },
+
   /* ── Ethiopia: Simien Mountains & Danakil ── */
   'ethiopia': {
     he: [

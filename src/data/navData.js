@@ -392,9 +392,7 @@ export const NAV_EXPS = [
     "elevNum": 2720,
     "continent": "europe",
     "type": "Trekking",
-    "typeHe": "טרק",
-    "comingSoon": true,
-    "teaser": true
+    "typeHe": "טרק"
   },
   {
     "id": 29,
@@ -1019,9 +1017,13 @@ export const CARD_EXPS = [
     "typeHe": "טרק",
     "diff": "Moderate",
     "diffHe": "בינוני",
+    "price": 2180,
+    "priceStr": "€2180",
     "continent": "europe",
-    "comingSoon": true,
-    "teaser": true
+    "airtableEvents": [
+      "Mestia_Ushguli"
+    ],
+    "groupCapacity": 16
   },
   {
     "id": 29,

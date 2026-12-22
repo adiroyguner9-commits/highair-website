@@ -37,8 +37,8 @@ export const OWNED_FILES = [
    - the Sinai gallery, card and hero (a curated Unsplash/Pexels set, 13 Jul 2026),
      stamped by mistake on 23 Oct and restored unstamped on 25 Oct;
    - the Swiss alpine course card, hero, og and gallery (Unsplash/Pexels stock the
-     owner chose on 7 Dec 2026). */
-export const NOT_OURS = /safari|sinai|swiss-alps/i;
+     owner chose on 7 Dec 2026), and Svaneti's, Mestia to Ushguli (Unsplash, 22 Dec 2026). */
+export const NOT_OURS = /safari|sinai|swiss-alps|svaneti|gallery\/mestia-ushguli/i;
 
 const XMP = Buffer.from(
   '<?xpacket begin="﻿" id="W5M0MpCehiHzreSzNTczkc9d"?>' +

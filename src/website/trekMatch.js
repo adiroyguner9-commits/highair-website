@@ -22,6 +22,7 @@ export const TRIPS = [
  {id:"sinai",name:"טרק להר הגבוה בסיני",country:"מצרים",alt:2642,days:6,price:950,cur:"$",type:"trek",region:"me",mot:["scenery","culture","combo"],snow:0,stay:"tents",stayL:"לינה בבוסתנים בדואיים",fit:2,tech:0,techReq:0,altReq:0,months:[3,4,5,9,10,11],success:null,blurb:"ג'בל קתרינה, ואדיות אדומות ובריכות בלב המדבר, וסיום בשנורקל בבלו הול בדהב."},
  {id:"olympus",name:"טיפוס לאולימפוס",country:"יוון",alt:2918,days:6,price:1750,cur:"€",type:"summit",region:"eu",mot:["summit","scenery","combo"],snow:0,stay:"huts",stayL:"בקתות הרים",fit:3,tech:0,techReq:0,altReq:0,months:[6,7,8,9,10],success:98,blurb:"פסגת מיטיקאס, יערות פריוניה ויום קניונינג בנהר האורליאס."},
  {id:"peaks-of-balkan",name:"טרק פסגות הבלקן",country:"אלבניה, קוסובו ומונטנגרו",alt:2656,days:10,price:1750,cur:"€",type:"trek",region:"eu",mot:["scenery","culture"],snow:0,stay:"huts",stayL:"גסטהאוסים משפחתיים",fit:3,tech:0,techReq:0,altReq:0,months:[6,7,8,9,10],success:96,blurb:"שלוש מדינות ברגל, שייט באגם קומאני ופסגת ג'רביצה."},
+ {id:"mestia-ushguli",name:"טרק מסטיה אושגולי",country:"גאורגיה",alt:2720,days:8,price:2180,cur:"€",type:"trek",region:"eu",mot:["scenery","culture"],snow:0,stay:"huts",stayL:"בתי הארחה משפחתיים",fit:3,tech:0,techReq:0,altReq:0,months:[7,8,9],success:null,blurb:"כפרי המגדלים של סוואנטי, חציית נהר על סוסים ומעבר צ'כונדרי מול קרחון אדישי."},
  {id:"ethiopia",name:"הרי סימיאן ומדבר דנקיל",country:"אתיופיה",alt:4430,days:12,price:3000,cur:"$",type:"trek",region:"af",mot:["culture","combo","scenery"],snow:1,stay:"mixed",stayL:"אוהלים ומלונות",koshers:true,fit:3,tech:0,techReq:0,altReq:0,months:[11,12,1,2],success:92,blurb:"קופי ג'לדה, אגם הלבה הפעיל בארטה אלה וכנסיות חצובות בסלע."},
  {id:"kilimanjaro",name:"טיפוס לקילימנג'רו",country:"טנזניה",alt:5895,days:9,price:2900,cur:"$",type:"summit",region:"af",mot:["summit","combo","scenery"],seven:true,snow:1,stay:"tents",stayL:"אוהלים עם פורטרים",fit:3,tech:0,techReq:0,altReq:0,months:[1,2,6,7,8,9,10],success:94,blurb:"מסלול מצ'אמה לפסגת אוהורו, עם אופציה ל-3 ימי ספארי."},
  {id:"kilimanjaro-kosher",name:"קילימנג'רו לשומרי מסורת",country:"טנזניה",alt:5895,days:10,price:3100,cur:"$",type:"summit",region:"af",mot:["summit","combo","scenery"],seven:true,snow:1,stay:"tents",stayL:"אוהלים עם פורטרים",fit:3,tech:0,techReq:0,altReq:0,months:[1,2,6,7,8,9,10],success:94,kosher:true,blurb:"הטיפוס כולו בין שתי שבתות עם חב\"ד ארושה, ואוכל כשר על ההר."},
@@ -84,7 +85,7 @@ export const Q = [
  {key:"budget",title:"מה התקציב, לאדם ובלי טיסות?",opts:[
    [1500,"עד $1,500",""],[3000,"$1,500-3,000",""],[5000,"$3,000-5,000",""],[1e9,"מעל $5,000",""],[0,"עוד לא יודעים",""]]}
 ];
-const GAL={"sinai":4,"olympus":4,"peaks-of-balkan":4,"ethiopia":4,"kilimanjaro":4,"kilimanjaro-kosher":4,"annapurna":4,"manaslu-circuit":4,"everest-base-camp":4,"kazbek":4,"elbrus":4,"mera-peak":4,"island-peak":4,"lobuche-peak":1,"aconcagua":4,"lenin-peak":0,"himlung-himal":0,"ama-dablam":4,"manaslu":4};
+const GAL={"sinai":4,"olympus":4,"peaks-of-balkan":4,"mestia-ushguli":4,"ethiopia":4,"kilimanjaro":4,"kilimanjaro-kosher":4,"annapurna":4,"manaslu-circuit":4,"everest-base-camp":4,"kazbek":4,"elbrus":4,"mera-peak":4,"island-peak":4,"lobuche-peak":1,"aconcagua":4,"lenin-peak":0,"himlung-himal":0,"ama-dablam":4,"manaslu":4};
 const TILE={type:{trek:"c/annapurna.webp",summit:"q/hero1.webp"},
  region:{hi:"c/everest-base-camp.webp",af:"c/kilimanjaro.webp",eu:"c/peaks-of-balkan.webp",far:"c/aconcagua.webp",me:"c/sinai.webp"},
  mot:{summit:"q/mot.webp",scenery:"c/manaslu-circuit.webp",culture:"c/ethiopia.webp",combo:"q/budget.webp"},
@@ -93,7 +94,7 @@ const TILE={type:{trek:"c/annapurna.webp",summit:"q/hero1.webp"},
 const SEASON={w:[12,1,2],sp:[3,4,5],su:[6,7,8],au:[9,10,11]};
 const MON=["","ינואר","פברואר","מרץ","אפריל","מאי","יוני","יולי","אוגוסט","ספטמבר","אוקטובר","נובמבר","דצמבר"];
 const MOT_REASON={summit:"נותן את ההישג שאתם מחפשים",scenery:"מלא נופים וטבע פראי",culture:"עשיר בתרבות ובמפגשים מקומיים",combo:"משלב כמה חוויות במסע אחד"};
-const SHORT={"sinai":"הר גבוה בסיני","olympus":"אולימפוס","peaks-of-balkan":"פסגות הבלקן","ethiopia":"סימיאן, אתיופיה","kilimanjaro":"קילימנג'רו","annapurna":"סובב אנאפורנה","manaslu-circuit":"סובב מנסלו","everest-base-camp":"אוורסט בייס קמפ","kazbek":"קזבק","elbrus":"אלברוס","mera-peak":"מרה פיק","island-peak":"איילנד פיק","lobuche-peak":"לובוצ'ה פיק","aconcagua":"אקונקגואה","lenin-peak":"לנין פיק","himlung-himal":"הימלונג הימאל","ama-dablam":"אמא דאבלם","manaslu":"פסגת מנסלו"};
+const SHORT={"sinai":"הר גבוה בסיני","olympus":"אולימפוס","peaks-of-balkan":"פסגות הבלקן","mestia-ushguli":"מסטיה אושגולי","ethiopia":"סימיאן, אתיופיה","kilimanjaro":"קילימנג'רו","annapurna":"סובב אנאפורנה","manaslu-circuit":"סובב מנסלו","everest-base-camp":"אוורסט בייס קמפ","kazbek":"קזבק","elbrus":"אלברוס","mera-peak":"מרה פיק","island-peak":"איילנד פיק","lobuche-peak":"לובוצ'ה פיק","aconcagua":"אקונקגואה","lenin-peak":"לנין פיק","himlung-himal":"הימלונג הימאל","ama-dablam":"אמא דאבלם","manaslu":"פסגת מנסלו"};
 /* מילות זיהוי לטקסט חופשי: מסעות שלנו לפי id, הרים אחרים לפי גובה */
 const ALIAS=[
  ["manaslu",["פסגת מנסלו","manaslu summit","manaslu peak"]],
@@ -105,7 +106,7 @@ const ALIAS=[
  ["kazbek",["קזבק","kazbek","kazbegi"]],["elbrus",["אלברוס","elbrus"]],["olympus",["אולימפוס","olympus"]],
  ["mera-peak",["מרה פיק","מרה","mera"]],["island-peak",["איילנד","island peak","imja"]],["lobuche-peak",["לובוצ","lobuche"]],
  ["aconcagua",["אקונקגואה","aconcagua"]],["lenin-peak",["לנין","lenin"]],["himlung-himal",["הימלונג","himlung"]],
- ["ama-dablam",["אמא דאבלם","אמה דבלם","ama dablam"]],["sinai",["קתרינה","סיני","sinai"]],["peaks-of-balkan",["בלקן","balkan"]],["ethiopia",["סימיאן","simien","דנקיל"]],
+ ["ama-dablam",["אמא דאבלם","אמה דבלם","ama dablam"]],["sinai",["קתרינה","סיני","sinai"]],["peaks-of-balkan",["בלקן","balkan"]],["mestia-ushguli",["סוואנטי","סוונטי","מסטיה","אושגולי","svaneti","mestia","ushguli"]],["ethiopia",["סימיאן","simien","דנקיל"]],
  [6190,["דנאלי","denali","מקינלי"]],[6263,["צ'ימבורסו","צימבורסו","chimborazo"]],[6153,["סטוק קנגרי","stok kangri"]],
  [6088,["הוואינה פוטוסי","huayna"]],[5897,["קוטופקסי","cotopaxi"]],[5636,["אוריסבה","orizaba"]],[5137,["אררט","ararat"]],
  [5109,["רוונזורי","rwenzori"]],[4985,["הר קניה","mount kenya","לנאנה"]],[4808,["מון בלאן","מונבלאן","mont blanc"]],
