@@ -145,20 +145,20 @@ export const FAQ_BY_SLUG = {
   /* ── Morocco: Mount Toubkal (24 Dec 2026) ── */
   'toubkal': {
     he: [
-      { q: 'כמה קשה הטיפוס לטובקאל?', a: 'הטיפוס ברמת קושי בינונית, ואין בו טיפוס טכני. ברוב הימים הולכים 5 עד 6 שעות. שני הימים המאתגרים הם העלייה לבקתה, כ-1400 מ׳ טיפוס, ויום הפסגה, כ-960 מ׳ בשביל של אבנים. הולכים עם תיק יום קל, כי הפרדות נושאות את התיקים הגדולים.' },
-      { q: 'צריך ניסיון קודם בגובה?', a: 'לא. ההליכה מכפר לכפר בימים הראשונים נותנת לגוף זמן להתרגל, ואל הבקתה מגיעים רק ביום החמישי. צריך כושר הליכה טוב, ולכל משתתף אנחנו נותנים תכנית אימונים.' },
-      { q: 'איפה ישנים?', a: 'שני לילות במלון במרקש, שלושה לילות בבתי הארחה בכפרים ושני לילות בבקתת טובקאל, 3207 מ׳, בחדרים משותפים. לא ישנים באוהלים. מביאים שק שינה, ואפשר גם לשכור במקום.' },
-      { q: 'אילו ארוחות כלולות?', a: 'כל הארוחות בימי הטיפוס, שטבח הקבוצה מכין, וארוחות בוקר וערב במרקש. ארוחות צהריים במרקש לא כלולות.' },
+      { q: 'כמה קשה הטיפוס לטובקאל?', a: 'הטיפוס ברמת קושי בינונית, ואין בו טיפוס טכני. יש 4 ימי הליכה. שני הימים המאתגרים הם מעבר אגלזים, כ-1350 מ׳ עלייה ו-7 עד 8 שעות הליכה, ויום הפסגה, כ-960 מ׳ בשביל של אבנים. הולכים עם תיק יום קל, כי הפרדות נושאות את התיקים הגדולים.' },
+      { q: 'צריך ניסיון קודם בגובה?', a: 'לא. ישנים קודם ב-2250 מ׳, עוברים את מעבר אגלזים ב-3550 מ׳ ויורדים לישון בבקתה, וכך הגוף מתרגל לפני הפסגה. צריך כושר הליכה טוב, ולכל משתתף אנחנו נותנים תכנית אימונים.' },
+      { q: 'איפה ישנים?', a: 'ארבעה לילות במלון במרקש ושלושה לילות בבקתות ההרים, תמסולט וטובקאל, בחדרים משותפים. לא ישנים באוהלים. שק השינה כלול.' },
+      { q: 'אילו ארוחות כלולות?', a: 'כל הארוחות, מארוחת הערב ביום הראשון ועד ארוחת הצהריים ביום האחרון, גם בהר וגם במרקש.' },
       { q: 'צריך ויזה למרוקו?', a: 'כן. בדרכון ישראלי צריך ויזה אלקטרונית, שמוציאים באתר הרשמי של מרוקו לפני הטיסה. היא עולה 770 דירהם, כ-70€, ומטופלת בדרך כלל תוך 3 ימי עסקים.' },
-      { q: 'מה העונה הטובה לטובקאל?', a: 'אפריל עד יוני, וספטמבר עד אוקטובר. בחודשים האלה מזג האוויר נוח להליכה. באפריל ובתחילת מאי עדיין יכול להיות שלג ליד הפסגה.' },
+      { q: 'מה העונה הטובה לטובקאל?', a: 'יוני עד אוקטובר. בחודשים האלה מעבר אגלזים פתוח להליכה, ומזג האוויר יציב יותר.' },
     ],
     en: [
-      { q: 'How hard is the climb to Toubkal?', a: 'The climb is moderate, with no technical climbing. Most days are 5 to 6 hours of walking. The two demanding days are the climb to the refuge, about 1400m of ascent, and summit day, about 960m on a stony trail. You walk with a light day pack, because mules carry the big bags.' },
-      { q: 'Do I need previous altitude experience?', a: 'No. Walking from village to village in the first days gives your body time to adjust, and you reach the refuge only on day five. You need good walking fitness, and every participant gets a training plan from us.' },
-      { q: 'Where do we sleep?', a: 'Two nights at a hotel in Marrakech, three nights in village guesthouses and two nights at the Toubkal refuge, 3207m, in shared rooms. No tents. Bring a sleeping bag, or rent one locally.' },
-      { q: 'Which meals are included?', a: 'All meals on the climbing days, prepared by the group\'s cook, and breakfast and dinner in Marrakech. Lunches in Marrakech are not included.' },
+      { q: 'How hard is the climb to Toubkal?', a: 'The climb is moderate, with no technical climbing. There are 4 hiking days. The two demanding ones are the Aguelzim pass, about 1350m of ascent and 7 to 8 hours of walking, and summit day, about 960m on a stony trail. You walk with a light day pack, because mules carry the big bags.' },
+      { q: 'Do I need previous altitude experience?', a: 'No. You first sleep at 2250m, cross the Aguelzim pass at 3550m and go down to sleep at the refuge, so your body adjusts before the summit. You need good walking fitness, and every participant gets a training plan from us.' },
+      { q: 'Where do we sleep?', a: 'Four nights at a hotel in Marrakech and three nights in the mountain huts, Tamsoult and Toubkal, in shared rooms. No tents. The sleeping bag is included.' },
+      { q: 'Which meals are included?', a: 'All of them, from dinner on the first day to lunch on the last, on the mountain and in Marrakech.' },
       { q: 'Do I need a visa for Morocco?', a: 'It depends on your passport. Many nationalities enter Morocco without a visa, and others need an electronic visa, issued online before the flight. Check the official Moroccan site before booking.' },
-      { q: 'What is the best season for Toubkal?', a: 'April to June, and September to October, when the weather is comfortable for walking. In April and early May there can still be snow near the summit.' },
+      { q: 'What is the best season for Toubkal?', a: 'June to October, when the Aguelzim pass is open for walking and the weather is more stable.' },
     ],
   },
 
