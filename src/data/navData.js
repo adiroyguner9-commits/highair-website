@@ -1045,7 +1045,7 @@ export const CARD_EXPS = [
     "airtableEvents": [
       "Toubkal"
     ],
-    "groupCapacity": 16
+    "groupCapacity": 12
   },
   {
     "id": 30,

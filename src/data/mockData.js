@@ -3899,14 +3899,14 @@ Join us for a trek in the heart of the Caucasus, and take a meaningful part in t
     elev: '4167m', elevNum: 4167, days: '8 ימים', daysEn: '8 days', type: 'Climbing', typeHe: 'טיפוס',
     diff: 'Moderate', diffHe: 'בינוני', price: 1550, priceStr: '€1550', continent: 'africa',
     airtableEvents: ['Toubkal'],
-    groupCapacity: 16,
+    groupCapacity: 12,
     img: '/images/cards/toubkal-trek.webp',
     heroImg: '/images/hero/toubkal-trek.webp',
     ogImage: '/images/og/toubkal-trek.jpg',
     seoTitle:       'HighAir Expeditions | טיפוס לטובקאל',
     seoTitleEn:     'Climb Mount Toubkal, Morocco | HighAir Expeditions',
-    seoDescription: 'טיפוס לטובקאל, 4167 מ׳, ההר הגבוה בצפון אפריקה: 8 ימים, 6 ימי הליכה בין כפרים ברברים בהרי האטלס, לינה בבתי הארחה ובבקתה ולילות במרקש. קבוצה עד 16.',
-    seoDescriptionEn: 'Climb Mount Toubkal (4167m), the highest mountain in North Africa: 8 days, 6 hiking days between Berber villages in the High Atlas, guesthouses, a mountain refuge and nights in Marrakech. Groups up to 16.',
+    seoDescription: 'טיפוס לטובקאל, 4167 מ׳, ההר הגבוה בצפון אפריקה: 8 ימים, 6 ימי הליכה בין כפרים ברברים בהרי האטלס, לינה בבתי הארחה ובבקתה ולילות במרקש. קבוצה עד 12.',
+    seoDescriptionEn: 'Climb Mount Toubkal (4167m), the highest mountain in North Africa: 8 days, 6 hiking days between Berber villages in the High Atlas, guesthouses, a mountain refuge and nights in Marrakech. Groups up to 12.',
     grad: 'linear-gradient(135deg,#b45309,#92400e,#451a03)',
     desc: `טובקאל, 4167 מ׳, הוא ההר הגבוה בצפון אפריקה, והדרך אליו עוברת בלב הרי האטלס של מרוקו. לפני שמטפסים לפסגה, הולכים כמה ימים מכפר ברברי לכפר, בין טרסות ירוקות, מעברי הרים ועמקים שבהם החיים עדיין מתנהלים בקצב של פעם.
 
@@ -4004,7 +4004,7 @@ Join us for the climb to the roof of North Africa, and take a meaningful part in
       { day: 8, title: 'טיסה חזרה לישראל!', desc: 'אחרי ארוחת הבוקר יש זמן לסיבוב אחרון בשווקים של מרקש ולקניית תבלינים ומתנות. משם נוסעים לשדה התעופה לטיסה הביתה, עם הרבה תמונות, סיפורים וזיכרונות מהרי האטלס.', travelTime: 'נסיעה קצרה מהמלון לשדה התעופה במרקש' },
     ],
     importantToNote: [
-      'הטיפוס מתבצע בקבוצה עד 16 משתתפים בלבד!',
+      'הטיפוס מתבצע בקבוצה עד 12 משתתפים בלבד!',
       'מדריכי הרים מקומיים מוסמכים דוברי אנגלית מלווים את הקבוצה לכל אורך הטיפוס, שני מדריכים בקבוצה של 10 משתתפים ומעלה!',
       'הלינה בכפרים היא בבתי הארחה פשוטים, ובבקתת טובקאל בחדרים משותפים עם מטפסים נוספים. מביאים שק שינה!',
       'לא צריך ניסיון קודם בטיפוס, אבל צריך כושר הליכה טוב. ביום העלייה לבקתה מטפסים כ-1400 מ׳, וביום הפסגה כ-960 מ׳ בשביל של אבנים!',
@@ -4017,7 +4017,7 @@ Join us for the climb to the roof of North Africa, and take a meaningful part in
       'במקרה של ירידה מוקדמת מההר, מכל סיבה שהיא, כל ההוצאות הנוספות הכרוכות בכך חלות על המטייל, כגון לינה נוספת בבית מלון, ארוחות, וכל שינוי הנדרש בטיסות.',
     ],
     importantToNoteEn: [
-      'The climb runs in groups of up to 16 participants only!',
+      'The climb runs in groups of up to 12 participants only!',
       'Certified local English-speaking mountain guides lead the group throughout, two guides for groups of 10 and more!',
       'In the villages you sleep in simple guesthouses, and at the Toubkal refuge in shared rooms with other climbers. Bring a sleeping bag!',
       'No previous climbing experience is needed, but good walking fitness is. You climb about 1400m on the day to the refuge, and about 960m on a stony trail on summit day!',
