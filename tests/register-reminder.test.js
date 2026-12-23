@@ -142,7 +142,7 @@ describe('who has registered', () => {
   });
   it('a lead and a customer file name the trip the same way', () => {
     for (const [a, b] of [['Kilimanjaro Kosher', 'Kilimanjaro_Kosher_with_Safari'], ['Everest Base Camp', 'EBC + Gokyo'], ['Annapurna', 'Annapurna_Circut_Kosher'],
-      ['Manaslu', 'Manaslu_Circut'], ['Safari', 'Safari 7 Days'], ['Ethiopia', 'Ethiopia_with_Tribes'], ['Swiss Alps', 'Swiss_Alps'], ['Mestia Ushguli', 'Mestia_Ushguli'], ['Peaks of Balkan', 'Peaks_of_Balkan'],
+      ['Manaslu', 'Manaslu_Circut'], ['Safari', 'Safari 7 Days'], ['Ethiopia', 'Ethiopia_with_Tribes'], ['Swiss Alps', 'Swiss_Alps'], ['Mestia Ushguli', 'Mestia_Ushguli'], ['Toubkal', 'Toubkal'], ['Peaks of Balkan', 'Peaks_of_Balkan'],
       ['Mera Peak', 'Mera_Peak'], ['Olympus', 'Olympus'], ['Lenin Peak', 'Lenin_Peak']]) expect([a, tripOf(a)]).toEqual([a, tripOf(b)]);
   });
 });

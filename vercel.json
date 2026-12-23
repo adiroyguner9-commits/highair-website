@@ -90,6 +90,7 @@
     { "source": "/ethiopia",           "destination": "/expedition/ethiopia",           "permanent": true },
     { "source": "/peaks-of-balkan",    "destination": "/expedition/peaks-of-balkan",   "permanent": true },
     { "source": "/mestia-ushguli",     "destination": "/expedition/mestia-ushguli",    "permanent": true },
+    { "source": "/toubkal",            "destination": "/expedition/toubkal",           "permanent": true },
     { "source": "/lobuche-peak",       "destination": "/expedition/lobuche-peak",      "permanent": true },
     { "source": "/island-peak",        "destination": "/expedition/island-peak",       "permanent": true },
     { "source": "/mera-peak",          "destination": "/expedition/mera-peak",         "permanent": true },

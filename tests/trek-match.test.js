@@ -13,8 +13,8 @@ const answer = (quiz, a, lead = {}) => { Object.assign(quiz.A, a); Object.assign
 const KILI_FAN = { type: 'summit', region: ['af'], mot: 'summit', stay: 'any', cold: 1, fit: 3, alt: 1, tech: 0, days: 12, season: ['w'], budget: 3000, donePick: [], doneText: '' };
 
 describe('every trip is one of our expedition pages', () => {
-  it('20 trips, each slug an expedition on the site, each with its photo', () => {
-    expect(TRIPS).toHaveLength(20);
+  it('21 trips, each slug an expedition on the site, each with its photo', () => {
+    expect(TRIPS).toHaveLength(21);
     for (const t of TRIPS) {
       expect(EXPS.find(e => e.slug === t.id), t.id).toBeTruthy();
       expect(existsSync(`public${ASSETS}c/${t.id}.webp`), t.id).toBe(true);

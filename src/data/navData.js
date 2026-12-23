@@ -406,9 +406,7 @@ export const NAV_EXPS = [
     "elevNum": 4167,
     "continent": "africa",
     "type": "Climbing",
-    "typeHe": "טיפוס",
-    "comingSoon": true,
-    "teaser": true
+    "typeHe": "טיפוס"
   },
   {
     "id": 30,
@@ -1034,16 +1032,20 @@ export const CARD_EXPS = [
     "country": "Morocco",
     "countryHe": "מרוקו",
     "flag": "🇲🇦",
-    "img": "/images/cards/toubkal.webp",
+    "img": "/images/cards/toubkal-trek.webp",
     "grad": "linear-gradient(135deg,#b45309,#92400e,#451a03)",
     "elevNum": 4167,
     "type": "Climbing",
     "typeHe": "טיפוס",
     "diff": "Moderate",
     "diffHe": "בינוני",
+    "price": 1550,
+    "priceStr": "€1550",
     "continent": "africa",
-    "comingSoon": true,
-    "teaser": true
+    "airtableEvents": [
+      "Toubkal"
+    ],
+    "groupCapacity": 16
   },
   {
     "id": 30,
