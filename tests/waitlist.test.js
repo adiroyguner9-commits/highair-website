@@ -1,8 +1,14 @@
 /* Teaser trips (no page yet) open a waitlist form instead of a dead row (11 Dec 2026). */
-import { describe, it, expect } from 'vitest';
+import { describe, it, expect, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
-import { waitlistFields } from '../src/website/waitlist.js';
+import { waitlistFields, formOnly } from '../src/website/waitlist.js';
 import { EXPS } from '../src/data/mockData.js';
+
+/* the site's lists ask which site this is: the Hebrew one */
+vi.stubGlobal('window', { location: { hostname: 'localhost' } });
+vi.stubGlobal('localStorage', { getItem: () => null, setItem: () => {} });
+vi.stubGlobal('document', { documentElement: {}, head: { appendChild() {} }, getElementById: () => null, createElement: () => ({ remove() {} }) });
+const { HOME_CLIMBS, HOME_TREKS } = await import('../src/data/expeditionGroups.js');
 
 const src = p => readFileSync(new URL(`../src/${p}`, import.meta.url), 'utf8');
 
@@ -23,5 +29,28 @@ describe('waitlist for a trip with no page', () => {
   });
   it('there are teasers to open it for', () => {
     expect(EXPS.some(e => e.teaser && e.nameHe)).toBe(true);
+  });
+  /* Owner, 24 Dec 2026: "את כל הבקרוב תחזיר למקומות שלהם לפי הגובה ותסיר את התווית של הבקרוב, פשוט שמי שילחץ יפתח
+     לו רק הטופס של ההרשמה מוקדמת". */
+  it('a trip that is not open yet opens only the form: the two with no page, and Sinai', () => {
+    const shown = EXPS.filter(e => e.live !== false && formOnly(e)).map(e => e.slug).sort();
+    expect(shown).toEqual(['mont-blanc', 'rwenzori', 'sinai']);
+    for (const f of ['Header', 'SiteFooter', 'ExpeditionExplorer']) expect(src(`components/web_v2/${f}.jsx`), f).toMatch(/formOnly\(/);
+  });
+  it('no "coming soon" tag on a card, in the menus, in the form or on a trip page', () => {
+    for (const f of ['Header', 'SiteFooter', 'ExpeditionExplorer', 'WaitlistDialog']) {
+      expect(src(`components/web_v2/${f}.jsx`), f).not.toMatch(/tx\("Coming soon"\)|'בקרוב'|ComingSoonTag/);
+    }
+    expect(src('components/web_v2/ExpeditionDetail.jsx')).not.toMatch(/exp\.comingSoon &&|תפורסם בקרוב/);
+  });
+  it('every list runs low to high, those trips among the others', () => {
+    const card = src('components/web_v2/ExpeditionExplorer.jsx');
+    expect(card).not.toMatch(/isSoon|LAST_SLUG/);
+    for (const list of [HOME_CLIMBS, HOME_TREKS]) {
+      const alt = list.map(e => e.elevNum);
+      expect(alt).toEqual([...alt].sort((a, b) => a - b));
+    }
+    expect(HOME_TREKS[0].slug).toBe('sinai');
+    expect(HOME_CLIMBS.some(e => e.slug === 'mont-blanc')).toBe(true);
   });
 });

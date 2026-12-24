@@ -1,5 +1,6 @@
 /**
- * WaitlistDialog.jsx - the waitlist form for a trip with no page yet (website/waitlist.js).
+ * WaitlistDialog.jsx - the early registration form ("הרשמה מוקדמת", the owner's words, 24 Dec 2026) of a trip that is
+ * announced and not open yet (website/waitlist.js).
  * A sheet from the bottom on a phone, a box in the middle on a computer. Name, phone, email
  * and the consent box, sent to /api/submit-lead like every other lead form, with the
  * Source "Waitlist - <Hebrew name>" that a trip page's own waitlist button sends.
@@ -122,7 +123,7 @@ export default function WaitlistDialog({ trip, onClose }) {
         ref={panelRef}
         role="dialog"
         aria-modal="true"
-        aria-label={isRtl ? `רשימת המתנה: ${tripName}` : tx("Waitlist: {0}", [tripName])}
+        aria-label={isRtl ? `הרשמה מוקדמת: ${tripName}` : tx("Early registration: {0}", [tripName])}
         tabIndex={-1}
         style={{
           position: 'absolute', outline: 'none', boxSizing: 'border-box', overflowY: 'auto', overscrollBehavior: 'contain',
@@ -147,7 +148,7 @@ export default function WaitlistDialog({ trip, onClose }) {
           <div style={{ textAlign: 'center', padding: '12px 0 8px' }}>
             <div style={{ fontSize: '40px', marginBottom: '8px' }} aria-hidden="true">✓</div>
             <h2 style={{ fontFamily: FONT, fontSize: '22px', fontWeight: 800, margin: '0 0 8px' }}>
-              {isRtl ? 'נרשמתם לרשימת ההמתנה' : tx("You're on the waitlist")}
+              {isRtl ? 'נרשמתם בהצלחה' : tx("You're registered")}
             </h2>
             <p style={{ fontFamily: FONT, fontSize: '15px', color: 'rgba(255,255,255,0.75)', margin: '0 0 20px', lineHeight: 1.6 }}>
               {isRtl ? `נעדכן אתכם ראשונים כשייפתחו תאריכים ל${tripName}.` : tx("We'll let you know first when dates for {0} open.", [tripName])}
@@ -158,12 +159,10 @@ export default function WaitlistDialog({ trip, onClose }) {
           </div>
         ) : (
           <form onSubmit={submit} noValidate>
-            <span style={{ display: 'inline-block', padding: '3px 10px', borderRadius: RADIUS.full, background: '#FEF3C7', color: '#92400E', fontFamily: FONT, fontSize: '12px', fontWeight: 700 }}>
-              {isRtl ? 'בקרוב' : tx("Coming soon")}
-            </span>
-            <h2 style={{ fontFamily: FONT, fontSize: '22px', fontWeight: 800, margin: '10px 0 6px', lineHeight: 1.25 }}>{tripName}</h2>
+            <div style={{ fontFamily: FONT, fontSize: '14px', fontWeight: 700, color: COLOR.lighter }}>{isRtl ? 'הרשמה מוקדמת' : tx("Early registration")}</div>
+            <h2 style={{ fontFamily: FONT, fontSize: '22px', fontWeight: 800, margin: '4px 0 6px', lineHeight: 1.25 }}>{tripName}</h2>
             <p style={{ fontFamily: FONT, fontSize: '15px', color: 'rgba(255,255,255,0.75)', margin: '0 0 18px', lineHeight: 1.6 }}>
-              {isRtl ? 'המסע הזה עוד בהכנה. השאירו פרטים ונעדכן אתכם ראשונים כשייפתחו תאריכים.' : tx("This trip is still being prepared. Leave your details and we'll tell you first when dates open.")}
+              {isRtl ? 'השאירו פרטים ונעדכן אתכם ראשונים כשייפתחו תאריכים.' : tx("Leave your details and we'll tell you first when dates open.")}
             </p>
 
             <div style={{ display: 'grid', gap: '14px' }}>
@@ -204,7 +203,7 @@ export default function WaitlistDialog({ trip, onClose }) {
                 fontFamily: FONT, fontSize: '16px', fontWeight: 700, cursor: status === 'loading' ? 'not-allowed' : 'pointer',
                 touchAction: 'manipulation',
               }}>
-                {status === 'loading' ? (isRtl ? 'שולח...' : tx("Sending...")) : (isRtl ? 'הצטרפו לרשימת ההמתנה' : tx("Join the waitlist"))}
+                {status === 'loading' ? (isRtl ? 'שולח...' : tx("Sending...")) : (isRtl ? 'להרשמה המוקדמת' : tx("Register early"))}
               </button>
             </div>
           </form>

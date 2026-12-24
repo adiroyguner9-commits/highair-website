@@ -2799,25 +2799,6 @@ export default function ExpeditionDetail() {
               : tx("Join the {0} in {1}\nand take part in the fight against cancer!", [loc(exp, "name") || exp.name, loc(exp, "country") || exp.country])}
           </p>
 
-          {/* Announced, but the supplier's material has not landed yet. Says so
-              plainly instead of letting a visitor wonder why the page is thin —
-              every unfilled section is hidden by filled(), so without this the
-              page would simply look unfinished. The form below stays live and is
-              the whole point of publishing early. */}
-          {exp.comingSoon && (
-            <div style={{
-              display: 'inline-flex', alignItems: 'center', gap: '8px',
-              margin: '0 0 18px', padding: '9px 16px', borderRadius: '999px',
-              background: 'rgba(217,119,6,0.92)', color: '#fff',
-              fontFamily: "'Ploni', sans-serif", fontSize: FS.sm, fontWeight: 700,
-              direction: dir, textShadow: 'none',
-            }}>
-              {isRtl
-                ? 'המסלול בהכנה · התוכנית המלאה תפורסם בקרוב'
-                : tx("Itinerary in preparation · full program coming soon")}
-            </div>
-          )}
-
           {/* CTA */}
           <button
             onClick={scrollToForm}

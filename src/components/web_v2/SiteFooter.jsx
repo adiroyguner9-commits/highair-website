@@ -4,7 +4,7 @@
  * The course (קורסים והכשרות) is its own group under the treks, in the same column.
  */
 
-import { openWaitlist } from '../../website/waitlist.js';
+import { openWaitlist, formOnly } from '../../website/waitlist.js';
 import { contactFor } from '../../website/contact.js';
 import { loc, PARTIAL_LANGS, currentLang, hasPage } from '../../website/lang.js';
 import { useState } from 'react';
@@ -216,23 +216,23 @@ export default function SiteFooter() {
           }}>
             <div>
               {TREKS.length > 0 && <ColHeading>{t('footer.worldTreks')}</ColHeading>}
-              {TREKS.map(e => <FooterLink key={e.id} label={isEn ? (loc(e, "name") || e.name) : e.nameHe} href={`/expedition/${e.slug}`} teaser={e.teaser ? e : null} />)}
+              {TREKS.map(e => <FooterLink key={e.id} label={isEn ? (loc(e, "name") || e.name) : e.nameHe} href={`/expedition/${e.slug}`} teaser={formOnly(e) ? e : null} />)}
               {COURSES.length > 0 && (
               <div style={{ marginTop: TREKS.length ? '32px' : 0 }}>
                 <ColHeading>{t('footer.courses')}</ColHeading>
-                {COURSES.map(e => <FooterLink key={e.id} label={isEn ? (loc(e, "name") || e.name) : e.nameHe} href={`/expedition/${e.slug}`} teaser={e.teaser ? e : null} />)}
+                {COURSES.map(e => <FooterLink key={e.id} label={isEn ? (loc(e, "name") || e.name) : e.nameHe} href={`/expedition/${e.slug}`} teaser={formOnly(e) ? e : null} />)}
               </div>
               )}
               {SAFARIS.length > 0 && (
               <div style={{ marginTop: '32px' }}>
                 <ColHeading>{t('footer.safari')}</ColHeading>
-                {SAFARIS.map(e => <FooterLink key={e.id} label={isEn ? (loc(e, "name") || e.name) : e.nameHe} href={`/expedition/${e.slug}`} teaser={e.teaser ? e : null} />)}
+                {SAFARIS.map(e => <FooterLink key={e.id} label={isEn ? (loc(e, "name") || e.name) : e.nameHe} href={`/expedition/${e.slug}`} teaser={formOnly(e) ? e : null} />)}
               </div>
               )}
             </div>
             <div>
               <ColHeading>{t('footer.worldClimbs')}</ColHeading>
-              {CLIMBS.map(e => <FooterLink key={e.id} label={isEn ? (loc(e, "name") || e.name) : e.nameHe} href={`/expedition/${e.slug}`} teaser={e.teaser ? e : null} />)}
+              {CLIMBS.map(e => <FooterLink key={e.id} label={isEn ? (loc(e, "name") || e.name) : e.nameHe} href={`/expedition/${e.slug}`} teaser={formOnly(e) ? e : null} />)}
             </div>
             {ISRAEL_TREKS_LIVE && (
             <div>
@@ -292,22 +292,22 @@ export default function SiteFooter() {
 
           <div>
             <ColHeading>{t('footer.worldClimbs')}</ColHeading>
-            {CLIMBS.map(e => <FooterLink key={e.id} label={isEn ? (loc(e, "name") || e.name) : e.nameHe} href={`/expedition/${e.slug}`} teaser={e.teaser ? e : null} />)}
+            {CLIMBS.map(e => <FooterLink key={e.id} label={isEn ? (loc(e, "name") || e.name) : e.nameHe} href={`/expedition/${e.slug}`} teaser={formOnly(e) ? e : null} />)}
           </div>
 
           <div>
             {TREKS.length > 0 && <ColHeading>{t('footer.worldTreks')}</ColHeading>}
-            {TREKS.map(e => <FooterLink key={e.id} label={isEn ? (loc(e, "name") || e.name) : e.nameHe} href={`/expedition/${e.slug}`} teaser={e.teaser ? e : null} />)}
+            {TREKS.map(e => <FooterLink key={e.id} label={isEn ? (loc(e, "name") || e.name) : e.nameHe} href={`/expedition/${e.slug}`} teaser={formOnly(e) ? e : null} />)}
             {COURSES.length > 0 && (
             <div style={{ marginTop: TREKS.length ? '22px' : 0 }}>{/* + the last link's 10px: the 32px between groups */}
               <ColHeading>{t('footer.courses')}</ColHeading>
-              {COURSES.map(e => <FooterLink key={e.id} label={isEn ? (loc(e, "name") || e.name) : e.nameHe} href={`/expedition/${e.slug}`} teaser={e.teaser ? e : null} />)}
+              {COURSES.map(e => <FooterLink key={e.id} label={isEn ? (loc(e, "name") || e.name) : e.nameHe} href={`/expedition/${e.slug}`} teaser={formOnly(e) ? e : null} />)}
             </div>
             )}
             {SAFARIS.length > 0 && (
             <div style={{ marginTop: '22px' }}>
               <ColHeading>{t('footer.safari')}</ColHeading>
-              {SAFARIS.map(e => <FooterLink key={e.id} label={isEn ? (loc(e, "name") || e.name) : e.nameHe} href={`/expedition/${e.slug}`} teaser={e.teaser ? e : null} />)}
+              {SAFARIS.map(e => <FooterLink key={e.id} label={isEn ? (loc(e, "name") || e.name) : e.nameHe} href={`/expedition/${e.slug}`} teaser={formOnly(e) ? e : null} />)}
             </div>
             )}
           </div>

@@ -16,3 +16,8 @@ export function waitlistFields(trip) {
   const he = trip?.nameHe || trip?.name || '';
   return { Expedition: he, Source: `Waitlist - ${he}` };
 }
+
+/** A trip that is announced and not open yet (`teaser`: no page; `comingSoon`: Sinai, whose page stays up for whoever
+    has its link). It stands among the others by its altitude, looks like them, and a tap opens only this form (owner,
+    24 Dec 2026: "את כל הבקרוב תחזיר למקומות שלהם לפי הגובה ותסיר את התווית ... יפתח לו רק הטופס"). */
+export const formOnly = exp => !!(exp?.teaser || exp?.comingSoon);

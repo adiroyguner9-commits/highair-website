@@ -5,7 +5,7 @@
  * Cards sorted low→high elevation, horizontal native-scroll slider with snap.
  */
 
-import { openWaitlist } from '../../website/waitlist.js';
+import { openWaitlist, formOnly } from '../../website/waitlist.js';
 import { scrollerProps } from '../../website/a11y.js';
 import { tx, loc, currentLang, PARTIAL_LANGS } from '../../website/lang.js';
 import { useState, useRef, useEffect, useCallback } from 'react';
@@ -97,10 +97,9 @@ export function ExpCard({ exp }) {
   const { isMobile } = useBreakpoint();
   const { t, i18n } = useTranslation();
   const isEn = i18n.language !== 'he';
-  const isTeaser = !!exp.teaser;   // a "בקרוב" card with no page — not clickable
 
-  /* a teaser card has no page: a tap opens its waitlist (website/waitlist.js) */
-  const handleNav = () => (isTeaser ? openWaitlist(exp) : navigate(`/expedition/${exp.slug}`));
+  /* a trip that is not open yet: a tap opens its early registration form (website/waitlist.js) */
+  const handleNav = () => (formOnly(exp) ? openWaitlist(exp) : navigate(`/expedition/${exp.slug}`));
 
   return (
     <div
@@ -183,14 +182,6 @@ export function ExpCard({ exp }) {
             {t('explorer.soldOut')}
           </div>
         )}
-        {/* A trek that is announced but whose material has not arrived yet. Same
-            badge shape as sold-out so the card layout is unchanged; amber rather
-            than red because it invites rather than closes the door. */}
-        {!exp.soldOut && exp.comingSoon && (
-          <div style={{ padding: '4px 10px', borderRadius: RADIUS.full, background: '#D97706', fontFamily: 'Ploni, sans-serif', fontSize: '11px', fontWeight: 700, color: '#FFFFFF' }}>
-            {isEn ? tx("Coming soon") : 'בקרוב'}
-          </div>
-        )}
       </div>
 
       {/* Name / elevation / arrow */}
@@ -206,11 +197,9 @@ export function ExpCard({ exp }) {
               </p>
             )}
           </div>
-          {!isTeaser && (
-            <div style={{ fontSize: '20px', color: hovered ? '#FFFFFF' : 'rgba(255,255,255,0.25)', transition: `color 0.25s ${EASING.out}`, lineHeight: 1, flexShrink: 0, paddingBottom: '2px' }}>
-              {isEn ? '→' : '←'}
-            </div>
-          )}
+          <div style={{ fontSize: '20px', color: hovered ? '#FFFFFF' : 'rgba(255,255,255,0.25)', transition: `color 0.25s ${EASING.out}`, lineHeight: 1, flexShrink: 0, paddingBottom: '2px' }}>
+            {isEn ? '→' : '←'}
+          </div>
         </div>
       </div>
     </div>
@@ -252,17 +241,11 @@ export default function ExpeditionExplorer({ type, hideHeading = false, stackOnM
   const TIERS      = filterable
     ? [...new Set(baseCards.map(tierOf))].filter(m => m > 0).sort((a, b) => a - b)
     : [];
-  const tierCards  = (filterable && tier)
+  /* Low to high everywhere, the trips that are not open yet among the others (owner, 24 Dec 2026: "תחזיר למקומות
+     שלהם לפי הגובה"; on 12 and 13 Dec they had been moved to the end of the home rows). */
+  const cards      = (filterable && tier)
     ? baseCards.filter(e => tierOf(e) === tier)
     : baseCards;
-  /* Home page rows: trips open for booking first, the "בקרוב" ones after them, each group
-     still low → high (owner, 12 Dec 2026: "תטפל בהכל" on the home page review). The full
-     climbs/treks pages keep the plain altitude order. */
-  const isSoon     = e => !e.soldOut && !!e.comingSoon;
-  const LAST_SLUG  = 'sinai';   /* owner, 13 Dec 2026: Sinai at the very end of the home row */
-  const cards      = (!fullPage && filterable)
-    ? [...tierCards.filter(e => !isSoon(e)), ...tierCards.filter(e => isSoon(e) && e.slug !== LAST_SLUG), ...tierCards.filter(e => e.slug === LAST_SLUG)]
-    : tierCards;
 
   /* Recalculate card width when container resizes */
   useEffect(() => {

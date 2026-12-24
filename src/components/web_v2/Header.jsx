@@ -11,7 +11,7 @@
  * · Desktop: mega menu on "משלחות בעולם" hover
  */
 
-import { openWaitlist } from '../../website/waitlist.js';
+import { openWaitlist, formOnly } from '../../website/waitlist.js';
 import { contactFor } from '../../website/contact.js';
 import { tx, loc, PARTIAL_LANGS, hasPage } from '../../website/lang.js';
 import { metresText } from '../../website/units.js';
@@ -353,7 +353,6 @@ function MegaItem({ exp, onClose }) {
  const navigate = useNavigate();
  const { i18n } = useTranslation();
  const isEn = i18n.language !== 'he';
- const isTeaser = !!exp.teaser;   // "בקרוב" item with no page — not clickable
 
  return (
   <button
@@ -361,7 +360,7 @@ function MegaItem({ exp, onClose }) {
   onMouseEnter={() => setHovered(true)}
   onMouseLeave={() => setHovered(false)}
   onMouseDown={e => e.preventDefault()}
-  onClick={isTeaser ? () => { openWaitlist(exp); onClose(); } : () => { navigate(`/expedition/${exp.slug}`); onClose(); }}
+  onClick={formOnly(exp) ? () => { openWaitlist(exp); onClose(); } : () => { navigate(`/expedition/${exp.slug}`); onClose(); }}
   style={{
   display: 'block',
   padding: '8px 10px',
@@ -380,31 +379,7 @@ function MegaItem({ exp, onClose }) {
   }}
   >
    {isEn ? (loc(exp, "name") || exp.name) : exp.nameHe}
-   {exp.comingSoon && <ComingSoonTag />}
   </button>
- );
-}
-
-/* The same amber pill the homepage card carries, sized down for a menu row. A
-   trek that is still being built has to say so wherever it is offered, or the
-   menu promises a page the visitor cannot book from yet. */
-function ComingSoonTag() {
- const { i18n } = useTranslation();
- return (
-  <span style={{
-  display: 'inline-block',
-  margin: i18n.language !== 'he' ? '0 0 0 8px' : '0 8px 0 0',
-  padding: '1px 7px',
-  borderRadius: '999px',
-  background: '#FEF3C7',
-  fontFamily: "'Ploni', sans-serif",
-  fontSize: '10px',
-  fontWeight: 700,
-  color: '#92400E',
-  verticalAlign: '2px',
-  }}>
-   {i18n.language !== 'he' ? tx("Coming soon") : 'בקרוב'}
-  </span>
  );
 }
 
@@ -712,9 +687,9 @@ function MobileMenu({ navigate, closeMenu, handleNavigation, links }) {
        textDecoration: 'none',
        borderRadius: '8px',
        };
-       const label = (<>{isEn ? (loc(exp, "name") || exp.name) : exp.nameHe}{exp.comingSoon && <ComingSoonTag />}</>);
-       /* teaser = "בקרוב" with no page: a tap opens its waitlist (website/waitlist.js) */
-       return exp.teaser ? (
+       const label = isEn ? (loc(exp, "name") || exp.name) : exp.nameHe;
+       /* not open yet: a tap opens its early registration form (website/waitlist.js) */
+       return formOnly(exp) ? (
        <button key={exp.id} type="button" className="nav-menu-link"
        onClick={() => { openWaitlist(exp); closeMenu(); }}
        style={{ ...linkStyle, width: '100%', border: 'none', background: 'none', textAlign: 'start', cursor: 'pointer' }}>
@@ -900,7 +875,7 @@ function SearchModal({ onClose }) {
    {results.map((exp, idx) => (
    <button
    key={exp.id}
-   onClick={() => { navigate(exp._isIsrael ? `/israel/${exp.slug}` : `/expedition/${exp.slug}`); onClose(); }}
+   onClick={() => { if (formOnly(exp)) openWaitlist(exp); else navigate(exp._isIsrael ? `/israel/${exp.slug}` : `/expedition/${exp.slug}`); onClose(); }}
    style={{
    display: 'flex', alignItems: 'center', gap: '14px',
    width: '100%', padding: '13px 18px',

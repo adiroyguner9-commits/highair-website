@@ -326,5 +326,10 @@
  "Join the Waitlist →": "Unirme a la lista de espera →",
  "Leave your details and we'll email you the moment dates open": "Déjanos tus datos y te escribiremos en cuanto haya fechas",
  "We'll email you the moment dates for {0} open.": "Te enviaremos un correo en cuanto haya fechas para {0}.",
- "Did you mean {0}?": "¿Quisiste decir {0}?"
+ "Did you mean {0}?": "¿Quisiste decir {0}?",
+ "Early registration": "Registro anticipado",
+ "Leave your details and we'll tell you first when dates open.": "Deja tus datos y te avisaremos antes que a nadie cuando se abran las fechas.",
+ "Early registration: {0}": "Registro anticipado: {0}",
+ "You're registered": "Ya tienes tu registro",
+ "Register early": "Registrarme"
 }
