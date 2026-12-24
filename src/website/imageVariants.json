@@ -871,6 +871,12 @@
   "s": "/images/cards/thumbs/sodom.webp",
   "sw": 760
  },
+ "/images/cards/svaneti-shkhara.webp": {
+  "w": 1400,
+  "h": 1050,
+  "s": "/images/cards/thumbs/svaneti-shkhara.webp",
+  "sw": 760
+ },
  "/images/cards/svaneti.webp": {
   "w": 1400,
   "h": 1050,
@@ -887,6 +893,12 @@
   "w": 1400,
   "h": 1050,
   "s": "/images/cards/thumbs/swiss-alps.webp",
+  "sw": 760
+ },
+ "/images/cards/toubkal-summit.webp": {
+  "w": 1400,
+  "h": 1050,
+  "s": "/images/cards/thumbs/toubkal-summit.webp",
   "sw": 760
  },
  "/images/cards/toubkal-trek.webp": {

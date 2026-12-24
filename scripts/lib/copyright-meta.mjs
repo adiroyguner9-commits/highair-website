@@ -39,7 +39,7 @@ export const OWNED_FILES = [
    - the Swiss alpine course card, hero, og and gallery (Unsplash/Pexels stock the
      owner chose on 7 Dec 2026), Svaneti's, Mestia to Ushguli (Unsplash, 22 Dec 2026),
      and Toubkal's (Unsplash, 24 Dec 2026). */
-export const NOT_OURS = /safari|sinai|swiss-alps|svaneti|gallery\/mestia-ushguli|toubkal-trek|gallery\/toubkal/i;
+export const NOT_OURS = /safari|sinai|swiss-alps|svaneti|gallery\/mestia-ushguli|toubkal-trek|toubkal-summit|gallery\/toubkal/i;
 
 const XMP = Buffer.from(
   '<?xpacket begin="﻿" id="W5M0MpCehiHzreSzNTczkc9d"?>' +
