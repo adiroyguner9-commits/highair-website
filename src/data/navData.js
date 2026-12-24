@@ -280,21 +280,6 @@ export const NAV_EXPS = [
     "typeHe": "טיפוס"
   },
   {
-    "id": 17,
-    "slug": "sinai",
-    "name": "Sinai High Mountains",
-    "nameHe": "טרק להר הגבוה בסיני",
-    "nameEn": "Sinai High Mountains Trek",
-    "country": "Egypt",
-    "countryHe": "מצרים",
-    "elev": "2642m",
-    "elevNum": 2642,
-    "continent": "africa",
-    "type": "Trekking",
-    "typeHe": "טרק",
-    "comingSoon": true
-  },
-  {
     "id": 22,
     "slug": "manaslu",
     "name": "Manaslu",
@@ -849,31 +834,6 @@ export const CARD_EXPS = [
       "Lenin_Peak"
     ],
     "groupCapacity": 12
-  },
-  {
-    "id": 17,
-    "slug": "sinai",
-    "name": "Sinai High Mountains",
-    "nameHe": "טרק להר הגבוה בסיני",
-    "nameEn": "Sinai High Mountains Trek",
-    "country": "Egypt",
-    "countryHe": "מצרים",
-    "flag": "🇪🇬",
-    "img": "/images/cards/sinai.webp",
-    "grad": "linear-gradient(135deg,#7c2d12,#c2410c,#451a03)",
-    "elevNum": 2642,
-    "type": "Trekking",
-    "typeHe": "טרק",
-    "diff": "Challenging",
-    "diffHe": "אתגרי",
-    "price": 950,
-    "priceStr": "$950",
-    "continent": "africa",
-    "airtableEvents": [
-      "Sinai"
-    ],
-    "groupCapacity": 15,
-    "comingSoon": true
   },
   {
     "id": 22,

@@ -3370,7 +3370,6 @@ export const POSTS = [
         { type: 'subheading', value: 'הירידה לדהב והבלו הול' },
         { type: 'text', value: 'ביום החמישי הולכים בין צוקי הגרניט של ואדי שאג, עוברים בנאת המדבר עין אבו ג׳רוס, ועולים למעבר נאקב אבו סילה למבט אחרון על רכסי ההר הגבוה. משם מתחילה ירידה ממושכת מההרים, ובסופה רכבים לוקחים את הקבוצה לעיירת החוף דהב, ללילה במלון.' },
         { type: 'text', value: 'בבוקר האחרון נוסעים לבלו הול, אתר הצלילה והשנורקלינג המפורסם של דהב, לשחייה לאורך קיר האלמוגים. לא צריך ניסיון בצלילה או תעודת צלילה: השנורקלינג מתאים לכל מי שיודע לשחות. אחרי ארוחת צהריים ומנוחה על החוף נוסעים צפונה, לאורך חופי חצי האי, חזרה למעבר טאבה.' },
-        { type: 'cta', text: 'למסלול המלא של הטרק בסיני', textEn: 'Full Sinai trek itinerary', href: '/expedition/sinai' },
         { type: 'section', value: 'בוסתנים ואירוח בדואי' },
         { type: 'text', value: 'ארבעה מתוך חמשת הלילות במסע עוברים בבוסתנים בדואיים בלב ההרים: בוסתן אל ארבעין, בוסתן נאקב ג׳יבאל, בוסתן פארש רומנה ובוסתן נוסף בלילה הרביעי. הלינה בבוסתנים היא על בסיס פנסיון מלא, תחת שמיים זרועי כוכבים, עם אוכל מקומי חם, ובימי הטרק כלולות שלוש ארוחות ביום: בוקר, צהריים וערב. את הלילה החמישי מעבירים במלון בדהב, בחדר פרטי ועל בסיס פנסיון מלא.' },
         { type: 'text', value: 'את הטרק מלווה צוות בדואי מקומי שמכיר את ההרים לעומק. פוגשים אותו כבר ביום הראשון, בדרך לכפר קתרין, ולאורך הטרק גמלים נושאים את הציוד האישי. גם הטיפים למדריכים ולצוות המקומי כלולים במחיר.' },
@@ -3403,7 +3402,7 @@ export const POSTS = [
         { type: 'section', value: 'סיני עם HighAir' },
         { type: 'text', value: 'ב-HighAir הטרק להר הגבוה בסיני נמשך 6 ימים, מחציית הגבול בטאבה ועד החזרה לישראל, ויוצא בקבוצה קטנה של עד 15 משתתפים בלבד. ארבעה לילות בבוסתנים בדואיים, הר סיני וג׳בל קתרינה, באב אל דונייה וג׳אלת אל אזרק, לילה בדהב ובוקר אחרון בבלו הול.' },
         { type: 'text', value: 'חלק מהרווחים מכל משלחת שלנו מוקדש לתמיכה בחולי סרטן בישראל, כי ההרים, בעינינו, הם גם דרך לתת. כל מטפס שעומד על פסגות העולם התחיל פעם אחת, על הר אחד. אם ההר הגבוה של סיני הוא ההר שלכם, אנחנו כאן.' },
-        { type: 'cta', text: 'לטרק להר הגבוה בסיני', textEn: 'Sinai High Mountains Trek', href: '/expedition/sinai' },
+        { type: 'cta', text: 'לכל הטרקים שלנו', textEn: 'All our treks', href: '/treks' },   // the Sinai trip is hidden for now (24 Dec 2026)
         { type: 'section', value: 'שאלות נפוצות' },
         { type: 'heading', value: 'כמה ימים נמשך הטרק להר הגבוה בסיני?' },
         { type: 'text', value: 'הטרק של HighAir נמשך 6 ימים, מחציית הגבול בטאבה ועד החזרה לישראל. חמשת הימים הראשונים הם ימי הליכה בהרים, עם ארבעה לילות בבוסתנים בדואיים ולילה במלון בדהב. ביום השישי יוצאים לשנורקלינג בבלו הול וחוזרים למעבר טאבה.' },
@@ -3438,7 +3437,6 @@ export const POSTS = [
         { type: 'subheading', value: 'The descent to Dahab and the Blue Hole' },
         { type: 'text', value: 'On the fifth day you walk among the granite cliffs of Wadi Shagg, pass the desert spring of Ain Abu Garus, and climb to the Naqb Abu Sila pass for a last look at the ridges of the high mountains. From there a long descent out of the mountains begins, and at its end vehicles take the group to the coastal town of Dahab, for a night at a hotel.' },
         { type: 'text', value: 'On the last morning you drive to the Blue Hole, the famous diving and snorkelling site of Dahab, to swim along the coral wall. No diving experience or diving certificate is needed: the snorkelling suits anyone who can swim. After lunch and a rest on the beach you drive north, along the coast of the peninsula, back to the Taba crossing.' },
-        { type: 'cta', text: 'למסלול המלא של הטרק בסיני', textEn: 'Full Sinai trek itinerary', href: '/expedition/sinai' },
         { type: 'section', value: 'Bustans and Bedouin hospitality' },
         { type: 'text', value: 'Four of the five nights of the journey are spent in Bedouin bustans in the heart of the mountains: Bustan al-Arbain, Bustan Naqb Jibal, Bustan Farash Romana and one more bustan on the fourth night. The nights at the bustans are on a full-board basis, under star-filled skies, with hot local food, and on trek days three meals a day are included: breakfast, lunch and dinner. The fifth night is spent at a hotel in Dahab, in a private room and on a full-board basis.' },
         { type: 'text', value: 'The trek is accompanied by a local Bedouin team that knows the mountains deeply. You meet them on the first day, on the way to the village of St Catherine, and along the trek camels carry the personal gear. Tips for the guides and the local team are also included in the price.' },
@@ -3471,7 +3469,7 @@ export const POSTS = [
         { type: 'section', value: 'Sinai with HighAir' },
         { type: 'text', value: 'At HighAir the Sinai High Mountains Trek lasts 6 days, from the border crossing at Taba to the return to Israel, and runs in a small group of up to 15 participants only. Four nights in Bedouin bustans, Mount Sinai and Jebel Katherina, Bab al-Dunya and Galt al-Azraq, a night in Dahab and a last morning at the Blue Hole.' },
         { type: 'text', value: 'A portion of the proceeds from every expedition we run is dedicated to supporting cancer patients, because the mountains, in our view, are also a way of giving back. Every climber standing on the summits of the world started once, on one mountain. If the high mountains of Sinai are your mountain, we are here.' },
-        { type: 'cta', text: 'לטרק להר הגבוה בסיני', textEn: 'Sinai High Mountains Trek', href: '/expedition/sinai' },
+        { type: 'cta', text: 'לכל הטרקים שלנו', textEn: 'All our treks', href: '/treks' },   // the Sinai trip is hidden for now (24 Dec 2026)
         { type: 'section', value: 'Frequently asked questions' },
         { type: 'heading', value: 'How many days does the Sinai High Mountains Trek take?' },
         { type: 'text', value: 'The HighAir trek lasts 6 days, from the border crossing at Taba to the return to Israel. The first five days are walking days in the mountains, with four nights in Bedouin bustans and a night at a hotel in Dahab. On the sixth day you go snorkelling at the Blue Hole and return to the Taba crossing.' },

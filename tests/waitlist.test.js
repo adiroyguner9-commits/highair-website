@@ -3,6 +3,7 @@ import { describe, it, expect, vi } from 'vitest';
 import { readFileSync } from 'node:fs';
 import { waitlistFields, formOnly } from '../src/website/waitlist.js';
 import { EXPS } from '../src/data/mockData.js';
+import { TRIPS, Q } from '../src/website/trekMatch.js';
 
 /* the site's lists ask which site this is: the Hebrew one */
 vi.stubGlobal('window', { location: { hostname: 'localhost' } });
@@ -32,9 +33,9 @@ describe('waitlist for a trip with no page', () => {
   });
   /* Owner, 24 Dec 2026: "את כל הבקרוב תחזיר למקומות שלהם לפי הגובה ותסיר את התווית של הבקרוב, פשוט שמי שילחץ יפתח
      לו רק הטופס של ההרשמה מוקדמת". */
-  it('a trip that is not open yet opens only the form: the two with no page, and Sinai', () => {
+  it('a trip that is not open yet opens only the form: the two with no page', () => {
     const shown = EXPS.filter(e => e.live !== false && formOnly(e)).map(e => e.slug).sort();
-    expect(shown).toEqual(['mont-blanc', 'rwenzori', 'sinai']);
+    expect(shown).toEqual(['mont-blanc', 'rwenzori']);
     for (const f of ['Header', 'SiteFooter', 'ExpeditionExplorer']) expect(src(`components/web_v2/${f}.jsx`), f).toMatch(/formOnly\(/);
   });
   it('no "coming soon" tag on a card, in the menus, in the form or on a trip page', () => {
@@ -50,7 +51,16 @@ describe('waitlist for a trip with no page', () => {
       const alt = list.map(e => e.elevNum);
       expect(alt).toEqual([...alt].sort((a, b) => a - b));
     }
-    expect(HOME_TREKS[0].slug).toBe('sinai');
+    expect(HOME_TREKS[0].slug).toBe('peaks-of-balkan');
     expect(HOME_CLIMBS.some(e => e.slug === 'mont-blanc')).toBe(true);
+  });
+  /* Owner, 24 Dec 2026: "תסתיר את סיני בינתיים". */
+  it('Sinai is hidden for now: in no list, no quiz, and no article links to it', () => {
+    expect(EXPS.find(e => e.slug === 'sinai').live).toBe(false);
+    expect([...HOME_CLIMBS, ...HOME_TREKS].some(e => e.slug === 'sinai')).toBe(false);
+    expect(src('data/navData.js')).not.toMatch(/"slug": "sinai"/);
+    expect(TRIPS.some(t => t.id === 'sinai')).toBe(false);
+    expect(Q.flatMap(q => (q.opts || []).map(o => o[1]))).not.toContain('סיני');
+    expect(src('data/blogData.js')).not.toMatch(/expedition\/sinai/);
   });
 });

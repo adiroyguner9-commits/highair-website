@@ -40,7 +40,7 @@ const MARKUP = `
   <video id="herovid" muted loop playsinline preload="none" poster="${ASSETS}hero-poster.webp" aria-hidden="true"></video>
   <div class="in">
     <h1>מה הפסגה הבאה שלכם?</h1>
-    <p class="sub">ספרו לנו קצת על עצמכם, ונמליץ לכם על המסעות שהכי מתאימים לכם. מטרק של שבוע בסיני ועד פסגות בהימלאיה.</p>
+    <p class="sub">ספרו לנו קצת על עצמכם, ונמליץ לכם על המסעות שהכי מתאימים לכם. מטיפוס של שבוע ביוון ועד פסגות בהימלאיה.</p>
     <div class="cta-row"><a href="#quiz" class="btn primary big" data-start>להתחלת השאלון</a><a href="#ladder-sec" class="btn light big">לכל המסעות</a></div>
     <div class="stats">
       <div class="stat"><b>19</b><span>מסעות ב-4 יבשות</span></div>

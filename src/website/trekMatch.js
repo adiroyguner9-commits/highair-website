@@ -18,6 +18,8 @@ const SITE = '/expedition/';
 /* fit: כושר נדרש 1-5 · tech: רמה טכנית 0-3 · techReq/altReq: ניסיון מינימלי
    region: hi/af/eu/far/me · mot: מה המסע נותן · snow: 0 בלי, 1 לילה קר, 2 שלג וקרח
    id = the expedition's slug on the site (/expedition/<id>). */
+/* A trip hidden from the site is not recommended either (owner, 24 Dec 2026: "תסתיר את סיני בינתיים"). */
+const HIDDEN = new Set(['sinai']);
 export const TRIPS = [
  {id:"sinai",name:"טרק להר הגבוה בסיני",country:"מצרים",alt:2642,days:6,price:950,cur:"$",type:"trek",region:"me",mot:["scenery","culture","combo"],snow:0,stay:"tents",stayL:"לינה בבוסתנים בדואיים",fit:2,tech:0,techReq:0,altReq:0,months:[3,4,5,9,10,11],success:null,blurb:"ג'בל קתרינה, ואדיות אדומות ובריכות בלב המדבר, וסיום בשנורקל בבלו הול בדהב."},
  {id:"olympus",name:"טיפוס לאולימפוס",country:"יוון",alt:2918,days:6,price:1750,cur:"€",type:"summit",region:"eu",mot:["summit","scenery","combo"],snow:0,stay:"huts",stayL:"בקתות הרים",fit:3,tech:0,techReq:0,altReq:0,months:[6,7,8,9,10],success:98,blurb:"פסגת מיטיקאס, יערות פריוניה ויום קניונינג בנהר האורליאס."},
@@ -40,7 +42,7 @@ export const TRIPS = [
  {id:"himlung-himal",name:"טיפוס להימלונג הימאל",country:"נפאל",alt:7126,days:30,price:8500,cur:"$",type:"summit",region:"hi",mot:["summit"],snow:2,stay:"mixed",stayL:"בקתות ואוהלים",fit:5,tech:2,techReq:2,altReq:3,months:[10],success:80,blurb:"ה-7,000 הראשון שלכם, והכנה לשמיניות."},
  {id:"ama-dablam",name:"טיפוס לאמא דאבלם",country:"נפאל",alt:6812,days:30,price:7000,cur:"$",type:"summit",region:"hi",mot:["summit"],snow:2,stay:"mixed",stayL:"בקתות ואוהלים",fit:5,tech:3,techReq:3,altReq:3,months:[10],success:65,blurb:"סלע, קרח וטיפוס משולב על \"המטרהורן של ההימלאיה\"."},
  {id:"manaslu",name:"משלחת למנסלו",country:"נפאל",alt:8163,days:30,price:14000,cur:"$",type:"summit",region:"hi",mot:["summit"],snow:2,stay:"mixed",stayL:"בקתות ואוהלים",fit:5,tech:2,techReq:2,altReq:4,months:[9],success:null,blurb:"שמינייה עם שרפה אישי וחמצן."}
-];
+].filter(t => !HIDDEN.has(t.id));
 
 const ALT_LEVELS=[2500,3500,5000,6000,7000];
 const REGION_NAME={hi:"בהימלאיה",af:"באפריקה",eu:"באירופה ובקווקז",far:"באנדים ובפמיר",me:"בסיני"};
@@ -52,7 +54,7 @@ export const Q = [
  {key:"region",title:"לאן תרצו לנסוע?",hint:"אפשר לבחור יותר מאחד",multi:true,any:"any",opts:[
    ["hi","הימלאיה","נפאל, בין ענקי ה-8,000"],["af","אפריקה","קילימנג'רו ואתיופיה"],
    ["eu","אירופה והקווקז","יוון, הבלקן, גאורגיה ורוסיה"],["far","אנדים ופמיר","ארגנטינה וקירגיזסטן"],
-   ["me","סיני","קרוב לבית, 6 ימים"],["any","לא משנה לי",""]]},
+   ["me","סיני","קרוב לבית, 6 ימים"],["any","לא משנה לי",""]].filter(o=>o[0]==="any"||TRIPS.some(t=>t.region===o[0]))},
  {key:"mot",title:"מה הכי חשוב לכם במסע?",opts:[
    ["summit","להגיע לפסגה","ואולי לסמן אחת משבע הפסגות"],
    ["scenery","נופים וטבע","קרחונים, אגמים ורכסים"],
@@ -210,7 +212,7 @@ export function createQuiz(){
     if(!rs.length&&all.length){fallback=true;rs=all.slice(0,1)}
     else if(!rs.length){
       fallback=true;
-      const pick=[lead.kosher?"kilimanjaro-kosher":(A.fit<=2?"sinai":"peaks-of-balkan"),"sinai","olympus","peaks-of-balkan","kilimanjaro"].map(id=>TRIPS.find(t=>t.id===id)).find(t=>!isDone(t)&&(!!t.kosher===lead.kosher||t.id!=="kilimanjaro"&&!t.kosher))||TRIPS.filter(t=>!isDone(t)&&!t.kosher).sort((a,b)=>a.alt-b.alt)[0];
+      const pick=[lead.kosher?"kilimanjaro-kosher":(A.fit<=2?"sinai":"peaks-of-balkan"),"sinai","olympus","peaks-of-balkan","kilimanjaro"].map(id=>TRIPS.find(t=>t.id===id)).filter(Boolean).find(t=>!isDone(t)&&(!!t.kosher===lead.kosher||t.id!=="kilimanjaro"&&!t.kosher))||TRIPS.filter(t=>!isDone(t)&&!t.kosher).sort((a,b)=>a.alt-b.alt)[0];
       rs=!pick?[]:[{t:pick,score:70,reasons:["מסע נגיש בלי שום ניסיון טכני"],heads:["כדאי להתחיל בתוכנית אימונים של 3 חודשים"]}];
     }
     return {rs,fallback};

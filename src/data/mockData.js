@@ -2874,7 +2874,8 @@ Join us for a once-in-a-lifetime adventure and take part in the fight against ca
     ],
   },
   {
-    id: 17, slug: 'sinai', name: 'Sinai High Mountains', nameHe: 'טרק להר הגבוה בסיני', comingSoon: true /* owner, 24 Dec 2026: Sinai stands by its altitude with no "בקרוב" tag, and a tap opens the early registration form; the page stays up for whoever has its link */, country: 'Egypt', countryHe: 'מצרים', flag: '🇪🇬',
+    id: 17, slug: 'sinai', name: 'Sinai High Mountains', nameHe: 'טרק להר הגבוה בסיני', live: false, comingSoon: true,   // hidden by the owner, 24 Dec 2026: "תסתיר את סיני בינתיים". To bring it back: remove live: false, put the two links back in its magazine guide (blogData.js) and take 'sinai' out of HIDDEN in website/trekMatch.js; comingSoon alone = by its altitude, a tap opens the early registration form
+    country: 'Egypt', countryHe: 'מצרים', flag: '🇪🇬',
     tagHe: 'סיני',
     elev: '2642m', elevNum: 2642, days: '6 ימים', daysEn: '6 days', type: 'Trekking', typeHe: 'טרק',
     diff: 'Challenging', diffHe: 'אתגרי', price: 950, priceStr: '$950', continent: 'africa',

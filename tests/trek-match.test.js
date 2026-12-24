@@ -14,7 +14,7 @@ const KILI_FAN = { type: 'summit', region: ['af'], mot: 'summit', stay: 'any', c
 
 describe('every trip is one of our expedition pages', () => {
   it('21 trips, each slug an expedition on the site, each with its photo', () => {
-    expect(TRIPS).toHaveLength(21);
+    expect(TRIPS).toHaveLength(20);   // Sinai is hidden for now (owner, 24 Dec 2026)
     for (const t of TRIPS) {
       expect(EXPS.find(e => e.slug === t.id), t.id).toBeTruthy();
       expect(existsSync(`public${ASSETS}c/${t.id}.webp`), t.id).toBe(true);
