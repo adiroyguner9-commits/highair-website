@@ -1008,7 +1008,7 @@ export const CARD_EXPS = [
     "country": "Georgia",
     "countryHe": "גאורגיה",
     "flag": "🇬🇪",
-    "img": "/images/cards/svaneti-shkhara.webp",
+    "img": "/images/cards/svaneti-ushba.webp",
     "grad": "linear-gradient(135deg,#166534,#15803d,#052e16)",
     "elevNum": 2720,
     "type": "Trekking",
