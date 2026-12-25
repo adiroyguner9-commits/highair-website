@@ -999,8 +999,8 @@ export const CARD_EXPS = [
     "typeHe": "טיפוס",
     "diff": "Moderate",
     "diffHe": "בינוני",
-    "price": 1550,
-    "priceStr": "€1550",
+    "price": 1880,
+    "priceStr": "€1880",
     "continent": "africa",
     "airtableEvents": [
       "Toubkal"

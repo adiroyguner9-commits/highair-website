@@ -3892,13 +3892,14 @@ Join us for a trek in the heart of the Caucasus, and take a meaningful part in t
   {
     /* Toubkal, 8 days with Toubkal Guide of Imlil: the WESTERN route (owner, 24 Dec 2026: "זו היא הכי טובה ואנחנו נעשה אותה"),
        his own six days of September with a first night in Marrakech, a second night at the refuge and two days
-       around Marrakech; all inclusive. The first version went east, through Oukaimeden and Tacheddirt. Kilometres
+       around Marrakech; all inclusive. Since 25 Dec 2026: an Israeli escort of ours on this trip (owner: "אנחנו נוסעים עם
+       מלווה ישראלי", the only trip that has one) and the price after the supplier's all-inclusive quote. The first version went east, through Oukaimeden and Tacheddirt. Kilometres
        and metres are measured on the map, the hours are ours until the supplier confirms them. Photos are
        Unsplash stock (not ours, never stamped). */
     id: 29, slug: 'toubkal', name: 'Mount Toubkal', nameHe: 'טיפוס לטובקאל', nameEn: 'Mount Toubkal', country: 'Morocco', countryHe: 'מרוקו', flag: '🇲🇦',
     tagHe: 'טובקאל',
     elev: '4167m', elevNum: 4167, days: '8 ימים', daysEn: '8 days', type: 'Climbing', typeHe: 'טיפוס',
-    diff: 'Moderate', diffHe: 'בינוני', price: 1550, priceStr: '€1550', continent: 'africa',
+    diff: 'Moderate', diffHe: 'בינוני', price: 1880, priceStr: '€1880', continent: 'africa',
     airtableEvents: ['Toubkal'],
     groupCapacity: 12,
     img: '/images/cards/toubkal-summit.webp',
@@ -3906,14 +3907,14 @@ Join us for a trek in the heart of the Caucasus, and take a meaningful part in t
     ogImage: '/images/og/toubkal-summit.jpg',
     seoTitle:       'HighAir Expeditions | טיפוס לטובקאל',
     seoTitleEn:     'Climb Mount Toubkal, Morocco | HighAir Expeditions',
-    seoDescription: 'טיפוס לטובקאל, 4167 מ׳, ההר הגבוה בצפון אפריקה: 8 ימים, 4 ימי הליכה בהרי האטלס דרך מעבר אגלזים, מדבר אגפאי ומרקש. הכל כלול, קבוצה עד 12.',
+    seoDescription: 'טיפוס לטובקאל, 4167 מ׳, ההר הגבוה בצפון אפריקה: 8 ימים, 4 ימי הליכה בהרי האטלס דרך מעבר אגלזים, מדבר אגפאי ומרקש. הכל כלול, עם מלווה ישראלי, קבוצה עד 12.',
     seoDescriptionEn: 'Climb Mount Toubkal (4167m), the highest mountain in North Africa: 8 days, 4 hiking days in the High Atlas over the Aguelzim pass, the Agafay desert and Marrakech. All inclusive, groups up to 12.',
     grad: 'linear-gradient(135deg,#b45309,#92400e,#451a03)',
     desc: `טובקאל, 4167 מ׳, הוא ההר הגבוה בצפון אפריקה, והדרך אליו עוברת בלב הרי האטלס של מרוקו. אנחנו עולים אליו מהצד המערבי והשקט, דרך עמק אזאדן ומעבר אגלזים, ולא בשביל העמוס שבו עולים רוב המטיילים.
 
 במהלך 8 ימים, 4 מהם עם הליכה, יוצאים מאימליל אל מפלי תמסולט, חוצים את מעבר אגלזים, 3550 מ׳, ומגיעים לבקתת טובקאל, 3207 מ׳. המעבר הגבוה נותן לגוף זמן להתרגל, וביום הפסגה יוצאים לפנות בוקר מהבקתה, מטפסים כ-960 מ׳ ומגיעים אל הנקודה שממנה רואים את כל הרי האטלס ואת תחילת המדבר.
 
-אחרי ההר מחכים שני ימים אחרים לגמרי: ערב במדבר אגפאי, עם רכיבה על גמלים וארוחה בשקיעה, ויום במרקש, עם סיור מודרך בעיר העתיקה, בשווקים וברובע היהודי. הכל כלול, מהנחיתה ועד הטיסה חזרה.
+אחרי ההר מחכים שני ימים אחרים לגמרי: ערב במדבר אגפאי, עם רכיבה על גמלים וארוחה בשקיעה, ויום במרקש, עם סיור מודרך בעיר העתיקה, בשווקים וברובע היהודי. הכל כלול, מהנחיתה ועד הטיסה חזרה, ומלווה ישראלי שלנו נמצא עם הקבוצה לכל אורך הדרך.
 
 הצטרפו אלינו לטיפוס אל גג צפון אפריקה, וקחו חלק משמעותי במאבק במחלת הסרטן!`,
     highlights: ['פסגת טובקאל 4167 מ׳', 'מעבר אגלזים 3550 מ׳', 'מדבר אגפאי', 'מרקש והעיר העתיקה'],
@@ -3921,7 +3922,7 @@ Join us for a trek in the heart of the Caucasus, and take a meaningful part in t
 
 Over 8 days, 4 of them on foot, you set out from Imlil to the Tamsoult waterfalls, cross the Aguelzim pass, 3550m, and reach the Toubkal refuge, 3207m. The high pass gives your body time to adjust, and on summit day you leave the refuge before dawn, climb about 960m and reach the point where you can see the whole Atlas range and the first of the desert.
 
-After the mountain come two very different days: an evening in the Agafay desert, with a camel ride and dinner at sunset, and a day in Marrakech, with a guided tour of the old city, the markets and the Jewish quarter. Everything is included, from landing to the flight home.
+After the mountain come two very different days: an evening in the Agafay desert, with a camel ride and dinner at sunset, and a day in Marrakech, with a guided tour of the old city, the markets and the Jewish quarter. Everything is included, from landing to the flight home, and one of our own team travels with the group all the way.
 
 Join us for the climb to the roof of North Africa, and take a meaningful part in the fight against cancer!`,
     highlightsEn: ['Toubkal Summit 4167m', 'Aguelzim Pass 3550m', 'Agafay Desert', 'Marrakech and its old city'],
@@ -3935,10 +3936,11 @@ Join us for the climb to the roof of North Africa, and take a meaningful part in
       'שק שינה',
       '3 ארוחות מלאות ביום לכל אורך הטיפוס',
       'מים מינרליים לכל אורך הטיפוס',
+      'מלווה ישראלי מטעם HighAir לכל אורך הטיול',
       'מדריכים מקומיים מקצועיים דוברי אנגלית',
       'פרדות לנשיאת הציוד האישי',
       'ערב במדבר אגפאי: רכיבה על גמלים וארוחת ערב בשקיעה',
-      'סיור מודרך במרקש',
+      'סיור מודרך במרקש, כולל דמי כניסה',
       'עדכונים לייב למשפחות בוואטסאפ במהלך הטיפוס',
       'כל אישורי הכניסה לטיפוס',
       'רשימת ציוד מפורטת ותכנית אימונים לטיפוס',
@@ -3969,10 +3971,11 @@ Join us for the climb to the roof of North Africa, and take a meaningful part in
       'Sleeping bag',
       '3 full meals per day (breakfast, lunch and dinner) throughout the climb',
       'Mineral water throughout the climb',
+      'A HighAir team member with the group throughout the trip',
       'Professional local English-speaking guides',
       'Mules to carry personal gear',
       'An evening in the Agafay desert: a camel ride and dinner at sunset',
-      'A guided tour of Marrakech',
+      'A guided tour of Marrakech, entrance fees included',
       'Live WhatsApp updates for families during the climb',
       'All entry permits for the climb',
       'A detailed gear list and a training plan for the climb',
@@ -4001,17 +4004,18 @@ Join us for the climb to the roof of North Africa, and take a meaningful part in
     seasons: ['יוני-אוקטובר'],
     seasonsEn: ['June-October'],
     itinerary: [
-      { day: 1, title: 'ברוכים הבאים למרוקו!', desc: 'טסים מתל אביב למרקש, העיר האדומה שלמרגלות הרי האטלס. בשדה התעופה מחכה לנו הצוות המקומי, ומשם נוסעים למלון בעיר. אחרי קבלת החדרים יש זמן לנוח ולצאת אל סמטאות העיר העתיקה ואל כיכר ג׳מע אל פנא, שמתמלאת לקראת הערב בדוכני אוכל, מוזיקאים ומספרי סיפורים.\n\nבערב נפגשים עם חברי הקבוצה לארוחת ערב ולתדריך על המסלול, ומכינים את התיקים להרים.', travelTime: 'נסיעה קצרה משדה התעופה למלון במרקש', accommodation: 'מלון במרקש' },
+      { day: 1, title: 'ברוכים הבאים למרוקו!', desc: 'טסים מתל אביב למרקש, העיר האדומה שלמרגלות הרי האטלס. בשדה התעופה מחכה לנו הצוות המקומי, ומשם נוסעים אל הריאד שלנו, מלון מרוקאי קטן סביב חצר פנימית, בלב העיר העתיקה. אחרי קבלת החדרים יש זמן לנוח ולצאת אל הסמטאות ואל כיכר ג׳מע אל פנא, שמתמלאת לקראת הערב בדוכני אוכל, מוזיקאים ומספרי סיפורים.\n\nבערב נפגשים עם חברי הקבוצה ועם המלווה הישראלי שלנו לארוחת ערב ולתדריך על המסלול, ומכינים את התיקים להרים.', travelTime: 'נסיעה קצרה משדה התעופה למלון במרקש', accommodation: 'מלון במרקש' },
       { day: 2, title: 'מרקש - אימליל - בקתת תמסולט (2250 מ׳)', desc: 'אחרי ארוחת הבוקר נוסעים כשעה וחצי ממרקש אל הרי האטלס, לאימליל, הכפר שממנו יוצאים רוב הטיפוסים לטובקאל. כאן פוגשים את הפרדות ואת צוות הפרדות, מעמיסים את התיקים הגדולים, ומתחילים ללכת עם תיק קל.\n\nמטפסים בין עצי אגוז וערער אל מעבר טיזי מזיק, 2480 מ׳, ומשם יורדים אל עמק אזאדן השקט ואל בקתת תמסולט. ליד הבקתה נמצאים מפלי תמסולט, ואפשר לצאת אליהם בהליכה קצרה לפני ארוחת הערב.', travelTime: 'כשעה וחצי נסיעה ממרקש לאימליל', distance: '9 עד 12 ק"מ', duration: '5 עד 6 שעות', elevationGain: '+800 מ׳ עלייה', elevationLoss: '-310 מ׳ ירידה', accommodation: 'בקתת תמסולט' },
       { day: 3, title: 'בקתת תמסולט - מעבר אגלזים - בקתת טובקאל (3207 מ׳)', desc: 'היום המאתגר והיפה של הדרך אל ההר. יוצאים מוקדם, חולפים על פני המפלים, ומטפסים בשביל מתפתל שעולה מתוך העמק הירוק אל נוף אלפיני חשוף, עם עצירות למנוחה ולתצפית.\n\nבמעבר אגלזים, 3550 מ׳, נפתח הנוף אל רכס האטלס הגבוה ואל הטובקאל עצמו. הגוף מקבל כאן טעימה ראשונה מהגובה, ואז יורדים אל בקתת טובקאל, 3207 מ׳, לארוחת ערב חמה ולתדריך לקראת הפסגה.', distance: '11 עד 12 ק"מ', duration: '7 עד 8 שעות', elevationGain: '+1350 מ׳ עלייה', elevationLoss: '-400 מ׳ ירידה', accommodation: 'בקתת טובקאל' },
       { day: 4, title: 'בקתת טובקאל - פסגת טובקאל (4167 מ׳) - בקתת טובקאל', desc: 'יום הפסגה! יוצאים לפנות בוקר לאור פנסי ראש, ומטפסים בעמק הדרומי, בשביל של אבנים ודרדרת, בקצב איטי ועם עצירות. באוכף נפתח הנוף, ומשם ממשיכים על הרכס אל משולש המתכת שמסמן את פסגת טובקאל, 4167 מ׳, ההר הגבוה בצפון אפריקה.\n\nמהפסגה רואים את כל הרי האטלס, ובימים בהירים גם את תחילת המדבר. אחרי תמונות ומנוחה יורדים באותה הדרך לבקתה, לארוחה חמה ולחגיגה.', distance: '6 עד 7 ק"מ', duration: '5 עד 6 שעות', elevationGain: '+960 מ׳ עלייה', elevationLoss: '-960 מ׳ ירידה', accommodation: 'בקתת טובקאל' },
       { day: 5, title: 'בקתת טובקאל - אימליל - מרקש', desc: 'נפרדים מההר ויורדים לאורך הנחל אל סידי שמהרוש, מקום עלייה לרגל קטן ליד סלע לבן ענק. משם ממשיכים ליד הכפר ארמד, שבנוי על גבעה בלב העמק, עד אימליל. שם נפרדים מצוות הפרדות ואוכלים צהריים.\n\nמאימליל נוסעים כשעה וחצי חזרה למרקש, למקלחת חמה, למנוחה ולארוחת ערב.', travelTime: 'כשעה וחצי נסיעה מאימליל למרקש', distance: '11 ק"מ', duration: '4 שעות', elevationLoss: '-1470 מ׳ ירידה', accommodation: 'מלון במרקש' },
       { day: 6, title: 'מרקש - מדבר אגפאי', desc: 'בוקר חופשי ורגוע, לנוח אחרי ההר או להסתובב בסמטאות. אחר הצהריים נוסעים כ-45 דקות אל מדבר אגפאי, מדבר של אבן וגבעות רכות, עם הרי האטלס באופק.\n\nיוצאים לרכיבה על גמלים לאור השקיעה, שותים תה נענע, ויושבים לארוחת ערב תחת כיפת השמיים, סביב האש ועם מוזיקה מקומית. בלילה חוזרים למלון במרקש.', travelTime: 'כ-45 דקות נסיעה לכל כיוון', accommodation: 'מלון במרקש' },
       { day: 7, title: 'יום במרקש', desc: 'אחרי ארוחת הבוקר יוצאים לסיור מודרך במרקש: סמטאות העיר העתיקה, הארמונות, השווקים הצבעוניים והרובע היהודי, המלאח, עם סיפורה של הקהילה היהודית הגדולה שחיה כאן.\n\nאחר הצהריים חופשי לקניות, לתבלינים או לחמאם, ובערב יושבים כולם לארוחת ערב חגיגית.', accommodation: 'מלון במרקש' },
-      { day: 8, title: 'טיסה חזרה לישראל!', desc: 'אחרי ארוחת הבוקר יש זמן לסיבוב אחרון בעיר ולקניית מתנות. אוכלים צהריים ונוסעים לשדה התעופה לטיסה הביתה, עם הרבה תמונות, סיפורים וזיכרונות מהרי האטלס.', travelTime: 'נסיעה קצרה מהמלון לשדה התעופה במרקש' },
+      { day: 8, title: 'טיסה חזרה לישראל!', desc: 'אחרי ארוחת הבוקר יש זמן לסיבוב אחרון בעיר ולקניית מתנות. אוכלים ארוחת צהריים מוקדמת ונוסעים לשדה התעופה לטיסה הביתה, עם הרבה תמונות, סיפורים וזיכרונות מהרי האטלס.', travelTime: 'נסיעה קצרה מהמלון לשדה התעופה במרקש' },
     ],
     importantToNote: [
       'הטיפוס מתבצע בקבוצה עד 12 משתתפים בלבד!',
+      'עם הקבוצה יוצא מלווה ישראלי מטעם HighAir, ואת ההליכה בהרים מובילים המדריכים המקומיים!',
       'צוות מקומי ומנוסה עם מדריכים דוברי אנגלית, ניסיון רב בהובלת קבוצות בהרים, מעניקים ליווי מקצועי וחוויה אותנטית!',
       'על כל מטייל להישמע להוראות הצוות ולשמור על אחריותו וביטחונו האישי לאורך כל המסע!',
       'אישור רפואי והצהרת בריאות נדרשים כתנאי ליציאה למסע, על מנת לוודא התאמה ובריאות המטיילים!',
@@ -4025,6 +4029,7 @@ Join us for the climb to the roof of North Africa, and take a meaningful part in
     ],
     importantToNoteEn: [
       'The climb runs in groups of up to 12 participants only!',
+      'A HighAir team member travels with the group, and the local guides lead the walking in the mountains!',
       'Certified local English-speaking mountain guides lead the group throughout, two guides for groups of 10 and more!',
       'In the mountain huts you sleep in shared rooms with other climbers!',
       'No previous climbing experience is needed, but good walking fitness is. You climb about 1350m on the day of the Aguelzim pass, and about 960m on a stony trail on summit day!',
@@ -4036,14 +4041,14 @@ Join us for the climb to the roof of North Africa, and take a meaningful part in
       'In the event of an early descent from the mountain, for any reason, all additional costs involved are the traveler\'s responsibility, such as extra hotel nights, meals, and any required flight changes.',
     ],
     itineraryEn: [
-      { day: 1, title: 'Welcome to Morocco!', desc: 'Land in Marrakech, the red city at the foot of the Atlas Mountains. Our local team is waiting at the airport, and from there it is a short drive to the hotel. After check-in there is time to rest and to step out into the alleys of the old city and Jemaa el-Fnaa square, which fills towards evening with food stalls, musicians and storytellers.\n\nIn the evening meet your group for dinner and a briefing on the route, and pack your bags for the mountains.', travelTime: 'A short drive from the airport to the hotel in Marrakech', accommodation: 'Hotel in Marrakech' },
+      { day: 1, title: 'Welcome to Morocco!', desc: 'Land in Marrakech, the red city at the foot of the Atlas Mountains. Our local team is waiting at the airport, and from there it is a short drive to our riad, a small Moroccan hotel around an inner courtyard, in the heart of the old city. After check-in there is time to rest and to step out into the alleys and Jemaa el-Fnaa square, which fills towards evening with food stalls, musicians and storytellers.\n\nIn the evening meet your group and our HighAir team member for dinner and a briefing on the route, and pack your bags for the mountains.', travelTime: 'A short drive from the airport to the hotel in Marrakech', accommodation: 'Hotel in Marrakech' },
       { day: 2, title: 'Marrakech - Imlil - Tamsoult Refuge (2250m)', desc: 'After breakfast drive about an hour and a half from Marrakech into the Atlas Mountains, to Imlil, the village where most Toubkal climbs begin. Here you meet the mules and their team, load the big bags, and start walking with a light day pack.\n\nClimb among walnut and juniper trees to the Tizi Mzik pass, 2480m, and descend into the quiet Azzaden valley and to the Tamsoult refuge. The Tamsoult waterfalls are close to the refuge, a short walk away before dinner.', travelTime: 'About a 1.5-hour drive from Marrakech to Imlil', distance: '9 to 12 km', duration: '5 to 6 hours', elevationGain: '+800m gain', elevationLoss: '-310m loss', accommodation: 'Tamsoult refuge' },
       { day: 3, title: 'Tamsoult Refuge - Aguelzim Pass - Toubkal Refuge (3207m)', desc: 'The most demanding and most beautiful day on the way to the mountain. Leave early, pass the waterfalls, and climb a winding trail that rises out of the green valley into bare alpine country, with stops to rest and take in the view.\n\nAt the Aguelzim pass, 3550m, the view opens onto the High Atlas range and Toubkal itself. Your body gets its first taste of the altitude here, and then you descend to the Toubkal refuge, 3207m, for a hot dinner, the summit briefing and an early night.', distance: '11 to 12 km', duration: '7 to 8 hours', elevationGain: '+1350m gain', elevationLoss: '-400m loss', accommodation: 'Toubkal refuge' },
       { day: 4, title: 'Toubkal Refuge - Toubkal Summit (4167m) - Toubkal Refuge', desc: 'Summit day! Leave before dawn by the light of headlamps and climb the south valley on a trail of stones and scree, at a slow pace with stops. At the saddle the view opens, and from there follow the ridge to the metal pyramid that marks the summit of Toubkal, 4167m, the highest mountain in North Africa.\n\nFrom the top you see the whole Atlas range, and on clear days the first of the desert. After photos and a rest descend the same way to the refuge, for a hot meal and a celebration.', distance: '6 to 7 km', duration: '5 to 6 hours', elevationGain: '+960m gain', elevationLoss: '-960m loss', accommodation: 'Toubkal refuge' },
       { day: 5, title: 'Toubkal Refuge - Imlil - Marrakech', desc: 'Say goodbye to the mountain and descend along the stream to Sidi Chamharouch, a small pilgrimage site beside a huge white boulder. From there continue past the village of Aroumd, built on a hill in the middle of the valley, to Imlil, where you part from the mules and their team and have lunch.\n\nFrom Imlil drive about an hour and a half back to Marrakech, for a hot shower, a rest and dinner.', travelTime: 'About a 1.5-hour drive from Imlil to Marrakech', distance: '11 km', duration: '4 hours', elevationLoss: '-1470m loss', accommodation: 'Hotel in Marrakech' },
       { day: 6, title: 'Marrakech - Agafay Desert', desc: 'A free, easy morning to rest after the mountain or wander the alleys. In the afternoon drive about 45 minutes to the Agafay desert, a desert of stone and soft hills with the Atlas Mountains on the horizon.\n\nRide camels in the light of the sunset, drink mint tea, and sit down to dinner under the open sky, around the fire and with local music. At night return to the hotel in Marrakech.', travelTime: 'About a 45-minute drive each way', accommodation: 'Hotel in Marrakech' },
       { day: 7, title: 'A Day in Marrakech', desc: 'After breakfast set out on a guided tour of Marrakech: the alleys of the old city, the palaces, the colourful markets and the Jewish quarter, the Mellah, with the story of the large Jewish community that lived here.\n\nThe afternoon is free for shopping, spices or a hammam, and in the evening everyone sits down to a festive farewell dinner.', accommodation: 'Hotel in Marrakech' },
-      { day: 8, title: 'Flight Back Home!', desc: 'After breakfast there is time for a last walk in the city and for gifts. Have lunch and drive to the airport for the flight home, with plenty of photos, stories and memories from the Atlas Mountains.', travelTime: 'A short drive from the hotel to Marrakech airport' },
+      { day: 8, title: 'Flight Back Home!', desc: 'After breakfast there is time for a last walk in the city and for gifts. Have an early lunch and drive to the airport for the flight home, with plenty of photos, stories and memories from the Atlas Mountains.', travelTime: 'A short drive from the hotel to Marrakech airport' },
     ],
   },  {
     /* Alpine course in the Saas valley, Switzerland (owner, 7 Dec 2026): a programme the supplier
