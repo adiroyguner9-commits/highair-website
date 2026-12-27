@@ -31,9 +31,9 @@ import { sendBackupAlert } from './_lib/backup-alert.js';   // a safety-net send
 import { destInfo, tripIcon } from './_lib/dest.js';   // single source of truth for destination → Hebrew name + slug
 import { tripKey } from './_lib/active-lead.js';   // same-trip test — a call booked for a DIFFERENT destination must not suppress this enquiry's link
 import { isEmailOnlyLead, isEnglishLead, NOT_EMAIL_ONLY_FORMULA } from './_lib/lead-channel.js';   // German/Spanish site: email only; English site: WhatsApp in English
-import { msgNudgeEn, msgNudge2En, msgFollowUpEn, inLeadWindow } from './_lib/lead-en.js';
+import { msgNudgeEn, msgNudge2En, followUpTextEn, inLeadWindow } from './_lib/lead-en.js';
 import { hiHe } from './_lib/name.js';  // friendly WhatsApp greeting — first name only
-import { msgFollowUp, futureDepartureEvents, tripHasDeparture } from './_lib/followup.js';   // shared with the manual "send now" button
+import { followUpText, futureDepartureEvents, tripHasDeparture } from './_lib/followup.js';   // shared with the manual "send now" button
 import { fetchAllPages } from './departures.js';   // every Groups page, or an error: never a short list
 import { sendNoAnswerNotice } from './_lib/no-answer.js';   // shared with the instant trigger
 import { israelClosedHold, israelNow, inSendWindow } from './_lib/iltime.js';   // Fri 15:00 → Sun 09:00, and festivals the same way: nobody is here to answer
@@ -199,10 +199,16 @@ export function callDoneStamp(f, nowMs) {
   return new Date(stamped && moved && moved > stamped && moved <= nowMs ? moved : nowMs).toISOString();
 }
 
+/** Has the agent set a day to talk to this lead that has not passed yet? Then a person is about to call, and
+ *  the automatic message waits (owner, 28 Dec 2026: every call ends with the day of the next one). When the
+ *  day has passed and nothing moved, the message goes out on the next run, so nobody is forgotten. */
+export const talkAhead = (f, todayYMD) => !!String(f?.Task || '').trim() && String(f?.['Task Due'] || '').slice(0, 10) >= todayYMD;
+
 /** Is the follow-up due for this card at `nowMs`? */
-export function followUpDue(f, nowMs) {
+export function followUpDue(f, nowMs, todayYMD = israelNow().ymd) {
   if (!f || f['Follow-Up Sent'] === true) return false;
   if (FOLLOW_UP_SKIP_STAGES.includes(f.Stage || '')) return false;
+  if (talkAhead(f, todayYMD)) return false;
   if (callDoneNeedsStamp(f)) return false;                 // the clock is about to restart
   const stamped = Date.parse(f['Call Done At'] || '');
   return !!stamped && nowMs - stamped >= FOLLOW_UP_AFTER_MS;
@@ -563,7 +569,7 @@ export default async function handler(req, res) {
       // silently refused — the customer heard nothing and we thought we'd written.
       const claim = await patchLead(rec.id, { 'Follow-Up Sent': true });
       if (!claim.ok) { result.errors.push('followUp claim failed ' + rec.id); continue; }
-      const sent = await sendWA(f.Phone, english ? msgFollowUpEn(f.Name, f.Expedition) : msgFollowUp(f.Name, f.Expedition), { kind: 'follow_up', leadId: rec.id });
+      const sent = await sendWA(f.Phone, english ? followUpTextEn(f) : followUpText(f), { kind: 'follow_up', leadId: rec.id });
       if (sent.ok) {
         // The message went out → the card belongs in "Follow-Up Sent".
         if (f.Stage !== 'Follow-Up Sent') await patchLead(rec.id, { 'Stage': 'Follow-Up Sent' });

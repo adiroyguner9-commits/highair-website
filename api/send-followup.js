@@ -15,8 +15,8 @@
  */
 import { setSecurityHeaders } from './_security.js';
 import { isEmailOnlyLead, isEnglishLead } from './_lib/lead-channel.js';
-import { msgFollowUp, sendWhatsAppVerified } from './_lib/followup.js';
-import { msgFollowUpEn } from './_lib/lead-en.js';
+import { followUpText, sendWhatsAppVerified } from './_lib/followup.js';
+import { followUpTextEn } from './_lib/lead-en.js';
 import { hookAllowed } from './_lib/hook-auth.js';
 
 /* The closed half of lead-messaging.js FOLLOW_UP_SKIP_STAGES. 'Cancelled' and
@@ -60,7 +60,7 @@ export default async function handler(req, res) {
        (./_lib/lead-channel.js); one from the English site gets the English text. */
     if (isEmailOnlyLead(f)) return res.status(200).json({ ok: false, error: 'ליד מחו״ל: מייל בלבד, בלי וואטסאפ' });
 
-    const text = isEnglishLead(f) ? msgFollowUpEn(f.Name, f.Expedition) : msgFollowUp(f.Name, f.Expedition);
+    const text = isEnglishLead(f) ? followUpTextEn(f) : followUpText(f);
     const sent = await sendWhatsAppVerified(f.Phone, text, { kind: 'follow_up_manual', leadId });
     if (!sent.ok) return res.status(200).json({ ok: false, error: sent.error });
 

@@ -12,6 +12,8 @@
    Kept in step by hand with the webapp (api/_lib/assign.js ENGLISH_LEAD_AGENT, src/data/leadLanguage.js). */
 import { destInfo, destEn } from './dest.js';
 import { firstName } from './name.js';
+import { farMonths, monthsEn } from './travel-month.js';
+import { israelNow } from './iltime.js';
 export { isEnglishLead, ENGLISH_LEAD_AGENT } from './lead-channel.js';   // who is an English lead: one rule, there
 
 export const SITE_EN = 'https://en.highair-expeditions.com';
@@ -100,6 +102,18 @@ export function msgFollowUpEn(name, expedition) {
   return `Hi ${firstName(name)}, how are you? ✨\n\n`
     + `A quick update: our ${trip ? `${trip} groups are` : 'groups are'} filling up fast and the departure is already guaranteed! 🏔️\n\n`
     + `Let us know where you stand, so we can move ahead and hold your place in one of our groups 💪🏻`;
+}
+
+/* A trip four months ahead or more (./travel-month.js, 28 Dec 2026): the Hebrew one, in English. */
+export function msgFollowUpFarEn(name, expedition, months) {
+  const trip = tripEn(expedition);
+  return `Hi ${firstName(name)}, how are you? 🙂\n\n`
+    + `We talked about ${trip || 'your trip'} in ${monthsEn(months)}. Registration is already open, so you can choose your date in your own time 🏔️\n\n`
+    + (months.length === 1 ? 'What suits you better, the beginning of the month or the end of it?' : 'Which month suits you best?');
+}
+export function followUpTextEn(f, todayYMD = israelNow().ymd) {
+  const far = farMonths(f, todayYMD);
+  return far.length ? msgFollowUpFarEn(f.Name, f.Expedition, far) : msgFollowUpEn(f.Name, f.Expedition);
 }
 
 export function msgDepositAEn(name, personalArea) {

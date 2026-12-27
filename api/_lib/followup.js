@@ -8,6 +8,8 @@
 import { destInfo, destKey } from './dest.js';
 import { hiHe } from './name.js';
 import { greenFetch } from './green.js';
+import { farMonths, monthsHe } from './travel-month.js';
+import { israelNow } from './iltime.js';
 
 /* ── Only a trip that has a departure ahead (owner, 15 Nov 2026) ─────────────
    The message says the groups are filling and the departure is guaranteed, so
@@ -51,6 +53,24 @@ export function msgFollowUp(name, expedition) {
     + `רק רצינו לעדכן ש${groups} מתמלאות בקצב מהיר והיציאה כבר מובטחת! 🏔️\n\n`
     + (noFlight ? '' : `אנחנו מתחילים בימים הקרובים בכרטוס הטיסות ✈️\n\n`)
     + `נשמח לעדכון ממך כדי שנוכל להתקדם ולשריין את המקום שלך באחת מהקבוצות שלנו 💪🏻`;
+}
+
+/* Somebody who travels in four months or more (./travel-month.js, owner, 28 Dec 2026): what we talked about,
+   and one question that is easy to answer. No hurry that is not there, and no "is it still relevant?", which
+   was sent 118 times and brought two payments. */
+export function msgFollowUpFar(name, expedition, months) {
+  const { he, slug } = destInfo(expedition);
+  const about = slug !== 'call' ? `ה${he}` : 'הטיול';
+  const ask = months.length === 1 ? 'מה נוח לך יותר, תחילת החודש או סוף החודש?' : 'איזה חודש הכי נוח לך?';
+  return `${hiHe(name)}, מה שלומך? 🙂\n\n`
+    + `דיברנו על ${about} ${monthsHe(months)}. ההרשמה כבר פתוחה, ואפשר לבחור תאריך בנחת 🏔️\n\n`
+    + ask;
+}
+
+/** The four-day message for this lead, in Hebrew: the one of a near trip, or the one of a far trip. */
+export function followUpText(f, todayYMD = israelNow().ymd) {
+  const far = farMonths(f, todayYMD);
+  return far.length ? msgFollowUpFar(f.Name, f.Expedition, far) : msgFollowUp(f.Name, f.Expedition);
 }
 
 /* Phone → Green chatId digits. Local Israeli forms (05…, 972 0…, 5XXXXXXXX) are
