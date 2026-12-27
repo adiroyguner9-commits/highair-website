@@ -47,6 +47,7 @@ export const POST_DEST = {
   'annapurna-circuit-trek-guide': 'nepal',
   'manaslu-circuit-trek-guide': 'nepal',
   'mera-peak-climbing-guide': 'nepal',
+  'mera-island-or-lobuche-peak': 'nepal',
   'island-peak-climbing-guide': 'nepal',
   'lobuche-peak-climbing-guide': 'nepal',
   'ama-dablam-climbing-guide': 'nepal',

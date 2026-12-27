@@ -30,7 +30,7 @@ describe('the Everest diary: route and post', () => {
     expect(own).toBeLessThan(main.indexOf('<Route path="/blog/:slug"'));
   });
   it('is one of the newest posts, a news story with its own page and text, in Hebrew and English', () => {
-    expect(POSTS.indexOf(post)).toBeLessThan(9);   // among the newest (the day trips guide, the three gear lists, the Kilimanjaro season guide and the three Nepal guides of 30 Nov came after it)
+    expect(POSTS.indexOf(post)).toBeLessThan(10);   // among the newest (the Mera, Island or Lobuche guide of 27 Dec, the day trips guide, the three gear lists, the Kilimanjaro season guide and the three Nepal guides of 30 Nov came after it)
     expect(post).toMatchObject({ customPage: true, ownText: true, heroKind: 'diary-ev', category: 'יומן מסע', categoryEn: 'Trip Diary' });
     expect(BLOG_LANGS[EVEREST_SLUG]).toEqual(['he', 'en']);
   });
