@@ -787,7 +787,7 @@ export default function IsraelDetail() {
       </div>
 
       {/* ══ CONTENT ══ */}
-      <main style={{ maxWidth: '1100px', margin: '0 auto', padding: isMobile ? '0 5%' : '0' }}>
+      <main style={{ maxWidth: isMobile ? '1100px' : 'min(1100px, 90%)', margin: '0 auto', padding: isMobile ? '0 5%' : '0' }}>
 
         {/* ── א. מבוא — opt-in per trip via trip.showIntro ── */}
         {trip.showIntro && desc && (

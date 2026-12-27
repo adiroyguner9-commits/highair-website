@@ -221,7 +221,7 @@ export function SafariSectionNav({ sections: all, isRtl, isMobile }) {
       direction: isRtl ? 'rtl' : 'ltr',
     }}>
       <div ref={trackRef} style={{
-        maxWidth: '1100px', margin: '0 auto', padding: isMobile ? '0 5%' : '0',
+        maxWidth: isMobile ? '1100px' : 'min(1100px, 90%)', margin: '0 auto', padding: isMobile ? '0 5%' : '0',
         display: 'flex', gap: '4px', overflowX: 'auto', scrollbarWidth: 'none',
       }}>
         {sections.map(s => (

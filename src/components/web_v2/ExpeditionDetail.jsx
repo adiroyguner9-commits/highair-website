@@ -3007,7 +3007,7 @@ export default function ExpeditionDetail() {
       {/* ══════════════════════════════════
           CONTENT AREA
       ══════════════════════════════════ */}
-      <main className={isSafariExp ? undefined : 'ha-polish'} style={{ maxWidth: '1100px', margin: '0 auto', padding: isMobile ? '0 5%' : '0' }}>
+      <main className={isSafariExp ? undefined : 'ha-polish'} style={{ maxWidth: isMobile ? '1100px' : 'min(1100px, 90%)', margin: '0 auto', padding: isMobile ? '0 5%' : '0' }}>
 
         {isSafariExp && (
           <SafariSummaryCard exp={exp} isRtl={isRtl} isMobile={isMobile} onEnquire={scrollToForm} />
