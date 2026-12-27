@@ -173,7 +173,7 @@ One row per query we want to rank for; `GSC` = average position and clicks in th
 | טיפוס לאולימפוס | /blog/olympus-climbing-guide, /expedition/olympus | 7.0, 1 click, 3 impr (27/12) | watch |
 | כמה עולה טיפוס לקילימנג'רו | /blog/kilimanjaro-climb-cost-guide | page: 8.6, 2 clicks, 84 impr (06/12; 13.6 on 29/11) | recovering; watch |
 | חיסונים לטנזניה | /blog/tanzania-vaccinations-guide | 6.9 (9.3), 0 clicks, 17 impr (29/11) | not in the 13/12 table; guide 6.4, 6 clicks, 324 impr (13/12); Nepal vaccinations guide (#34) now first in the queue |
-| חיסונים לזנזיבר | /blog/tanzania-vaccinations-guide | 8.1 (6.7), 0 clicks, 29 impr (27/12); "האם צריך חיסונים לזנזיבר" 7.7, 1 click, 11 impr | guide 6.7, 4 clicks, 342 impr (27/12); quick-win fix seo-fix-zanzibar-vax (opening and excerpt answer Zanzibar, a full Zanzibar section, FAQ, links from the cost and day-trips posts) |
+| חיסונים לזנזיבר | /blog/tanzania-vaccinations-guide | 8.1 (6.7), 0 clicks, 29 impr (27/12); "האם צריך חיסונים לזנזיבר" 7.7, 1 click, 11 impr | guide 6.7, 4 clicks, 342 impr (27/12); quick-win fix seo-fix-zanzibar-vax (opening and excerpt answer Zanzibar, a full Zanzibar section, FAQ, links from the cost and day-trips posts) published 27 Dec 2026, production READY; watch |
 | הר קזבק | /blog/kazbek-climbing-guide | 8.8, 1 click, 4 impr (15/11) | watch |
 | טרק לקילימנג'רו | /expedition/kilimanjaro | 8.7, 1 click, 6 impr (06/12) | new in the table; watch |
 | טרק פסגות הבלקן | /blog/peaks-of-the-balkans-trek-guide, /expedition/peaks-of-balkan | 7.3 (16.3), 0 clicks, 19 impr (06/12) | new in the table, rising; guide 8.3, 3 clicks, 166 impr (06/12) |
