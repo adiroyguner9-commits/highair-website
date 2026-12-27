@@ -13,7 +13,7 @@ export default {
    "Der Thorong-La-Pass (5416 m) wird bei großer Kälte und oft starkem Wind überquert: Volle Winterausrüstung mit Thermoschichten, Handschuhen und Sturmhaube ist nötig.",
    "Der Aufbruch vom High Camp erfolgt vor Sonnenaufgang (zwischen 03:00 und 04:00 Uhr), um den Pass zu erreichen, bevor das Wetter umschlägt.",
    "Der Abstieg auf der anderen Seite führt rund 1600 m über 10 km hinab: Gesunde Knie sind unerlässlich.",
-   "Ein ärztliches Attest ist erforderlich, inklusive Eignung für 5416 m Höhe und 12 Trekkingtage.",
+   "Eine unterschriebene Gesundheitserklärung ist vor der Abreise erforderlich, in manchen Fällen auch ein ärztliches Attest!",
    "Der Trek findet in Gruppen mit höchstens 10 Teilnehmern statt.",
    "Sicherheit vor Gipfel: Das Wetter am Thorong La kann die Überquerung verzögern. Alle Entscheidungen treffen die Guides.",
    "Bei einem vorzeitigen Abstieg, aus welchem Grund auch immer, trägt der Reisende alle zusätzlichen Kosten, etwa weitere Hotelnächte, Mahlzeiten und nötige Flugänderungen."
@@ -58,7 +58,7 @@ export default {
    "El paso Thorong La (5416 m) se cruza con mucho frío y a menudo viento fuerte: se necesita equipo de invierno completo, con capas térmicas, guantes y pasamontañas.",
    "La salida desde el campo alto es antes del amanecer (entre las 03:00 y las 04:00) para llegar al paso antes de que empeore el tiempo.",
    "El descenso por el otro lado baja unos 1600 m en 10 km: es imprescindible tener las rodillas sanas.",
-   "Se requiere un certificado médico, incluida la aptitud para 5416 m de altitud y 12 días de trek.",
+   "¡Se requiere una declaración de salud firmada antes de salir y, en algunos casos, también un certificado médico!",
    "El trek se hace en grupos de 10 participantes como máximo.",
    "La seguridad antes que la cumbre: el tiempo en el Thorong La puede retrasar el cruce. Todas las decisiones las toman los guías.",
    "En caso de descenso anticipado, por cualquier motivo, todos los costes adicionales corren a cargo del viajero, como noches extra de hotel, comidas y cambios de vuelo."

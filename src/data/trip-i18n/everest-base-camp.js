@@ -14,7 +14,7 @@ export default {
    "Die Höhenkrankheit (AMS) ist über 3500 m das größte Risiko: viel trinken, langsam gehen und starke Kopfschmerzen, Erbrechen oder Verwirrung sofort melden.",
    "Wenn die Höhe ein Weitergehen unsicher macht, wird sofort abgestiegen. Das AMS-Protokoll wird allen Teilnehmern vorab erklärt.",
    "Der Trek findet in Gruppen mit höchstens 10 Teilnehmern und erfahrenen Sherpa-Guides statt.",
-   "Ein ärztliches Attest ist erforderlich, inklusive Eignung für eine Höhe von 5545 m.",
+   "Eine unterschriebene Gesundheitserklärung ist vor der Abreise erforderlich, in manchen Fällen auch ein ärztliches Attest!",
    "Sicherheit vor Gipfel: Das Erreichen des Basislagers ist nicht garantiert, die Sicherheit geht immer vor.",
    "Bei einem vorzeitigen Abstieg, aus welchem Grund auch immer, trägt der Reisende alle zusätzlichen Kosten, etwa weitere Hotelnächte, Mahlzeiten und nötige Flugänderungen."
   ],
@@ -63,7 +63,7 @@ export default {
    "El mal de altura (AMS) es el principal riesgo por encima de 3500 m: bebe mucha agua, camina despacio y avisa enseguida si tienes dolor de cabeza fuerte, vómitos o confusión.",
    "Si la altitud hace inseguro continuar, se desciende de inmediato. El protocolo de AMS se explica a todos los participantes con antelación.",
    "El trek se hace en grupos de 10 personas como máximo, con guías sherpa experimentados.",
-   "Se requiere un certificado médico, incluida la aptitud para una altitud de 5545 m.",
+   "¡Se requiere una declaración de salud firmada antes de salir y, en algunos casos, también un certificado médico!",
    "La seguridad antes que la cumbre: llegar al campo base no está garantizado, pero la seguridad siempre es lo primero.",
    "En caso de descenso anticipado, por cualquier motivo, todos los costes adicionales corren a cargo del viajero, como noches extra de hotel, comidas y cambios de vuelo."
   ],

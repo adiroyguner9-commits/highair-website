@@ -13,7 +13,7 @@ export default {
    "Übernachtet wird in Gästehäusern von Familien: Die Zimmer sind einfach, das Essen hausgemacht und ehrlich. Nicht empfehlenswert, wer Hotelkomfort erwartet.",
    "Die täglichen Strecken liegen zwischen 13 und 22 km: Gute Wanderfitness ist nötig, mit einem Tagesrucksack für 7 bis 9 Stunden.",
    "Auf manchen Abschnitten der Route gibt es möglicherweise kein Mobilfunknetz.",
-   "Ein ärztliches Attest und eine Gesundheitserklärung sind vor der Abreise erforderlich!",
+   "Eine unterschriebene Gesundheitserklärung ist vor der Abreise erforderlich, in manchen Fällen auch ein ärztliches Attest!",
    "Keine Klettererfahrung nötig: Es ist eine Trekkingroute ohne technisches Klettern, aber die Summe der Tage verlangt eine solide Fitness.",
    "Sicherheit zuerst: Die Sicherheit hat immer Vorrang.",
    "Bei einem vorzeitigen Abstieg, aus welchem Grund auch immer, trägt der Reisende alle zusätzlichen Kosten, etwa weitere Hotelnächte, Mahlzeiten und nötige Flugänderungen."
@@ -52,7 +52,7 @@ export default {
    "El alojamiento es en casas de familias: habitaciones sencillas y comida casera de verdad. No se recomienda a quien espere la comodidad de un hotel.",
    "Las etapas diarias van de 13 a 22 km: hace falta buena forma para caminar, con una mochila pequeña durante 7 a 9 horas.",
    "En algunos tramos de la ruta puede no haber cobertura móvil.",
-   "¡Se requiere un certificado médico y una declaración de salud antes de salir!",
+   "¡Se requiere una declaración de salud firmada antes de salir y, en algunos casos, también un certificado médico!",
    "No hace falta experiencia en escalada: es una ruta de trekking sin escalada técnica, pero la suma de días exige una forma física razonable.",
    "La seguridad primero: la seguridad siempre tiene prioridad.",
    "En caso de descenso anticipado, por cualquier motivo, todos los costes adicionales corren a cargo del viajero, como noches extra de hotel, comidas y cambios de vuelo."
