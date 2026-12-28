@@ -19,13 +19,15 @@ const CUSTOMERS = [
   ...Array.from({ length: 123 }, (_, i) => ({ id: `recE${i}`, fields: {} })),
 ];
 
-let failCustomersPage = null;
+let failCustomersPage = null, HOLDS = [], failHolds = false;
 beforeEach(() => {
+  HOLDS = []; failHolds = false;
   failCustomersPage = null;
   vi.stubGlobal('fetch', async url => {
     const u = new URL(url);
     const table = decodeURIComponent(u.pathname.split('/').pop());
-    const rows = table === 'Groups' ? GROUPS : CUSTOMERS;
+    if (table === 'Website Leads' && failHolds) return new Response('{}', { status: 500 });
+    const rows = table === 'Groups' ? GROUPS : table === 'Website Leads' ? HOLDS : CUSTOMERS;
     const size = Number(u.searchParams.get('pageSize') || 100);
     const start = Number(u.searchParams.get('offset') || 0);
     const page = start / size + 1;
@@ -56,6 +58,17 @@ describe('/api/departures', () => {
     expect(r.code).toBe(200);
     const by = Object.fromEntries(r.body.records.map(x => [x.fields['Group Name'], x.count]));
     expect(by).toEqual({ Kili_21_01_27: 120, Elbrus_15_06_27: 0 });
+  });
+  it('a place held for 500 shekels is taken while its lead is open, and a cancelled booking is not (28 Dec 2026)', async () => {
+    const hold = (Stage, group, seats) => ({ id: 'recH', fields: { Stage, Name: 'Secret Name', Hold: JSON.stringify({ seats, group }) } });
+    HOLDS = [hold('Awaiting Deposit A', 'Elbrus_15_06_27', 2), hold('Call Done', 'Elbrus_15_06_27', 1), hold('Deposit A Paid', 'Elbrus_15_06_27', 4), hold('Not Relevant', 'Kili_21_01_27', 1), hold('Call Done', '', 3), { id: 'recX', fields: { Stage: 'Call Done', Hold: 'x' } }];
+    CUSTOMERS.push({ id: 'recZ', fields: { 'Group Name': 'Kili_21_01_27', Status: 'Cancelled – Credit' } });
+    const r = await get();
+    CUSTOMERS.pop();
+    expect(Object.fromEntries(r.body.records.map(x => [x.fields['Group Name'], x.count]))).toEqual({ Kili_21_01_27: 120, Elbrus_15_06_27: 3 });
+    expect(JSON.stringify(r.body)).not.toMatch(/Secret|Hold|recH/);
+    failHolds = true;
+    expect((await get()).code).toBe(502);   // never an open date by mistake
   });
   it('drops the private departure and never names it', async () => {
     const r = await get();

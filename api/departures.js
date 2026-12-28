@@ -28,7 +28,7 @@ const GROUP_FIELDS = ['Event', 'Group Name', 'Departure', 'Return', 'Capacity'];
 
 /* Every page of one table, or an error. A page that fails throws, so the
    caller never sees a partial list. */
-export async function fetchAllPages(base, token, table, fields) {
+export async function fetchAllPages(base, token, table, fields, formula = '') {
   const rows = [];
   let offset = null;
   let pages = 0;
@@ -36,6 +36,7 @@ export async function fetchAllPages(base, token, table, fields) {
     const p = new URLSearchParams();
     for (const f of fields) p.append('fields[]', f);
     p.set('pageSize', '100');
+    if (formula) p.set('filterByFormula', formula);
     if (offset) p.set('offset', offset);
     const r = await fetch(`https://api.airtable.com/v0/${base}/${encodeURIComponent(table)}?${p}`, {
       headers: { Authorization: `Bearer ${token}` },
@@ -49,20 +50,35 @@ export async function fetchAllPages(base, token, table, fields) {
   return rows;
 }
 
+/* A place held for 500 shekels is a taken one, while the lead is still open and once its departure is known
+   (28 Dec 2026). The same rule as heldSeats in the app's src/data/hold.js (tests/departures.test.js compares). */
+const HOLDING = new Set(['New Lead', 'No Answer', 'Call Scheduled', 'Call Done', 'Follow-Up Sent', 'Awaiting Deposit A']);
+export function heldSeats(rows) {
+  const out = {};
+  for (const r of rows || []) {
+    const f = r?.fields || {};
+    let h = null;
+    try { h = JSON.parse(f.Hold || 'null'); } catch { /* not a hold */ }
+    if (h?.group && Number(h.seats) > 0 && HOLDING.has(f.Stage || 'New Lead')) out[h.group] = (out[h.group] || 0) + Number(h.seats);
+  }
+  return out;
+}
+
 /* The public rows with their seat counts. Hidden rows (a private departure)
    are dropped before anything else, and their names are never counted out. */
-export function buildDepartures(groupRows, customerRows) {
+export function buildDepartures(groupRows, customerRows, held = {}) {
   const pub = groupRows.filter(r => !(r?.fields || {})['Hidden']);
   const names = new Set(pub.map(r => r.fields['Group Name']).filter(Boolean));
   const counts = {};
   for (const c of customerRows) {
     const gn = (c?.fields || {})['Group Name'];
+    if (/^cancel/i.test(String(c?.fields?.Status || ''))) continue;   // a cancelled booking holds no seat, as in the app
     if (gn && names.has(gn)) counts[gn] = (counts[gn] || 0) + 1;
   }
   return pub.map(r => {
     const fields = {};
     for (const k of GROUP_FIELDS) if (r.fields[k] !== undefined) fields[k] = r.fields[k];
-    return { id: r.id, fields, count: counts[r.fields['Group Name']] || 0 };
+    return { id: r.id, fields, count: (counts[r.fields['Group Name']] || 0) + (held[r.fields['Group Name']] || 0) };
   });
 }
 
@@ -83,12 +99,13 @@ export default async function handler(req, res) {
   if (!TOKEN || !BASE) return res.status(500).json({ error: 'Server configuration error' });
 
   try {
-    const [groups, customers] = await Promise.all([
+    const [groups, customers, holds] = await Promise.all([
       fetchAllPages(BASE, TOKEN, 'Groups', [...GROUP_FIELDS, 'Hidden']),
-      fetchAllPages(BASE, TOKEN, 'Customers', ['Group Name']),
+      fetchAllPages(BASE, TOKEN, 'Customers', ['Group Name', 'Status']),
+      fetchAllPages(BASE, TOKEN, 'Website Leads', ['Stage', 'Hold'], '{Hold}!=""'),
     ]);
     res.setHeader('Cache-Control', 'public, s-maxage=60, stale-while-revalidate=300');
-    return res.status(200).json({ records: buildDepartures(groups, customers) });
+    return res.status(200).json({ records: buildDepartures(groups, customers, heldSeats(holds)) });
   } catch (err) {
     console.error('[departures]', err.message);
     res.setHeader('Cache-Control', 'no-store');
