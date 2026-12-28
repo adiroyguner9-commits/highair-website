@@ -19,6 +19,7 @@ import WaitlistHost        from './components/web_v2/WaitlistHost.jsx';
 import SocialProofTicker   from './components/web_v2/SocialProofTicker.jsx';
 import { SkPage, SkArticle, SkNavLine } from './components/web_v2/Skeleton.jsx';
 import { ISRAEL_TREKS_LIVE, ISRAEL_DIRECT_LINK_SLUGS } from './data/israelFlag.js';
+import { stayPutOnRefresh } from './utils/refreshPlace.js';
 /* Scroll depth is now tracked per-page via useScrollDepth() hook in each component */
 
 /* ── Where this visitor came from ──
@@ -185,6 +186,7 @@ function ExpeditionRoute() {
 if ('scrollRestoration' in history) {
   history.scrollRestoration = 'manual';
 }
+stayPutOnRefresh();   // only a refresh comes back to where it was on the page
 
 /* The page's static shell paints its header bar and hero image before any of
    this code runs (#ha-pre, scripts/generate-html-shells.mjs). React's first
