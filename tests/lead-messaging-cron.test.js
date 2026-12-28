@@ -134,8 +134,17 @@ describe('a far trip says the places are filling only when they are (28 Dec 2026
   it('nobody registered, or a cancelled booking: the limited places only', async () => {
     customers = [1, 2].map(n => ({ id: 'recC' + n, fields: { 'Group Name': 'Kili_01_07_27', Status: 'Cancelled – Credit' } }));
     await run();
-    expect(texts[0]).toContain('מספר המקומות בכל קבוצה מוגבל');
+    expect(texts[0]).toContain('מספר המקומות בקבוצה מוגבל');
     expect(texts[0]).not.toContain('להתמלא');
+    expect(texts[0]).toContain('הקבוצה שלנו יוצאת ב-01/07/2027. התאריך הזה מתאים לך?');
+  });
+  it('the only group is full: nothing is sent, and the card is not ticked', async () => {
+    groups[0].fields.Capacity = 2;
+    customers = [1, 2].map(n => ({ id: 'recC' + n, fields: { 'Group Name': 'Kili_01_07_27', Status: 'Paid' } }));
+    const { body } = await run();
+    expect(texts).toEqual([]);
+    expect(body.followUp).toBe(0);
+    expect(body.followUpNoDeparture).toBe(1);
   });
 });
 

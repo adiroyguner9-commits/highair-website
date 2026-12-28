@@ -12,8 +12,8 @@
    Kept in step by hand with the webapp (api/_lib/assign.js ENGLISH_LEAD_AGENT, src/data/leadLanguage.js). */
 import { destInfo, destEn } from './dest.js';
 import { firstName } from './name.js';
-import { farMonths, monthsEn } from './travel-month.js';
-import { fillingUp } from './followup.js';
+import { monthsEn } from './travel-month.js';
+import { DATES_NAMED, MONTHS_NAMED, dmy, followUpPlan } from './followup.js';
 import { israelNow } from './iltime.js';
 export { isEnglishLead, ENGLISH_LEAD_AGENT } from './lead-channel.js';   // who is an English lead: one rule, there
 
@@ -105,17 +105,21 @@ export function msgFollowUpEn(name, expedition) {
     + `Let us know where you stand, so we can move ahead and hold your place in one of our groups 💪🏻`;
 }
 
-/* A trip four months ahead or more (./travel-month.js, 28 Dec 2026): the Hebrew one, in English, with the
-   same check before it says that places are filling (fillingUp in ./followup.js). */
-export function msgFollowUpFarEn(name, expedition, months, filling = false) {
+/* A trip four months ahead or more (28 Dec 2026): the Hebrew one, in English, by the same plan, so what it
+   asks is held against the real departures (followUpPlan in ./followup.js). */
+export function msgFollowUpFarEn(name, expedition, { days, months, talked = true, filling = false }) {
   const trip = tripEn(expedition);
+  const dates = days.map(dmy), last = dates.pop();
+  const ask = !dates.length ? `Our group leaves on ${last}. Does that date suit you?`
+    : days.length <= DATES_NAMED ? `Our dates are ${dates.join(', ')} and ${last}. Which one suits you best?`
+      : 'Which month suits you best?';
   return `Hi ${firstName(name)}, how are you? 🙂\n\n`
-    + `We talked about ${trip || 'your trip'} in ${monthsEn(months)}. Registration is already open and ${filling ? 'the places are starting to fill' : 'the number of places in each group is limited'}, so it is worth securing yours now 🏔️\n\n`
-    + (months.length === 1 ? 'What suits you better, the beginning of the month or the end of it?' : 'Which month suits you best?');
+    + `We talked about ${trip || 'your trip'}${talked && months.length <= MONTHS_NAMED ? ` in ${monthsEn(months)}` : ''}. Registration is already open and ${filling ? 'the places are starting to fill' : `the number of places in ${dates.length ? 'each' : 'the'} group is limited`}, so it is worth securing yours now 🏔️\n\n`
+    + ask;
 }
 export function followUpTextEn(f, todayYMD = israelNow().ymd, seats = null) {
-  const far = farMonths(f, todayYMD);
-  return far.length ? msgFollowUpFarEn(f.Name, f.Expedition, far, fillingUp(f.Expedition, far, seats)) : msgFollowUpEn(f.Name, f.Expedition);
+  const plan = followUpPlan(f, todayYMD, seats);
+  return !plan ? '' : plan.near ? msgFollowUpEn(f.Name, f.Expedition) : msgFollowUpFarEn(f.Name, f.Expedition, plan);
 }
 
 export function msgDepositAEn(name, personalArea) {

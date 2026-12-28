@@ -34,7 +34,6 @@ import { isEmailOnlyLead, isEnglishLead, NOT_EMAIL_ONLY_FORMULA } from './_lib/l
 import { msgNudgeEn, msgNudge2En, followUpTextEn, inLeadWindow } from './_lib/lead-en.js';
 import { hiHe } from './_lib/name.js';  // friendly WhatsApp greeting — first name only
 import { followUpText, futureDepartureEvents, readSeats, tripHasDeparture } from './_lib/followup.js';   // shared with the manual "send now" button
-import { farMonths } from './_lib/travel-month.js';
 import { fetchAllPages } from './departures.js';   // every Groups page, or an error: never a short list
 import { sendNoAnswerNotice } from './_lib/no-answer.js';   // shared with the instant trigger
 import { israelClosedHold, israelNow, inSendWindow } from './_lib/iltime.js';   // Fri 15:00 → Sun 09:00, and festivals the same way: nobody is here to answer
@@ -548,11 +547,10 @@ export default async function handler(req, res) {
       catch (e) { futureEvents = null; result.errors.push('followUp groups: ' + e.message); }
       return futureEvents;
     };
-    /* A far trip says "the places are starting to fill" only when they are: the seat count of the trip pages,
-       read once a run and only for such a lead (28 Dec 2026). Unread, the message goes without that sentence. */
+    /* What the message says is held against the real departures and their seats (followUpPlan, 28 Dec 2026):
+       the counts of the trip pages, read once a run and only when a follow-up is due. Unread, nothing goes. */
     let seatRows, seatsRead = false;
-    const seatsFor = async f => {
-      if (!farMonths(f, israelNow().ymd).length) return null;
+    const seatsNow = async () => {
       if (!seatsRead) { seatsRead = true; seatRows = await readSeats(BASE, TOKEN); }
       return seatRows;
     };
@@ -571,6 +569,10 @@ export default async function handler(req, res) {
       /* Drip, do not dump. The flag is unclaimed, so whoever is left here is
          simply first in line on the next tick five minutes from now. */
       if (fuThisRun >= MAX_SENDS_PER_RUN || fuTried >= MAX_SENDS_PER_RUN * 3) { result.followUpQueued = (result.followUpQueued || 0) + 1; continue; }
+      const seats = await seatsNow();
+      if (!seats) { fuNoGroups++; continue; }
+      const text = (english ? followUpTextEn : followUpText)(f, israelNow().ymd, seats);
+      if (!text) { fuNoDeparture++; continue; }       // no open departure to talk about
       fuTried++;
       // Claim FIRST so two overlapping cron runs can't double-send, then UNDO the
       // claim if the send didn't actually happen. Ticking "Sent" up front and
@@ -578,7 +580,7 @@ export default async function handler(req, res) {
       // silently refused — the customer heard nothing and we thought we'd written.
       const claim = await patchLead(rec.id, { 'Follow-Up Sent': true });
       if (!claim.ok) { result.errors.push('followUp claim failed ' + rec.id); continue; }
-      const sent = await sendWA(f.Phone, (english ? followUpTextEn : followUpText)(f, israelNow().ymd, await seatsFor(f)), { kind: 'follow_up', leadId: rec.id });
+      const sent = await sendWA(f.Phone, text, { kind: 'follow_up', leadId: rec.id });
       if (sent.ok) {
         // The message went out → the card belongs in "Follow-Up Sent".
         if (f.Stage !== 'Follow-Up Sent') await patchLead(rec.id, { 'Stage': 'Follow-Up Sent' });
