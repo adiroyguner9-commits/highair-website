@@ -151,7 +151,7 @@ export const FAQ_BY_SLUG = {
       { q: 'מי מוביל את הקבוצה?', a: 'את ההליכה בהרים מובילים מדריכים מקומיים דוברי אנגלית, שמכירים את הרי האטלס היטב. לאורך כל הטיול, מהיום הראשון ועד האחרון, נמצא עם הקבוצה גם מלווה ישראלי מטעם HighAir.' },
       { q: 'אילו ארוחות כלולות?', a: 'כל הארוחות, מארוחת הערב ביום הראשון ועד ארוחת הצהריים ביום האחרון, גם בהר וגם במרקש.' },
       { q: 'צריך ויזה למרוקו?', a: 'כן. בדרכון ישראלי צריך ויזה אלקטרונית, שמוציאים באתר הרשמי של מרוקו לפני הטיסה. היא עולה 770 דירהם, כ-70€, ומטופלת בדרך כלל תוך 3 ימי עסקים.' },
-      { q: 'מה העונה הטובה לטובקאל?', a: 'יוני עד אוקטובר. בחודשים האלה מעבר אגלזים פתוח להליכה, ומזג האוויר יציב יותר.' },
+      { q: 'מה העונה הטובה לטובקאל?', a: 'מאי עד ספטמבר. בחודשים האלה מעבר אגלזים פתוח להליכה, ומזג האוויר יציב יותר. במאי עוד יכול להיות שלג בחלק הגבוה של המסלול.' },
     ],
     en: [
       { q: 'How hard is the climb to Toubkal?', a: 'The climb is moderate, with no technical climbing. There are 4 hiking days. The two demanding ones are the Aguelzim pass, about 1350m of ascent and 7 to 8 hours of walking, and summit day, about 960m on a stony trail. You walk with a light day pack, because mules carry the big bags.' },
@@ -160,7 +160,7 @@ export const FAQ_BY_SLUG = {
       { q: 'Who leads the group?', a: 'Local English-speaking guides, who know the Atlas Mountains well, lead the walking. A HighAir team member is with the group for the whole trip, from the first day to the last.' },
       { q: 'Which meals are included?', a: 'All of them, from dinner on the first day to lunch on the last, on the mountain and in Marrakech.' },
       { q: 'Do I need a visa for Morocco?', a: 'It depends on your passport. Many nationalities enter Morocco without a visa, and others need an electronic visa, issued online before the flight. Check the official Moroccan site before booking.' },
-      { q: 'What is the best season for Toubkal?', a: 'June to October, when the Aguelzim pass is open for walking and the weather is more stable.' },
+      { q: 'What is the best season for Toubkal?', a: 'May to September, when the Aguelzim pass is open for walking and the weather is more stable. In May there can still be snow on the high part of the route.' },
     ],
   },
 
