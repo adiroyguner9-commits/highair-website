@@ -10,6 +10,7 @@ import { hiHe } from './name.js';
 import { greenFetch } from './green.js';
 import { farMonths, monthsHe } from './travel-month.js';
 import { israelNow } from './iltime.js';
+import { fetchAllPages, buildDepartures, heldSeats } from '../departures.js';   // the one seat count the site shows
 
 /* ── Only a trip that has a departure ahead (owner, 15 Nov 2026) ─────────────
    The message says the groups are filling and the departure is guaranteed, so
@@ -55,22 +56,48 @@ export function msgFollowUp(name, expedition) {
     + `נשמח לעדכון ממך כדי שנוכל להתקדם ולשריין את המקום שלך באחת מהקבוצות שלנו 💪🏻`;
 }
 
+/** Every public departure with its seat count, as the trip pages show it. null when it cannot be read. */
+export async function readSeats(base, token) {
+  try {
+    const [groups, customers, holds] = await Promise.all([
+      fetchAllPages(base, token, 'Groups', ['Event', 'Group Name', 'Departure', 'Hidden']),
+      fetchAllPages(base, token, 'Customers', ['Group Name', 'Status']),
+      fetchAllPages(base, token, 'Website Leads', ['Stage', 'Hold'], '{Hold}!=""'),
+    ]);
+    return buildDepartures(groups, customers, heldSeats(holds));
+  } catch (e) { console.error('[followup] seats:', e.message); return null; }
+}
+
+/** Are the places on this trip, in these months, really going? Two people registered at least. A departure has
+    a row per package, and each row carries the count of the whole group, so a group is counted once. */
+export function fillingUp(expedition, months, seats) {
+  const byGroup = new Map();
+  for (const r of seats || []) {
+    const f = r.fields || {};
+    if (months.includes(String(f.Departure || '').slice(0, 7)) && tripHasDeparture(expedition, [f.Event])) byGroup.set(f['Group Name'], r.count || 0);
+  }
+  return [...byGroup.values()].reduce((a, b) => a + b, 0) >= 2;
+}
+
 /* Somebody who travels in four months or more (./travel-month.js, owner, 28 Dec 2026): what we talked about,
-   and one question that is easy to answer. No hurry that is not there, and no "is it still relevant?", which
-   was sent 118 times and brought two payments. */
-export function msgFollowUpFar(name, expedition, months) {
+   why to move now, and one question that is easy to answer. It said "choose a date at your leisure" for one
+   morning, and the owner wants it to press. "The places are starting to fill" is said only when people are
+   registered in those months (fillingUp); otherwise the reason is the one that is always true, small groups.
+   Never "is it still relevant?", which was sent 118 times and brought two payments. */
+export function msgFollowUpFar(name, expedition, months, filling = false) {
   const { he, slug } = destInfo(expedition);
   const about = slug !== 'call' ? `ה${he}` : 'הטיול';
   const ask = months.length === 1 ? 'מה נוח לך יותר, תחילת החודש או סוף החודש?' : 'איזה חודש הכי נוח לך?';
   return `${hiHe(name)}, מה שלומך? 🙂\n\n`
-    + `דיברנו על ${about} ${monthsHe(months)}. ההרשמה כבר פתוחה, ואפשר לבחור תאריך בנחת 🏔️\n\n`
+    + `דיברנו על ${about} ${monthsHe(months)}. ההרשמה כבר פתוחה ${filling ? 'והמקומות מתחילים להתמלא' : 'ומספר המקומות בכל קבוצה מוגבל'}, אז כדאי לשריין מקום כבר עכשיו 🏔️\n\n`
     + ask;
 }
 
-/** The four-day message for this lead, in Hebrew: the one of a near trip, or the one of a far trip. */
-export function followUpText(f, todayYMD = israelNow().ymd) {
+/** The four-day message for this lead, in Hebrew: the one of a near trip, or the one of a far trip.
+    `seats` is readSeats(); without it nothing is said about places filling. */
+export function followUpText(f, todayYMD = israelNow().ymd, seats = null) {
   const far = farMonths(f, todayYMD);
-  return far.length ? msgFollowUpFar(f.Name, f.Expedition, far) : msgFollowUp(f.Name, f.Expedition);
+  return far.length ? msgFollowUpFar(f.Name, f.Expedition, far, fillingUp(f.Expedition, far, seats)) : msgFollowUp(f.Name, f.Expedition);
 }
 
 /* Phone → Green chatId digits. Local Israeli forms (05…, 972 0…, 5XXXXXXXX) are

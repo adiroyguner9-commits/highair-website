@@ -15,7 +15,9 @@
  */
 import { setSecurityHeaders } from './_security.js';
 import { isEmailOnlyLead, isEnglishLead } from './_lib/lead-channel.js';
-import { followUpText, sendWhatsAppVerified } from './_lib/followup.js';
+import { followUpText, readSeats, sendWhatsAppVerified } from './_lib/followup.js';
+import { farMonths } from './_lib/travel-month.js';
+import { israelNow } from './_lib/iltime.js';
 import { followUpTextEn } from './_lib/lead-en.js';
 import { hookAllowed } from './_lib/hook-auth.js';
 
@@ -60,7 +62,9 @@ export default async function handler(req, res) {
        (./_lib/lead-channel.js); one from the English site gets the English text. */
     if (isEmailOnlyLead(f)) return res.status(200).json({ ok: false, error: 'ליד מחו״ל: מייל בלבד, בלי וואטסאפ' });
 
-    const text = isEnglishLead(f) ? followUpTextEn(f) : followUpText(f);
+    const today = israelNow().ymd;
+    const seats = farMonths(f, today).length ? await readSeats(BASE, TOKEN) : null;   // a far trip says "filling" only when it is
+    const text = isEnglishLead(f) ? followUpTextEn(f, today, seats) : followUpText(f, today, seats);
     const sent = await sendWhatsAppVerified(f.Phone, text, { kind: 'follow_up_manual', leadId });
     if (!sent.ok) return res.status(200).json({ ok: false, error: sent.error });
 

@@ -10,7 +10,7 @@ process.env.AIRTABLE_TOKEN = 'tok';
 process.env.GREENAPI_INSTANCE = '7107596827';
 process.env.GREENAPI_TOKEN = 'gtok';
 
-let formulas, sentTo, dueLeads, groups, groupsDown, logs;
+let formulas, sentTo, dueLeads, groups, groupsDown, logs, texts, customers;
 const BAD = ['972500000001', '972500000002', '972500000003'];
 const lead = (id, phone, lastModified) => ({ id, fields: {
   Name: 'דנה', Phone: '+' + phone, Stage: 'Call Done', Expedition: 'Kilimanjaro',
@@ -18,7 +18,7 @@ const lead = (id, phone, lastModified) => ({ id, fields: {
 } });
 
 beforeEach(() => {
-  formulas = []; sentTo = []; logs = []; groupsDown = false;
+  formulas = []; sentTo = []; texts = []; customers = []; logs = []; groupsDown = false;
   /* a future, public Kilimanjaro departure, so the follow-up has something to say */
   groups = [{ id: 'recG1', fields: { Event: 'Kilimanjaro', Departure: '2027-01-03', 'Group Name': 'Kili_03_01_27' } }];
   vi.spyOn(console, 'log').mockImplementation((...a) => { logs.push(a.join(' ')); });
@@ -29,7 +29,7 @@ beforeEach(() => {
     if (/green-?api\.com/.test(u)) {
       const chat = JSON.parse(init.body || '{}').chatId || '';
       if (BAD.some(b => chat.startsWith(b))) return new Response('{"error":"not on whatsapp"}', { status: 466 });
-      sentTo.push(chat);
+      sentTo.push(chat); texts.push(JSON.parse(init.body).message);
       return new Response('{"idMessage":"BAE5"}', { status: 200 });
     }
     if (u.includes('Website%20Leads') && (!init.method || init.method === 'GET')) {
@@ -38,6 +38,7 @@ beforeEach(() => {
       if (f.includes('{Follow-Up Sent}!=TRUE()')) return new Response(JSON.stringify({ records: dueLeads }), { status: 200 });
       return new Response('{"records":[]}', { status: 200 });
     }
+    if (u.includes('/Customers?') && !u.includes('filterByFormula')) return new Response(JSON.stringify({ records: customers }), { status: 200 });
     if (u.includes('/Groups?')) {
       if (groupsDown) return new Response('{"error":"boom"}', { status: 503 });
       return new Response(JSON.stringify({ records: groups }), { status: 200 });
@@ -117,6 +118,24 @@ describe('the follow-up only where the trip has a departure ahead (owner, 15 Nov
     expect(body.followUp).toBe(0);
     expect(body.followUpNoGroups).toBe(1);
     expect(body.errors.some(e => e.startsWith('followUp groups:'))).toBe(true);
+  });
+});
+
+describe('a far trip says the places are filling only when they are (28 Dec 2026)', () => {
+  const far = { ...lead('recF', '972501234567', '2026-10-20T08:00:00.000Z') };
+  far.fields = { ...far.fields, Expedition: 'Kilimanjaro', 'Preferred Month': 'יולי 2027' };
+  beforeEach(() => { groups = [{ id: 'recJ', fields: { Event: 'Kilimanjaro', Departure: '2027-07-01', 'Group Name': 'Kili_01_07_27' } }]; dueLeads = [far]; });
+  it('two registered: filling', async () => {
+    customers = [1, 2].map(n => ({ id: 'recC' + n, fields: { 'Group Name': 'Kili_01_07_27', Status: 'Paid' } }));
+    await run();
+    expect(texts).toHaveLength(1);
+    expect(texts[0]).toContain('ביולי 2027. ההרשמה כבר פתוחה והמקומות מתחילים להתמלא');
+  });
+  it('nobody registered, or a cancelled booking: the limited places only', async () => {
+    customers = [1, 2].map(n => ({ id: 'recC' + n, fields: { 'Group Name': 'Kili_01_07_27', Status: 'Cancelled – Credit' } }));
+    await run();
+    expect(texts[0]).toContain('מספר המקומות בכל קבוצה מוגבל');
+    expect(texts[0]).not.toContain('להתמלא');
   });
 });
 

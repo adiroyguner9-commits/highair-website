@@ -33,7 +33,8 @@ import { tripKey } from './_lib/active-lead.js';   // same-trip test — a call 
 import { isEmailOnlyLead, isEnglishLead, NOT_EMAIL_ONLY_FORMULA } from './_lib/lead-channel.js';   // German/Spanish site: email only; English site: WhatsApp in English
 import { msgNudgeEn, msgNudge2En, followUpTextEn, inLeadWindow } from './_lib/lead-en.js';
 import { hiHe } from './_lib/name.js';  // friendly WhatsApp greeting — first name only
-import { followUpText, futureDepartureEvents, tripHasDeparture } from './_lib/followup.js';   // shared with the manual "send now" button
+import { followUpText, futureDepartureEvents, readSeats, tripHasDeparture } from './_lib/followup.js';   // shared with the manual "send now" button
+import { farMonths } from './_lib/travel-month.js';
 import { fetchAllPages } from './departures.js';   // every Groups page, or an error: never a short list
 import { sendNoAnswerNotice } from './_lib/no-answer.js';   // shared with the instant trigger
 import { israelClosedHold, israelNow, inSendWindow } from './_lib/iltime.js';   // Fri 15:00 → Sun 09:00, and festivals the same way: nobody is here to answer
@@ -547,6 +548,14 @@ export default async function handler(req, res) {
       catch (e) { futureEvents = null; result.errors.push('followUp groups: ' + e.message); }
       return futureEvents;
     };
+    /* A far trip says "the places are starting to fill" only when they are: the seat count of the trip pages,
+       read once a run and only for such a lead (28 Dec 2026). Unread, the message goes without that sentence. */
+    let seatRows, seatsRead = false;
+    const seatsFor = async f => {
+      if (!farMonths(f, israelNow().ymd).length) return null;
+      if (!seatsRead) { seatsRead = true; seatRows = await readSeats(BASE, TOKEN); }
+      return seatRows;
+    };
     let fuNoDeparture = 0, fuNoGroups = 0;
     let fuThisRun = 0, fuTried = 0;
     for (const rec of due) {
@@ -569,7 +578,7 @@ export default async function handler(req, res) {
       // silently refused — the customer heard nothing and we thought we'd written.
       const claim = await patchLead(rec.id, { 'Follow-Up Sent': true });
       if (!claim.ok) { result.errors.push('followUp claim failed ' + rec.id); continue; }
-      const sent = await sendWA(f.Phone, english ? followUpTextEn(f) : followUpText(f), { kind: 'follow_up', leadId: rec.id });
+      const sent = await sendWA(f.Phone, (english ? followUpTextEn : followUpText)(f, israelNow().ymd, await seatsFor(f)), { kind: 'follow_up', leadId: rec.id });
       if (sent.ok) {
         // The message went out → the card belongs in "Follow-Up Sent".
         if (f.Stage !== 'Follow-Up Sent') await patchLead(rec.id, { 'Stage': 'Follow-Up Sent' });
