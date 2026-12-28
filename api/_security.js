@@ -98,7 +98,7 @@ const RATE_LIMITS = {
   'google-rating': { max: 60, windowMs: 60_000 },
 };
 
-function clientIp(req) {
+export function clientIp(req) {
   const v = req.headers['x-vercel-forwarded-for'];
   if (v) return String(v).split(',')[0].trim();
   const xff = req.headers['x-forwarded-for'];

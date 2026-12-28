@@ -22,6 +22,7 @@ import { googleCampaignName } from './_lib/googleCampaigns.js';
 import { emailShell, p, heading, details } from './_lib/email-shell.js';
 import { withFlag } from './_lib/dest-flag.js';
 import { israelStamp, dmy as dayFirst } from './_lib/iltime.js';
+import { sentFrom, sentFromText } from './_lib/sent-from.js';
 
 /* The Attribution line that lets the Lead Center send this lead's closing to PostHog (api of the
    webapp: api/_lib/posthog-closings.js reads the same words). */
@@ -226,6 +227,11 @@ export default async function handler(req, res) {
   if (a.posthog === true)    lines.push(POSTHOG_LINE);
   if (lines.length) airtableFields['Attribution'] = lines.join('\n').slice(0, 2000);
 
+  /* The contact form alone keeps where it was sent from (./_lib/sent-from.js). Written by the server:
+     {Sent From} is not a field the body can set, and it is never logged. */
+  const from = sentFrom(req, sanitised['Source']);
+  if (from) airtableFields['Sent From'] = sentFromText(from);
+
   console.log('[submit-lead] Lead:', sanitised['Expedition'] || sanitised['Source']);
 
   const LEADS_URL = `https://api.airtable.com/v0/${BASE}/${encodeURIComponent('Website Leads')}`;
@@ -290,6 +296,7 @@ export default async function handler(req, res) {
               /* This visit is measured in PostHog: mark the card too, so its closing reaches PostHog. */
               ...(a.posthog === true && !hasPostHogLine(rec.fields?.Attribution)
                 ? { Attribution: [rec.fields?.Attribution, POSTHOG_LINE].filter(Boolean).join('\n').slice(0, 2000) } : {}),
+              ...(from ? { 'Sent From': sentFromText(from) } : {}),
             } }),
             signal: AbortSignal.timeout(3500),
           });
@@ -362,7 +369,7 @@ export default async function handler(req, res) {
        subject, and which site (so the reply goes out in that language). Leads
        from the Hebrew site keep the Hebrew email (owner, 6 Nov 2026). */
     const chosen = departure ? departureText(departure) : '';
-    const mail = FOREIGN_LANGS.includes(language) ? foreignLeadEmail(f, language, utm, chosen) : hebrewLeadEmail(f, utm, chosen);
+    const mail = FOREIGN_LANGS.includes(language) ? foreignLeadEmail(f, language, utm, chosen, from) : hebrewLeadEmail(f, utm, chosen, from);
 
     try {
       const emailRes = await fetch('https://api.resend.com/emails', {
@@ -448,7 +455,7 @@ export function leadMailSubject(subject, saved) {
   return subject;
 }
 
-export function hebrewLeadEmail(f, utm = {}, chosen = '') {
+export function hebrewLeadEmail(f, utm = {}, chosen = '', from = null) {
   const html = emailShell({
       title: 'ליד חדש מהאתר', subtitle: f['Expedition'] ? withFlag(escapeHtml(f['Expedition']), f['Expedition']) : '',
       body: [
@@ -456,6 +463,7 @@ export function hebrewLeadEmail(f, utm = {}, chosen = '') {
           ['שם מלא', f['Name']], ['טלפון', f['Phone']], ['מייל', f['Email']],
           ['חודש מועדף', f['Preferred Month']], ['יציאה שנבחרה', chosen], ['גיל', f['Age']], ['גודל קבוצה', f['Group Size']],
           ['ניסיון', f['Experience']], ['מקור', f['Source']],
+          ['נשלח מאזור', from?.place], ['כתובת IP', from?.ip],
         ])),
         (utm.source || utm.campaign) ? heading('UTM, מקור המודעה') + details([
           ['Source', utm.source && escapeHtml(utm.source)],
@@ -493,7 +501,7 @@ export function heFixedToEn(v) {
 /* The staff email for a lead from the English, German or Spanish site: all in
    English, the destination named in the subject and the header, or "No
    destination given" when the form had none. */
-export function foreignLeadEmail(f, language, utm = {}, chosen = '') {
+export function foreignLeadEmail(f, language, utm = {}, chosen = '', from = null) {
   const dest = destEn(f['Expedition']) || 'No destination given';
   const name = f['Name'] || 'New lead';
   const html = emailShell({
@@ -508,6 +516,7 @@ export function foreignLeadEmail(f, language, utm = {}, chosen = '') {
         ['Full name', f['Name']], ['Phone', f['Phone']], ['Email', f['Email']],
         ['Preferred month', heFixedToEn(f['Preferred Month'])], ['Chosen departure', chosen], ['Age', f['Age']], ['Group size', f['Group Size']],
         ['Experience', heFixedToEn(f['Experience'])], ['Source', heFixedToEn(f['Source'])],
+        ['Sent from', from?.place], ['IP address', from?.ip],
       ])),
       (utm.source || utm.campaign) ? heading('UTM (ad source)') + details([
         ['Source', utm.source && escapeHtml(utm.source)],
