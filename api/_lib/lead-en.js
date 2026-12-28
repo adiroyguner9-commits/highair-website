@@ -83,13 +83,13 @@ export function formatDateEn(ymd) {
 
 export function msgNudgeEn(name, expedition, code) {
   const { slug } = destInfo(expedition);
-  return `Hi ${firstName(name)}, we saw you're interested in ${about(expedition)} with HighAir 🏔️\n\n`
+  return `Hi ${firstName(name)} 🙂\n\nWe saw you're interested in ${about(expedition)} with HighAir 🏔️\n\n`
     + `To give you all the details and make sure it's the right fit, we'd love to set up a short call (no commitment).\n\n`
     + `Pick a day and time that suit you here 👇\n${SITE_EN}/book/${slug}/${code}`;
 }
 
 export function msgNudge2En(name, expedition, phone, now = new Date()) {
-  return `Hi ${firstName(name)}, ${greetEn(phone, now)} 🙂\nWhen would be a good time for us to talk about ${about(expedition)}?`;
+  return `Hi ${firstName(name)}, ${greetEn(phone, now)} 🙂\n\nWhen would be a good time for us to talk about ${about(expedition)}?`;
 }
 
 export function msgNoAnswerEn(name, expedition, agentFirst, agentPhone) {
@@ -100,7 +100,7 @@ export function msgNoAnswerEn(name, expedition, agentFirst, agentPhone) {
 
 export function msgFollowUpEn(name, expedition) {
   const trip = tripEn(expedition);
-  return `Hi ${firstName(name)}, how are you? ✨\n\n`
+  return `Hi ${firstName(name)}, how are you? 🙂\n\n`
     + `A quick update: our ${trip ? `${trip} groups are` : 'groups are'} filling up fast and the departure is already guaranteed! 🏔️\n\n`
     + `Let us know where you stand, so we can move ahead and hold your place in one of our groups 💪🏻`;
 }
@@ -119,31 +119,31 @@ export function followUpTextEn(f, todayYMD = israelNow().ymd, seats = null) {
 }
 
 export function msgDepositAEn(name, personalArea) {
-  return `Hi ${firstName(name)}, wonderful, your payment has been received! 🥳\n\n`
+  return `Hi ${firstName(name)} 🙂\n\nWonderful, your payment has been received! 🥳\n\n`
     + `From now on, everything you need for the trip is in one place, your personal area at HighAir: the full itinerary, the payment stages, the training plan, the gear list, and the options to upgrade your accommodation and rent gear.\n\n`
     + `To move ahead, sign in to your personal area here, choose the destination and dates you registered for, and upload a photo of a valid passport 👇\n${personalArea}`;
 }
 
 /* A day after the deposit, still not registered in the app (./register-reminder.js). */
 export function msgRegisterReminderEn(name, registerUrl) {
-  return `Hi ${firstName(name)}, how are you?\n\n`
+  return `Hi ${firstName(name)}, how are you? 🙂\n\n`
     + `A quick reminder to complete your registration here, so we can move ahead 👇🏼\n${registerUrl}`;
 }
 
 export function msgBookedEn(name, expedition, date, time) {
-  return `Hi ${firstName(name)} 👋🏼\n\nYour call about ${about(expedition)} is booked! 🏔️\n\n`
+  return `Hi ${firstName(name)} 🙂\n\nYour call about ${about(expedition)} is booked! 🏔️\n\n`
     + `🗓️ When? ${formatDateEn(date)}\n⏰ Time: ${time} (Israel time)\n\n`
     + `We'll call you at that time. Looking forward to talking with you! 😁`;
 }
 
 export function msgReminderEn(name, expedition, time) {
-  return `Hi ${firstName(name)}, how are you?\n\n`
+  return `Hi ${firstName(name)}, how are you? 🙂\n\n`
     + `A quick reminder about our call today at ${time} (Israel time)${tripEn(expedition) ? ` about ${tripEn(expedition)} 🏔️` : ''}\n\n`
     + `A 👍🏼 to confirm would be great.`;
 }
 
 export function msgRescheduleEn(name, expedition, date, time) {
-  return `Hi ${firstName(name)} 👋🏼\n\n`
+  return `Hi ${firstName(name)} 🙂\n\n`
     + `Just to let you know, our call${tripEn(expedition) ? ` about ${tripEn(expedition)}` : ''} has moved 🗓️\n\n`
     + `🗓️ When? ${formatDateEn(date)}\n⏰ Time: ${time} (Israel time)\n\n`
     + `We'll call you at the new time. Talk soon! 😁`;

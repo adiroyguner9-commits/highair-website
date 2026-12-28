@@ -50,7 +50,7 @@ export function msgFollowUp(name, expedition) {
      (22 Oct 2026). */
   const groups = slug !== 'call' ? `הקבוצות שלנו ל${he}` : 'הקבוצות שלנו';
   const noFlight = slug === 'sinai';
-  return `${hiHe(name)}, מה שלומך? ✨\n\n`
+  return `${hiHe(name)}, מה שלומך? 🙂\n\n`
     + `רק רצינו לעדכן ש${groups} מתמלאות בקצב מהיר והיציאה כבר מובטחת! 🏔️\n\n`
     + (noFlight ? '' : `אנחנו מתחילים בימים הקרובים בכרטוס הטיסות ✈️\n\n`)
     + `נשמח לעדכון ממך כדי שנוכל להתקדם ולשריין את המקום שלך באחת מהקבוצות שלנו 💪🏻`;

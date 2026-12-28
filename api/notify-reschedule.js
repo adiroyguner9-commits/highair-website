@@ -31,6 +31,14 @@ function toIntlIL(raw) {
   return d;
 }
 
+/** The call has moved, in Hebrew. */
+export function msgReschedule(name, expedition, date, time) {
+  return `${hiHe(name)} 🙂\n\n`
+    + `רצינו לעדכן שמועד השיחה שלנו${expedition ? ` בנוגע ל${destHe(expedition)}` : ''} עודכן 🗓️\n\n`
+    + `🗓️ מתי? ${formatDateHe(date)}\n⏰ שעה: ${time}\n\n`
+    + `נתקשר אליך במועד החדש. נתראה! 😁`;
+}
+
 export default async function handler(req, res) {
   setSecurityHeaders(req, res);
   if (req.method === 'OPTIONS') return res.status(204).end();
@@ -80,10 +88,7 @@ export default async function handler(req, res) {
     english = isEnglishLead(lead?.fields || {});
   }
 
-  const msg = english ? msgRescheduleEn(name, expedition, date, time) : `${hiHe(name)} 👋🏼\n\n`
-    + `רצינו לעדכן שמועד השיחה שלנו${expedition ? ` בנוגע ל${destHe(expedition)}` : ''} עודכן 🗓️\n\n`
-    + `🗓️ מתי? ${formatDateHe(date)}\n⏰ שעה: ${time}\n\n`
-    + `נתקשר אליך במועד החדש. נתראה! 😁`;
+  const msg = english ? msgRescheduleEn(name, expedition, date, time) : msgReschedule(name, expedition, date, time);
 
   try {
     const r = await greenFetch('sendMessage', {

@@ -194,7 +194,7 @@ describe('the lifecycle job, for an English lead', () => {
     expect(sent).toEqual([]);
     r = await runAt('2026-11-10T19:00:00Z');                // Israel 21:00 = New York 14:00: goes
     expect(r.body.nudge2).toBe(1);
-    expect(sent[0].text).toBe('Hi John, good afternoon 🙂\nWhen would be a good time for us to talk about Kilimanjaro?');
+    expect(sent[0].text).toBe('Hi John, good afternoon 🙂\n\nWhen would be a good time for us to talk about Kilimanjaro?');
   });
   it('a German lead still gets nothing', async () => {
     rows.follow = [followLead('recDE5', '+4915112345678', { Language: 'German' })];

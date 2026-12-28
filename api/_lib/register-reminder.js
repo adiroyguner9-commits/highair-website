@@ -34,7 +34,7 @@ export const GIVE_UP_MS = 7 * 24 * HOUR;
 export function msgRegisterReminder(name, minutes = israelNow().minutes) {
   const h = minutes / 60;
   const greet = h < 12 ? 'בוקר טוב' : h < 16 ? 'צהריים טובים' : h < 18 ? 'אחה״צ טובים' : 'ערב טוב';
-  return `${hiHe(name)} ${greet}, תזכורת להשלמת ההרשמה בלינק כדי שנוכל להתקדם בתהליך 👇🏼\n${REGISTER_URL}`;
+  return `${hiHe(name)}, ${greet} 🙂\n\nתזכורת להשלמת ההרשמה בלינק כדי שנוכל להתקדם בתהליך 👇🏼\n${REGISTER_URL}`;
 }
 
 const last9   = v => { const d = String(v || '').replace(/\D/g, '').slice(-9); return d.length === 9 ? d : ''; };

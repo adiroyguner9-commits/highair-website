@@ -54,7 +54,7 @@ describe('the registration reminder', () => {
     rows = [lead('recN')];
     const b = await run();
     expect(b.registerReminder).toMatchObject({ sent: 1 });
-    expect(sent).toEqual([{ chatId: '972501234567@c.us', message: 'היי ניסים בוקר טוב, תזכורת להשלמת ההרשמה בלינק כדי שנוכל להתקדם בתהליך 👇🏼\nhttps://app.highair-expeditions.com/register' }]);
+    expect(sent).toEqual([{ chatId: '972501234567@c.us', message: 'היי ניסים, בוקר טוב 🙂\n\nתזכורת להשלמת ההרשמה בלינק כדי שנוכל להתקדם בתהליך 👇🏼\nhttps://app.highair-expeditions.com/register' }]);
     expect(patches[0]).toEqual({ id: 'recN', 'Register Reminder': 'Sent' });
     expect(patches[1]['Activity Log']).toMatch(/^\[.+\] Registration reminder WhatsApp sent \(auto\)\n\[22 Dec, 10:00\] closed$/);
   });
@@ -149,13 +149,13 @@ describe('who has registered', () => {
 
 describe('the words', () => {
   it('greets by the hour, and a name it cannot write in Hebrew is left out', () => {
-    expect(msgRegisterReminder('ג׳יל רודריגז', 9 * 60)).toMatch(/^היי ג׳יל בוקר טוב, תזכורת/);
-    expect(msgRegisterReminder('ג׳יל רודריגז', 13 * 60)).toMatch(/^היי ג׳יל צהריים טובים,/);
-    expect(msgRegisterReminder('ג׳יל רודריגז', 17 * 60)).toMatch(/^היי ג׳יל אחה״צ טובים,/);
-    expect(msgRegisterReminder('ג׳יל רודריגז', 19 * 60)).toMatch(/^היי ג׳יל ערב טוב,/);
-    expect(msgRegisterReminder('Xqzw Abc', 9 * 60)).toMatch(/^היי בוקר טוב,/);
+    expect(msgRegisterReminder('ג׳יל רודריגז', 9 * 60)).toMatch(/^היי ג׳יל, בוקר טוב 🙂\n\nתזכורת/);
+    expect(msgRegisterReminder('ג׳יל רודריגז', 13 * 60)).toMatch(/^היי ג׳יל, צהריים טובים 🙂\n\nתזכורת/);
+    expect(msgRegisterReminder('ג׳יל רודריגז', 17 * 60)).toMatch(/^היי ג׳יל, אחה״צ טובים 🙂\n\nתזכורת/);
+    expect(msgRegisterReminder('ג׳יל רודריגז', 19 * 60)).toMatch(/^היי ג׳יל, ערב טוב 🙂\n\nתזכורת/);
+    expect(msgRegisterReminder('Xqzw Abc', 9 * 60)).toMatch(/^היי, בוקר טוב 🙂\n\n/);
   });
   it('the English site\'s customer reads it in English', () => {
-    expect(msgRegisterReminderEn('Jill Smith', 'https://x/register')).toBe('Hi Jill, how are you?\n\nA quick reminder to complete your registration here, so we can move ahead 👇🏼\nhttps://x/register');
+    expect(msgRegisterReminderEn('Jill Smith', 'https://x/register')).toBe('Hi Jill, how are you? 🙂\n\nA quick reminder to complete your registration here, so we can move ahead 👇🏼\nhttps://x/register');
   });
 });

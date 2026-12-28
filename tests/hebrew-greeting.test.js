@@ -39,8 +39,8 @@ describe('hiHe: the Hebrew greeting', () => {
 
 describe('the messages themselves', () => {
   it('Deposit A welcome', () => {
-    expect(msgDepositA('Yaniv Testman').startsWith('היי יניב, איזה כיף')).toBe(true);
-    expect(msgDepositA('Zorblax Testman').startsWith('היי, איזה כיף')).toBe(true);
+    expect(msgDepositA('Yaniv Testman').startsWith('היי יניב 🙂\n\nאיזה כיף')).toBe(true);
+    expect(msgDepositA('Zorblax Testman').startsWith('היי 🙂\n\nאיזה כיף')).toBe(true);
   });
   it('no answer', () => {
     const m = msgNoAnswer('Zorblax Testman', 'Kilimanjaro', 'דנה', '+972500000000');

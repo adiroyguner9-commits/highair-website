@@ -100,7 +100,7 @@ function genCode(n = 6) {
 }
 
 /* ── Message templates ── */
-function msgNudge(name, expedition, code) {
+export function msgNudge(name, expedition, code) {
   const { he, slug } = destInfo(expedition);
   // The code drops them straight onto the slot picker (we already have their
   // details) — no second form, and the link stays clean.
@@ -108,7 +108,7 @@ function msgNudge(name, expedition, code) {
   /* An unknown destination falls back to "המשלחות שלנו", and "ב" + that read
      "בהמשלחות שלנו". */
   const about = slug !== 'call' ? he : 'המשלחות שלנו';
-  return `${hiHe(name)}, ראינו שהתעניינת ${slug !== 'call' ? 'ב' + about : 'במשלחות שלנו'} עם HighAir ${tripIcon(expedition)}\n\n`
+  return `${hiHe(name)} 🙂\n\nראינו שהתעניינת ${slug !== 'call' ? 'ב' + about : 'במשלחות שלנו'} עם HighAir ${tripIcon(expedition)}\n\n`
     + `כדי שנוכל לתת לך את כל הפרטים ולבדוק התאמה, נשמח לתאם שיחה קצרה (ללא התחייבות).\n\n`
     + `אפשר לבחור תאריך ושעה שנוחים לך בקישור כאן 👇\n${url}`;
 }
@@ -120,10 +120,10 @@ function greetHe() {
   const h = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jerusalem', hour: 'numeric', hour12: false }).format(new Date()));
   return h < 12 ? 'בוקר טוב' : h < 18 ? 'צהריים טובים' : 'ערב טוב';
 }
-function msgNudge2(name, expedition) {
+export function msgNudge2(name, expedition) {
   const info = destInfo(expedition);
   const about = info.slug !== 'call' ? `ה${info.he}` : 'המסע';
-  return `${hiHe(name)}, ${greetHe()} 🙂\nמתי יהיה לך נוח שניצור קשר לגבי ${about}?`;
+  return `${hiHe(name)}, ${greetHe()} 🙂\n\nמתי יהיה לך נוח שניצור קשר לגבי ${about}?`;
 }
 
 /* The no-answer notice (owner, Jul 29 2026) lives in _lib/no-answer.js —

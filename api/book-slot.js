@@ -260,6 +260,11 @@ function generateCancelICS({ date, time, name, uid, attendeeEmail, attendeeName 
   ].join('\r\n');
 }
 
+/** The confirmation of a call, in Hebrew. `expeditionHe`: the trip as the message says it. */
+export function msgBooked(name, expeditionHe, date, time) {
+  return `${hiHe(name)} 🙂\n\nהשיחה שלך לגבי ${expeditionHe} שוריינה בהצלחה! ${tripIcon(expeditionHe)}\n\n🗓️ מתי? ${formatDateHe(date)}\n⏰ שעה: ${time}\n\nאנחנו נתקשר אליך בזמן שנקבע. מצפים לשוחח איתך! 😁`;
+}
+
 export default async function handler(req, res) {
   setSecurityHeaders(req, res);
 
@@ -785,7 +790,7 @@ export default async function handler(req, res) {
       const clientNum = toIntlIL(phone);
       const waMessage = englishLead
         ? msgBookedEn(name, expedition, date, time)   // names only a destination it knows (./_lib/lead-en.js)
-        : `${hiHe(name)} 👋🏼\n\nהשיחה שלך לגבי ${expeditionHe} שוריינה בהצלחה! ${tripIcon(expeditionHe)}\n\n🗓️ מתי? ${formatDateHe(date)}\n⏰ שעה: ${time}\n\nאנחנו נתקשר אליך בזמן שנקבע. מצפים לשוחח איתך! 😁`;
+        : msgBooked(name, expeditionHe, date, time);
       const gaRes = await greenFetch(
         'sendMessage',
         {

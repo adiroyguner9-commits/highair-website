@@ -69,6 +69,11 @@ async function markReminder(base, token, id, value) {
   } catch { return false; }
 }
 
+/** The reminder on the day of the call, in Hebrew. */
+export function msgReminder(name, expedition, time) {
+  return `${hiHe(name)}, מה שלומך? 🙂\n\nתזכורת קטנה לשיחה שלנו היום בשעה ${time}${expedition ? ` לגבי ${destHe(expedition)} ${tripIcon(expedition)}` : ''}\n\nנשמח לאישור שלך ב- 👍🏼`;
+}
+
 export default async function handler(req, res) {
   setSecurityHeaders(req, res);
   if (req.method !== 'GET') return res.status(405).end();
@@ -167,7 +172,7 @@ export default async function handler(req, res) {
     }
 
     /* The English site's lead reads it in English, the hour said to be Israel's (17 Nov 2026). */
-    const message   = isEnglishLead(lead?.fields || {}) ? msgReminderEn(greetName, Expedition, Time) : `${hiHe(greetName)}, מה שלומך?\n\nתזכורת קטנה לשיחה שלנו היום בשעה ${Time}${Expedition ? ` לגבי ${destHe(Expedition)} ${tripIcon(Expedition)}` : ''}\n\nנשמח לאישור שלך ב- 👍🏼`;
+    const message   = isEnglishLead(lead?.fields || {}) ? msgReminderEn(greetName, Expedition, Time) : msgReminder(greetName, Expedition, Time);
 
     /* Claimed BEFORE it goes, like every once-only message: with four runs seeing the call, a
        flag written after the send and refused by Airtable would mean a reminder in each of them.
