@@ -147,7 +147,7 @@ export const FAQ_BY_SLUG = {
     he: [
       { q: 'כמה קשה הטיפוס לטובקאל?', a: 'הטיפוס ברמת קושי בינונית, ואין בו טיפוס טכני. יש 4 ימי הליכה. שני הימים המאתגרים הם מעבר אגלזים, כ-1350 מ׳ עלייה ו-7 עד 8 שעות הליכה, ויום הפסגה, כ-960 מ׳ בשביל של אבנים. הולכים עם תיק יום קל, כי הפרדות נושאות את התיקים הגדולים, תיק אחד של עד 15 ק״ג לאדם.' },
       { q: 'צריך ניסיון קודם בגובה?', a: 'לא. ישנים קודם ב-2250 מ׳, עוברים את מעבר אגלזים ב-3550 מ׳ ויורדים לישון בבקתה, וכך הגוף מתרגל לפני הפסגה. צריך כושר הליכה טוב, ולכל משתתף אנחנו נותנים תכנית אימונים.' },
-      { q: 'איפה ישנים?', a: 'ארבעה לילות במלון במרקש ושלושה לילות בבקתות ההרים, תמסולט וטובקאל, בחדרים משותפים, עם מקלחות ושירותים משותפים מחוץ לחדרים. לא ישנים באוהלים. שק השינה כלול.' },
+      { q: 'איפה ישנים?', a: 'ארבעה לילות במלון במרקש ושלושה לילות בבקתות ההרים, תמסולט וטובקאל, בחדרים משותפים, עם מקלחות ושירותים משותפים מחוץ לחדרים. לא ישנים באוהלים. אין צורך בשק שינה.' },
       { q: 'מי מוביל את הקבוצה?', a: 'את ההליכה בהרים מובילים מדריכים מקומיים דוברי אנגלית, שמכירים את הרי האטלס היטב. לאורך כל הטיול, מהיום הראשון ועד האחרון, נמצא עם הקבוצה גם מלווה ישראלי מטעם HighAir.' },
       { q: 'אילו ארוחות כלולות?', a: 'כל הארוחות, מארוחת הערב ביום הראשון ועד ארוחת הצהריים ביום האחרון, גם בהר וגם במרקש. מי שאוכל צמחוני, טבעוני או ללא גלוטן מעדכן אותנו מראש, והצוות המקומי נערך לזה.' },
       { q: 'צריך ויזה למרוקו?', a: 'כן. בדרכון ישראלי צריך ויזה אלקטרונית, שמוציאים באתר הרשמי של מרוקו לפני הטיסה. היא עולה 770 דירהם, כ-70€, ומטופלת בדרך כלל תוך 3 ימי עסקים.' },
@@ -156,7 +156,7 @@ export const FAQ_BY_SLUG = {
     en: [
       { q: 'How hard is the climb to Toubkal?', a: 'The climb is moderate, with no technical climbing. There are 4 hiking days. The two demanding ones are the Aguelzim pass, about 1350m of ascent and 7 to 8 hours of walking, and summit day, about 960m on a stony trail. You walk with a light day pack, because mules carry the big bags, one bag of up to 15 kg per person.' },
       { q: 'Do I need previous altitude experience?', a: 'No. You first sleep at 2250m, cross the Aguelzim pass at 3550m and go down to sleep at the refuge, so your body adjusts before the summit. You need good walking fitness, and every participant gets a training plan from us.' },
-      { q: 'Where do we sleep?', a: 'Four nights at a hotel in Marrakech and three nights in the mountain huts, Tamsoult and Toubkal, in shared rooms, with shared showers and toilets outside the rooms. No tents. The sleeping bag is included.' },
+      { q: 'Where do we sleep?', a: 'Four nights at a hotel in Marrakech and three nights in the mountain huts, Tamsoult and Toubkal, in shared rooms, with shared showers and toilets outside the rooms. No tents. No sleeping bag is needed.' },
       { q: 'Who leads the group?', a: 'Local English-speaking guides, who know the Atlas Mountains well, lead the walking. A HighAir team member is with the group for the whole trip, from the first day to the last.' },
       { q: 'Which meals are included?', a: 'All of them, from dinner on the first day to lunch on the last, on the mountain and in Marrakech. Tell us in advance if you eat vegetarian, vegan or gluten-free, and the local team prepares for it.' },
       { q: 'Do I need a visa for Morocco?', a: 'It depends on your passport. Many nationalities enter Morocco without a visa, and others need an electronic visa, issued online before the flight. Check the official Moroccan site before booking.' },
