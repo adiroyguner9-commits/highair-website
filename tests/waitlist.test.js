@@ -33,9 +33,9 @@ describe('waitlist for a trip with no page', () => {
   });
   /* Owner, 24 Dec 2026: "את כל הבקרוב תחזיר למקומות שלהם לפי הגובה ותסיר את התווית של הבקרוב, פשוט שמי שילחץ יפתח
      לו רק הטופס של ההרשמה מוקדמת". */
-  it('a trip that is not open yet opens only the form: the two with no page', () => {
+  it('a trip that is not open yet opens only the form: the one with no page', () => {
     const shown = EXPS.filter(e => e.live !== false && formOnly(e)).map(e => e.slug).sort();
-    expect(shown).toEqual(['mont-blanc', 'rwenzori']);
+    expect(shown).toEqual(['mont-blanc']);
     for (const f of ['Header', 'SiteFooter', 'ExpeditionExplorer']) expect(src(`components/web_v2/${f}.jsx`), f).toMatch(/formOnly\(/);
   });
   it('no "coming soon" tag on a card, in the menus, in the form or on a trip page', () => {

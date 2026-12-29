@@ -21,8 +21,9 @@ import { PARTIAL_LANGS, CORE_TRIPS as CORE_TRIP_LIST } from '../website/sites.js
    reachable by its link, kept out of search (generate-html-shells.mjs). */
 /* Not offered abroad: Sinai (Israeli border crossing) and Elbrus (Russia: the US,
    UK and German governments advise against travel, so standard travel insurance
-   does not cover it; owner, 6 Nov 2026). Hebrew site only. */
-export const HIDDEN_ON_EN = new Set(['sinai', 'elbrus', 'safari-5-days', 'safari-6-days', 'safari-7-days-calving', 'safari-7-days']);
+   does not cover it; owner, 6 Nov 2026). Hebrew site only. Rwenzori: no dates yet, and the foreign sites show only
+   what is open. */
+export const HIDDEN_ON_EN = new Set(['sinai', 'elbrus', 'rwenzori', 'safari-5-days', 'safari-6-days', 'safari-7-days-calving', 'safari-7-days']);
 /* German and Spanish carry the core trips only (src/website/lang.js). */
 const CORE_ONLY = PARTIAL_LANGS;
 const CORE_TRIPS = new Set(CORE_TRIP_LIST);

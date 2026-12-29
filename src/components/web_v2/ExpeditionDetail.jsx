@@ -2886,7 +2886,7 @@ export default function ExpeditionDetail() {
             (exp.slug === 'kilimanjaro' || exp.slug === 'kilimanjaro-kosher')
               ? { IconComp: MedalIcon, label: isRtl ? 'אחוזי הצלחה' : tx("Success Rate"), value: exp.successRate ? `${exp.successRate}%` : '-' }
               : { IconComp: ClockIcon, label: isRtl ? 'משך התכנית' : tx("Duration"), value: isRtl ? filled(exp.days) : (filled(loc(exp, "days")) || filled(exp.days)) },
-            { IconComp: TagIcon,      label: isRtl ? 'עלות' : tx("Price"),  value: filled(exp.priceStr) ? (isRtl ? `החל מ-${exp.priceStr}` : tx("From {0}", [exp.priceStr])) : '–', go: !!filled(exp.priceStr) },
+            { IconComp: TagIcon,      label: isRtl ? 'עלות' : tx("Price"),  value: filled(exp.priceStr) ? (isRtl ? `החל מ-${exp.priceStr}` : tx("From {0}", [exp.priceStr])) : isRtl ? 'בקרוב' : '–', go: !!filled(exp.priceStr) },
           ]).map((s, i) => {
             /* The price is tapped by people who want the full price list: it opens the form
                (PostHog dead clicks on "החל מ-$2900", 11 Dec 2026). The other cells stay plain. */

@@ -3733,10 +3733,11 @@ Join us on a journey to your first 7000m peak and take a meaningful part in the 
     /* Rwenzori, Margherita Peak (owner, 29 Dec 2026: "לכתוב בינתיים את התכנית שלנו ... לפי ה13 ימים"): the Kilembe
        route day by day as the supplier wrote it on 27 Dec, with a chimpanzee morning in Kibale before the mountain.
        The kilometres and metres are measured on the open map, the walking hours of days 10 and 11 are the supplier's
-       and the others wait for his word, and so do the price, the season and the dates. Until the owner opens it the
-       page is a draft: `teaser` keeps the card and its early registration form, /expedition/rwenzori?preview=1 shows
-       it. The mountain photos in the gallery folder are drafts under CC BY-SA, to be replaced by the supplier's. */
-    id: 26, slug: 'rwenzori', teaser: true, comingSoon: true,
+       and the others wait for his word. The page is open since the owner's "בוא נעדכן את התכניות באתר של מרוקו
+       ורוונזורי" (29 Dec 2026) with no price and no dates yet: the price cell says so and every button is the waiting
+       list. On the Hebrew site only (HIDDEN_ON_EN) until there is a date. No gallery: the mountain photos of the draft
+       are CC BY-SA, the supplier's own are to replace them. */
+    id: 26, slug: 'rwenzori',
     name: 'Rwenzori Mountains', nameHe: 'טיפוס להרי הרוונזורי', nameEn: 'Rwenzori Mountains',
     country: 'Uganda', countryHe: 'אוגנדה', flag: '🇺🇬',
     tagHe: 'רוונזורי',
@@ -3747,7 +3748,7 @@ Join us on a journey to your first 7000m peak and take a meaningful part in the 
     img: '/images/cards/rwenzori.webp',
     seoTitle:       'HighAir Expeditions | טיפוס להרי הרוונזורי, פסגת מרגריטה',
     seoTitleEn:     'Climb Margherita Peak, Rwenzori Mountains, Uganda | HighAir Expeditions',
-    seoDescription: 'טיפוס לפסגת מרגריטה בהרי הרוונזורי באוגנדה, 5109 מ׳, ההר השלישי בגובהו באפריקה: 13 ימים, 8 ימי הליכה במסלול קילמבה, קרחון על קו המשווה ובוקר עם השימפנזים. קבוצה עד 12.',
+    seoDescription: 'טיפוס לפסגת מרגריטה בהרי הרוונזורי באוגנדה, 5109 מ׳, ההר השלישי בגובהו באפריקה: 13 ימים, 8 ימי הליכה במסלול קילמבה, קרחון ליד קו המשווה ובוקר עם השימפנזים. קבוצה עד 12.',
     seoDescriptionEn: 'Climb Margherita Peak (5109m) in the Rwenzori Mountains, Uganda, the third highest mountain in Africa: 13 days, 8 walking days on the Kilembe route, a glacier near the equator and a morning with the chimpanzees.',
     grad: 'linear-gradient(135deg,#065f46,#0f766e,#052e2b)',
     desc: `הרי הרוונזורי, הרי הירח, מתנשאים בגבול המערבי של אוגנדה, ובלב שלהם פסגת מרגריטה, 5109 מ׳, ההר השלישי בגובהו באפריקה. זה אחד הטיפוסים המיוחדים ביבשת: הר ירוק ורטוב, כמעט בלי מטיילים, שמתחיל ביער גשם ונגמר בקרחון, קרוב מאוד לקו המשווה.
@@ -4113,7 +4114,8 @@ Join us for the climb to the roof of North Africa, and take a meaningful part in
       'מים מינרליים לכל אורך הטיפוס',
       'מלווה ישראלי מטעם HighAir לכל אורך הטיול',
       'מדריכים מקומיים מקצועיים דוברי אנגלית',
-      'פרדות לנשיאת הציוד האישי',
+      'פרדות לנשיאת הציוד האישי (עד 15 ק״ג לאדם)',
+      'מקלחות ושירותים בבקתות, בכפוף לזמינות במסלול',
       'ערב במדבר אגפאי: רכיבה על גמלים וארוחת ערב בשקיעה',
       'סיור מודרך במרקש, כולל דמי כניסה',
       'עדכונים לייב למשפחות בוואטסאפ במהלך הטיפוס',
@@ -4128,7 +4130,7 @@ Join us for the climb to the roof of North Africa, and take a meaningful part in
       'כרטיסי טיסה בינלאומיים (דרך סוכני הנסיעות שלנו)',
       'ביטוח נסיעות וביטוח רפואי (דרך סוכני הביטוח שלנו)',
       'ציוד אישי - לבוש והנעלה',
-      'טיפים למדריכים',
+      'טיפים למדריכים - 100€ לאדם',
       'עלויות ויזה למרוקו - 70€ לאדם',
       'לילה נוסף במלון (במידת הצורך)',
       'הוצאות אישיות: שתייה, כביסה, מתנות, אינטרנט',
@@ -4148,7 +4150,8 @@ Join us for the climb to the roof of North Africa, and take a meaningful part in
       'Mineral water throughout the climb',
       'A HighAir team member with the group throughout the trip',
       'Professional local English-speaking guides',
-      'Mules to carry personal gear',
+      'Mules to carry personal gear (up to 15 kg per person)',
+      'Showers and toilets in the mountain huts, subject to availability on the route',
       'An evening in the Agafay desert: a camel ride and dinner at sunset',
       'A guided tour of Marrakech, entrance fees included',
       'Live WhatsApp updates for families during the climb',
@@ -4163,7 +4166,7 @@ Join us for the climb to the roof of North Africa, and take a meaningful part in
       'International flights (we recommend the best routes from your city)',
       'Travel & medical insurance, including evacuation cover (required)',
       'Personal gear - clothing and footwear',
-      'Tips for guides',
+      'Tips for guides - €100 per person',
       'Morocco visa fees, if your passport needs one',
       'An extra hotel night (if needed)',
       'Personal expenses, such as drinks, alcohol, laundry, gifts, internet and more',
@@ -4179,12 +4182,12 @@ Join us for the climb to the roof of North Africa, and take a meaningful part in
     seasons: ['מאי-ספטמבר'],
     seasonsEn: ['May-September'],
     itinerary: [
-      { day: 1, title: 'ברוכים הבאים למרוקו!', desc: 'טסים מתל אביב למרקש, העיר האדומה שלמרגלות הרי האטלס. בשדה התעופה מחכה לנו הצוות המקומי, ומשם נוסעים אל הריאד שלנו, מלון מרוקאי קטן סביב חצר פנימית, בלב העיר העתיקה. אחרי קבלת החדרים יש זמן לנוח ולצאת אל הסמטאות ואל כיכר ג׳מע אל פנא, שמתמלאת לקראת הערב בדוכני אוכל, מוזיקאים ומספרי סיפורים.\n\nבערב נפגשים עם חברי הקבוצה ועם המלווה הישראלי שלנו לארוחת ערב ולתדריך על המסלול, ומכינים את התיקים להרים.', travelTime: 'נסיעה קצרה משדה התעופה למלון במרקש', accommodation: 'מלון במרקש' },
+      { day: 1, title: 'ברוכים הבאים למרוקו!', desc: 'טסים מתל אביב למרקש, העיר האדומה שלמרגלות הרי האטלס. בשדה התעופה מחכה לנו הצוות המקומי, ומשם נסיעה קצרה אל המלון. אחרי קבלת החדרים יש זמן לנוח ולצאת אל סמטאות העיר העתיקה ואל כיכר ג׳מע אל פנא, שמתמלאת לקראת הערב בדוכני אוכל, מוזיקאים ומספרי סיפורים.\n\nבערב נפגשים עם חברי הקבוצה ועם המלווה הישראלי שלנו לארוחת ערב ולתדריך על המסלול, ומכינים את התיקים להרים.', travelTime: 'נסיעה קצרה משדה התעופה למלון במרקש', accommodation: 'מלון במרקש' },
       { day: 2, title: 'מרקש - אימליל - בקתת תמסולט (2250 מ׳)', desc: 'אחרי ארוחת הבוקר נוסעים כשעה וחצי ממרקש אל הרי האטלס, לאימליל, הכפר שממנו יוצאים רוב הטיפוסים לטובקאל. כאן פוגשים את הפרדות ואת צוות הפרדות, מעמיסים את התיקים הגדולים, ומתחילים ללכת עם תיק קל.\n\nמטפסים בין עצי אגוז וערער אל מעבר טיזי מזיק, 2480 מ׳, ומשם יורדים אל עמק אזאדן השקט ואל בקתת תמסולט. ליד הבקתה נמצאים מפלי תמסולט, ואפשר לצאת אליהם בהליכה קצרה לפני ארוחת הערב.', travelTime: 'כשעה וחצי נסיעה ממרקש לאימליל', distance: '9 עד 12 ק"מ', duration: '5 עד 6 שעות', elevationGain: '+800 מ׳ עלייה', elevationLoss: '-310 מ׳ ירידה', accommodation: 'בקתת תמסולט' },
       { day: 3, title: 'בקתת תמסולט - מעבר אגלזים - בקתת טובקאל (3207 מ׳)', desc: 'היום המאתגר והיפה של הדרך אל ההר. יוצאים מוקדם, חולפים על פני המפלים, ומטפסים בשביל מתפתל שעולה מתוך העמק הירוק אל נוף אלפיני חשוף, עם עצירות למנוחה ולתצפית.\n\nבמעבר אגלזים, 3550 מ׳, נפתח הנוף אל רכס האטלס הגבוה ואל הטובקאל עצמו. הגוף מקבל כאן טעימה ראשונה מהגובה, ואז יורדים אל בקתת טובקאל, 3207 מ׳, לארוחת ערב חמה ולתדריך לקראת הפסגה.', distance: '11 עד 12 ק"מ', duration: '7 עד 8 שעות', elevationGain: '+1350 מ׳ עלייה', elevationLoss: '-400 מ׳ ירידה', accommodation: 'בקתת טובקאל' },
       { day: 4, title: 'בקתת טובקאל - פסגת טובקאל (4167 מ׳) - בקתת טובקאל', desc: 'יום הפסגה! יוצאים לפנות בוקר לאור פנסי ראש, ומטפסים בעמק הדרומי, בשביל של אבנים ודרדרת, בקצב איטי ועם עצירות. באוכף נפתח הנוף, ומשם ממשיכים על הרכס אל משולש המתכת שמסמן את פסגת טובקאל, 4167 מ׳, ההר הגבוה בצפון אפריקה.\n\nמהפסגה רואים את כל הרי האטלס, ובימים בהירים גם את תחילת המדבר. אחרי תמונות ומנוחה יורדים באותה הדרך לבקתה, לארוחה חמה ולחגיגה.', distance: '6 עד 7 ק"מ', duration: '5 עד 6 שעות', elevationGain: '+960 מ׳ עלייה', elevationLoss: '-960 מ׳ ירידה', accommodation: 'בקתת טובקאל' },
       { day: 5, title: 'בקתת טובקאל - אימליל - מרקש', desc: 'נפרדים מההר ויורדים לאורך הנחל אל סידי שמהרוש, מקום עלייה לרגל קטן ליד סלע לבן ענק. משם ממשיכים ליד הכפר ארמד, שבנוי על גבעה בלב העמק, עד אימליל. שם נפרדים מצוות הפרדות ואוכלים צהריים.\n\nמאימליל נוסעים כשעה וחצי חזרה למרקש, למקלחת חמה, למנוחה ולארוחת ערב.', travelTime: 'כשעה וחצי נסיעה מאימליל למרקש', distance: '11 ק"מ', duration: '4 שעות', elevationLoss: '-1470 מ׳ ירידה', accommodation: 'מלון במרקש' },
-      { day: 6, title: 'מרקש - מדבר אגפאי', desc: 'בוקר חופשי ורגוע, לנוח אחרי ההר או להסתובב בסמטאות. אחר הצהריים נוסעים כ-45 דקות אל מדבר אגפאי, מדבר של אבן וגבעות רכות, עם הרי האטלס באופק.\n\nיוצאים לרכיבה על גמלים לאור השקיעה, שותים תה נענע, ויושבים לארוחת ערב תחת כיפת השמיים, סביב האש ועם מוזיקה מקומית. בלילה חוזרים למלון במרקש.', travelTime: 'כ-45 דקות נסיעה לכל כיוון', accommodation: 'מלון במרקש' },
+      { day: 6, title: 'מרקש - מדבר אגפאי', desc: 'בוקר חופשי ורגוע, לנוח אחרי ההר או להסתובב בסמטאות. אחר הצהריים נוסעים כ-45 דקות אל מדבר אגפאי, מדבר של אבן וגבעות רכות, עם הרי האטלס באופק.\n\nיוצאים לרכיבה על גמלים לאור השקיעה, שותים תה נענע, ויושבים לארוחת ערב תחת כיפת השמיים, סביב האש ועם מוזיקה מקומית. בלילה חוזרים למלון במרקש.\n\nקבוצה שמעדיפה ים במקום מדבר יכולה לבחור ביום באסואירה (מוגדור), עיר חוף על האוקיינוס האטלנטי, עם נמל ושווקים, באותו מחיר.', travelTime: 'כ-45 דקות נסיעה לכל כיוון', accommodation: 'מלון במרקש' },
       { day: 7, title: 'יום במרקש', desc: 'אחרי ארוחת הבוקר יוצאים לסיור מודרך במרקש: סמטאות העיר העתיקה, הארמונות, השווקים הצבעוניים והרובע היהודי, המלאח, עם סיפורה של הקהילה היהודית הגדולה שחיה כאן.\n\nאחר הצהריים חופשי לקניות, לתבלינים או לחמאם, ובערב יושבים כולם לארוחת ערב חגיגית.', accommodation: 'מלון במרקש' },
       { day: 8, title: 'טיסה חזרה לישראל!', desc: 'אחרי ארוחת הבוקר יש זמן לסיבוב אחרון בעיר ולקניית מתנות. אוכלים ארוחת צהריים מוקדמת ונוסעים לשדה התעופה לטיסה הביתה, עם הרבה תמונות, סיפורים וזיכרונות מהרי האטלס.', travelTime: 'נסיעה קצרה מהמלון לשדה התעופה במרקש' },
     ],
@@ -4216,12 +4219,12 @@ Join us for the climb to the roof of North Africa, and take a meaningful part in
       'In the event of an early descent from the mountain, for any reason, all additional costs involved are the traveler\'s responsibility, such as extra hotel nights, meals, and any required flight changes.',
     ],
     itineraryEn: [
-      { day: 1, title: 'Welcome to Morocco!', desc: 'Land in Marrakech, the red city at the foot of the Atlas Mountains. Our local team is waiting at the airport, and from there it is a short drive to our riad, a small Moroccan hotel around an inner courtyard, in the heart of the old city. After check-in there is time to rest and to step out into the alleys and Jemaa el-Fnaa square, which fills towards evening with food stalls, musicians and storytellers.\n\nIn the evening meet your group and our HighAir team member for dinner and a briefing on the route, and pack your bags for the mountains.', travelTime: 'A short drive from the airport to the hotel in Marrakech', accommodation: 'Hotel in Marrakech' },
+      { day: 1, title: 'Welcome to Morocco!', desc: 'Land in Marrakech, the red city at the foot of the Atlas Mountains. Our local team is waiting at the airport, and from there it is a short drive to the hotel. After check-in there is time to rest and to step out into the alleys of the old city and Jemaa el-Fnaa square, which fills towards evening with food stalls, musicians and storytellers.\n\nIn the evening meet your group and our HighAir team member for dinner and a briefing on the route, and pack your bags for the mountains.', travelTime: 'A short drive from the airport to the hotel in Marrakech', accommodation: 'Hotel in Marrakech' },
       { day: 2, title: 'Marrakech - Imlil - Tamsoult Refuge (2250m)', desc: 'After breakfast drive about an hour and a half from Marrakech into the Atlas Mountains, to Imlil, the village where most Toubkal climbs begin. Here you meet the mules and their team, load the big bags, and start walking with a light day pack.\n\nClimb among walnut and juniper trees to the Tizi Mzik pass, 2480m, and descend into the quiet Azzaden valley and to the Tamsoult refuge. The Tamsoult waterfalls are close to the refuge, a short walk away before dinner.', travelTime: 'About a 1.5-hour drive from Marrakech to Imlil', distance: '9 to 12 km', duration: '5 to 6 hours', elevationGain: '+800m gain', elevationLoss: '-310m loss', accommodation: 'Tamsoult refuge' },
       { day: 3, title: 'Tamsoult Refuge - Aguelzim Pass - Toubkal Refuge (3207m)', desc: 'The most demanding and most beautiful day on the way to the mountain. Leave early, pass the waterfalls, and climb a winding trail that rises out of the green valley into bare alpine country, with stops to rest and take in the view.\n\nAt the Aguelzim pass, 3550m, the view opens onto the High Atlas range and Toubkal itself. Your body gets its first taste of the altitude here, and then you descend to the Toubkal refuge, 3207m, for a hot dinner, the summit briefing and an early night.', distance: '11 to 12 km', duration: '7 to 8 hours', elevationGain: '+1350m gain', elevationLoss: '-400m loss', accommodation: 'Toubkal refuge' },
       { day: 4, title: 'Toubkal Refuge - Toubkal Summit (4167m) - Toubkal Refuge', desc: 'Summit day! Leave before dawn by the light of headlamps and climb the south valley on a trail of stones and scree, at a slow pace with stops. At the saddle the view opens, and from there follow the ridge to the metal pyramid that marks the summit of Toubkal, 4167m, the highest mountain in North Africa.\n\nFrom the top you see the whole Atlas range, and on clear days the first of the desert. After photos and a rest descend the same way to the refuge, for a hot meal and a celebration.', distance: '6 to 7 km', duration: '5 to 6 hours', elevationGain: '+960m gain', elevationLoss: '-960m loss', accommodation: 'Toubkal refuge' },
       { day: 5, title: 'Toubkal Refuge - Imlil - Marrakech', desc: 'Say goodbye to the mountain and descend along the stream to Sidi Chamharouch, a small pilgrimage site beside a huge white boulder. From there continue past the village of Aroumd, built on a hill in the middle of the valley, to Imlil, where you part from the mules and their team and have lunch.\n\nFrom Imlil drive about an hour and a half back to Marrakech, for a hot shower, a rest and dinner.', travelTime: 'About a 1.5-hour drive from Imlil to Marrakech', distance: '11 km', duration: '4 hours', elevationLoss: '-1470m loss', accommodation: 'Hotel in Marrakech' },
-      { day: 6, title: 'Marrakech - Agafay Desert', desc: 'A free, easy morning to rest after the mountain or wander the alleys. In the afternoon drive about 45 minutes to the Agafay desert, a desert of stone and soft hills with the Atlas Mountains on the horizon.\n\nRide camels in the light of the sunset, drink mint tea, and sit down to dinner under the open sky, around the fire and with local music. At night return to the hotel in Marrakech.', travelTime: 'About a 45-minute drive each way', accommodation: 'Hotel in Marrakech' },
+      { day: 6, title: 'Marrakech - Agafay Desert', desc: 'A free, easy morning to rest after the mountain or wander the alleys. In the afternoon drive about 45 minutes to the Agafay desert, a desert of stone and soft hills with the Atlas Mountains on the horizon.\n\nRide camels in the light of the sunset, drink mint tea, and sit down to dinner under the open sky, around the fire and with local music. At night return to the hotel in Marrakech.\n\nA group that prefers the sea to the desert can choose a day in Essaouira instead, a town on the Atlantic coast with a harbour and markets, at the same price.', travelTime: 'About a 45-minute drive each way', accommodation: 'Hotel in Marrakech' },
       { day: 7, title: 'A Day in Marrakech', desc: 'After breakfast set out on a guided tour of Marrakech: the alleys of the old city, the palaces, the colourful markets and the Jewish quarter, the Mellah, with the story of the large Jewish community that lived here.\n\nThe afternoon is free for shopping, spices or a hammam, and in the evening everyone sits down to a festive farewell dinner.', accommodation: 'Hotel in Marrakech' },
       { day: 8, title: 'Flight Back Home!', desc: 'After breakfast there is time for a last walk in the city and for gifts. Have an early lunch and drive to the airport for the flight home, with plenty of photos, stories and memories from the Atlas Mountains.', travelTime: 'A short drive from the hotel to Marrakech airport' },
     ],

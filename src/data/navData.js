@@ -345,9 +345,7 @@ export const NAV_EXPS = [
     "elevNum": 5109,
     "continent": "africa",
     "type": "Climbing",
-    "typeHe": "טיפוס",
-    "comingSoon": true,
-    "teaser": true
+    "typeHe": "טיפוס"
   },
   {
     "id": 27,
@@ -941,9 +939,7 @@ export const CARD_EXPS = [
     "airtableEvents": [
       "Rwenzori"
     ],
-    "groupCapacity": 12,
-    "comingSoon": true,
-    "teaser": true
+    "groupCapacity": 12
   },
   {
     "id": 27,
