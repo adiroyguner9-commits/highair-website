@@ -164,6 +164,30 @@ export const FAQ_BY_SLUG = {
     ],
   },
 
+  /* Rwenzori (29 Dec 2026): the page is a draft until the owner opens it. */
+  'rwenzori': {
+    he: [
+      { q: 'כמה קשה הטיפוס לפסגת מרגריטה?', a: 'זה טיפוס קשה. יש 8 ימי הליכה ברצף, בשבילים רטובים ובוציים, ויום פסגה של 10 עד 12 שעות. ביום הפסגה עולים על קרחון עם קרמפונים, גרזן קרח, רתמה וחבל. מי שמגיע צריך כושר גבוה, ולכל משתתף אנחנו נותנים תכנית אימונים.' },
+      { q: 'צריך ניסיון קודם בטיפוס?', a: 'ניסיון קודם מומלץ, אבל הוא לא תנאי. את השימוש בקרמפונים, ברתמה ובחבל מתרגלים עם המדריכים לפני יום הפסגה, ועל הקרחון יש מדריך לכל שני מטפסים.' },
+      { q: 'מה קורה אם לא מגיעים לפסגה עד 10:00?', a: 'מסתובבים ויורדים עם המדריך, גם אם הפסגה כבר קרובה. אחר הצהריים מגיעים להר עננים כבדים ולפעמים שלג, ולכן השעה הזו קבועה.' },
+      { q: 'איפה ישנים?', a: 'שני לילות במלון באנטבה, לילה בלודג׳ ליד יער קיבאלה, שני לילות במלון למרגלות ההרים ושבעה לילות בבקתות על ההר, בחדרים משותפים. לא ישנים באוהלים. שק השינה כלול.' },
+      { q: 'בטוח נראה שימפנזים?', a: 'יער קיבאלה הוא אחד המקומות הטובים בעולם לראות בו שימפנזים, ורוב הקבוצות מוצאות אותם. אלה חיות בר, ולכן אף אחד לא יכול להבטיח.' },
+      { q: 'צריך ויזה לאוגנדה?', a: 'כן. בדרכון ישראלי צריך ויזה אלקטרונית, שמוציאים באתר הרשמי של אוגנדה לפני הטיסה. היא עולה 50$ לאדם, והדרכון צריך להיות בתוקף לפחות 6 חודשים.' },
+      { q: 'אילו חיסונים צריך?', a: 'את החיסונים ואת הטיפול המונע נגד מלריה מתאימים במרפאת מטיילים, לפני הטיסה. כדאי לקבוע תור כחודשיים מראש, ולבדוק שם גם את הדרישה העדכנית לגבי קדחת צהובה.' },
+      { q: 'מה העונה הטובה לרוונזורי?', a: 'יש שתי עונות יבשות יותר: דצמבר עד פברואר ויוני עד אוגוסט. גם בהן יכול לרדת גשם, כי הרוונזורי הוא אחד ההרים הרטובים באפריקה.' },
+    ],
+    en: [
+      { q: 'How hard is the climb to Margherita Peak?', a: 'It is a hard climb. There are 8 walking days in a row on wet, muddy trails, and a summit day of 10 to 12 hours. On summit day you climb a glacier with crampons, an ice axe, a harness and a rope. You need to arrive in very good shape, and every participant gets a training plan from us.' },
+      { q: 'Do I need previous climbing experience?', a: 'Previous experience is recommended but not required. You practise with the crampons, the harness and the rope together with the guides before summit day, and on the glacier there is one guide for every two climbers.' },
+      { q: 'What happens if we do not reach the summit by 10:00?', a: 'You turn around and descend with the guide, even if the summit is already close. In the afternoon heavy clouds and sometimes snow reach the mountain, so this time is fixed.' },
+      { q: 'Where do we sleep?', a: 'Two nights at a hotel in Entebbe, one night in a lodge near Kibale forest, two nights at a hotel at the foot of the mountains and seven nights in the mountain huts, in shared rooms. No tents. The sleeping bag is included.' },
+      { q: 'Will we definitely see chimpanzees?', a: 'Kibale forest is one of the best places in the world to see chimpanzees, and most groups find them. They are wild animals, so nobody can promise it.' },
+      { q: 'Do I need a visa for Uganda?', a: 'It depends on your passport. Most nationalities need an electronic visa, issued on the official Ugandan site before the flight, for $50 per person. Your passport should be valid for at least 6 months.' },
+      { q: 'Which vaccinations do I need?', a: 'A travel clinic will advise you on vaccinations and malaria prevention before the flight. Book an appointment about two months ahead, and check the current yellow fever requirement there as well.' },
+      { q: 'What is the best season for the Rwenzori?', a: 'There are two drier seasons: December to February and June to August. It can rain in them too, because the Rwenzori is one of the wettest mountains in Africa.' },
+    ],
+  },
+
   /* ── Ethiopia: Simien Mountains & Danakil ── */
   'ethiopia': {
     he: [
