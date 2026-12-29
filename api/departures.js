@@ -72,7 +72,7 @@ export function buildDepartures(groupRows, customerRows, held = {}) {
   const counts = {};
   for (const c of customerRows) {
     const gn = (c?.fields || {})['Group Name'];
-    if (/^cancel/i.test(String(c?.fields?.Status || ''))) continue;   // a cancelled booking holds no seat, as in the app
+    if (/^cancel|^place held$/i.test(String(c?.fields?.Status || ''))) continue;   // a cancelled booking holds no seat, and a held place is counted once, by its hold (as in the app)
     if (gn && names.has(gn)) counts[gn] = (counts[gn] || 0) + 1;
   }
   return pub.map(r => {

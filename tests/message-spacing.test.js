@@ -9,7 +9,7 @@ import { msgReschedule } from '../api/notify-reschedule.js';
 import { msgReminder } from '../api/send-reminders.js';
 import { msgNoAnswer } from '../api/_lib/no-answer.js';
 import { msgFollowUp, msgFollowUpFar } from '../api/_lib/followup.js';
-import { msgDepositA } from '../api/_lib/deposit-welcome.js';
+import { msgDepositA, msgDepositRegistered } from '../api/_lib/deposit-welcome.js';
 import { msgRegisterReminder } from '../api/_lib/register-reminder.js';
 import * as EN from '../api/_lib/lead-en.js';
 
@@ -34,13 +34,13 @@ const all = {
   'booked': msgBooked('נועה טסט', 'טיפוס לקילימנג׳רו', day, '11:00'), 'moved': msgReschedule('נועה טסט', K, day, '11:00'), 'reminder': msgReminder('נועה טסט', K, '11:00'),
   'no answer': msgNoAnswer('נועה טסט', K, 'דנה', '+972500000000'),
   'four days': msgFollowUp('נועה טסט', K), 'four days, far': msgFollowUpFar('נועה טסט', K, { days: ['2027-09-01', '2027-09-10', '2027-10-04'], months: ['2027-09', '2027-10'], filling: true }), 'four days, far, one date': msgFollowUpFar('נועה טסט', K, { days: ['2027-09-01'], months: ['2027-09'] }),
-  'deposit': msgDepositA('נועה טסט'), 'register': msgRegisterReminder('נועה טסט', 9 * 60), 'no name': msgNudge('', K, 'abc123'),
+  'deposit': msgDepositA('נועה טסט'), 'deposit, registered on a hold': msgDepositRegistered('נועה טסט'), 'register': msgRegisterReminder('נועה טסט', 9 * 60), 'no name': msgNudge('', K, 'abc123'),
 };
 const english = {
   'ten minutes': EN.msgNudgeEn('Emma Test', K, 'abc123'), 'a day later': EN.msgNudge2En('Emma Test', K, '+447700900000', new Date('2026-12-28T10:00:00Z')),
   'booked': EN.msgBookedEn('Emma Test', K, day, '11:00'), 'moved': EN.msgRescheduleEn('Emma Test', K, day, '11:00'), 'reminder': EN.msgReminderEn('Emma Test', K, '11:00'),
   'no answer': EN.msgNoAnswerEn('Emma Test', K, 'Dana', '+972500000000'), 'four days': EN.msgFollowUpEn('Emma Test', K), 'four days, far': EN.msgFollowUpFarEn('Emma Test', K, { days: ['2027-09-01'], months: ['2027-09'], filling: true }),
-  'deposit': EN.msgDepositAEn('Emma Test', 'https://app.highair-expeditions.com/register'), 'register': EN.msgRegisterReminderEn('Emma Test', 'https://app.highair-expeditions.com/register'),
+  'deposit': EN.msgDepositAEn('Emma Test', 'https://app.highair-expeditions.com/register'), 'deposit, registered on a hold': EN.msgDepositRegisteredEn('Emma Test', 'https://app.highair-expeditions.com'), 'register': EN.msgRegisterReminderEn('Emma Test', 'https://app.highair-expeditions.com/register'),
 };
 
 describe('one layout for every automatic message', () => {

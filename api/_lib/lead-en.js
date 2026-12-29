@@ -128,6 +128,12 @@ export function msgDepositAEn(name, personalArea) {
     + `To move ahead, sign in to your personal area here, choose the destination and dates you registered for, and upload a photo of a valid passport 👇\n${personalArea}`;
 }
 
+/* They registered while their place was held (./deposit-welcome.js registeredOnHold). */
+export function msgDepositRegisteredEn(name, appUrl) {
+  return `Hi ${firstName(name)} 🙂\n\nWonderful, your payment has been received! 🥳\n\n`
+    + `Everything you need for the trip is in your personal area: the full itinerary, the payment stages, the training plan, the gear list, and the options to upgrade your accommodation and rent gear 👇\n${appUrl}`;
+}
+
 /* A day after the deposit, still not registered in the app (./register-reminder.js). */
 export function msgRegisterReminderEn(name, registerUrl) {
   return `Hi ${firstName(name)}, how are you? 🙂\n\n`

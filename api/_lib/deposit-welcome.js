@@ -11,7 +11,7 @@
  */
 import crypto from 'crypto';
 import { isEmailOnlyLead, isEnglishLead } from './lead-channel.js';
-import { msgDepositAEn } from './lead-en.js';
+import { msgDepositAEn, msgDepositRegisteredEn } from './lead-en.js';
 import { hiHe } from './name.js';   // WhatsApp greeting — first name only
 /* The honest send: it reads Green's answer and only reports success on a real
    idMessage. This file used to assume success, which is how a closing could be
@@ -21,12 +21,24 @@ import { DEST, destKey } from './dest.js';   // the lead's Expedition → its tr
 
 const FB_PIXEL_ID   = '293738523242679';
 const PERSONAL_AREA = 'https://app.highair-expeditions.com/register';
+const APP_URL       = 'https://app.highair-expeditions.com';
 
 
 export function msgDepositA(name) {
   return `${hiHe(name)} 🙂\n\nאיזה כיף, התשלום התקבל בהצלחה! 🥳\n\n`
     + `מעכשיו, כל מה שצריך לקראת המסע מחכה לך במקום אחד, באזור האישי שלך ב-HighAir: שם מופיעים התוכנית המלאה, שלבי התשלום, תוכנית האימונים, רשימת הציוד, אפשרויות לשדרוג הלינה והשכרת הציוד.\n\n`
     + `כדי להתקדם, כל מה שצריך זה להיכנס לאזור האישי בקישור כאן, לבחור את היעד והתאריכים שאליהם נרשמת ולהעלות צילום דרכון בתוקף 👇\n${PERSONAL_AREA}\n\n`
+    + `בהמשך, סוכני הנסיעות והביטוח שלנו ייצרו איתך קשר בהקדם כדי להסדיר את רכישת הטיסה והביטוח למסע ✈️`;
+}
+
+/* Somebody whose place was held registered then (owner, 29 Dec 2026; the app's api/_lib/held-file.js keeps the files on the
+   hold), so once the rest of the deposit is in they are not asked to register again. Read from the hold alone. */
+export const registeredOnHold = f => {
+  try { return !!JSON.parse(f?.Hold || 'null')?.files?.length; } catch { return false; }
+};
+export function msgDepositRegistered(name) {
+  return `${hiHe(name)} 🙂\n\nאיזה כיף, התשלום התקבל בהצלחה! 🥳\n\n`
+    + `כל מה שצריך לקראת המסע מחכה לך באזור האישי: התוכנית המלאה, שלבי התשלום, תוכנית האימונים, רשימת הציוד, אפשרויות לשדרוג הלינה והשכרת הציוד 👇\n${APP_URL}\n\n`
     + `בהמשך, סוכני הנסיעות והביטוח שלנו ייצרו איתך קשר בהקדם כדי להסדיר את רכישת הטיסה והביטוח למסע ✈️`;
 }
 
@@ -121,7 +133,9 @@ export async function sendDepositWelcome(rec) {
      that greets a paying customer, was the only one that did not.
      The error is returned as well as logged, so the Lead Center can say what
      Green actually answered instead of claiming a send that never happened. */
-  const text = isEnglishLead(f) ? msgDepositAEn(f.Name, PERSONAL_AREA) : msgDepositA(f.Name);
+  const text = registeredOnHold(f)
+    ? (isEnglishLead(f) ? msgDepositRegisteredEn(f.Name, APP_URL) : msgDepositRegistered(f.Name))
+    : isEnglishLead(f) ? msgDepositAEn(f.Name, PERSONAL_AREA) : msgDepositA(f.Name);
   const sent = await sendWhatsAppVerified(f.Phone, text, { kind: 'deposit_welcome', leadId: rec.id });
   if (!sent.ok) console.error('[deposit-welcome] wa:', sent.error);
 

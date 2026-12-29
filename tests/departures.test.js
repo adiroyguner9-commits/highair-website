@@ -63,8 +63,9 @@ describe('/api/departures', () => {
     const hold = (Stage, group, seats) => ({ id: 'recH', fields: { Stage, Name: 'Secret Name', Hold: JSON.stringify({ seats, group }) } });
     HOLDS = [hold('Awaiting Deposit A', 'Elbrus_15_06_27', 2), hold('Call Done', 'Elbrus_15_06_27', 1), hold('Deposit A Paid', 'Elbrus_15_06_27', 4), hold('Not Relevant', 'Kili_21_01_27', 1), hold('Call Done', '', 3), { id: 'recX', fields: { Stage: 'Call Done', Hold: 'x' } }];
     CUSTOMERS.push({ id: 'recZ', fields: { 'Group Name': 'Kili_21_01_27', Status: 'Cancelled – Credit' } });
+    CUSTOMERS.push({ id: 'recY', fields: { 'Group Name': 'Elbrus_15_06_27', Status: 'Place Held' } });   // the file of a held place: its hold counts it (29 Dec 2026)
     const r = await get();
-    CUSTOMERS.pop();
+    CUSTOMERS.pop(); CUSTOMERS.pop();
     expect(Object.fromEntries(r.body.records.map(x => [x.fields['Group Name'], x.count]))).toEqual({ Kili_21_01_27: 120, Elbrus_15_06_27: 3 });
     expect(JSON.stringify(r.body)).not.toMatch(/Secret|Hold|recH/);
     failHolds = true;

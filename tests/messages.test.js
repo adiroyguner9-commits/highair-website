@@ -59,6 +59,24 @@ describe('the closing welcome tells the truth (Boaz Hornstein, 15 Oct 2026)', ()
   });
 });
 
+describe('a place that was held first (29 Dec 2026): whoever registered then is not asked again', () => {
+  const said = async more => {
+    let text = '';
+    green = (_, init) => { text = JSON.parse(init.body).message; return new Response('{"idMessage":"H1"}', { status: 200 }); };
+    await sendDepositWelcome({ id: 'recX', fields: { ...lead.fields, ...more } });
+    return text;
+  };
+  const Hold = files => JSON.stringify({ paid: '2026-12-29', seats: 1, ...(files ? { files } : {}) });
+  it('registered on the hold: the personal area, and no registration', async () => {
+    const t = await said({ Hold: Hold(['recC']) });
+    expect(t).toContain('https://app.highair-expeditions.com\n'); expect(t).not.toMatch(/register|דרכון/);
+    expect(await said({ Hold: Hold(['recC']), Language: 'English' })).toMatch(/personal area/);
+  });
+  it('not registered yet, or no hold: the usual message', async () => {
+    for (const h of [Hold(), Hold([]), '', 'x']) expect(await said({ Hold: h })).toContain('/register');
+  });
+});
+
 describe('a failed message only goes out again when a person presses retry', () => {
   it('an announced closing answers "already sent"', async () => {
     lead.fields['Deposit A Notified'] = true;
