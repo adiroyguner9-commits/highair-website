@@ -66,8 +66,8 @@ describe('Sinai', () => {
 describe('Scardus', () => {
   const e = trip('scardus');
   it('included: the transfers to the start of the route, where the Hebrew has them', () => {
-    expect(e.included).toHaveLength(13);
-    expect(e.includedEn).toHaveLength(13);
+    expect(e.included).toHaveLength(15);   // with the gear list and the agents' line every trip has (29 Dec 2026)
+    expect(e.includedEn).toHaveLength(15);
     const i = e.included.indexOf('העברות פנימיות לתחילת המסלול ובחזרה');
     expect(i).toBe(3);
     expect(e.includedEn[i]).toBe('Internal transfers to the start of the route and back');
