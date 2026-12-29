@@ -3760,14 +3760,14 @@ Join us on a journey to your first 7000m peak and take a meaningful part in the 
     img: '/images/cards/rwenzori.webp',
     seoTitle:       'HighAir Expeditions | טיפוס להרי הרוונזורי, פסגת מרגריטה',
     seoTitleEn:     'Climb Margherita Peak, Rwenzori Mountains, Uganda | HighAir Expeditions',
-    seoDescription: 'טיפוס לפסגת מרגריטה בהרי הרוונזורי באוגנדה, 5109 מ׳, ההר השלישי בגובהו באפריקה: 13 ימים, 8 ימי הליכה במסלול קילמבה, קרחון ליד קו המשווה ובוקר עם השימפנזים. קבוצה עד 12.',
+    seoDescription: 'טיפוס לפסגת מרגריטה בהרי הרוונזורי באוגנדה, 5109 מ׳, ההר השלישי בגובהו באפריקה: 13 ימים, 8 ימי הליכה במסלול קילמבה, קרחון ליד קו המשווה ובוקר עם השימפנזים. עם מלווה ישראלי, קבוצה עד 12.',
     seoDescriptionEn: 'Climb Margherita Peak (5109m) in the Rwenzori Mountains, Uganda, the third highest mountain in Africa: 13 days, 8 walking days on the Kilembe route, a glacier near the equator and a morning with the chimpanzees.',
     grad: 'linear-gradient(135deg,#065f46,#0f766e,#052e2b)',
     desc: `הרי הרוונזורי, הרי הירח, מתנשאים בגבול המערבי של אוגנדה, ובלב שלהם פסגת מרגריטה, 5109 מ׳, ההר השלישי בגובהו באפריקה. זה אחד הטיפוסים המיוחדים ביבשת: הר ירוק ורטוב, כמעט בלי מטיילים, שמתחיל ביער גשם ונגמר בקרחון, קרוב מאוד לקו המשווה.
 
 במהלך 13 ימים, 8 מהם על ההר, עוברים כל יום לעולם אחר: יער של קופים ומפלים, במבוק, עצי אברש עטופי טחב, עמקים של לובליות ענק, ובסוף סלע, קרח ושלג. המסלול של קילמבה עולה לאט ונותן לגוף זמן להתרגל, וביום הפסגה יוצאים ב-02:30 לפנות בוקר, נקשרים בחבל ועולים על הקרחון עם מדריך לכל שני מטפסים.
 
-ולפני ההר, בוקר שלא שוכחים: הליכה ביער קיבאלה בעקבות השימפנזים, וצפייה בהם מקרוב, בבית שלהם. הכל כלול, מהנחיתה באנטבה ועד הטיסה חזרה, כולל הארוחות, ציוד הטיפוס ושק השינה.
+ולפני ההר, בוקר שלא שוכחים: הליכה ביער קיבאלה בעקבות השימפנזים, וצפייה בהם מקרוב, בבית שלהם. הכל כלול, מהנחיתה באנטבה ועד הטיסה חזרה, כולל הארוחות, ציוד הטיפוס ושק השינה, ומלווה ישראלי שלנו נמצא עם הקבוצה לכל אורך הדרך.
 
 הצטרפו אלינו לטיפוס אל הרי הירח, וקחו חלק משמעותי במאבק במחלת הסרטן!`,
     highlights: ['פסגת מרגריטה 5109 מ׳', 'קרחון ליד קו המשווה', 'שימפנזים ביער קיבאלה', '5 אזורי צמחייה'],
@@ -3775,7 +3775,7 @@ Join us on a journey to your first 7000m peak and take a meaningful part in the 
 
 Over 13 days, 8 of them on the mountain, every day brings a different world: a forest of monkeys and waterfalls, bamboo, heather trees wrapped in moss, valleys of giant lobelias, and at the end rock, ice and snow. The Kilembe route climbs slowly and gives your body time to adjust, and on summit day you set out at 2:30 in the morning, rope up and climb the glacier with one guide for every two climbers.
 
-And before the mountain, a morning you will not forget: a walk through Kibale forest on the trail of the chimpanzees, watching them up close, at home. Everything is included, from landing in Entebbe to the flight home, with the meals, the climbing gear and the sleeping bag.
+And before the mountain, a morning you will not forget: a walk through Kibale forest on the trail of the chimpanzees, watching them up close, at home. Everything is included, from landing in Entebbe to the flight home, with the meals, the climbing gear and the sleeping bag, and one of our own team travels with the group all the way.
 
 Join us for the climb to the Mountains of the Moon, and take a meaningful part in the fight against cancer!`,
     highlightsEn: ['Margherita Peak 5109m', 'A glacier near the equator', 'Chimpanzees of Kibale forest', 'Five vegetation zones'],
@@ -3791,6 +3791,7 @@ Join us for the climb to the Mountains of the Moon, and take a meaningful part i
       'שק שינה',
       '3 ארוחות מלאות ביום לכל אורך הטיפוס',
       'מדריכים מקומיים מקצועיים דוברי אנגלית',
+      'מלווה ישראלי מטעם HighAir לכל אורך הטיול',
       'מדריך טיפוס לכל שני מטפסים ביום הפסגה',
       'פורטרים לנשיאת הציוד האישי',
       'ציוד טיפוס: קסדה, גרזן קרח, רתמה, קרמפונים וקרבינות',
@@ -3830,6 +3831,7 @@ Join us for the climb to the Mountains of the Moon, and take a meaningful part i
       'Sleeping bag',
       '3 full meals per day (breakfast, lunch and dinner) throughout the climb',
       'Professional local English-speaking guides',
+      'A HighAir team member with the group throughout the trip',
       'A climbing guide for every two climbers on summit day',
       'Porters for personal gear',
       'Climbing equipment: helmet, ice axe, harness, crampons and carabiners',
@@ -3865,7 +3867,7 @@ Join us for the climb to the Mountains of the Moon, and take a meaningful part i
     seasons: ['דצמבר-פברואר', 'יוני-אוגוסט'],
     seasonsEn: ['December-February', 'June-August'],
     itinerary: [
-      { day: 1, title: 'ברוכים הבאים לאוגנדה!', desc: 'נוחתים באנטבה, על שפת אגם ויקטוריה, האגם הגדול באפריקה. בשדה התעופה מחכה לנו הצוות המקומי, ומשם נסיעה קצרה אל המלון.\n\nבערב נפגשים עם חברי הקבוצה לארוחת ערב ולתדריך על כל מה שמחכה לנו: השימפנזים ביער קיבאלה, שמונת הימים על ההר והדרך אל הקרחון.', travelTime: 'נסיעה קצרה משדה התעופה למלון באנטבה', accommodation: 'מלון באנטבה' },
+      { day: 1, title: 'ברוכים הבאים לאוגנדה!', desc: 'נוחתים באנטבה, על שפת אגם ויקטוריה, האגם הגדול באפריקה. בשדה התעופה מחכה לנו הצוות המקומי, ומשם נסיעה קצרה אל המלון.\n\nבערב נפגשים עם חברי הקבוצה ועם המלווה הישראלי שלנו לארוחת ערב ולתדריך על כל מה שמחכה לנו: השימפנזים ביער קיבאלה, שמונת הימים על ההר והדרך אל הקרחון.', travelTime: 'נסיעה קצרה משדה התעופה למלון באנטבה', accommodation: 'מלון באנטבה' },
       { day: 2, title: 'אנטבה - פורט פורטל - יער קיבאלה', desc: 'אחרי ארוחת הבוקר יוצאים מערבה, דרך קמפלה הבירה, אל הכפרים של מערב אוגנדה. עוצרים להפסקה במובנדה, וממשיכים בין מטעי קפה ותה שצובעים את הגבעות בירוק.\n\nבפורט פורטל אוכלים צהריים מול מטעי התה, ומשם ממשיכים אל יער קיבאלה, יער גשם עצום שחיים בו יותר מאלף שימפנזים. מתארגנים בלודג׳, נחים ומקשיבים ליער.', travelTime: 'כ-7 שעות נסיעה, עם עצירות בדרך', accommodation: 'לודג׳ ליד יער קיבאלה' },
       { day: 3, title: 'צפייה בשימפנזים ביער קיבאלה - הרי הרוונזורי', desc: 'בבוקר נפגשים עם מדריכי השמורה לתדריך, ויוצאים ברגל אל תוך יער הגשם, בעקבות הקולות של השימפנזים. כשמוצאים אותם עוצרים וצופים בהם מקרוב, בבית שלהם: אוכלים, משחקים וקופצים בין צמרות העצים.\n\nחוזרים ללודג׳ לארוחת צהריים ולמנוחה, ונוסעים דרומה בין כפרים וגבעות, עד שהרי הרוונזורי ממלאים את האופק. ישנים במלון למרגלות ההרים, עוברים על הציוד ומכינים את התיקים לטיפוס.', travelTime: 'כשעתיים וחצי נסיעה מקיבאלה לקילמבה', accommodation: 'מלון למרגלות הרוונזורי' },
       { day: 4, title: 'קילמבה - בקתת סיין (2596 מ׳)', desc: 'יום ראשון על ההר! יוצאים מקילמבה, נכנסים בשער הפארק הלאומי, ומטפסים ביער הררי סמיך, בין עצים עטופי טחב, שרכים ונחלים. בדרך מחפשים בין הענפים קופי קולובוס בשחור לבן, קופים כחולים והרבה מאוד ציפורים.\n\nקרוב לבקתה מחכים מפלי אנוק, אחת הנקודות היפות של היום. לקראת ערב מגיעים לבקתת סיין, מתיישבים סביב המדורה ואוכלים ארוחת ערב חמה.', distance: '9 ק"מ', duration: '5 עד 7 שעות', elevationGain: '+1150 מ׳ עלייה', accommodation: 'בקתת סיין' },
@@ -3881,6 +3883,7 @@ Join us for the climb to the Mountains of the Moon, and take a meaningful part i
     ],
     importantToNote: [
       'הטיפוס מתבצע בקבוצה עד 12 משתתפים בלבד!',
+      'עם הקבוצה יוצא מלווה ישראלי מטעם HighAir, ואת ההליכה בהרים מובילים המדריכים המקומיים!',
       'צוות מקומי ומנוסה עם מדריכים דוברי אנגלית, ניסיון רב בהובלת קבוצות בהרים, מעניקים ליווי מקצועי וחוויה אותנטית!',
       'על כל מטייל להישמע להוראות הצוות ולשמור על אחריותו וביטחונו האישי לאורך כל המסע!',
       'הצהרת בריאות חתומה נדרשת כתנאי ליציאה למסע, ובמקרים מסוימים גם אישור רופא, על מנת לוודא התאמה ובריאות המטיילים!',
@@ -3896,6 +3899,7 @@ Join us for the climb to the Mountains of the Moon, and take a meaningful part i
     ],
     importantToNoteEn: [
       'The climb runs in groups of up to 12 participants only!',
+      'A HighAir team member travels with the group, and the local guides lead the walking in the mountains!',
       'An experienced local team with English-speaking mountain guides leads the group throughout!',
       'Every traveler is asked to follow the team\'s instructions and look after their own safety throughout the journey!',
       'A signed health declaration is required before departure, and in some cases a doctor\'s approval as well!',
@@ -3909,7 +3913,7 @@ Join us for the climb to the Mountains of the Moon, and take a meaningful part i
       'In the event of an early descent from the mountain, for any reason, all additional costs involved are the traveler\'s responsibility, such as extra hotel nights, meals, and any required flight changes.',
     ],
     itineraryEn: [
-      { day: 1, title: 'Welcome to Uganda!', desc: 'Land in Entebbe, on the shore of Lake Victoria, the largest lake in Africa. Our local team is waiting at the airport, and from there it is a short drive to the hotel.\n\nIn the evening meet your group for dinner and a briefing on everything ahead: the chimpanzees of Kibale forest, the eight days on the mountain and the way to the glacier.', travelTime: 'A short drive from the airport to the hotel in Entebbe', accommodation: 'Hotel in Entebbe' },
+      { day: 1, title: 'Welcome to Uganda!', desc: 'Land in Entebbe, on the shore of Lake Victoria, the largest lake in Africa. Our local team is waiting at the airport, and from there it is a short drive to the hotel.\n\nIn the evening meet your group and our HighAir team member for dinner and a briefing on everything ahead: the chimpanzees of Kibale forest, the eight days on the mountain and the way to the glacier.', travelTime: 'A short drive from the airport to the hotel in Entebbe', accommodation: 'Hotel in Entebbe' },
       { day: 2, title: 'Entebbe - Fort Portal - Kibale Forest', desc: 'After breakfast head west, through Kampala, the capital, towards the villages of western Uganda. Stop for a break in Mubende and drive on among coffee and tea plantations that colour the hills green.\n\nIn Fort Portal have lunch overlooking the tea plantations, and continue to Kibale forest, a vast rainforest that is home to more than a thousand chimpanzees. Settle into the lodge, rest and listen to the forest.', travelTime: 'About a 7-hour drive, with stops on the way', accommodation: 'Lodge near Kibale forest' },
       { day: 3, title: 'Chimpanzee Trekking in Kibale - Rwenzori Mountains', desc: 'In the morning meet the park rangers for a briefing and walk into the rainforest, following the calls of the chimpanzees. When you find them, stop and watch them up close, at home: eating, playing and leaping through the treetops.\n\nReturn to the lodge for lunch and a rest, then drive south among villages and hills until the Rwenzori Mountains fill the horizon. Sleep in a hotel at the foot of the mountains, go over the gear and pack the bags for the climb.', travelTime: 'About a 2.5-hour drive from Kibale to Kilembe', accommodation: 'Hotel at the foot of the Rwenzori' },
       { day: 4, title: 'Kilembe - Sine Hut (2596m)', desc: 'The first day on the mountain! Set out from Kilembe, enter the national park gate and climb through thick mountain forest, among moss-covered trees, ferns and streams. On the way look out for black and white colobus monkeys, blue monkeys and a great many birds.\n\nClose to the hut are Enock\'s Falls, one of the loveliest spots of the day. Towards evening reach Sine Hut, sit around the campfire and have a hot dinner.', distance: '9 km', duration: '5 to 7 hours', elevationGain: '+1150m gain', accommodation: 'Sine Hut' },
@@ -4087,7 +4091,7 @@ Join us for a trek in the heart of the Caucasus, and take a meaningful part in t
     /* Toubkal, 8 days with Toubkal Guide of Imlil: the WESTERN route (owner, 24 Dec 2026: "זו היא הכי טובה ואנחנו נעשה אותה"),
        his own six days of September with a first night in Marrakech, a second night at the refuge and two days
        around Marrakech; all inclusive. Since 25 Dec 2026: an Israeli escort of ours on this trip (owner: "אנחנו נוסעים עם
-       מלווה ישראלי", the only trip that has one) and the price after the supplier's all-inclusive quote. The first version went east, through Oukaimeden and Tacheddirt. Kilometres
+       מלווה ישראלי"; since 29 Dec the Rwenzori has one too) and the price after the supplier's all-inclusive quote. The first version went east, through Oukaimeden and Tacheddirt. Kilometres
        and metres are measured on the map, the hours are ours until the supplier confirms them. Photos are
        Unsplash stock (not ours, never stamped). */
     id: 29, slug: 'toubkal', name: 'Mount Toubkal', nameHe: 'טיפוס לטובקאל', nameEn: 'Mount Toubkal', country: 'Morocco', countryHe: 'מרוקו', flag: '🇲🇦',
