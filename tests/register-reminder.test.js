@@ -58,6 +58,14 @@ describe('the registration reminder', () => {
     expect(patches[0]).toEqual({ id: 'recN', 'Register Reminder': 'Sent' });
     expect(patches[1]['Activity Log']).toMatch(/^\[.+\] Registration reminder WhatsApp sent \(auto\)\n\[22 Dec, 10:00\] closed$/);
   });
+  /* Owner, 29 Dec 2026: "שזה יתנהג בדיוק כמו שזה היה עד היום במקדמה שלב א׳, רק שיש שלב אחד לפני". */
+  it('a held place is reminded in the same words, a day after its message, with its own link', async () => {
+    const held = o => lead('recH', { Stage: 'Awaiting Deposit A', 'Stage Changed At': '2026-11-20T08:00:00Z', Hold: JSON.stringify({ paid: '2026-12-21', seats: 2, told: '2026-12-22', files: [], ...o }) });
+    rows = [held({ told: undefined })]; await run(); expect(sent).toEqual([]);
+    rows = [held({ files: ['recC'] })]; await run(); expect(sent).toEqual([]); expect(flags()).toEqual([['recH', 'Registered']]);
+    rows = [held()]; await run();
+    expect(sent.map(s => s.message)).toEqual(['היי ניסים, בוקר טוב 🙂\n\nתזכורת להשלמת ההרשמה בלינק כדי שנוכל להתקדם בתהליך 👇🏼\nhttps://app.highair-expeditions.com/register?hold=recH']);
+  });
   it('whoever registered is stamped and never written to', async () => {
     rows = [lead('recN')]; customers = [file({ Phone: '050-123-4567', Event: 'Kilimanjaro_with_Safari', Departure: '2027-10-13' })];
     await run();

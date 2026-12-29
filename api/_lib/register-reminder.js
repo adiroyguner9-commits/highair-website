@@ -7,6 +7,9 @@
  * The welcome (./deposit-welcome.js) carries the link the minute the deal closes.
  * Of 67 closings in 45 days, 21 took more than a day to register and 2 never did.
  *
+ * A place held for 500 shekels is the same thing one stage earlier (owner, 29 Dec 2026: "שזה יתנהג בדיוק כמו שזה היה
+ * עד היום במקדמה שלב א׳"): the day counts from the message with the link ({Hold}.told, the app's api/_lib/holds.js).
+ *
  * Called by api/lead-messaging.js every 5 minutes. One reminder per person, ever:
  * {Register Reminder} on the lead is claimed BEFORE the send and released only when
  * Green did not take it. Anyone found registered is stamped "Registered", which is
@@ -31,12 +34,15 @@ export const WAIT_MS = 24 * HOUR;
    festival in a row to pass inside it. */
 export const GIVE_UP_MS = 7 * 24 * HOUR;
 
-export function msgRegisterReminder(name, minutes = israelNow().minutes) {
+export function msgRegisterReminder(name, minutes = israelNow().minutes, url = REGISTER_URL) {
   const h = minutes / 60;
   const greet = h < 12 ? 'בוקר טוב' : h < 16 ? 'צהריים טובים' : h < 18 ? 'אחה״צ טובים' : 'ערב טוב';
-  return `${hiHe(name)}, ${greet} 🙂\n\nתזכורת להשלמת ההרשמה בלינק כדי שנוכל להתקדם בתהליך 👇🏼\n${REGISTER_URL}`;
+  return `${hiHe(name)}, ${greet} 🙂\n\nתזכורת להשלמת ההרשמה בלינק כדי שנוכל להתקדם בתהליך 👇🏼\n${url}`;
 }
 
+const holdOf  = f => { if (f?.Stage !== 'Awaiting Deposit A') return null; try { return JSON.parse(f.Hold || 'null'); } catch { return null; } };
+/* When the link was sent: the closing, or the message of a held place. */
+const askedAt = f => { const h = holdOf(f); return Date.parse((h ? h.told : f['Stage Changed At']) || '') || 0; };
 const last9   = v => { const d = String(v || '').replace(/\D/g, '').slice(-9); return d.length === 9 ? d : ''; };
 const mail    = v => String(v || '').trim().toLowerCase();
 const nameKey = v => String(v || '').replace(/[^\u05D0-\u05EAa-zA-Z]/g, '').toLowerCase();
@@ -60,8 +66,9 @@ export function tripOf(value) {
      have files (a parent who closed for two and registered one) */
 export function isRegistered(lead, customers, paidOnPhone = 1, today = israelNow().ymd) {
   const f = lead.fields || {};
+  if (holdOf(f)?.files?.length) return true;
   const trip = tripOf(f.Expedition);
-  const closed = Date.parse(f['Stage Changed At']) || 0;
+  const closed = askedAt(f);
   const counts = c => {
     if ((Date.parse(c.createdTime) || 0) >= closed - 24 * HOUR) return true;
     if (String(c.fields?.Departure || '').slice(0, 10) < today) return false;
@@ -85,11 +92,11 @@ export async function runRegisterReminder({ queryLeads, patchLead, base, token, 
   const israelDay = inSendWindow();
 
   const from = new Date(Math.max(SINCE, nowMs - GIVE_UP_MS)).toISOString();
-  const rows = await queryLeads(`AND({Stage}='Deposit A Paid',IS_AFTER({Stage Changed At},DATETIME_PARSE('${from}')))`);
+  const rows = await queryLeads(`OR(AND({Stage}='Deposit A Paid',IS_AFTER({Stage Changed At},DATETIME_PARSE('${from}'))),AND({Stage}='Awaiting Deposit A',{Hold}!=''))`);
   const due = rows.filter(r => {
     const f = r.fields || {};
     if (f['Register Reminder'] || !last9(f.Phone)) return false;
-    const closed = Date.parse(f['Stage Changed At']) || 0;
+    const closed = askedAt(f);
     if (!closed || closed < SINCE || nowMs - closed < WAIT_MS || nowMs - closed > GIVE_UP_MS) return false;
     /* The same people the welcome skips: Israel and Sinai are the owner's own, and
        the German and Spanish sites are email only. */
@@ -115,7 +122,7 @@ export async function runRegisterReminder({ queryLeads, patchLead, base, token, 
      welcome" unticked has none, and stays silent here too. */
   const welcomed = [];
   for (const rec of due) {
-    const w = await read(`Outbox?filterByFormula=${encodeURIComponent(`AND({Kind}='deposit_welcome',{Record}='${rec.id}',{Status}!='Failed')`)}&fields[]=Kind&maxRecords=1`);
+    const w = await read(`Outbox?filterByFormula=${encodeURIComponent(`AND(OR({Kind}='deposit_welcome',{Kind}='hold_paid'),{Record}='${rec.id}',{Status}!='Failed')`)}&fields[]=Kind&maxRecords=1`);
     if (w.length) welcomed.push(rec);
   }
   if (!welcomed.length) return out;
@@ -143,7 +150,8 @@ export async function runRegisterReminder({ queryLeads, patchLead, base, token, 
     const line = `[${stampNow()}] Registration reminder WhatsApp sent (auto)`;
     const claim = await mark(rec, { 'Register Reminder': 'Sent' });
     if (!claim.ok) { out.errors.push('claim failed ' + rec.id); continue; }
-    const text = isEnglishLead(f) ? msgRegisterReminderEn(f.Name, REGISTER_URL) : msgRegisterReminder(f.Name);
+    const url = holdOf(f) ? `${REGISTER_URL}?hold=${rec.id}` : REGISTER_URL;
+    const text = isEnglishLead(f) ? msgRegisterReminderEn(f.Name, url) : msgRegisterReminder(f.Name, undefined, url);
     const sent = await sendWhatsAppVerified(f.Phone, text, { kind: 'register_reminder', leadId: rec.id });
     if (sent.ok) {
       out.sent++;
