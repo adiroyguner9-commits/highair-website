@@ -3746,15 +3746,15 @@ Join us on a journey to your first 7000m peak and take a meaningful part in the 
        route day by day as the supplier wrote it on 27 Dec, with a chimpanzee morning in Kibale before the mountain.
        The kilometres and metres are measured on the open map, the walking hours of days 10 and 11 are the supplier's
        and the others wait for his word. The page is open since the owner's "בוא נעדכן את התכניות באתר של מרוקו
-       ורוונזורי" (29 Dec 2026) with no price and no dates yet: the price cell says so and every button is the waiting
-       list. On the Hebrew site only (HIDDEN_ON_EN) until there is a date. No gallery: the mountain photos of the draft
+       ורוונזורי" (29 Dec 2026). 3,900$ (owner, 29 Dec evening: "3,900 נשמע לי מעולה"); no dates until the supplier
+       confirms 4-16/07 and 15-27/08/2027, so every button is the waiting list. On the Hebrew site only (HIDDEN_ON_EN) until there is a date. No gallery: the mountain photos of the draft
        are CC BY-SA, the supplier's own are to replace them. */
     id: 26, slug: 'rwenzori',
     name: 'Rwenzori Mountains', nameHe: 'טיפוס להרי הרוונזורי', nameEn: 'Rwenzori Mountains',
     country: 'Uganda', countryHe: 'אוגנדה', flag: '🇺🇬',
     tagHe: 'רוונזורי',
     elev: '5109m', elevNum: 5109, days: '13 ימים', daysEn: '13 days', type: 'Climbing', typeHe: 'טיפוס',
-    diff: 'Hard', diffHe: 'קשה', price: 0, priceStr: '', continent: 'africa',
+    diff: 'Hard', diffHe: 'קשה', price: 3900, priceStr: '$3900', continent: 'africa',
     airtableEvents: ['Rwenzori'],
     groupCapacity: 12,
     img: '/images/cards/rwenzori.webp',

@@ -933,8 +933,8 @@ export const CARD_EXPS = [
     "typeHe": "טיפוס",
     "diff": "Hard",
     "diffHe": "קשה",
-    "price": 0,
-    "priceStr": "",
+    "price": 3900,
+    "priceStr": "$3900",
     "continent": "africa",
     "airtableEvents": [
       "Rwenzori"
