@@ -436,8 +436,8 @@ export default async function handler(req, res) {
 
      Who is on what at this time is read for STAFF bookings too, even though a
      staff booking may still take an occupied slot (the Lead Center's "any
-     hour"). It is not used to refuse them — it is used further down to make
-     sure the call lands on somebody who is actually free. Reading it only for
+     hour"): their lead's agent must not get two calls at one hour, and a lead
+     of nobody goes to somebody who is actually free. Reading it only for
      customers is what let one agent hold two 17:30 calls. */
   let callAgents = [];
   let busyNow = new Map();
@@ -475,7 +475,7 @@ export default async function handler(req, res) {
          or a lead given out while the customer was choosing ends here with
          slot_taken, and the widget reloads the list, instead of the call and
          the lead moving to whoever is free. Staff keep the Lead Center's
-         "any hour" and the move below. */
+         "any hour" (below). */
       if (!isStaffBooking) {
         ownAgent = (await bookingAgent({ base: BASE, token: TOKEN, phone })) || (englishSite ? ENGLISH_LEAD_AGENT : '');
         if (ownAgent && (busyNow.get(time)?.unknown || busyNow.get(time)?.owners.has(agentKey(ownAgent)))) {
@@ -496,18 +496,30 @@ export default async function handler(req, res) {
       /* A STAFF booking may take an occupied slot — that is what the Lead
          Center's "any hour" is for, and two calls at one time are fine when
          they belong to two different people. What it may NOT do is put one
-         person on two calls, and if every agent who covers this destination is
-         already busy, that is the only thing left for it to do.
-         Refused only when we can PROVE the clash: a destination nobody covers
-         (an unusual expedition string, a lead with none) tells us nothing about
-         who is free, so it goes through exactly as before. */
-      /* The lead's own agent being free is enough, as it is for a customer just above: an agent may
-         hold a call about a trip they are not on the list for. Eldar Solomon is out of the Kilimanjaro
-         queue, and a lead of his who turns to Kilimanjaro stays his (owner, 20 Dec 2026). */
-      const staffOwn = isStaffBooking && !anyoneFree
-        ? await bookingAgent({ base: BASE, token: TOKEN, phone }).catch(() => '') : '';
-      const ownFree = !!staffOwn && !busyNow.get(time)?.unknown && !busyNow.get(time)?.owners.has(agentKey(staffOwn));
-      if (isStaffBooking && !anyoneFree && !ownFree && coversFor(callAgents, expedition).length) {
+         person on two calls at the same hour.
+
+         A lead that has an agent stays with that agent, whatever hour the team
+         picks (Tomer Lan, 29 Dec 2026, sent on by the owner: he set a call for
+         a quarter past his other one and the lead went to Tomer Harush by
+         itself). So:
+           the agent's other call starts at the very same hour → refused, by name;
+           it only overlaps (09:30 and 09:45) → booked, with the same agent. The
+           agent chose that hour and sees the other call in the window; a
+           customer is still never offered it.
+         The agent sells the trip or not, it does not matter: an agent may hold a
+         call about a trip they are not on the list for (Eldar Solomon and
+         Kilimanjaro, owner, 20 Dec 2026). */
+      const staffOwn = isStaffBooking ? await bookingAgent({ base: BASE, token: TOKEN, phone }) : '';
+      if (staffOwn) {
+        const sameHour = busyByTime(taken.filter(r => timeToMin(r.fields?.Time) === timeToMin(time)), callAgents, { slots: [time] }).get(time);
+        if (sameHour?.owners.has(agentKey(staffOwn))) {
+          console.warn(`[book-slot] staff booking refused: ${staffOwn} already has a call at ${date} ${time}`);
+          return res.status(409).json({ error: 'agent_busy', agent: staffOwn });
+        }
+        if (sameHour?.unknown) return res.status(409).json({ error: 'agents_all_busy' });
+      } else if (isStaffBooking && !anyoneFree && coversFor(callAgents, expedition).length) {
+        /* A lead of nobody. Refused only when we can PROVE the clash: a destination nobody covers
+           (an unusual expedition string, a lead with none) tells us nothing about who is free. */
         console.warn(`[book-slot] staff booking refused: every agent covering ${expedition} is on a call at ${date} ${time}`);
         return res.status(409).json({ error: 'agents_all_busy' });
       }
@@ -650,10 +662,11 @@ export default async function handler(req, res) {
           /* ── ONE AGENT, ONE CALL ─────────────────────────────────────────
              Since 22 Sep 2026 a CUSTOMER never gets here with a busy agent: the
              slot list offers only their own agent's free times and step 1
-             refuses the rest. What is left is a staff booking at "any hour", a
-             lead with no agent yet (the Kilimanjaro queue above already picked
-             a free one) and a race in the same second. The rule below still
-             guards those.
+             refuses the rest. A STAFF booking never moves a lead either (29 Dec
+             2026): step 1 refused the same hour, and an hour that only overlaps
+             is the agent's own choice. What is left is a lead with no agent yet
+             (the Kilimanjaro queue above already picked a free one) and a race
+             in the same second. The rule below still guards those.
              The slot list opens a time as soon as ANY agent who covers the
              destination is free — so the free one is not necessarily the agent
              this lead already belongs to. Tomer Lan ended up holding both
@@ -679,7 +692,7 @@ export default async function handler(req, res) {
              branch never runs for "Deposit A Paid" anyway, which is where that
              is enforced). */
           const ownersAt = busyNow.get(time)?.owners;
-          if (assignedAgent && !english && ownersAt?.has(agentKey(assignedAgent))) {
+          if (assignedAgent && !english && !isStaffBooking && ownersAt?.has(agentKey(assignedAgent))) {
             const free = freeCoversAt({
               time, expedition: rec.fields?.Expedition || expedition,
               agents: callAgents, busy: busyNow,
