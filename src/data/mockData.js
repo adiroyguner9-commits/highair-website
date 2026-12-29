@@ -3746,8 +3746,8 @@ Join us on a journey to your first 7000m peak and take a meaningful part in the 
        route day by day as the supplier wrote it on 27 Dec, with a chimpanzee morning in Kibale before the mountain.
        The kilometres and metres are measured on the open map, the walking hours of days 10 and 11 are the supplier's
        and the others wait for his word. The page is open since the owner's "בוא נעדכן את התכניות באתר של מרוקו
-       ורוונזורי" (29 Dec 2026). 3,900$ (owner, 29 Dec evening: "3,900 נשמע לי מעולה"); no dates until the supplier
-       confirms 4-16/07 and 15-27/08/2027, so every button is the waiting list. On the Hebrew site only (HIDDEN_ON_EN) until there is a date. No gallery: the mountain photos of the draft
+       ורוונזורי" (29 Dec 2026). 3,900$ (owner, 29 Dec evening: "3,900 נשמע לי מעולה"); two dates
+       opened that evening on the owner's word (4-16/07 and 15-27/08/2027, Groups), before the supplier confirmed them. On the English site too since there are dates. No gallery: the mountain photos of the draft
        are CC BY-SA, the supplier's own are to replace them. */
     id: 26, slug: 'rwenzori',
     name: 'Rwenzori Mountains', nameHe: 'טיפוס להרי הרוונזורי', nameEn: 'Rwenzori Mountains',
