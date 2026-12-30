@@ -1436,7 +1436,8 @@ export const ISRAEL_TRIPS = [
     dates: [],
   },
 
-  /* ── Winter treks, January and February 2027 (owner, 30 Dec 2026), direct links as Ramim ── */
+  /* ── Winter treks, January and February 2027 (owner, 30 Dec 2026), direct links as Ramim. One price, 249, and one
+     payment page for all of them, "טיול יום בארץ" (owner, 30 Dec 2026: "אותו לינק תמיד בכל טיול") ── */
   /* Route: the guide's offer of 30 Dec 2026, his third Meron map (14.29 km, +192 m, -660 m). */
   {
     id:           'il-13',
@@ -1459,7 +1460,7 @@ export const ISRAEL_TRIPS = [
     price:        'From ₪249',
     priceHe:      'החל מ-₪249',
     packageType:  'day',
-    paymentUrl:   'https://app.highair-expeditions.com/pay/meron',
+    paymentUrl:   'https://app.highair-expeditions.com/pay/israel-day',
     distance:     '14 ק"מ',
     elevGain:     '+190 מ׳',
     tagline:      'משביל הפסגה של הר מירון אל עינות נריה\nתצפיות פתוחות, חורש ירוק ומעיינות',
@@ -1522,7 +1523,7 @@ export const ISRAEL_TRIPS = [
     price:        'From ₪249',
     priceHe:      'החל מ-₪249',
     packageType:  'day',
-    paymentUrl:   'https://app.highair-expeditions.com/pay/jerusalem-hills',
+    paymentUrl:   'https://app.highair-expeditions.com/pay/israel-day',
     distance:     '13 ק"מ',
     elevGain:     '+400 מ׳',
     tagline:      'מבית עיטאב ועין קטלב אל התצפיות של נחל שורק\nחורש, מעיינות ונוף הררי',
@@ -1582,10 +1583,10 @@ export const ISRAEL_TRIPS = [
     days:         'יום אחד',
     daysEn:       '1 day',
     departure:    '2027-02-13',
-    price:        'From ₪299',
-    priceHe:      'החל מ-₪299',
+    price:        'From ₪249',
+    priceHe:      'החל מ-₪249',
     packageType:  'day',
-    paymentUrl:   'https://app.highair-expeditions.com/pay/hemar',
+    paymentUrl:   'https://app.highair-expeditions.com/pay/israel-day',
     distance:     '14 ק"מ',
     elevGain:     '+250 מ׳',
     tagline:      'הגרנד קניון הישראלי\nקניון עמוק, מפל אדיר ומעיינות במדבר יהודה',
