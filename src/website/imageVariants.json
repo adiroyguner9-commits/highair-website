@@ -1446,5 +1446,23 @@
   "h": 2000,
   "s": "/images/logo-256.webp",
   "sw": 256
+ },
+ "/images/cards/meron.webp": {
+  "w": 1600,
+  "h": 1110,
+  "s": "/images/cards/thumbs/meron.webp",
+  "sw": 760
+ },
+ "/images/cards/jerusalem-hills.webp": {
+  "w": 1600,
+  "h": 1110,
+  "s": "/images/cards/thumbs/jerusalem-hills.webp",
+  "sw": 760
+ },
+ "/images/cards/hemar.webp": {
+  "w": 1246,
+  "h": 865,
+  "s": "/images/cards/thumbs/hemar.webp",
+  "sw": 760
  }
 }

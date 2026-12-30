@@ -21,6 +21,7 @@ import {
 import { normalizePhone, phoneIsValid, phoneError } from './_lib/phone.js';
 import { emailShell, details } from './_lib/email-shell.js';
 import { withFlag } from './_lib/dest-flag.js';
+import { ISRAEL_TRIPS } from '../src/data/israelData.js';
 
 const TABLE_NAME = 'IsraelCustomers';
 
@@ -30,6 +31,16 @@ const PACKAGE_MAP = {
   'no-stay':   { label: 'טיפוס בלבד ללא לינה - ₪349',         price: 349 },
   'with-stay': { label: 'טיפוס כולל לינה ו-3 ארוחות - ₪549',  price: 549 },
 };
+
+/* A day trek costs what its own page says (249 or 299 shekels). Every one of them used to be saved as 249. The label is a
+   fixed choice of the table and names a price, and an unknown one makes Airtable refuse the row, so it is left out for 299. */
+function packageOf(packageId, tripName) {
+  const pkg = packageId ? PACKAGE_MAP[packageId] : null;
+  if (!pkg || packageId !== 'day') return pkg || null;
+  const trek = ISRAEL_TRIPS.find(t => t.packageType === 'day' && t.name === tripName);
+  const price = Number(String(trek?.price || '').match(/₪(\d+)/)?.[1]) || pkg.price;
+  return price === pkg.price ? pkg : { price, label: '', name: `טרק יומי בארץ - ₪${price}` };
+}
 
 /* Field IDs in IsraelCustomers */
 const F = {
@@ -90,7 +101,7 @@ export default async function handler(req, res) {
   const cleanPhone    = normalizePhone(phone) || String(phone).trim().slice(0, 25);
   const cleanEmail    = email ? String(email).trim().slice(0, 255) : '';
   const cleanTripName = String(tripName || '').trim().slice(0, 200);
-  const pkg        = packageId ? PACKAGE_MAP[packageId] : null;
+  const pkg        = packageOf(packageId, cleanTripName);
   const totalPrice = pkg ? pkg.price * participantsCount : null;
 
   /* ── Build Airtable fields ── */
@@ -103,7 +114,7 @@ export default async function handler(req, res) {
   };
 
   if (cleanEmail)   fields[F.email]        = cleanEmail;
-  if (pkg)          fields[F.package]      = pkg.label;
+  if (pkg?.label)   fields[F.package]      = pkg.label;
   if (totalPrice)   fields[F.pricePaid]    = totalPrice;
   fields[F.participants] = participantsCount;
 
@@ -116,7 +127,7 @@ export default async function handler(req, res) {
     fields[F.tripDate] = tripDate;
   }
 
-  console.log('[israel-lead] Lead:', cleanTripName, '|', pkg?.label || 'no package');
+  console.log('[israel-lead] Lead:', cleanTripName, '|', pkg?.label || pkg?.name || 'no package');
 
   /* ── 1. Write to Airtable ── */
   let recordId = null;
@@ -154,7 +165,7 @@ export default async function handler(req, res) {
       subtitle: withFlag([cleanTripName, tripDate].filter(Boolean).map(escapeHtml).join(', '), 'Israel'),
       body: details([
         ['שם מלא', cleanName], ['טלפון', cleanPhone], ['מייל', cleanEmail], ['משתתפים', String(participantsCount)],
-        ['חבילה', pkg?.label], ['מחיר לאדם', pkg && participantsCount > 1 ? `₪${pkg.price}` : ''],
+        ['חבילה', pkg?.label || pkg?.name], ['מחיר לאדם', pkg && participantsCount > 1 ? `₪${pkg.price}` : ''],
         ['סה"כ לתשלום', totalPrice ? `₪${totalPrice}` : ''],
       ].filter(([, v]) => v).map(([label, v]) => [escapeHtml(label), escapeHtml(String(v))])),
     });

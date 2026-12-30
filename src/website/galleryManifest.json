@@ -917,6 +917,38 @@
    "h": 2133
   }
  ],
+ "jerusalem-hills": [
+  {
+   "src": "/images/gallery/jerusalem-hills/1.webp",
+   "thumb": "/images/gallery/jerusalem-hills/thumbs/1.webp",
+   "w": 1400,
+   "h": 934
+  },
+  {
+   "src": "/images/gallery/jerusalem-hills/2.webp",
+   "thumb": "/images/gallery/jerusalem-hills/thumbs/2.webp",
+   "w": 1400,
+   "h": 934
+  },
+  {
+   "src": "/images/gallery/jerusalem-hills/3.webp",
+   "thumb": "/images/gallery/jerusalem-hills/thumbs/3.webp",
+   "w": 1400,
+   "h": 934
+  },
+  {
+   "src": "/images/gallery/jerusalem-hills/4.webp",
+   "thumb": "/images/gallery/jerusalem-hills/thumbs/4.webp",
+   "w": 1400,
+   "h": 934
+  },
+  {
+   "src": "/images/gallery/jerusalem-hills/5.webp",
+   "thumb": "/images/gallery/jerusalem-hills/thumbs/5.webp",
+   "w": 1400,
+   "h": 933
+  }
+ ],
  "kazbek": [
   {
    "src": "/images/gallery/kazbek/1.webp",
@@ -1441,6 +1473,26 @@
    "thumb": "/images/gallery/mera-peak/thumbs/22.webp",
    "w": 1280,
    "h": 1600
+  }
+ ],
+ "meron": [
+  {
+   "src": "/images/gallery/meron/1.webp",
+   "thumb": "/images/gallery/meron/thumbs/1.webp",
+   "w": 1400,
+   "h": 1051
+  },
+  {
+   "src": "/images/gallery/meron/2.webp",
+   "thumb": "/images/gallery/meron/thumbs/2.webp",
+   "w": 1400,
+   "h": 788
+  },
+  {
+   "src": "/images/gallery/meron/3.webp",
+   "thumb": "/images/gallery/meron/thumbs/3.webp",
+   "w": 1400,
+   "h": 1050
   }
  ],
  "mestia-ushguli": [

@@ -19,4 +19,4 @@ export const ISRAEL_TREKS_LIVE = false;
  * (plus its SEO shell, for the WhatsApp link preview): the /israel listing, the
  * menu, the footer, the homepage and the sitemap stay hidden.
  */
-export const ISRAEL_DIRECT_LINK_SLUGS = ['ramim'];
+export const ISRAEL_DIRECT_LINK_SLUGS = ['ramim', 'meron', 'jerusalem-hills', 'hemar'];

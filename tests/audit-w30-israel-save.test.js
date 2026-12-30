@@ -45,6 +45,12 @@ describe('W30: the server says plainly whether the details were saved', () => {
     expect(r.status).toBe(200);
     expect(r.data).toEqual({ ok: true, id: 'recISR00000000001' });
   });
+  it('a trek of 299 is saved as 299, with no package label the table does not know (30 Dec 2026)', async () => {
+    const row = async o => { calls.length = 0; expect((await post({ ...SIGNUP, ...o })).status).toBe(200); return calls[0].body.fields; };
+    expect(await row({ tripName: 'נחל חימר', tripDate: '2027-02-13' })).toMatchObject({ fldaASxJJ6xBuiyja: 598, fldCrgHvTemf1ze4m: 2 });
+    expect(await row({ tripName: 'נחל חימר' })).not.toHaveProperty('fldQktU5Y8F420QRe');
+    expect(await row({ tripName: 'הר מירון' })).toMatchObject({ fldaASxJJ6xBuiyja: 498, fldQktU5Y8F420QRe: 'טרק יומי בארץ - ₪249' });
+  });
   it('Airtable refused the record: not ok, and nothing claims success', async () => {
     answer = () => new Response(JSON.stringify({ error: { type: 'UNKNOWN_FIELD_NAME' } }), { status: 422 });
     const r = await post(SIGNUP);
