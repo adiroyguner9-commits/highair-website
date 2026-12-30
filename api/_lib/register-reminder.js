@@ -16,7 +16,7 @@
  * also what keeps the Customers table from being read on every tick.
  */
 import { isEmailOnlyLead, isEnglishLead } from './lead-channel.js';
-import { inLeadWindow, onOwnClock, msgRegisterReminderEn } from './lead-en.js';
+import { mayWriteNow, msgRegisterReminderEn } from './lead-en.js';
 import { hiHe } from './name.js';
 import { tripKey } from './active-lead.js';
 import { sendWhatsAppVerified } from './followup.js';
@@ -104,7 +104,7 @@ export async function runRegisterReminder({ queryLeads, patchLead, base, token, 
     /* A card touched in the last hour waits: someone is working on it, or a send has
        just failed and is not retried every five minutes. */
     if (nowMs - (Date.parse(f['Last Modified']) || 0) < HOUR) return false;
-    return onOwnClock(f) ? inLeadWindow(f.Phone) : israelDay;
+    return mayWriteNow(f, israelDay);
   });
   if (!due.length) return out;
 

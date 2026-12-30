@@ -16,7 +16,7 @@ import { hookAllowed } from './_lib/hook-auth.js';
 import { fetchActiveLead } from './_lib/active-lead.js';
 import { messagingPaused, whatsappVerdict, isEnglishLead, CHANNEL_FIELDS } from './_lib/lead-channel.js';
 import { msgRescheduleEn } from './_lib/lead-en.js';
-import { theirWhen } from './_lib/us-clock.js';
+import { theirWhen, clockOf } from './_lib/us-clock.js';
 const HE_DAYS   = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
 function formatDateHe(dateStr) {
   const d = new Date(dateStr + 'T12:00:00');
@@ -32,7 +32,7 @@ function toIntlIL(raw) {
   return d;
 }
 
-/** The call has moved, in Hebrew. `phone`: a number of the USA or Canada reads its own day and hour. */
+/** The call has moved, in Hebrew. `phone`: a number of the USA or Canada, or a place there (clockOf), reads its own day and hour. */
 export function msgReschedule(name, expedition, date, time, phone = '') {
   const at = theirWhen(phone, date, time);
   return `${hiHe(name)} 🙂\n\n`
@@ -79,18 +79,20 @@ export default async function handler(req, res) {
   /* The channel rule every automatic WhatsApp asks (./_lib/lead-channel.js): a
      lead from the foreign sites is written to by email only, and the pause
      switch silences this notice like the rest. It asked neither (11 Nov 2026). */
+  let clock = phone;     // whose clock the hour is said on (./_lib/us-clock.js)
   let english = false;   // the English site's lead reads it in English (17 Nov 2026)
   {
     const [lead, paused] = await Promise.all([
-      fetchActiveLead({ base: BASE, token: TOKEN, phone, fields: CHANNEL_FIELDS }),
+      fetchActiveLead({ base: BASE, token: TOKEN, phone, fields: ['Time Zone', ...CHANNEL_FIELDS] }),
       messagingPaused({ base: BASE, token: TOKEN }),
     ]);
     const verdict = whatsappVerdict({ lead: lead?.fields || null, paused });
     if (!verdict.send) return res.status(200).json({ skipped: verdict.why === 'foreign' ? 'lead from abroad: email only' : 'messaging is paused' });
     english = isEnglishLead(lead?.fields || {});
+    clock = clockOf(phone, lead?.fields?.['Time Zone']);
   }
 
-  const msg = english ? msgRescheduleEn(name, expedition, date, time, phone) : msgReschedule(name, expedition, date, time, phone);
+  const msg = english ? msgRescheduleEn(name, expedition, date, time, clock) : msgReschedule(name, expedition, date, time, clock);
 
   try {
     const r = await greenFetch('sendMessage', {

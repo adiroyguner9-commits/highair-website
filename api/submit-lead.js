@@ -23,6 +23,7 @@ import { emailShell, p, heading, details } from './_lib/email-shell.js';
 import { withFlag } from './_lib/dest-flag.js';
 import { israelStamp, dmy as dayFirst } from './_lib/iltime.js';
 import { sentFrom, sentFromText } from './_lib/sent-from.js';
+import { deviceZone } from './_lib/us-clock.js';
 
 /* The Attribution line that lets the Lead Center send this lead's closing to PostHog (api of the
    webapp: api/_lib/posthog-closings.js reads the same words). */
@@ -232,6 +233,11 @@ export default async function handler(req, res) {
   const from = sentFrom(req, sanitised['Source']);
   if (from) airtableFields['Sent From'] = sentFromText(from);
 
+  /* The clock of the device the form was filled on: whose hours a call is offered in and a message goes out by, for a
+     lead in the USA or Canada (./_lib/us-clock.js; owner, 31 Dec 2026). Checked and written by the server. */
+  const timeZone = deviceZone(req.body?.timeZone);
+  if (timeZone) airtableFields['Time Zone'] = timeZone;
+
   console.log('[submit-lead] Lead:', sanitised['Expedition'] || sanitised['Source']);
 
   const LEADS_URL = `https://api.airtable.com/v0/${BASE}/${encodeURIComponent('Website Leads')}`;
@@ -297,6 +303,7 @@ export default async function handler(req, res) {
               ...(a.posthog === true && !hasPostHogLine(rec.fields?.Attribution)
                 ? { Attribution: [rec.fields?.Attribution, POSTHOG_LINE].filter(Boolean).join('\n').slice(0, 2000) } : {}),
               ...(from ? { 'Sent From': sentFromText(from) } : {}),
+              ...(timeZone ? { 'Time Zone': timeZone } : {}),
             } }),
             signal: AbortSignal.timeout(3500),
           });

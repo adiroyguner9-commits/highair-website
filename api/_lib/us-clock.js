@@ -4,8 +4,11 @@
    Until then all of +1 was New York and every hour was said in Israel time. On 27 Dec a lead from Atlanta was
    booked for 10:30, which was 03:30 at home; on 30 Dec one from California got an automatic message at 07:00.
 
-   The zone comes from the area code. It says where the number was opened, not where the person is today, so an
-   hour is always said with the name of its clock, and with the Israel hour next to it when a call is set.
+   Whose clock (owner, 31 Dec 2026): first the clock of the device the form on the site was filled on, kept on the
+   card in {Time Zone}. It knows an Israeli who lives in New York with a 050 number, and an American number whose
+   owner is in Tel Aviv. With none (WhatsApp, a card made by hand, an older one), the area code of the number. That
+   says where the number was opened, not where the person is today, so an hour is always said with the name of its
+   clock, and with the Israel hour next to it when a call is set.
 
    THE SAME FILE, byte for byte, in the two repos: the app's src/data/usClock.js and the website's
    api/_lib/us-clock.js (the app's tests/drift.test.js). Every other country stays on Israel's clock
@@ -48,9 +51,53 @@ const ZONES = [
 ];
 const BY_AREA = new Map(ZONES.flatMap(([zone, , , codes]) => codes.split(' ').map(c => [c, zone])));
 
-/** The lead's zone for a number of the USA or Canada (+1 212…, 001212…, 1212…), '' for any other. */
-export function usZone(phone) {
-  let d = String(phone || '').replace(/\D/g, '');
+/* ── The clock of the device ───────────────────────────────────────────────────
+   The names a device in the USA or Canada can give, by the clock above that keeps the same hour (a village or two in
+   the north and the Aleutians differ by an hour for part of the year). America/… is also Mexico and the south, so
+   only what is listed counts. */
+const PLACES = new Map([
+  ['America/New_York', 'America/Detroit America/Louisville America/Kentucky/Louisville America/Kentucky/Monticello America/Fort_Wayne America/Indianapolis America/Indiana/Indianapolis America/Indiana/Marengo America/Indiana/Petersburg America/Indiana/Vevay America/Indiana/Vincennes America/Indiana/Winamac US/Eastern US/Michigan US/East-Indiana'],
+  ['America/Chicago', 'America/Menominee America/Indiana/Knox America/Knox_IN America/Indiana/Tell_City America/North_Dakota/Beulah America/North_Dakota/Center America/North_Dakota/New_Salem US/Central US/Indiana-Starke'],
+  ['America/Denver', 'America/Boise America/Shiprock US/Mountain'],
+  ['America/Phoenix', 'US/Arizona'],
+  ['America/Los_Angeles', 'US/Pacific'],
+  ['America/Anchorage', 'America/Juneau America/Metlakatla America/Nome America/Sitka America/Yakutat US/Alaska'],
+  ['Pacific/Honolulu', 'Pacific/Johnston America/Adak America/Atka US/Hawaii US/Aleutian'],
+  ['America/Puerto_Rico', 'America/St_Thomas America/Virgin'],
+  ['America/Toronto', 'America/Montreal America/Nipigon America/Thunder_Bay America/Iqaluit America/Pangnirtung America/Atikokan America/Coral_Harbour Canada/Eastern'],
+  ['America/Winnipeg', 'America/Rainy_River America/Rankin_Inlet America/Resolute Canada/Central'],
+  ['America/Regina', 'America/Swift_Current Canada/Saskatchewan'],
+  ['America/Edmonton', 'America/Cambridge_Bay America/Inuvik America/Yellowknife Canada/Mountain'],
+  ['America/Vancouver', 'America/Creston America/Dawson America/Dawson_Creek America/Fort_Nelson America/Whitehorse Canada/Pacific Canada/Yukon'],
+  ['America/Halifax', 'America/Blanc-Sablon America/Glace_Bay America/Goose_Bay America/Moncton Canada/Atlantic'],
+  ['America/St_Johns', 'Canada/Newfoundland'],
+].flatMap(([zone, names]) => [zone, ...names.split(' ')].map(n => [n, zone])));
+
+const isPlace = who => /^[A-Za-z]+\//.test(String(who || ''));
+/** What the browser said about its clock, when it is a real place: "America/New_York". '' for anything else: UTC, and
+    Reykjavik, which is what a browser that hides its owner answers. */
+export function deviceZone(raw) {
+  const name = String(raw || '').trim();
+  if (!/^(Africa|America|Antarctica|Arctic|Asia|Atlantic|Australia|Canada|Europe|Indian|Pacific|US)\/[A-Za-z0-9_+/-]{2,40}$/.test(name) || name === 'Atlantic/Reykjavik') return '';
+  try { new Intl.DateTimeFormat('en-GB', { timeZone: name }); } catch { return ''; }
+  return name === 'Asia/Tel_Aviv' ? ISRAEL : name;
+}
+/** Whose clock a lead goes by: the device's, when it is in the USA or Canada, or when the number is and the device is
+    not. In every other case the number, as it always was. What comes back goes wherever a phone went for its clock. */
+export function clockOf(phone, device) {
+  const place = deviceZone(device);
+  return place && (usZone(place) || usZone(phone)) ? place : String(phone || '');
+}
+/** An Israeli number, however it is written. */
+export const israeliNumber = phone => { const d = String(phone || '').replace(/\D/g, ''); return /^(972|0(?!0)|00972)/.test(d) || (d.length === 9 && d[0] === '5'); };
+/** Not on Israel's clock, by the place or by the number. */
+export const isAbroad = who => (isPlace(who) ? who !== ISRAEL : !israeliNumber(who));
+
+/** The lead's zone in the USA or Canada, '' for anywhere else. `who`: a number (+1 212…, 001212…, 1212…) or a place
+    (clockOf). */
+export function usZone(who) {
+  if (isPlace(who)) return PLACES.get(who) || '';
+  let d = String(who || '').replace(/\D/g, '');
   if (d.startsWith('00')) d = d.slice(2);
   return d.length === 11 && d[0] === '1' ? BY_AREA.get(d.slice(1, 4)) || 'America/New_York' : '';
 }
@@ -99,10 +146,10 @@ export function callHours(zone, date) {
   return { date: good[0].date, from: good[0].time, to: hm(mins(good[good.length - 1].time) + 30) };
 }
 
-/** A booked call as its customer reads it: { date, time }, the hour with the name of its clock. A number that is not
-    of the USA or Canada keeps Israel's hour, and in English is told that it is Israel's. */
-export function theirWhen(phone, date, time, lang = 'he') {
-  const zone = usZone(phone), he = lang === 'he';
+/** A booked call as its customer reads it: { date, time }, the hour with the name of its clock. Anyone who is not in
+    the USA or Canada keeps Israel's hour, and in English is told that it is Israel's. `who`: a number or clockOf(). */
+export function theirWhen(who, date, time, lang = 'he') {
+  const zone = usZone(who), he = lang === 'he';
   if (!zone) return { date, time: he ? time : `${time} (Israel time)` };
   const t = toTheirs(zone, date, time);
   return { date: t.date, time: he ? `${t.time} ${clockName(zone)} (${time} בישראל)` : `${t.time} ${clockName(zone, 'en')} (${time} in Israel)` };

@@ -31,7 +31,7 @@ import { sendBackupAlert } from './_lib/backup-alert.js';   // a safety-net send
 import { destInfo, tripIcon } from './_lib/dest.js';   // single source of truth for destination → Hebrew name + slug
 import { tripKey } from './_lib/active-lead.js';   // same-trip test — a call booked for a DIFFERENT destination must not suppress this enquiry's link
 import { isEmailOnlyLead, isEnglishLead, NOT_EMAIL_ONLY_FORMULA } from './_lib/lead-channel.js';   // German/Spanish site: email only; English site: WhatsApp in English
-import { msgNudgeEn, msgNudge2En, followUpTextEn, inLeadWindow, minutesIn, onOwnClock, OWN_CLOCK_FORMULA } from './_lib/lead-en.js';
+import { msgNudgeEn, msgNudge2En, followUpTextEn, minutesIn, clockOfLead, mayWriteNow, OWN_CLOCK_FORMULA } from './_lib/lead-en.js';
 import { usZone } from './_lib/us-clock.js';
 import { hiHe } from './_lib/name.js';  // friendly WhatsApp greeting — first name only
 import { followUpText, futureDepartureEvents, readSeats, tripHasDeparture } from './_lib/followup.js';   // shared with the manual "send now" button
@@ -114,7 +114,7 @@ export function msgNudge(name, expedition, code) {
 }
 /* ── Nudge 2 (owner, Jul 26 2026): still hasn't booked 24h after submitting ──
    A soft "when suits you?" that invites a reply instead of a link. Greeting
-   adapts to the Israel clock (their own, for a number of the USA or Canada) so "צהריים טובים" can never land at 3am — and the
+   adapts to the Israel clock (their own, in the USA or Canada) so "צהריים טובים" can never land at 3am — and the
    send itself is held to 09:00-20:00 (inSendWindow; the 24-96h window lets it wait). */
 function greetHe(phone, now) {
   const h = Math.floor(minutesIn(usZone(phone) || 'Asia/Jerusalem', now) / 60);
@@ -435,7 +435,7 @@ export default async function handler(req, res) {
         const english = isEnglishLead(f);
         const ageH = (nowMs - enquiryMs(f)) / 3600000;
         if (!(ageH >= 24)) continue;                     // wait the full day
-        if (onOwnClock(f) ? !inLeadWindow(f.Phone) : ilNight2) { result.nudge2HeldForNight = (result.nudge2HeldForNight || 0) + 1; continue; }
+        if (!mayWriteNow(f, !ilNight2)) { result.nudge2HeldForNight = (result.nudge2HeldForNight || 0) + 1; continue; }
         if (await hasAppointment(f.Phone, f.Expedition)) {
           await patchLead(rec.id, { 'Nudge 2 Sent': true, 'Stage': 'Call Scheduled' });
           continue;                                      // healing a stage costs nobody a message
@@ -446,7 +446,7 @@ export default async function handler(req, res) {
         n2ThisRun++;
         const claim = await patchLead(rec.id, { 'Nudge 2 Sent': true });   // claim FIRST
         if (!claim.ok) { result.errors.push('nudge2 claim failed ' + rec.id); continue; }
-        const sent = await sendWA(f.Phone, english ? msgNudge2En(f.Name, f.Expedition, f.Phone) : msgNudge2(f.Name, f.Expedition, f.Phone), { kind: 'nudge_2', leadId: rec.id });
+        const sent = await sendWA(f.Phone, english ? msgNudge2En(f.Name, f.Expedition, clockOfLead(f)) : msgNudge2(f.Name, f.Expedition, clockOfLead(f)), { kind: 'nudge_2', leadId: rec.id });
         if (sent.ok) { result.nudge2++; continue; }
         await patchLead(rec.id, { 'Nudge 2 Sent': false });   // release — next run retries
         result.nudge2Failed++;
@@ -563,7 +563,7 @@ export default async function handler(req, res) {
       const f = rec.fields || {};
       if (isEmailOnlyLead(f)) continue;                // email only (lead-channel.js)
       const english = isEnglishLead(f);
-      if (onOwnClock(f) ? !inLeadWindow(f.Phone) : night) continue;   // its own night, or Israel's
+      if (!mayWriteNow(f, !night)) continue;   // its own night, or Israel's
       if (!followUpDue(f, nowMs)) continue;            // four days after the LAST call, and not while a call is ahead
       if (!f.Phone) { result.followUpNoPhone++; continue; }   // nothing to send to — never tick "Sent"
       const ahead = await departuresAhead();

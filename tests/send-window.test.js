@@ -31,9 +31,9 @@ describe('the window', () => {
     /* Israel's night holds the Hebrew leads; an English lead keeps its own hours (17 Nov 2026,
        tests/english-site-flow.test.js), and so does a number of the USA or Canada (tests/us-clock.test.js). */
     expect(src).toContain('const ilNight2 = !inSendWindow();');
-    expect(src).toContain("if (onOwnClock(f) ? !inLeadWindow(f.Phone) : ilNight2)");
+    expect(src).toContain("if (!mayWriteNow(f, !ilNight2)) {");
     expect(src).toContain('const night = !weekend && !inSendWindow();');
-    expect(src).toContain("if (onOwnClock(f) ? !inLeadWindow(f.Phone) : night) continue;");
+    expect(src).toContain("if (!mayWriteNow(f, !night)) continue;");
     expect(src).not.toMatch(/hourIL\s*<\s*21|09:00-21:00/);
   });
 });

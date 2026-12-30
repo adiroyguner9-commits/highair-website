@@ -12,12 +12,13 @@ process.env.GREENAPI_INSTANCE = '7100000000';
 process.env.GREENAPI_TOKEN = 'green';
 process.env.RESEND_API_KEY = 're_test';
 
-const { usZone, clockName, toTheirs, toIsrael, goodHours, callHours, theirWhen } = await import('../api/_lib/us-clock.js');
-const { leadTimeZone, inLeadWindow, onOwnClock, msgBookedEn, msgReminderEn, msgRescheduleEn } = await import('../api/_lib/lead-en.js');
+const { usZone, clockName, toTheirs, toIsrael, goodHours, callHours, theirWhen, deviceZone, clockOf, israeliNumber, isAbroad } = await import('../api/_lib/us-clock.js');
+const { leadTimeZone, inLeadWindow, onOwnClock, mayWriteNow, clockOfLead, msgBookedEn, msgReminderEn, msgRescheduleEn } = await import('../api/_lib/lead-en.js');
 const { default: slots } = await import('../api/slots.js');
 const { default: bookSlot, msgBooked } = await import('../api/book-slot.js');
 const { default: sendReminders, eveReminder, msgReminder } = await import('../api/send-reminders.js');
-const { msgReschedule } = await import('../api/notify-reschedule.js');
+const { default: notifyReschedule, msgReschedule } = await import('../api/notify-reschedule.js');
+const { default: submitLead } = await import('../api/submit-lead.js');
 const { default: leadMessaging, msgNudge2 } = await import('../api/lead-messaging.js');
 
 const NY = '+12125550123', CHICAGO = '+13125550123', LA = '+16505550123', IL = '+972501234567', UK = '+447700900123';
@@ -149,7 +150,139 @@ describe('the calendar', () => {
   });
 });
 
+/* Owner, 31 Dec 2026: first the clock of the device the form was filled on, the number only when there is none. */
+const HOME = 'America/New_York', ISRAEL = 'Asia/Jerusalem';
+describe('the clock of the device', () => {
+  it('only a real place counts', () => {
+    expect(deviceZone(' America/New_York ')).toBe(HOME);
+    expect(deviceZone('Asia/Tel_Aviv')).toBe(ISRAEL);
+    for (const v of ['UTC', 'Etc/GMT+5', 'EST', 'Atlantic/Reykjavik', 'America/Nowhere', 'America/New_York"),1', '<b>', '', null, undefined, {}, 5]) expect(deviceZone(v), String(v)).toBe('');
+  });
+  it('every name a device in the USA or Canada gives keeps the hour of the clock we call it by', () => {
+    const src = readFileSync('api/_lib/us-clock.js', 'utf8');
+    const names = [...src.matchAll(/^ {2}\['([A-Za-z/_]+)', '((?:America|US|Canada|Pacific)\/[^']+)'\]/gm)].flatMap(m => m[2].split(' ').map(n => [m[1], n]));
+    expect(names.length).toBeGreaterThan(60);
+    const hour = (zone, at) => new Intl.DateTimeFormat('en-GB', { timeZone: zone, dateStyle: 'short', timeStyle: 'short' }).format(new Date(at));
+    const apart = new Set();
+    for (const [ours, name] of names) {
+      expect(usZone(name), name).toBe(ours);
+      for (const at of ['2027-01-15T12:00:00Z', '2027-07-15T12:00:00Z']) if (hour(ours, at) !== hour(name, at)) apart.add(name);
+    }
+    expect([...apart].sort()).toEqual(['America/Adak', 'America/Atikokan', 'America/Atka', 'America/Blanc-Sablon', 'America/Coral_Harbour', 'America/Creston', 'America/Dawson', 'America/Dawson_Creek', 'America/Fort_Nelson', 'America/Whitehorse', 'Canada/Yukon', 'US/Aleutian']);
+    for (const z of ['America/Sao_Paulo', 'America/Mexico_City', 'America/Bogota', 'Europe/London', ISRAEL]) expect(usZone(z), z).toBe('');
+  });
+  it('the device comes before the number, wherever one of them is in the USA', () => {
+    expect(usZone(clockOf(IL, HOME))).toBe(HOME);                       // an Israeli in New York
+    expect(usZone(clockOf(LA, HOME))).toBe(HOME);                       // a Californian number there
+    expect(clockOf(NY, ISRAEL)).toBe(ISRAEL);                           // an American number in Tel Aviv
+    expect(usZone(clockOf(NY, ISRAEL))).toBe('');
+    expect(usZone(clockOf(NY, 'UTC'))).toBe(HOME);                      // it said nothing: the number
+    expect(usZone(clockOf(NY, ''))).toBe(HOME);
+    expect([clockOf(IL, ISRAEL), clockOf(IL, 'Europe/Berlin'), clockOf(UK, ISRAEL), clockOf(IL)]).toEqual([IL, IL, UK, IL]);   // the rest is as it was
+  });
+  it('who is on Israel\'s clock', () => {
+    for (const p of [IL, '972501234567', '0501234567', '501234567', '00972501234567', '03-1234567']) expect([israeliNumber(p), isAbroad(p)], p).toEqual([true, false]);
+    for (const p of [NY, UK, '0016505550123', '447700900123']) expect([israeliNumber(p), isAbroad(p)], p).toEqual([false, true]);
+    expect([isAbroad(ISRAEL), isAbroad(HOME), isAbroad('Europe/London')]).toEqual([false, true, true]);
+    expect(leadTimeZone(ISRAEL)).toBe(ISRAEL);
+    expect(leadTimeZone('US/Pacific')).toBe('America/Los_Angeles');
+    expect(leadTimeZone('Europe/London')).toBe('Europe/London');
+  });
+
+  describe('the form keeps it', () => {
+    const send = (timeZone, more = {}) => run(submitLead, { body: { fields: { Name: 'דנה כהן', Phone: '050-1234567', Expedition: 'Kilimanjaro', Source: 'Expedition Page', ...more }, timeZone } });
+    const saved = method => calls.find(c => table(c.u) === 'Website Leads' && c.method === method)?.body.fields;
+    it('on a new card', async () => {
+      await send(HOME);
+      expect(saved('POST')).toMatchObject({ 'Time Zone': HOME, Stage: 'New Lead' });
+    });
+    it('and on the card they already have', async () => {
+      answer = u => (table(u) === 'Website Leads' ? { records: [{ id: 'recLEAD0000000001', fields: { Name: 'דנה כהן', Phone: IL, Stage: 'New Lead', Expedition: 'Kilimanjaro', 'Time Zone': ISRAEL } }] } : { records: [] });
+      await send(HOME);
+      expect(saved('POST')).toBeUndefined();
+      expect(saved('PATCH')).toMatchObject({ 'Time Zone': HOME });
+    });
+    it('not when the device said nothing, and never from the fields of the form', async () => {
+      await send('UTC', { 'Time Zone': 'made up' });
+      expect(saved('POST')).not.toHaveProperty('Time Zone');
+    });
+    it('every form sends it: they all send getAttribution()', () => {
+      expect(readFileSync('src/utils/attribution.js', 'utf8')).toContain('timeZone: deviceTimeZone(),');
+      for (const f of ['ExpeditionDetail', 'CTASection', 'ContactPage', 'TrekMatchPage', 'WaitlistDialog']) expect(readFileSync(`src/components/web_v2/${f}.jsx`, 'utf8'), f).toContain('...getAttribution()');
+    });
+  });
+
+  describe('the calendar and the booking', () => {
+    beforeEach(() => vi.setSystemTime(new Date('2027-01-03T08:00:00Z')));
+    const card = (Phone, zone) => u => (table(u) === 'Website Leads' ? { records: [{ id: 'recLEAD0000000001', fields: { Name: 'דנה כהן', Phone, Stage: 'New Lead', Expedition: 'Kazbek', 'Time Zone': zone } }] } : { records: [] });
+    const ask = async (body) => (await run(slots, { body: { date: DAY, expedition: 'Kazbek', ...body } })).data;
+    it('an Israeli in New York is offered our afternoon', async () => {
+      const d = await ask({ phone: IL, tz: HOME });
+      expect(d.slots[0]).toBe('15:00');
+      expect(d.theirs['16:30'].time).toBe('09:30');
+    });
+    it('an American number in Tel Aviv sees the hours everybody sees', async () => {
+      expect(await ask({ phone: NY, tz: ISRAEL })).toEqual({ slots: GRID });
+    });
+    it('a link that says nothing about its device goes by the card', async () => {
+      answer = card(IL, HOME);
+      expect((await ask({ lead: 'abc234' })).clock.he).toBe('שעון ניו יורק');
+      expect(await ask({ lead: 'abc234', tz: ISRAEL })).toEqual({ slots: GRID });    // and they are home again
+    });
+    it('the booking: said on their clock, kept on the call and on the card', async () => {
+      answer = (u, m) => (table(u) === 'Appointments' && m === 'POST' ? { id: 'recAPPT0000000001', fields: {} } : card(IL, '')(u));
+      await run(bookSlot, { body: { date: DAY, time: '16:30', name: 'דנה כהן', phone: IL, expedition: 'Kazbek', tz: HOME }, headers: { origin: 'https://www.highair-expeditions.com' } });
+      expect(green()[0].body.message).toContain('09:30 שעון ניו יורק (16:30 בישראל)');
+      const patches = calls.filter(c => c.method === 'PATCH');
+      expect(patches.find(c => table(c.u) === 'Appointments').body.fields['Time Zone']).toBe(HOME);
+      expect(patches.find(c => table(c.u) === 'Website Leads').body.fields).toMatchObject({ Stage: 'Call Scheduled', 'Time Zone': HOME });
+    });
+    it('an agent books from Israel: the card\'s clock, never the agent\'s', async () => {
+      answer = (u, m) => (table(u) === 'Appointments' && m === 'POST' ? { id: 'recAPPT0000000001', fields: {} } : card(IL, HOME)(u));
+      await run(bookSlot, { body: { date: DAY, time: '16:30', name: 'דנה כהן', phone: IL, expedition: 'Kazbek', staff: true, tz: ISRAEL }, headers: { origin: 'https://www.highair-expeditions.com', 'x-hook-key': 'hook' } });
+      expect(green()[0].body.message).toContain('09:30 שעון ניו יורק (16:30 בישראל)');
+      const patches = calls.filter(c => c.method === 'PATCH');
+      expect(patches.find(c => table(c.u) === 'Appointments').body.fields['Time Zone']).toBe(HOME);
+      expect(patches.find(c => table(c.u) === 'Website Leads').body.fields).not.toHaveProperty('Time Zone');
+    });
+    it('a moved call is said on the same clock', async () => {
+      answer = u => (table(u) === 'Appointments' ? { records: [{ id: 'recAPPT0000000001', fields: { Phone: IL } }] } : card(IL, HOME)(u));
+      await run(notifyReschedule, { body: { phone: IL, name: 'דנה', expedition: 'Kazbek', date: DAY, time: '17:00' }, headers: { 'x-hook-key': 'hook' } });
+      expect(green()[0].body.message).toContain('10:00 שעון ניו יורק (17:00 בישראל)');
+    });
+  });
+
+  it('an Israeli number that was there is written to only when the hour is fine in both', () => {
+    const f = { Phone: IL, 'Time Zone': HOME }, at = s => new Date(s);
+    expect([onOwnClock(f), clockOfLead(f)]).toEqual([true, HOME]);
+    expect(mayWriteNow(f, true, at('2027-01-04T12:00:00Z'))).toBe(false);    // 14:00 here, seven there
+    expect(mayWriteNow(f, true, at('2027-01-04T15:00:00Z'))).toBe(true);     // 17:00 and 10:00
+    expect(mayWriteNow(f, false, at('2027-01-04T20:00:00Z'))).toBe(false);   // 22:00 here: they may be home
+    expect(mayWriteNow({ Phone: NY }, false, at('2027-01-04T20:00:00Z'))).toBe(true);
+    expect(mayWriteNow({ Phone: NY, 'Time Zone': ISRAEL }, true, at('2027-01-04T08:00:00Z'))).toBe(true);    // an American number in Tel Aviv: like an Israeli
+    expect(mayWriteNow({ Phone: NY, 'Time Zone': ISRAEL }, false, at('2027-01-04T20:00:00Z'))).toBe(false);
+  });
+});
+
 describe('the reminder', () => {
+  it('an Israeli number that was in New York: seven to nine in the evening before, here', () => {
+    const at = now => eveReminder({ phone: IL, device: HOME, date: DAY, time: '16:30', createdTime: '2027-01-01T10:00:00Z', now: new Date(now) });
+    expect(at('2027-01-03T17:05:00Z')).toBe(true);                   // 19:05 here, 12:05 there
+    expect(at('2027-01-03T16:50:00Z')).toBe(false);
+    expect(at('2027-01-03T19:05:00Z')).toBe(false);
+    expect(at('2027-01-03T23:05:00Z')).toBe(false);                  // 18:05 there is one in the morning here
+    expect(eveReminder({ phone: NY, device: ISRAEL, date: DAY, time: '16:30', now: new Date('2027-01-03T17:05:00Z') })).toBe(null);
+  });
+  it('a whole run that evening reaches tomorrow\'s call, once, and no other of tomorrow', async () => {
+    const row = (id, phone, zone) => ({ id, createdTime: '2027-01-01T10:00:00Z', fields: { Name: 'דנה', Phone: phone, Date: DAY, Time: '16:30', Expedition: 'Kazbek', 'Time Zone': zone } });
+    let asked = '';
+    answer = u => { if (table(u) !== 'Appointments') return { records: [] }; if (u.includes('filterByFormula')) asked = decodeURIComponent(u); return { records: [row('recIL00000000001', IL, HOME), row('recIL00000000002', '+972501234568', ISRAEL), row('recNY00000000001', NY, HOME)] }; };
+    vi.setSystemTime(new Date('2027-01-03T17:15:00Z'));
+    await run(sendReminders, { method: 'GET', headers: { authorization: 'Bearer cron' } });
+    expect(asked).toContain('OR(DATESTR({Date})="2027-01-03",AND(DATESTR({Date})="2027-01-04",{Time Zone}!=""))');
+    expect(green().map(c => c.body.chatId)).toEqual(['972501234567@c.us']);
+    expect(green()[0].body.message).toContain('מחר בשעה 09:30 שעון ניו יורק (16:30 בישראל)');
+  });
   const eve = (time, now, more = {}) => eveReminder({ phone: NY, date: DAY, time, createdTime: '2027-01-01T10:00:00Z', now: new Date(now), ...more });
   it('a call before ten in their morning: the evening before, 18:00 to 20:00 there', () => {
     expect(eve('16:30', '2027-01-03T23:05:00Z')).toBe(true);        // 18:05 in New York

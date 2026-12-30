@@ -155,17 +155,18 @@ export async function cardsOnPhone({ base, token, phone, fields = [] }) {
   } catch { return []; }
 }
 
-/** The phone behind a personal booking link: a Book Code, or the older record id. '' when there is no such card. */
-export async function phoneOfLead({ base, token, lead }) {
+/** The phone and the clock ({Time Zone}) behind a personal booking link: a Book Code, or the older record id. {} when
+    there is no such card. */
+export async function leadOnLink({ base, token, lead }) {
   const tok = String(lead || '').trim(), H = { headers: { Authorization: `Bearer ${token}` } };
   const table = `https://api.airtable.com/v0/${base}/${encodeURIComponent('Website Leads')}`;
   if (/^rec[A-Za-z0-9]{14}$/.test(tok)) {
     const r = await fetch(`${table}/${tok}`, H);   // no fields[]: 422 on this endpoint
-    return r.ok ? (await r.json()).fields?.Phone || '' : '';
+    return (r.ok && (await r.json()).fields) || {};
   }
-  if (!/^[a-z0-9]{4,12}$/.test(tok)) return '';
-  const r = await fetch(`${table}?filterByFormula=${encodeURIComponent(`{Book Code}="${tok}"`)}&maxRecords=1&fields[]=Phone`, H);
-  return r.ok ? (await r.json()).records?.[0]?.fields?.Phone || '' : '';
+  if (!/^[a-z0-9]{4,12}$/.test(tok)) return {};
+  const r = await fetch(`${table}?filterByFormula=${encodeURIComponent(`{Book Code}="${tok}"`)}&maxRecords=1&fields[]=Phone&fields[]=${encodeURIComponent('Time Zone')}`, H);
+  return (r.ok && (await r.json()).records?.[0]?.fields) || {};
 }
 
 /* ── The agent a booking customer already belongs to ───────────────────────
@@ -184,7 +185,7 @@ export async function phoneOfLead({ base, token, lead }) {
 export async function bookingAgent({ base, token, lead = '', phone = '' }) {
   let ph = String(phone || '');
   if (!last9(ph) && lead) {
-    try { ph = await phoneOfLead({ base, token, lead }); } catch { return ''; }
+    try { ph = (await leadOnLink({ base, token, lead })).Phone || ''; } catch { return ''; }
   }
   const cards = await cardsOnPhone({ base, token, phone: ph });
   const rec = pickActive(cards);

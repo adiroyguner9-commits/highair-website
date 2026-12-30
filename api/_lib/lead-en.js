@@ -15,7 +15,7 @@ import { firstName } from './name.js';
 import { monthsEn } from './travel-month.js';
 import { DATES_NAMED, MONTHS_NAMED, dmy, followUpPlan } from './followup.js';
 import { israelNow } from './iltime.js';
-import { usZone, theirWhen } from './us-clock.js';
+import { usZone, deviceZone, clockOf, israeliNumber, theirWhen } from './us-clock.js';
 import { isEnglishLead, ENGLISH_LEAD_AGENT } from './lead-channel.js';   // who is an English lead: one rule, there
 export { isEnglishLead, ENGLISH_LEAD_AGENT };
 
@@ -43,11 +43,12 @@ const TZ_BY_CODE = [
   ['974', 'Asia/Qatar'], ['966', 'Asia/Riyadh'], ['962', 'Asia/Amman'], ['995', 'Asia/Tbilisi'],
 ].sort((a, b) => b[0].length - a[0].length);
 
-/** The lead's time zone from an international phone (+44 7…, 0044…, 447…). Israeli and unknown: Israel. */
-export function leadTimeZone(phone) {
-  const us = usZone(phone);
+/** The lead's time zone from an international phone (+44 7…, 0044…, 447…), or from clockOf(). Israeli and unknown: Israel. */
+export function leadTimeZone(who) {
+  const us = usZone(who);
   if (us) return us;
-  let d = String(phone || '').replace(/\D/g, '');
+  if (deviceZone(who)) return deviceZone(who);
+  let d = String(who || '').replace(/\D/g, '');
   if (d.startsWith('00')) d = d.slice(2);
   if (!d || d.startsWith('0') || (d.length === 9 && d.startsWith('5'))) return 'Asia/Jerusalem';
   const hit = TZ_BY_CODE.find(([code]) => d.startsWith(code));
@@ -67,9 +68,20 @@ export function inLeadWindow(phone, now = new Date(), from = 9 * 60, until = 20 
   return m >= from && m < until;
 }
 
+/** The clock of a lead card: its {Time Zone}, or its number (./us-clock.js clockOf). */
+export const clockOfLead = f => clockOf(f?.Phone, f?.['Time Zone']);
+
 /** Whose own clock decides when a message we start may go: the English site's leads (owner, 17 Nov 2026), and every
-    lead on a number of the USA or Canada, whatever their language (owner, 30 Dec 2026). The rest go by Israel's. */
-export const onOwnClock = f => isEnglishLead(f) || !!usZone(f?.Phone);
+    lead in the USA or Canada, whatever their language (owner, 30 Dec 2026). The rest go by Israel's. */
+export const onOwnClock = f => isEnglishLead(f) || !!usZone(clockOfLead(f));
+
+/** May a message WE start go to this lead now. `israelOpen`: the hour is fine in Israel. An Israeli number that was in
+    the USA when the form was filled may be back home by now, so there the hour has to be fine in both. */
+export function mayWriteNow(f, israelOpen, now = new Date()) {
+  if (!onOwnClock(f)) return israelOpen;
+  const clock = clockOfLead(f);
+  return inLeadWindow(clock, now) && (israelOpen || !(israeliNumber(f?.Phone) && !!usZone(clock)));
+}
 /** The same, for a query made while it is night in Israel. */
 export const OWN_CLOCK_FORMULA = `OR({Language}='English',LEFT(REGEX_REPLACE({Phone}&'','[^0-9]',''),1)='1')`;
 

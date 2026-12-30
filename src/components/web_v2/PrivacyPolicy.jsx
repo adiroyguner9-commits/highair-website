@@ -10,7 +10,7 @@ export default function PrivacyPolicy() {
   const isRtl = i18n.language === 'he';
 
   return (
-    <LegalPageLayout title={isRtl ? 'מדיניות פרטיות' : tx("Privacy Policy")} updated="2026-12-28">
+    <LegalPageLayout title={isRtl ? 'מדיניות פרטיות' : tx("Privacy Policy")} updated="2026-12-31">
       {isRtl ? (
         <>
           <div style={SECTION}>
@@ -30,6 +30,7 @@ export default function PrivacyPolicy() {
                 'מספר טלפון',
                 'פרטי תשלום (באמצעות חברת סליקה חיצונית)',
                 'מידע נוסף שמסרתם בטפסי הרשמה לטרקים/טיפוסים/טיולים',
+                'אזור הזמן של המכשיר שממנו נשלח הטופס, כדי לתאם שיחה בשעה שמתאימה למקום שבו אתם נמצאים',
                 'בפנייה דרך טופס צור קשר נשמרות גם כתובת ה-IP והעיר המשוערת שממנה נשלחה, כדי לזהות פניות מתחזות',
               ].map((item, i) => <li key={i} style={LI}>{item}</li>)}
             </ul>
@@ -168,6 +169,7 @@ export default function PrivacyPolicy() {
                 'Phone number',
                 'Payment details (via an external payment processor)',
                 'Additional information provided in registration forms for treks/climbs/trips',
+                'The time zone of the device a form is sent from, so that we can offer a call at an hour that suits where you are',
                 'When you write to us through the contact form, we also keep the IP address and the approximate city it was sent from, to identify impersonation and false messages',
               ].map((item, i) => <li key={i} style={LI}>{item}</li>)}
             </ul>

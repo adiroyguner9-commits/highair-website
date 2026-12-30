@@ -18,7 +18,7 @@ import { greenFetch } from './_lib/green.js';
 import { fetchActiveLead } from './_lib/active-lead.js';   // resolve the lead's Hebrew name by phone
 import { messagingPaused, whatsappVerdict, isEnglishLead, CHANNEL_FIELDS } from './_lib/lead-channel.js';
 import { msgReminderEn } from './_lib/lead-en.js';
-import { usZone, toTheirs, nowIn, theirWhen } from './_lib/us-clock.js';
+import { usZone, clockOf, israeliNumber, toTheirs, nowIn, theirWhen } from './_lib/us-clock.js';
 
 /* Normalise any stored phone to Israeli intl form ("972XXXXXXXXX") for the
    Green API chatId — handles 0…, +972…, "+972 0…", and the missing-leading-0
@@ -74,19 +74,22 @@ async function markReminder(base, token, id, value) {
    call at 08:00 it is six there. A call before ten in their morning is reminded of the evening before, between 18:00
    and 20:00 of their own day; any later one two hours ahead, like everybody's. Booked that same day, the
    confirmation is the reminder. When that evening is a Saturday or a festival it goes after dark, 21:30 to 22:15:
-   in summer it is still Shabbat there at 20:00. */
+   in summer it is still Shabbat there at 20:00. An Israeli number whose device was there may be home by now: its
+   evening before is 19:00 to 21:00 in Israel, noon or later over there, so the hour is fine in both. */
 export const EVE_FRESH_MS = 6 * 60 * 60 * 1000;
 const dayAfter = ymd => new Date(Date.parse(`${ymd}T12:00:00Z`) + 86400000).toISOString().slice(0, 10);
 /** null when it is reminded two hours ahead, else whether now is the evening for it. */
-export function eveReminder({ phone, date, time, createdTime = '', now = new Date() }) {
-  const zone = usZone(phone);
+export function eveReminder({ phone, device = '', date, time, createdTime = '', now = new Date() }) {
+  const zone = usZone(clockOf(phone, device));
   if (!zone) return null;
   const call = toTheirs(zone, date, time);
   if (call.time >= '10:00') return null;
-  const at = nowIn(zone, now);
+  const at = nowIn(zone, now), here = nowIn('Asia/Jerusalem', now);
   const booked = Date.parse(createdTime);
+  if (now.getTime() - booked < EVE_FRESH_MS) return false;
   const [from, to] = new Date(`${at.date}T12:00:00Z`).getUTCDay() === 6 || isYomTov(at.date) ? ['21:30', '22:15'] : ['18:00', '20:00'];
-  return dayAfter(at.date) === call.date && at.time >= from && at.time < to && !(now.getTime() - booked < EVE_FRESH_MS);
+  if (israeliNumber(phone) && from === '18:00') return dayAfter(here.date) === date && here.time >= '19:00' && here.time < '21:00';
+  return dayAfter(at.date) === call.date && at.time >= from && at.time < to;
 }
 
 /** The reminder on the day of the call, in Hebrew; `tomorrow`: the evening before it. */
@@ -141,7 +144,8 @@ export default async function handler(req, res) {
      as "empty". A reschedule in the Lead Center clears it, so the new time
      gets its own reminder. */
   /* DATESTR: {Date} is a real date column since 13 Dec 2026, and a date never equals a text; DATESTR reads the text column too. */
-  const formula = encodeURIComponent(`AND(DATESTR({Date})="${dateStr}",{Status}="confirmed",NOT({ReminderSent}))`);
+  /* Tomorrow's too, for a customer whose device was abroad: the evening before may still be today here (eveReminder). */
+  const formula = encodeURIComponent(`AND(OR(DATESTR({Date})="${dateStr}",AND(DATESTR({Date})="${dayAfter(dateStr)}",{Time Zone}!="")),{Status}="confirmed",NOT({ReminderSent}))`);
   let records = [];
   try {
     const atRes  = await fetch(
@@ -158,13 +162,15 @@ export default async function handler(req, res) {
   const results = [];
 
   for (const record of records) {
-    const { Time, Name, Phone, Expedition } = record.fields;
+    const { Time, Name, Phone, Expedition, 'Time Zone': device = '' } = record.fields;
     if (!Time || !Phone) continue;
 
     const [h, m]      = Time.split(':').map(Number);
     const slotMinutes = h * 60 + m;
 
-    const eve = eveReminder({ phone: Phone, date: dateStr, time: Time, createdTime: record.createdTime });
+    const day = String(record.fields.Date || dateStr).slice(0, 10);
+    const eve = eveReminder({ phone: Phone, device, date: day, time: Time, createdTime: record.createdTime });
+    if (day !== dateStr && !eve) continue;
     if (eve === null ? slotMinutes < windowStart || slotMinutes > windowEnd : !eve) continue;
     /* Booked in the last half hour (the team may book a call for 90 minutes from now): the
        confirmation they just received is the reminder. A later run still sees an earlier booking. */
@@ -193,7 +199,7 @@ export default async function handler(req, res) {
     }
 
     /* The English site's lead reads it in English, the hour said to be Israel's (17 Nov 2026). */
-    const when      = { phone: Phone, date: dateStr, tomorrow: eve === true };
+    const when      = { phone: clockOf(Phone, device), date: day, tomorrow: eve === true };
     const message   = isEnglishLead(lead?.fields || {}) ? msgReminderEn(greetName, Expedition, Time, when) : msgReminder(greetName, Expedition, Time, when);
 
     /* Claimed BEFORE it goes, like every once-only message: with four runs seeing the call, a

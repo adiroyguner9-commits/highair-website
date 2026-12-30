@@ -133,6 +133,12 @@ export function captureAttribution() {
   } catch { /* private mode / storage full — attribution is not worth an exception */ }
 }
 
+/** The clock of this device ("America/New_York"): a lead in the USA or Canada is offered a call by it
+    (api/_lib/us-clock.js). */
+export function deviceTimeZone() {
+  try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch { return ''; }
+}
+
 /**
  * What to send with a lead. `utmParams` keeps the exact shape the API already
  * expects, so nothing downstream has to change; `attribution` is the new detail.
@@ -151,6 +157,7 @@ export function getAttribution() {
 
   return {
     utmParams,
+    timeZone: deviceTimeZone(),
     attribution: {
       firstAt:       first.at || '',
       firstSource:   describe(first),

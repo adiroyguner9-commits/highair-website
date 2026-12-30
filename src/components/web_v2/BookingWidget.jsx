@@ -10,6 +10,7 @@ import { useTranslation } from 'react-i18next';
 import i18n from '../../i18n.js';
 import { RADIUS, FS, COLOR, EASING } from '../../website/theme.js';
 import { Analytics } from '../../utils/analytics.js';
+import { deviceTimeZone } from '../../utils/attribution.js';
 import { SkTimes, SK_DARK } from './Skeleton.jsx';
 
 /* ── Hebrew locale ── */
@@ -138,7 +139,7 @@ export default function BookingWidget({ name, phone, email, expedition, expediti
   const fetchSlots = date => fetch('/api/slots', {
     method:  'POST',
     headers: { 'Content-Type': 'application/json' },
-    body:    JSON.stringify({ date, expedition: expedition || '', lead: leadToken || '', phone: phone || '' }),
+    body:    JSON.stringify({ date, expedition: expedition || '', lead: leadToken || '', phone: phone || '', tz: deviceTimeZone() }),
   });
 
   const take = d => { setSlots(d.slots || []); setTheir(d.theirs ? { clock: d.clock, theirs: d.theirs } : null); };
@@ -236,7 +237,7 @@ export default function BookingWidget({ name, phone, email, expedition, expediti
       const res = await fetch('/api/book-slot', {
         method:  'POST',
         headers: { 'Content-Type': 'application/json' },
-        body:    JSON.stringify({ date: selDate, time: selSlot, name, phone, email, expedition, lead: leadToken }),
+        body:    JSON.stringify({ date: selDate, time: selSlot, name, phone, email, expedition, lead: leadToken, tz: deviceTimeZone() }),
       });
       const data = await res.json();
       if (!res.ok) {

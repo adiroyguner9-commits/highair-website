@@ -194,7 +194,7 @@ import { fetchActiveLead, bookingAgent, tripKey, last9, cardsOnPhone, returningA
 import { fetchCallAgents, busyByTime, someoneFreeAt, freeCoversAt, coversFor, agentKey, callsOverlap, timeToMin } from './_lib/callAgents.js';
 import { whatsappVerdict, isEnglishLead, siteLanguageOf, ENGLISH_LEAD_AGENT, CHANNEL_FIELDS } from './_lib/lead-channel.js';
 import { msgBookedEn, formatDateEn } from './_lib/lead-en.js';
-import { usZone, clockName, toTheirs, theirWhen } from './_lib/us-clock.js';
+import { usZone, clockOf, deviceZone, clockName, toTheirs, theirWhen } from './_lib/us-clock.js';
 import { KILI_ROTA_FIELD, nextKiliAgent, kiliRotaStamp, callsAgentFor } from './_lib/kiliRota.js';
 import { normalizePhone, phoneIsValid, phoneError, fieldPhone } from './_lib/phone.js';
 import { destHe, destInfo, destEn, tripIcon, callAbout, isSafari } from './_lib/dest.js';
@@ -302,6 +302,9 @@ export default async function handler(req, res) {
      token lookup below) are ours; a visitor's are echoed in the WhatsApp we send
      to the number they also typed, so see safeTopic where the message is built. */
   let topicTrusted = isStaffBooking;
+  /* The clock of the device the customer books on (./_lib/us-clock.js). An agent's device says nothing about them. */
+  const device = isStaffBooking ? '' : deviceZone(raw.tz);
+  let linkZone = '';   // the one their card holds
   let phone = bookingPhone(raw.phone, raw.dial);   // one stored form, +<country><number> (see bookingPhone)
 
   const TOKEN = process.env.AIRTABLE_TOKEN;
@@ -321,7 +324,7 @@ export default async function handler(req, res) {
   let linkGone = false;
   if (tok) {
     try {
-      const F = 'fields[]=Name&fields[]=Phone&fields[]=Email&fields[]=Expedition';
+      const F = 'fields[]=Name&fields[]=Phone&fields[]=Email&fields[]=Expedition&fields[]=Time%20Zone';
       let lf = null;
       if (/^rec[A-Za-z0-9]{14}$/.test(tok)) {          // legacy record-id token
         const lr = await fetch(
@@ -346,6 +349,7 @@ export default async function handler(req, res) {
         name       = (lf.Name || '').trim() || name;
         email      = email      || (lf.Email || '').trim();
         phone      = phone      || canonPhone(lf.Phone);
+        linkZone   = lf['Time Zone'] || '';
         // The lead's own Expedition (the destination they enquired about) wins
         // over whatever the link carried — a generic "call"/"שיחת ייעוץ" slug
         // must never end up in the confirmation. So a Kilimanjaro lead's call
@@ -573,7 +577,7 @@ export default async function handler(req, res) {
          on the wrong lead — or on none (Aug 13 2026). */
       const rec = await fetchActiveLead({
         base: BASE, token: TOKEN, phone,
-        fields: ['Name', 'Email', 'Assigned Agent', 'Activity Log', 'Expedition', ...CHANNEL_FIELDS],
+        fields: ['Name', 'Email', 'Assigned Agent', 'Activity Log', 'Expedition', 'Time Zone', ...CHANNEL_FIELDS],
       });
       leadFields = rec?.fields || null;
       {
@@ -599,6 +603,7 @@ export default async function handler(req, res) {
              the Lead Center does on a drag: a booked call missed again was
              otherwise never followed by "ניסינו להשיג אותך" (22 Oct 2026). */
           const patch = { Stage: 'Call Scheduled', 'Nudge Sent': true, 'No Answer Notified': false, 'Activity Log': prevLog ? `${entry}\n${prevLog}` : entry };
+          if (device && device !== rec.fields?.['Time Zone']) patch['Time Zone'] = device;   // where they are now
 
           /* ── Kilimanjaro: the one queue (owner, 22 Sep 2026) ─────────────────
              A Kilimanjaro lead who books a call while nobody has them yet takes
@@ -725,19 +730,23 @@ export default async function handler(req, res) {
   /* A visitor of the English site with no card yet: the call is still Tomer Lan's. */
   if (!assignedAgent && !leadFields && englishSite) assignedAgent = ENGLISH_LEAD_AGENT;
 
-  /* 2c. Stamp the agent onto the appointment.
+  /* Whose clock this call is said on, to the customer and to us. */
+  const place = device || leadFields?.['Time Zone'] || linkZone;
+  const clock = clockOf(phone, place);
+
+  /* 2c. Stamp the agent, and the customer's clock, onto the appointment.
      This is what lets the next customer share the time: /api/slots reads this
      field to know WHOSE 09:00 is taken, rather than treating every booking as
      everybody's. It runs after the lead lookup because that is where the name
      comes from — including the Kilimanjaro winner picked just above.
      Non-fatal: a row without it still falls back to its destination's coverers,
      which is the old, safely over-blocking behaviour. */
-  if (apptId && assignedAgent) {
+  if (apptId && (assignedAgent || place)) {
     try {
       await fetch(`https://api.airtable.com/v0/${BASE}/Appointments/${apptId}`, {
         method:  'PATCH',
         headers: { Authorization: `Bearer ${TOKEN}`, 'Content-Type': 'application/json' },
-        body:    JSON.stringify({ fields: { Agent: assignedAgent } }),
+        body:    JSON.stringify({ fields: { ...(assignedAgent ? { Agent: assignedAgent } : {}), ...(place ? { 'Time Zone': place } : {}) } }),
       });
     } catch (e) { console.warn('[book-slot] agent stamp non-fatal:', e.message); }
   }
@@ -805,8 +814,8 @@ export default async function handler(req, res) {
     try {
       const clientNum = toIntlIL(phone);
       const waMessage = englishLead
-        ? msgBookedEn(name, expedition, date, time, phone)   // names only a destination it knows (./_lib/lead-en.js)
-        : msgBooked(name, expeditionHe, date, time, phone);
+        ? msgBookedEn(name, expedition, date, time, clock)   // names only a destination it knows (./_lib/lead-en.js)
+        : msgBooked(name, expeditionHe, date, time, clock);
       const gaRes = await greenFetch(
         'sendMessage',
         {
@@ -893,7 +902,7 @@ export default async function handler(req, res) {
     /* The English site's customer reads it in English, the hour said to be Israel's,
        and the calendar files say the same (17 Nov 2026). */
     /* A customer of the USA or Canada reads the day and the hour of their own clock (30 Dec 2026). */
-    const zone = usZone(phone), at = theirWhen(phone, date, time, englishLead ? 'en' : 'he');
+    const zone = usZone(clock), at = theirWhen(clock, date, time, englishLead ? 'en' : 'he');
     if (email && englishLead) {
       const expEn  = destInfo(expedition).slug !== 'call' ? destEn(expedition) : '';
       const dateEn = formatDateEn(at.date);
@@ -947,7 +956,7 @@ export default async function handler(req, res) {
       html: emailShell({
         title: 'שיחה חדשה נקבעה',
         body: [
-          details(callRows({ name, phone, email, expedition, dateHe, time, date })),
+          details(callRows({ name, phone, email, expedition, dateHe, time, date, clock })),
           p(`${link(gcalUrl, 'הוספה ל-Google Calendar')}<br>${link(icsLink, 'הוספה ל-Apple Calendar')}`, 8),
           p('ב-iPhone: המייל אמור להציג כפתור "קבל" ישירות בראש ההודעה', 0),
         ].join(''),
@@ -999,7 +1008,7 @@ export default async function handler(req, res) {
           }],
           html: emailShell({
             title: 'נקבעה לך שיחה',
-            body: details(callRows({ name, phone, email, expedition, dateHe, time, date }))
+            body: details(callRows({ name, phone, email, expedition, dateHe, time, date, clock }))
               + p('הזימון מצורף למייל, אישור יוסיף אותו ליומן שלך', 0),
           }),
         });
@@ -1011,8 +1020,8 @@ export default async function handler(req, res) {
 }
 
 /* The call, as label and value rows for the office and for the agent. */
-function callRows({ name, phone, email, expedition, dateHe, time, date }) {
-  const zone = usZone(phone);
+function callRows({ name, phone, email, expedition, dateHe, time, date, clock }) {
+  const zone = usZone(clock);
   return [['שם', name], ['טלפון', phone], ['מייל', email], ['משלחת', expedition], ['תאריך', dateHe], ['שעה', time],
     ['אצל הלקוח', zone ? `${toTheirs(zone, date, time).time} ${clockName(zone)}` : '']]
     .filter(([, v]) => v).map(([label, v]) => [label, escapeHtml(String(v))]);

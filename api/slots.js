@@ -27,8 +27,8 @@
 import { checkRateLimit, setSecurityHeaders } from './_security.js';
 import { israelNow, isYomTov, halfDayName, HALF_DAY_END } from './_lib/iltime.js';
 import { fetchCallAgents, busyByTime, someoneFreeAt, agentKey, callsOverlap } from './_lib/callAgents.js';
-import { bookingAgent, phoneOfLead } from './_lib/active-lead.js';
-import { usZone, clockName, goodHours, toTheirs } from './_lib/us-clock.js';
+import { bookingAgent, leadOnLink } from './_lib/active-lead.js';
+import { usZone, clockOf, deviceZone, clockName, goodHours, toTheirs } from './_lib/us-clock.js';
 import { siteLanguageOf, ENGLISH_LEAD_AGENT } from './_lib/lead-channel.js';
 
 const DEFAULT_AVAILABILITY = {
@@ -95,9 +95,9 @@ export async function loadAvailability(TOKEN, BASE) {
   }
 }
 
-/** The answer for this phone. */
-export function forTheirDay(phone, date, slots) {
-  const zone = usZone(phone);
+/** The answer for this customer. `who`: their number, or the place their device is in (clockOf). */
+export function forTheirDay(who, date, slots) {
+  const zone = usZone(who);
   if (!zone) return { slots };
   const good = goodHours(zone, date, slots);
   return { slots: good, clock: { he: clockName(zone), en: clockName(zone, 'en') }, theirs: Object.fromEntries(good.map(t => [t, toTheirs(zone, date, t)])) };
@@ -186,8 +186,14 @@ export default async function handler(req, res) {
   const expedition = String(q.expedition || '').trim();
   const leadTok    = String(q.lead || '').trim().slice(0, 40);
   let custPhone    = String(q.phone || '').trim().slice(0, 30);
-  if (!custPhone && leadTok) custPhone = await phoneOfLead({ base: BASE, token: TOKEN, lead: leadTok }).catch(() => '');
-  const answer     = slots => res.json(forTheirDay(custPhone, date, slots));
+  /* Whose hours: the device asking now, else what the card holds, else the number (31 Dec 2026). */
+  let device       = deviceZone(q.tz);
+  if (!custPhone && leadTok) {
+    const card = await leadOnLink({ base: BASE, token: TOKEN, lead: leadTok }).catch(() => ({}));
+    custPhone = card.Phone || '';
+    device = device || card['Time Zone'] || '';
+  }
+  const answer     = slots => res.json(forTheirDay(clockOf(custPhone, device), date, slots));
   try {
     /* DATESTR: {Date} is a real date column since 13 Dec 2026, and a date never equals a text; DATESTR reads the text column too. */
     const formula = encodeURIComponent(`AND(DATESTR({Date})="${date}",{Status}="confirmed")`);
