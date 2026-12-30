@@ -75,10 +75,16 @@ async function markReminder(base, token, id, value) {
    and 20:00 of their own day; any later one two hours ahead, like everybody's. Booked that same day, the
    confirmation is the reminder. When that evening is a Saturday or a festival it goes after dark, 21:30 to 22:15:
    in summer it is still Shabbat there at 20:00. An Israeli number whose device was there may be home by now: its
-   evening before is 19:00 to 21:00 in Israel, noon or later over there, so the hour is fine in both. */
+   evening before is 19:00 to 21:00 in Israel, noon or later over there, so the hour is fine in both. After a Saturday
+   or a festival no hour of that evening is (21:30 in New York is half past four in Israel, 31 Dec 2026): it is reminded
+   on the day, an hour ahead, from 06:30 there. */
 export const EVE_FRESH_MS = 6 * 60 * 60 * 1000;
 const dayAfter = ymd => new Date(Date.parse(`${ymd}T12:00:00Z`) + 86400000).toISOString().slice(0, 10);
-/** null when it is reminded two hours ahead, else whether now is the evening for it. */
+const dayBefore = ymd => new Date(Date.parse(`${ymd}T12:00:00Z`) - 86400000).toISOString().slice(0, 10);
+const minutes = hm => Number(hm.slice(0, 2)) * 60 + Number(hm.slice(3, 5));
+const rests = ymd => new Date(`${ymd}T12:00:00Z`).getUTCDay() === 6 || isYomTov(ymd);
+/** null when it is reminded two hours ahead; else whether now is the time for it: true the evening before, 'today' on the
+    day, false not now. */
 export function eveReminder({ phone, device = '', date, time, createdTime = '', now = new Date() }) {
   const zone = theirZone(clockOf(phone, device));
   if (!zone) return null;
@@ -87,8 +93,12 @@ export function eveReminder({ phone, device = '', date, time, createdTime = '', 
   const at = nowIn(zone, now), here = nowIn('Asia/Jerusalem', now);
   const booked = Date.parse(createdTime);
   if (now.getTime() - booked < EVE_FRESH_MS) return false;
-  const [from, to] = new Date(`${at.date}T12:00:00Z`).getUTCDay() === 6 || isYomTov(at.date) ? ['21:30', '22:15'] : ['18:00', '20:00'];
-  if (israeliNumber(phone) && from === '18:00') return dayAfter(here.date) === date && here.time >= '19:00' && here.time < '21:00';
+  if (israeliNumber(phone)) {
+    if (!rests(dayBefore(date))) return here.date === dayBefore(date) && here.time >= '19:00' && here.time < '21:00';
+    const left = minutes(call.time) - minutes(at.time);
+    return at.date === call.date && at.time >= '06:30' && left >= 15 && left <= 60 && 'today';
+  }
+  const [from, to] = rests(at.date) ? ['21:30', '22:15'] : ['18:00', '20:00'];
   return dayAfter(at.date) === call.date && at.time >= from && at.time < to;
 }
 

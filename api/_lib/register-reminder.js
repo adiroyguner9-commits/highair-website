@@ -16,7 +16,8 @@
  * also what keeps the Customers table from being read on every tick.
  */
 import { isEmailOnlyLead, isEnglishLead } from './lead-channel.js';
-import { mayWriteNow, msgRegisterReminderEn } from './lead-en.js';
+import { mayWriteNow, msgRegisterReminderEn, minutesIn, clockOfLead } from './lead-en.js';
+import { theirZone } from './us-clock.js';
 import { hiHe } from './name.js';
 import { tripKey } from './active-lead.js';
 import { sendWhatsAppVerified } from './followup.js';
@@ -151,7 +152,7 @@ export async function runRegisterReminder({ queryLeads, patchLead, base, token, 
     const claim = await mark(rec, { 'Register Reminder': 'Sent' });
     if (!claim.ok) { out.errors.push('claim failed ' + rec.id); continue; }
     const url = holdOf(f) ? `${REGISTER_URL}?hold=${rec.id}` : REGISTER_URL;
-    const text = isEnglishLead(f) ? msgRegisterReminderEn(f.Name, url) : msgRegisterReminder(f.Name, undefined, url);
+    const text = isEnglishLead(f) ? msgRegisterReminderEn(f.Name, url) : msgRegisterReminder(f.Name, minutesIn(theirZone(clockOfLead(f)) || 'Asia/Jerusalem'), url);   // good morning by their day
     const sent = await sendWhatsAppVerified(f.Phone, text, { kind: 'register_reminder', leadId: rec.id });
     if (sent.ok) {
       out.sent++;

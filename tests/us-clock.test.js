@@ -13,7 +13,7 @@ process.env.GREENAPI_TOKEN = 'green';
 process.env.RESEND_API_KEY = 're_test';
 
 const { theirZone, clockName, toTheirs, toIsrael, goodHours, callHours, theirWhen, deviceZone, clockOf, israeliNumber, isAbroad } = await import('../api/_lib/us-clock.js');
-const { leadTimeZone, inLeadWindow, onOwnClock, mayWriteNow, clockOfLead, OWN_CLOCK_FORMULA, msgBookedEn, msgReminderEn, msgRescheduleEn } = await import('../api/_lib/lead-en.js');
+const { leadTimeZone, inLeadWindow, minutesIn, onOwnClock, mayWriteNow, clockOfLead, OWN_CLOCK_FORMULA, msgBookedEn, msgReminderEn, msgRescheduleEn } = await import('../api/_lib/lead-en.js');
 const { default: slots } = await import('../api/slots.js');
 const { default: bookSlot, msgBooked } = await import('../api/book-slot.js');
 const { default: sendReminders, eveReminder, msgReminder } = await import('../api/send-reminders.js');
@@ -168,7 +168,8 @@ describe('the clock of the device', () => {
       expect(theirZone(name), name).toBe(ours);
       for (const at of ['2027-01-15T12:00:00Z', '2027-07-15T12:00:00Z']) if (hour(ours, at) !== hour(name, at)) apart.add(name);
     }
-    expect([...apart].sort()).toEqual(['America/Adak', 'America/Atikokan', 'America/Atka', 'America/Blanc-Sablon', 'America/Coral_Harbour', 'America/Creston', 'America/Dawson', 'America/Dawson_Creek', 'America/Fort_Nelson', 'America/Whitehorse', 'Canada/Yukon', 'US/Aleutian']);
+    expect([...apart]).toEqual([]);                                        // the few with a clock of their own (Yukon, Adak) are called by it
+    expect(theirZone('America/Whitehorse')).toBe('America/Whitehorse');
   });
   it('the device comes before the number, wherever one of them is in the USA', () => {
     expect(theirZone(clockOf(IL, HOME))).toBe(HOME);                       // an Israeli in New York
@@ -310,6 +311,36 @@ describe('the clock of the device', () => {
       expect([eve(UK, '2027-01-03T18:30:00Z'), eve(UK, '2027-01-04T06:00:00Z')]).toEqual([true, false]);
       expect([eve(IL, '2027-01-03T17:30:00Z'), eve(IL, '2027-01-03T19:30:00Z')]).toEqual([true, false]);
       expect(eveReminder({ phone: IL, device: 'Asia/Bangkok', date: DAY, time: '10:00', now: new Date('2027-01-03T17:30:00Z') })).toBe(null);   // 15:00 there: two hours ahead
+    });
+    /* 31 Dec 2026, before it went live: 21:30 on a Saturday in New York is half past four in the morning in Israel. */
+    it('after a Saturday or a festival an Israeli number is reminded on the day, an hour ahead', () => {
+      const SUN = '2027-01-10', eve = (place, time, now, date = SUN) => eveReminder({ phone: IL, device: place, date, time, createdTime: '2027-01-05T10:00:00Z', now: new Date(now) });
+      expect([eve(HOME, '16:00', '2027-01-10T02:30:00Z'), eve(HOME, '16:00', '2027-01-09T18:00:00Z')]).toEqual([false, false]);   // 04:30, and Saturday evening, in Israel
+      expect([eve(HOME, '16:00', '2027-01-10T12:45:00Z'), eve(HOME, '16:00', '2027-01-10T13:00:00Z'), eve(HOME, '16:00', '2027-01-10T14:00:00Z')]).toEqual([false, 'today', false]);
+      expect([eve('America/Los_Angeles', '17:00', '2027-01-10T14:15:00Z'), eve('America/Los_Angeles', '17:00', '2027-01-10T14:30:00Z')]).toEqual([false, 'today']);   // 06:30 there
+      expect(eve(HOME, '16:00', '2027-10-17T12:15:00Z', '2027-10-17')).toBe('today');
+      expect(eveReminder({ phone: UK, device: 'Europe/London', date: SUN, time: '10:00', now: new Date('2027-01-09T21:45:00Z') })).toBe(true);   // a number from there: after dark, there
+    });
+    it('the Sunday the clock goes back in Alaska: no hour of ours, and nothing breaks', async () => {
+      expect(goodHours('America/Anchorage', '2027-11-07', GRID)).toEqual([]);
+      expect(callHours('America/Anchorage', '2027-11-07')).toEqual({ ...callHours('America/Anchorage', '2027-11-08'), date: '2027-11-06' });   // ten at night there, the day before ours
+      expect(toTheirs(theirZone('America/Adak'), '2027-07-05', '09:00').time).toBe('21:00');   // not Hawaii's clock
+      for (const z of ZONES) for (let i = 0; i < 365; i += 1) { if (z.length % 7 !== i % 7) continue; const d = new Date(Date.UTC(2027, 0, 1 + i)).toISOString().slice(0, 10); expect(callHours(z, d).from >= '07:00', `${z} ${d}`).toBe(true); }
+    }, 20000);
+    it('a moved call: the reminder will read the clock this notice was said on', async () => {
+      const card = (Phone, zone) => u => (table(u) === 'Website Leads' ? { records: [{ id: 'recLEAD0000000001', fields: { Name: 'דנה כהן', Phone, Stage: 'Call Scheduled', Expedition: 'Kazbek', 'Time Zone': zone } }] } : { records: [] });
+      answer = u => (table(u) === 'Appointments' ? { records: [{ id: 'recAPPT0000000009', fields: { Phone: IL, Date: '2027-01-11', Time: '17:00' } }, { id: 'recAPPT0000000001', fields: { Phone: IL, Date: DAY, Time: '17:00', 'Time Zone': 'Asia/Bangkok' } }] } : card(IL, HOME)(u));
+      await run(notifyReschedule, { body: { phone: IL, name: 'דנה', expedition: 'Kazbek', date: DAY, time: '17:00' }, headers: { 'x-hook-key': 'hook' } });
+      expect(green()[0].body.message).toContain('10:00 שעון ניו יורק');
+      expect(calls.filter(c => c.method === 'PATCH').map(c => [c.u.split('/').pop(), c.body.fields])).toEqual([['recAPPT0000000001', { 'Time Zone': HOME }]]);
+      answer = u => (table(u) === 'Appointments' ? { records: [{ id: 'recAPPT0000000001', fields: { Phone: IL, Date: DAY, Time: '17:00', 'Time Zone': HOME } }] } : card(IL, '')(u)); calls = [];
+      await run(notifyReschedule, { body: { phone: IL, name: 'דנה', expedition: 'Kazbek', date: DAY, time: '17:00' }, headers: { 'x-hook-key': 'hook' } });
+      expect(green()[0].body.message).toContain('10:00 שעון ניו יורק');
+      expect(calls.filter(c => c.method === 'PATCH')).toEqual([]);
+    });
+    it('the reminder to register says good morning by their day', () => {
+      expect(readFileSync('api/_lib/register-reminder.js', 'utf8')).toContain("msgRegisterReminder(f.Name, minutesIn(theirZone(clockOfLead(f)) || 'Asia/Jerusalem'), url)");
+      expect(minutesIn(theirZone(LA), new Date('2027-01-04T17:00:00Z'))).toBe(540);
     });
     it('while Israel sleeps, a foreign number with a clock of its own is read too', () => {
       expect(OWN_CLOCK_FORMULA).toContain("AND({Time Zone}!='',LEFT(REGEX_REPLACE({Phone}&'','[^0-9]',''),3)!='972')");

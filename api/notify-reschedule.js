@@ -62,13 +62,15 @@ export default async function handler(req, res) {
   // ANY number a caller supplies — a spam/phishing primitive. We message only known
   // booked customers.
   const TOKEN = process.env.AIRTABLE_TOKEN, BASE = process.env.AIRTABLE_BASE;
+  let call = null;   // the moved call itself
   if (TOKEN && BASE) {
     try {
       const last9 = chatId.slice(-9);
       const f = encodeURIComponent(`RIGHT(REGEX_REPLACE({Phone},"[^0-9]",""),9)="${escFml(last9)}"`);
-      const chk = await fetch(`https://api.airtable.com/v0/${BASE}/Appointments?filterByFormula=${f}&fields[]=Phone&maxRecords=1`, { headers: { Authorization: `Bearer ${TOKEN}` } });
+      const chk = await fetch(`https://api.airtable.com/v0/${BASE}/Appointments?filterByFormula=${f}&fields[]=Phone&fields[]=Date&fields[]=Time&fields[]=Time%20Zone&pageSize=100`, { headers: { Authorization: `Bearer ${TOKEN}` } });
       const cd = await chk.json().catch(() => ({}));
       if (!chk.ok || !(cd.records || []).length) return res.status(200).json({ skipped: 'no appointment for this phone' });
+      call = cd.records.find(r => String(r.fields?.Date || '').slice(0, 10) === date && r.fields?.Time === time) || null;
     } catch {
       return res.status(200).json({ skipped: 'verify failed' });   // fail closed: don't send if we can't verify
     }
@@ -89,7 +91,12 @@ export default async function handler(req, res) {
     const verdict = whatsappVerdict({ lead: lead?.fields || null, paused });
     if (!verdict.send) return res.status(200).json({ skipped: verdict.why === 'foreign' ? 'lead from abroad: email only' : 'messaging is paused' });
     english = isEnglishLead(lead?.fields || {});
-    clock = clockOf(phone, lead?.fields?.['Time Zone']);
+    const place = lead?.fields?.['Time Zone'] || '', was = call?.fields?.['Time Zone'] || '';
+    clock = clockOf(phone, place || was);
+    /* The reminder and a cancellation read the call's own: it keeps the clock said here. */
+    if (call && place && place !== was) await fetch(`https://api.airtable.com/v0/${BASE}/Appointments/${call.id}`, {
+      method: 'PATCH', headers: { Authorization: `Bearer ${TOKEN}`, 'Content-Type': 'application/json' }, body: JSON.stringify({ fields: { 'Time Zone': place } }),
+    }).catch(e => console.error('[notify-reschedule] time zone', e.message));
   }
 
   const msg = english ? msgRescheduleEn(name, expedition, date, time, clock) : msgReschedule(name, expedition, date, time, clock);

@@ -63,14 +63,14 @@ const PLACES = new Map([
   ['America/Phoenix', 'US/Arizona'],
   ['America/Los_Angeles', 'US/Pacific'],
   ['America/Anchorage', 'America/Juneau America/Metlakatla America/Nome America/Sitka America/Yakutat US/Alaska'],
-  ['Pacific/Honolulu', 'Pacific/Johnston America/Adak America/Atka US/Hawaii US/Aleutian'],
+  ['Pacific/Honolulu', 'Pacific/Johnston US/Hawaii'],
   ['America/Puerto_Rico', 'America/St_Thomas America/Virgin'],
-  ['America/Toronto', 'America/Montreal America/Nipigon America/Thunder_Bay America/Iqaluit America/Pangnirtung America/Atikokan America/Coral_Harbour Canada/Eastern'],
+  ['America/Toronto', 'America/Montreal America/Nipigon America/Thunder_Bay America/Iqaluit America/Pangnirtung Canada/Eastern'],
   ['America/Winnipeg', 'America/Rainy_River America/Rankin_Inlet America/Resolute Canada/Central'],
   ['America/Regina', 'America/Swift_Current Canada/Saskatchewan'],
   ['America/Edmonton', 'America/Cambridge_Bay America/Inuvik America/Yellowknife Canada/Mountain'],
-  ['America/Vancouver', 'America/Creston America/Dawson America/Dawson_Creek America/Fort_Nelson America/Whitehorse Canada/Pacific Canada/Yukon'],
-  ['America/Halifax', 'America/Blanc-Sablon America/Glace_Bay America/Goose_Bay America/Moncton Canada/Atlantic'],
+  ['America/Vancouver', 'Canada/Pacific'],
+  ['America/Halifax', 'America/Glace_Bay America/Goose_Bay America/Moncton Canada/Atlantic'],
   ['America/St_Johns', 'Canada/Newfoundland'],
 ].flatMap(([zone, names]) => [zone, ...names.split(' ')].map(n => [n, zone])));
 
@@ -158,9 +158,12 @@ export function goodHours(zone, date, slots) {
   const from = OUR_DAY.some(t => between(toTheirs(zone, date, t).time, MORNING)) ? MORNING : EARLY;
   return slots.filter(t => between(toTheirs(zone, date, t).time, from));
 }
+const dayFrom = (ymd, n) => new Date(Date.parse(`${ymd}T12:00:00Z`) + n * 86400000).toISOString().slice(0, 10);
 /** When we call them, on their clock: { date, from, to }. `date`: the Israel day. */
-export function callHours(zone, date) {
+export function callHours(zone, date, look = 3) {
   const good = goodHours(zone, date, OUR_DAY).map(t => toTheirs(zone, date, t));
+  /* Alaska on the Sunday its clock goes back: no hour of ours is one of theirs. Its usual hours are the next day's. */
+  if (!good.length) { const next = look ? callHours(zone, dayFrom(date, 1), look - 1) : { date, from: '08:00', to: '08:00' }; return { ...next, date: look ? dayFrom(next.date, -1) : date }; }
   return { date: good[0].date, from: good[0].time, to: hm(mins(good[good.length - 1].time) + 30) };
 }
 
