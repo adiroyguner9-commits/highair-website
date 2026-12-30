@@ -331,5 +331,11 @@
  "Leave your details and we'll tell you first when dates open.": "Deja tus datos y te avisaremos antes que a nadie cuando se abran las fechas.",
  "Early registration: {0}": "Registro anticipado: {0}",
  "You're registered": "Ya tienes tu registro",
- "Register early": "Registrarme"
+ "Register early": "Registrarme",
+ "Distance": "Distancia",
+ "Walking time": "Tiempo de caminata",
+ "Ascent": "Ascenso",
+ "Descent": "Descenso",
+ "Overnight": "Alojamiento",
+ "All {0} photos": "Las {0} fotos"
 }

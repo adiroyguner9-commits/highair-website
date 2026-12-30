@@ -38,6 +38,8 @@ import { MountainIcon, StarIcon, MedalIcon, ClockIcon, TagIcon, CalendarIcon, Sh
 import { Analytics, useScrollDepth, trackLead, priceToUsd } from '../../utils/analytics.js';
 import { identifyFromResponse } from '../../utils/posthog.js';
 import PhotoGallery from './PhotoGallery.jsx';
+import TripDay from './TripDay.jsx';
+import { dayPhoto } from '../../website/dayFigures.js';
 import useSwipe from './useSwipe.js';   // the gallery, shared with the homepage
 import GALLERY from '../../website/galleryManifest.json';
 import { galleryFor } from '../../website/galleryAbroad.js';
@@ -1674,66 +1676,13 @@ export default function ExpeditionDetail() {
                           <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#6D28D9" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0, transform: isOpen ? 'rotate(180deg)' : 'none', transition: 'transform 0.2s' }}><polyline points="6 9 12 15 18 9" /></svg>
                         )}
                       </button>
-                      <div id={`itinerary-panel-${idx}`} style={{ maxHeight: isOpen ? '900px' : '0', overflow: 'hidden', transition: 'max-height 0.35s ease' }}>
-                        <p style={{
-                          padding: '0 20px 16px', margin: 0,
-                          fontFamily: "'Ploni', sans-serif", fontSize: '15px',
-                          color: '#6B6B8A', lineHeight: 1.8, direction: dir,
-                        }}>
-                          {item.desc}
-                        </p>
-                        {(item.travelTime || item.distance || item.duration || item.accommodation || item.meals || item.elevationGain || item.elevationLoss || item.elevationStart || item.elevationMax || item.elevationEnd) && (() => {
-                          const bdg = (bg, color, iconPath, text, numericLtr) => (
-                            <span key={text} style={{
-                              display: 'inline-flex', alignItems: 'center', gap: '5px',
-                              padding: '6px 14px', borderRadius: '24px', background: bg,
-                              fontFamily: "'Ploni', sans-serif", fontSize: '13px',
-                              fontWeight: 700, color,
-                            }}>
-                              <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke={color} strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round">{iconPath}</svg>
-                              {numericLtr
-                                ? <span style={{ direction: 'ltr', unicodeBidi: 'isolate' }}>{text}</span>
-                                : text}
-                            </span>
-                          );
-                          const ICONS = {
-                            bus:      <><rect x="1" y="3" width="15" height="13" rx="2"/><path d="M16 8h4l3 3v5h-7V8z"/><circle cx="5.5" cy="18.5" r="2.5"/><circle cx="18.5" cy="18.5" r="2.5"/></>,
-                            ruler:    <><path d="M3 12h18M7 8l-4 4 4 4M17 8l4 4-4 4"/></>,
-                            clock:    <><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></>,
-                            arrowUp:  <><line x1="12" y1="19" x2="12" y2="5"/><polyline points="5 12 12 5 19 12"/></>,
-                            arrowDn:  <><line x1="12" y1="5" x2="12" y2="19"/><polyline points="19 12 12 19 5 12"/></>,
-                            mountain: <><path d="m8 3 4 8 5-5 5 15H2L8 3z"/></>,
-                            home:     <><path d="m3 9 9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></>,
-                            dining:   <><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 002-2V2M7 2v20M21 15V2a5 5 0 00-5 5v6h3M19 22v-7"/></>,
-                          };
-                          return (
-                            <div style={{ display: 'flex', flexDirection: 'column', gap: '8px', padding: '0 20px 20px' }}>
-                              {/* Row 1: travel time / distance / duration */}
-                              {(item.travelTime || item.distance || item.duration) && (
-                                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', direction: dir }}>
-                                  {item.travelTime && bdg('#EDE9FE','#4C1D95', ICONS.bus,   item.travelTime)}
-                                  {item.distance   && bdg('#EDE9FE','#4C1D95', ICONS.ruler, item.distance)}
-                                  {item.duration   && bdg('#EDE9FE','#4C1D95', ICONS.clock, item.duration)}
-                                </div>
-                              )}
-                              {/* Row 2: elevation gain / loss */}
-                              {(item.elevationGain || item.elevationLoss) && (
-                                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', direction: dir }}>
-                                  {item.elevationGain && bdg('#F3F1FA','#3D3B5A', ICONS.arrowUp, item.elevationGain)}
-                                  {item.elevationLoss && bdg('#F3F1FA','#3D3B5A', ICONS.arrowDn, item.elevationLoss)}
-                                </div>
-                              )}
-                              {/* Row 3: where you sleep, and what you eat that day */}
-                              {(item.accommodation || item.meals) && (
-                                <div style={{ display: 'flex', flexWrap: 'wrap', gap: '8px', direction: dir }}>
-                                  {item.accommodation && bdg('#FFF7ED','#C2410C', ICONS.home,   item.accommodation)}
-                                  {item.meals         && bdg('#F0F7E4','#4D6B1F', ICONS.dining, item.meals)}
-                                </div>
-                              )}
-                            </div>
-                          );
-                        })()}
-                      </div>
+                      <TripDay
+                        id={`itinerary-panel-${idx}`}
+                        item={item}
+                        photo={dayPhoto(exp.slug, item.day, { extension: isSafariDay ? idx - (exp.itinerary.length - 2) : 0, lang: currentLang() })}
+                        alt={String(item.title || '')}
+                        isOpen={isOpen} isRtl={isRtl} isMobile={isMobile}
+                      />
                     </div>
                   );
                 })}

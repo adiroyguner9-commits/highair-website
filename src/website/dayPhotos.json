@@ -1,0 +1,780 @@
+{
+ "olympus": {
+  "1": {
+   "src": "/images/gallery/olympus/thumbs/6.webp"
+  },
+  "2": {
+   "src": "/images/days/937106e820.webp",
+   "at": "38% 50%"
+  },
+  "3": {
+   "src": "/images/gallery/olympus/thumbs/7.webp"
+  },
+  "4": {
+   "src": "/images/days/36448e7670.webp",
+   "at": "50% 38%"
+  },
+  "5": {
+   "src": "/images/gallery/olympus/thumbs/8.webp"
+  },
+  "6": {
+   "src": "/images/days/d044ac500b.webp",
+   "at": "60% 50%"
+  }
+ },
+ "peaks-of-balkan": {
+  "1": {
+   "src": "/images/gallery/peaks-of-balkan/thumbs/3.webp"
+  },
+  "2": {
+   "src": "/images/days/934d335b32.webp"
+  },
+  "3": {
+   "src": "/images/gallery/peaks-of-balkan/thumbs/1.webp"
+  },
+  "4": {
+   "src": "/images/gallery/peaks-of-balkan/thumbs/4.webp"
+  },
+  "5": {
+   "src": "/images/gallery/peaks-of-balkan/thumbs/6.webp"
+  },
+  "6": {
+   "src": "/images/gallery/peaks-of-balkan/thumbs/5.webp"
+  },
+  "7": {
+   "src": "/images/days/0d10db00e7.webp"
+  },
+  "8": {
+   "src": "/images/days/c34ff09436.webp"
+  },
+  "9": {
+   "src": "/images/days/3fc856af29.webp"
+  },
+  "10": {
+   "src": "/images/days/d044ac500b.webp",
+   "at": "60% 50%"
+  }
+ },
+ "ethiopia": {
+  "1": {
+   "src": "/images/days/e0de0a76ed.webp",
+   "at": "46% 50%"
+  },
+  "2": {
+   "src": "/images/days/7e2d22db9b.webp",
+   "at": "50% 40%"
+  },
+  "3": {
+   "src": "/images/days/b13a534416.webp"
+  },
+  "4": {
+   "src": "/images/days/32e1a56faf.webp"
+  },
+  "5": {
+   "src": "/images/days/ea44c69427.webp",
+   "at": "47% 50%"
+  },
+  "6": {
+   "src": "/images/days/01e6a62083.webp",
+   "at": "48% 50%"
+  },
+  "7": {
+   "src": "/images/days/c38a47499c.webp",
+   "at": "50% 43%"
+  },
+  "8": {
+   "src": "/images/days/2f7dc40b77.webp",
+   "at": "52% 50%"
+  },
+  "9": {
+   "src": "/images/days/adda531845.webp",
+   "at": "53% 48%"
+  },
+  "10": {
+   "src": "/images/days/310665ea61.webp",
+   "at": "43% 50%"
+  },
+  "11": {
+   "src": "/images/days/879ca2c952.webp"
+  },
+  "12": {
+   "src": "/images/days/d044ac500b.webp",
+   "at": "60% 50%"
+  },
+  "s1": {
+   "src": "/images/days/425af4304e.webp",
+   "at": "53% 50%"
+  },
+  "s2": {
+   "src": "/images/days/5e239bee19.webp"
+  },
+  "s4": {
+   "src": "/images/days/3ae1541644.webp"
+  },
+  "s5": {
+   "src": "/images/days/214158e4a1.webp"
+  }
+ },
+ "kazbek": {
+  "1": {
+   "src": "/images/days/06bec57143.webp"
+  },
+  "2": {
+   "src": "/images/gallery/kazbek/thumbs/8.webp"
+  },
+  "3": {
+   "src": "/images/days/d6fdfcf0d8.webp"
+  },
+  "4": {
+   "src": "/images/gallery/kazbek/thumbs/5.webp"
+  },
+  "5": {
+   "src": "/images/gallery/kazbek/thumbs/1.webp"
+  },
+  "6": {
+   "src": "/images/days/008e6342a7.webp",
+   "at": "49% 50%"
+  },
+  "7": {
+   "src": "/images/days/5ad4ec0ab1.webp"
+  },
+  "8": {
+   "src": "/images/days/d044ac500b.webp",
+   "at": "60% 50%"
+  }
+ },
+ "manaslu-circuit": {
+  "1": {
+   "src": "/images/days/cf3d1e1faa.webp"
+  },
+  "2": {
+   "src": "/images/days/8ff4625164.webp"
+  },
+  "3": {
+   "src": "/images/days/fe692b5be7.webp"
+  },
+  "4": {
+   "src": "/images/days/57dd9bd66f.webp",
+   "at": "50% 44%"
+  },
+  "5": {
+   "src": "/images/days/a06dbc2fc2.webp"
+  },
+  "6": {
+   "src": "/images/gallery/manaslu-circuit/thumbs/4.webp"
+  },
+  "7": {
+   "src": "/images/gallery/manaslu-circuit/thumbs/7.webp"
+  },
+  "8": {
+   "src": "/images/days/58991f341d.webp",
+   "at": "50% 40%"
+  },
+  "9": {
+   "src": "/images/gallery/manaslu-circuit/thumbs/1.webp"
+  },
+  "10": {
+   "src": "/images/days/b7c2b2ca1e.webp",
+   "at": "50% 29%"
+  },
+  "11": {
+   "src": "/images/gallery/manaslu-circuit/thumbs/5.webp"
+  },
+  "12": {
+   "src": "/images/gallery/manaslu-circuit/thumbs/6.webp"
+  },
+  "13": {
+   "src": "/images/gallery/manaslu-circuit/thumbs/10.webp"
+  },
+  "14": {
+   "src": "/images/days/ec68b23110.webp",
+   "at": "50% 40%"
+  },
+  "15": {
+   "src": "/images/gallery/manaslu-circuit/thumbs/2.webp"
+  },
+  "16": {
+   "src": "/images/days/d044ac500b.webp",
+   "at": "60% 50%"
+  }
+ },
+ "everest-base-camp": {
+  "1": {
+   "src": "/images/days/cf3d1e1faa.webp"
+  },
+  "2": {
+   "src": "/images/days/8ff4625164.webp"
+  },
+  "3": {
+   "src": "/images/days/2f8c640229.webp"
+  },
+  "4": {
+   "src": "/images/gallery/everest-base-camp/thumbs/8.webp",
+   "at": "50% 60%"
+  },
+  "5": {
+   "src": "/images/gallery/everest-base-camp/4.webp"
+  },
+  "6": {
+   "src": "/images/gallery/everest-base-camp/thumbs/3.webp"
+  },
+  "7": {
+   "src": "/images/gallery/everest-base-camp/thumbs/13.webp"
+  },
+  "8": {
+   "src": "/images/gallery/everest-base-camp/thumbs/22.webp"
+  },
+  "9": {
+   "src": "/images/days/f8d94a67dd.webp",
+   "at": "47% 50%"
+  },
+  "10": {
+   "src": "/images/gallery/everest-base-camp/thumbs/14.webp"
+  },
+  "11": {
+   "src": "/images/days/d4e6b436a6.webp",
+   "at": "50% 42%"
+  },
+  "12": {
+   "src": "/images/days/14ce1ab4e3.webp",
+   "at": "50% 62%"
+  },
+  "13": {
+   "src": "/images/days/fd1e73fbbf.webp",
+   "at": "45% 49%"
+  },
+  "14": {
+   "src": "/images/days/2891dfa9b7.webp",
+   "at": "47% 50%"
+  },
+  "15": {
+   "src": "/images/gallery/everest-base-camp/thumbs/20.webp"
+  },
+  "16": {
+   "src": "/images/days/4213b4c44f.webp"
+  },
+  "17": {
+   "src": "/images/days/e0e684e389.webp"
+  },
+  "18": {
+   "src": "/images/days/47c904bc27.webp"
+  },
+  "19": {
+   "src": "/images/days/d044ac500b.webp",
+   "at": "60% 50%"
+  }
+ },
+ "annapurna": {
+  "1": {
+   "src": "/images/days/cf3d1e1faa.webp"
+  },
+  "2": {
+   "src": "/images/days/8ff4625164.webp"
+  },
+  "3": {
+   "src": "/images/days/50787bbcb6.webp",
+   "at": "50% 46%"
+  },
+  "4": {
+   "src": "/images/days/034776581b.webp"
+  },
+  "5": {
+   "src": "/images/gallery/annapurna/thumbs/7.webp"
+  },
+  "6": {
+   "src": "/images/days/bd25e25588.webp"
+  },
+  "7": {
+   "src": "/images/days/9b715ab0d6.webp"
+  },
+  "8": {
+   "src": "/images/days/869dedabdb.webp"
+  },
+  "9": {
+   "src": "/images/days/833b6ce3c3.webp"
+  },
+  "10": {
+   "src": "/images/gallery/annapurna/thumbs/3.webp"
+  },
+  "11": {
+   "src": "/images/gallery/annapurna/thumbs/2.webp"
+  },
+  "12": {
+   "src": "/images/days/0e5b214529.webp"
+  },
+  "13": {
+   "src": "/images/days/47ffa0e4a4.webp"
+  },
+  "14": {
+   "src": "/images/gallery/annapurna/thumbs/1.webp"
+  },
+  "15": {
+   "src": "/images/days/b0c07e415f.webp"
+  },
+  "16": {
+   "src": "/images/days/d044ac500b.webp",
+   "at": "60% 50%"
+  }
+ },
+ "elbrus": {
+  "1": {
+   "src": "/images/gallery/elbrus/thumbs/8.webp"
+  },
+  "2": {
+   "src": "/images/gallery/elbrus/thumbs/6.webp"
+  },
+  "3": {
+   "src": "/images/gallery/elbrus/thumbs/7.webp"
+  },
+  "4": {
+   "src": "/images/gallery/elbrus/thumbs/16.webp"
+  },
+  "5": {
+   "src": "/images/gallery/elbrus/thumbs/11.webp"
+  },
+  "6": {
+   "src": "/images/gallery/elbrus/thumbs/14.webp"
+  },
+  "7": {
+   "src": "/images/days/cda626920f.webp"
+  },
+  "8": {
+   "src": "/images/days/bd9e25fcfb.webp"
+  },
+  "9": {
+   "src": "/images/gallery/elbrus/thumbs/9.webp"
+  },
+  "10": {
+   "src": "/images/days/d044ac500b.webp",
+   "at": "60% 50%"
+  }
+ },
+ "kilimanjaro": {
+  "1": {
+   "src": "/images/days/94d4c2a91f.webp",
+   "at": "50% 33%"
+  },
+  "2": {
+   "src": "/images/days/dbed2b8c4f.webp",
+   "at": "48% 50%"
+  },
+  "3": {
+   "src": "/images/days/2d0f97ab48.webp"
+  },
+  "4": {
+   "src": "/images/days/be9bf9799f.webp"
+  },
+  "5": {
+   "src": "/images/days/1c79d16bd6.webp"
+  },
+  "6": {
+   "src": "/images/days/4bcbddd379.webp",
+   "at": "50% 37%"
+  },
+  "7": {
+   "src": "/images/days/90b6de1a24.webp",
+   "at": "50% 49%"
+  },
+  "8": {
+   "src": "/images/days/b5b96f2da3.webp"
+  },
+  "9": {
+   "src": "/images/days/d044ac500b.webp",
+   "at": "60% 50%"
+  },
+  "s1": {
+   "src": "/images/days/bc01b8ec70.webp"
+  },
+  "s2": {
+   "src": "/images/days/7834967fb8.webp"
+  },
+  "s3": {
+   "src": "/images/days/1f6ee4aadb.webp"
+  }
+ },
+ "kilimanjaro-kosher": {
+  "1": {
+   "src": "/images/days/f40cd32a16.webp",
+   "at": "50% 33%"
+  },
+  "2": {
+   "src": "/images/gallery/kilimanjaro-kosher/thumbs/9.webp"
+  },
+  "3": {
+   "src": "/images/days/eb882094e9.webp",
+   "at": "48% 50%"
+  },
+  "4": {
+   "src": "/images/days/2787a46bf4.webp",
+   "at": "50% 49%"
+  },
+  "5": {
+   "src": "/images/days/997820f52e.webp",
+   "at": "52% 50%"
+  },
+  "6": {
+   "src": "/images/days/e086845530.webp"
+  },
+  "7": {
+   "src": "/images/days/b673e66b85.webp",
+   "at": "50% 49%"
+  },
+  "8": {
+   "src": "/images/days/6eca43f23e.webp"
+  },
+  "9": {
+   "src": "/images/days/79a91f95a6.webp",
+   "at": "50% 49%"
+  },
+  "10": {
+   "src": "/images/days/d044ac500b.webp",
+   "at": "60% 50%"
+  },
+  "s1": {
+   "src": "/images/days/bc01b8ec70.webp"
+  },
+  "s2": {
+   "src": "/images/days/7834967fb8.webp"
+  },
+  "s3": {
+   "src": "/images/days/1f6ee4aadb.webp"
+  }
+ },
+ "lobuche-peak": {
+  "1": {
+   "src": "/images/days/cf3d1e1faa.webp"
+  },
+  "17": {
+   "src": "/images/days/e0e684e389.webp"
+  }
+ },
+ "island-peak": {
+  "1": {
+   "src": "/images/days/cf3d1e1faa.webp"
+  },
+  "18": {
+   "src": "/images/days/e0e684e389.webp"
+  }
+ },
+ "mera-peak": {
+  "1": {
+   "src": "/images/days/cf3d1e1faa.webp"
+  },
+  "17": {
+   "src": "/images/days/e0e684e389.webp"
+  }
+ },
+ "aconcagua": {
+  "18": {
+   "src": "/images/days/bfa55ac9d6.webp"
+  }
+ },
+ "lenin-peak": {
+  "17": {
+   "src": "/images/days/277953fb20.webp"
+  }
+ },
+ "sinai": {
+  "1": {
+   "src": "/images/gallery/sinai/thumbs/4.webp"
+  },
+  "2": {
+   "src": "/images/gallery/sinai/thumbs/3.webp"
+  },
+  "3": {
+   "src": "/images/gallery/sinai/thumbs/7.webp"
+  },
+  "4": {
+   "src": "/images/gallery/sinai/thumbs/5.webp",
+   "at": "50% 85%"
+  },
+  "5": {
+   "src": "/images/gallery/sinai/thumbs/11.webp"
+  },
+  "6": {
+   "src": "/images/gallery/sinai/thumbs/10.webp"
+  }
+ },
+ "manaslu": {
+  "1": {
+   "src": "/images/days/cf3d1e1faa.webp"
+  },
+  "3": {
+   "src": "/images/gallery/manaslu-circuit/thumbs/3.webp"
+  },
+  "4": {
+   "src": "/images/days/fe692b5be7.webp"
+  },
+  "25": {
+   "src": "/images/gallery/manaslu/thumbs/7.webp"
+  },
+  "28": {
+   "src": "/images/days/e0e684e389.webp"
+  }
+ },
+ "ama-dablam": {
+  "1": {
+   "src": "/images/days/cf3d1e1faa.webp"
+  },
+  "22": {
+   "src": "/images/gallery/ama-dablam/thumbs/8.webp"
+  },
+  "28": {
+   "src": "/images/days/e0e684e389.webp"
+  }
+ },
+ "himlung-himal": {
+  "1": {
+   "src": "/images/days/cf3d1e1faa.webp"
+  },
+  "3": {
+   "src": "/images/days/50787bbcb6.webp",
+   "at": "50% 46%"
+  },
+  "4": {
+   "src": "/images/days/63be22dcc6.webp"
+  },
+  "23": {
+   "src": "/images/days/833b6ce3c3.webp"
+  },
+  "27": {
+   "src": "/images/days/0d86c55f31.webp"
+  },
+  "28": {
+   "src": "/images/days/fe692b5be7.webp"
+  }
+ },
+ "rwenzori": {
+  "1": {
+   "src": "/images/days/f8ff38f49d.webp"
+  },
+  "2": {
+   "src": "/images/days/75dedbe411.webp"
+  },
+  "3": {
+   "src": "/images/days/6a1157901d.webp",
+   "at": "50% 30%"
+  },
+  "4": {
+   "src": "/images/days/4bfa47d51c.webp",
+   "at": "50% 45%"
+  },
+  "5": {
+   "src": "/images/days/9e085b92e7.webp",
+   "at": "50% 35%"
+  },
+  "6": {
+   "src": "/images/days/ec1af9cb2a.webp",
+   "at": "50% 55%"
+  },
+  "7": {
+   "src": "/images/days/ac65ead5bc.webp"
+  },
+  "8": {
+   "src": "/images/days/7343677989.webp",
+   "credit": "Photo: Rafał Kozubek, CC BY-SA 4.0"
+  },
+  "9": {
+   "src": "/images/days/d5b642476d.webp",
+   "at": "50% 30%",
+   "credit": "Photo: Rafał Kozubek, CC BY-SA 4.0"
+  },
+  "10": {
+   "src": "/images/days/b183f55d62.webp"
+  },
+  "11": {
+   "src": "/images/days/a5a01b496e.webp"
+  },
+  "12": {
+   "src": "/images/days/ac2ee01c44.webp"
+  },
+  "13": {
+   "src": "/images/days/d044ac500b.webp",
+   "at": "60% 50%"
+  }
+ },
+ "mestia-ushguli": {
+  "1": {
+   "src": "/images/days/80fd72390b.webp"
+  },
+  "2": {
+   "src": "/images/days/fe725b7783.webp"
+  },
+  "3": {
+   "src": "/images/days/110974f6ea.webp"
+  },
+  "4": {
+   "src": "/images/days/84b4a6a6d0.webp"
+  },
+  "5": {
+   "src": "/images/days/952c60bd57.webp"
+  },
+  "6": {
+   "src": "/images/days/0982c44168.webp"
+  },
+  "7": {
+   "src": "/images/days/ffb8cd68e3.webp",
+   "at": "50% 100%"
+  },
+  "8": {
+   "src": "/images/days/d044ac500b.webp",
+   "at": "60% 50%"
+  }
+ },
+ "toubkal": {
+  "1": {
+   "src": "/images/days/13e31f8f42.webp"
+  },
+  "2": {
+   "src": "/images/days/1d94f9ef9a.webp",
+   "at": "50% 62%"
+  },
+  "3": {
+   "src": "/images/days/d4ac9ba683.webp",
+   "at": "15% 62%"
+  },
+  "4": {
+   "src": "/images/days/3ef17a34a4.webp",
+   "at": "50% 97%"
+  },
+  "5": {
+   "src": "/images/days/3834100dc2.webp",
+   "at": "50% 35%"
+  },
+  "6": {
+   "src": "/images/days/06eda6fe60.webp",
+   "at": "50% 45%"
+  },
+  "7": {
+   "src": "/images/days/9d1e75ea85.webp"
+  },
+  "8": {
+   "src": "/images/days/f9f61ea46a.webp"
+  }
+ },
+ "swiss-alps": {
+  "1": {
+   "src": "/images/days/65b6baf048.webp"
+  },
+  "2": {
+   "src": "/images/days/73e831ad20.webp"
+  },
+  "3": {
+   "src": "/images/days/d106464f0b.webp"
+  },
+  "4": {
+   "src": "/images/days/5e898de046.webp"
+  },
+  "5": {
+   "src": "/images/days/6860dc7c7f.webp"
+  },
+  "6": {
+   "src": "/images/days/1dc3153993.webp"
+  },
+  "7": {
+   "src": "/images/days/9db526ace9.webp"
+  },
+  "8": {
+   "src": "/images/days/d044ac500b.webp",
+   "at": "60% 50%"
+  }
+ },
+ "safari-5-days": {
+  "1": {
+   "src": "/images/days/53fdc2e3f6.webp",
+   "at": "50% 55%"
+  },
+  "2": {
+   "src": "/images/days/4d3ba73692.webp",
+   "at": "50% 45%"
+  },
+  "3": {
+   "src": "/images/days/14426c386d.webp"
+  },
+  "4": {
+   "src": "/images/days/403a5d5669.webp",
+   "at": "84% 62%"
+  },
+  "5": {
+   "src": "/images/days/9dace47b12.webp"
+  }
+ },
+ "safari-6-days": {
+  "1": {
+   "src": "/images/days/e89aced8c1.webp",
+   "at": "50% 55%"
+  },
+  "2": {
+   "src": "/images/days/280f2bc9ae.webp",
+   "at": "50% 45%"
+  },
+  "3": {
+   "src": "/images/days/ddc0bdbb61.webp"
+  },
+  "4": {
+   "src": "/images/days/c63dc9db12.webp"
+  },
+  "5": {
+   "src": "/images/days/48a8ec3022.webp",
+   "at": "84% 62%"
+  },
+  "6": {
+   "src": "/images/days/4c710c3bcd.webp"
+  }
+ },
+ "safari-7-days-calving": {
+  "1": {
+   "src": "/images/days/6304e4d0dc.webp",
+   "at": "50% 55%"
+  },
+  "2": {
+   "src": "/images/days/5ee1b690ed.webp",
+   "at": "50% 45%"
+  },
+  "3": {
+   "src": "/images/days/6ba71d70de.webp"
+  },
+  "4": {
+   "src": "/images/days/1b511607d6.webp",
+   "at": "60% 50%"
+  },
+  "5": {
+   "src": "/images/days/ab1883ad2f.webp"
+  },
+  "6": {
+   "src": "/images/days/ab8f07ee05.webp",
+   "at": "75% 50%"
+  },
+  "7": {
+   "src": "/images/days/d044ac500b.webp",
+   "at": "60% 50%"
+  }
+ },
+ "safari-7-days": {
+  "1": {
+   "src": "/images/days/674e39520e.webp",
+   "at": "50% 55%"
+  },
+  "2": {
+   "src": "/images/days/d97781695c.webp",
+   "at": "50% 45%"
+  },
+  "3": {
+   "src": "/images/days/e5690cb7e6.webp"
+  },
+  "4": {
+   "src": "/images/days/916a9893cf.webp"
+  },
+  "5": {
+   "src": "/images/days/34b19e9492.webp",
+   "at": "60% 50%"
+  },
+  "6": {
+   "src": "/images/days/8820488d01.webp"
+  },
+  "7": {
+   "src": "/images/days/d044ac500b.webp",
+   "at": "60% 50%"
+  }
+ }
+}

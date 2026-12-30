@@ -1,10 +1,11 @@
 /**
- * PhotoGallery.jsx - the site's photo gallery: masonry on desktop, on phones a
- * mosaic (one large photo, four small, the last "+N"; the snap carousel only when
- * there are fewer than 3 photos), and a full-screen lightbox.
+ * PhotoGallery.jsx - the site's photo gallery. On a computer: one large photo and
+ * four beside it in one rounded frame, with a button to all the photos (owner, 30 Dec
+ * 2026, "gallery design 1" out of six; a gallery of fewer than five photos keeps the
+ * three columns). On phones a mosaic (one large photo, four small, the last "+N"; the
+ * snap carousel only when there are fewer than 3 photos). And a full-screen lightbox.
  * Used by: ExpeditionDetail (trip pages) and GallerySection (homepage), so the
- * two look and behave the same (owner, 24 Oct 2026). The markup is the trip
- * page's gallery, moved here unchanged.
+ * two look and behave the same (owner, 24 Oct 2026).
  *
  * Props:
  *   images        – string[] (the originals; the lightbox opens these)
@@ -16,7 +17,8 @@
  *   hint          – badge on the first phone card ("לחץ להגדלה")
  *   isRtl, isMobile
  *   mobileCarousel – trip pages: on phones, the swipe carousel of large photos
- *                   in place of the mosaic (preview, owner, 13 Dec 2026)
+ *                   in place of the mosaic (owner, 13 Dec 2026), and the button to
+ *                   all the photos under it (30 Dec 2026)
  */
 import { tx } from '../../website/lang.js';
 import { useState, useEffect, useRef } from 'react';
@@ -30,6 +32,20 @@ export default function PhotoGallery({ images, orientations = {}, thumbOf = src 
   const [loadedFull, setLoadedFull] = useState({});   // originals that have arrived, by index
   const touchStart = useRef(null);
   const orient = i => measured[i] || orientations[i];   // the loaded photo has the last word, as before
+
+  /* The button to all the photos: on the last tile on a computer, under the swipe on a phone */
+  const allButton = style => (
+    <button type="button" className="gallery-all" onClick={() => setLightboxIdx(0)} style={{
+      display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '8px',
+      background: '#fff', color: '#0A0818', borderRadius: RADIUS.full, cursor: 'pointer',
+      fontFamily: "'Ploni', sans-serif", fontSize: '16px', fontWeight: 600, lineHeight: 1.3, ...style,
+    }}>
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true" style={{ flexShrink: 0 }}>
+        <rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" />
+      </svg>
+      {isRtl ? `לכל ${images.length} התמונות` : tx("All {0} photos", [images.length])}
+    </button>
+  );
 
   /* Keyboard in the lightbox (Escape, arrows), and the page behind it does not scroll */
   useEffect(() => {
@@ -58,7 +74,7 @@ export default function PhotoGallery({ images, orientations = {}, thumbOf = src 
 
   return (
     <>
-      {/* ── Mobile: snap carousel / Desktop: masonry ── */}
+      {/* ── Phone: mosaic or swipe / Computer: one large photo and four beside it ── */}
       {isMobile && images.length >= 3 && !mobileCarousel ? (
         /* Phone mosaic (owner, 17 Nov 2026, "בוא ננסה"): one large photo and up to four
            small ones, the last carrying "+N"; a tap opens the full-screen viewer at that
@@ -105,9 +121,35 @@ export default function PhotoGallery({ images, orientations = {}, thumbOf = src 
             isRtl={isRtl}
             cardHeight={mobileCarousel ? 340 : undefined}
           />
+          {mobileCarousel && images.length >= 5 && (
+            <div style={{ padding: '14px 5% 0' }}>
+              {allButton({ width: '100%', padding: '12px 18px', border: '1.5px solid #E2DDF5' })}
+            </div>
+          )}
+        </div>
+      ) : images.length >= 5 ? (
+        <div style={{
+          display: 'grid', gridTemplateColumns: '2fr 1fr 1fr', gridTemplateRows: 'repeat(2, clamp(170px, 18vw, 250px))', gap: '10px',
+          borderRadius: '22px', overflow: 'hidden', position: 'relative',
+        }}>
+          {images.slice(0, 5).map((src, i) => (
+            <button key={src} type="button" onClick={() => setLightboxIdx(i)} aria-label={altOf(i)}
+              style={{
+                gridRow: i === 0 ? 'span 2' : undefined,
+                position: 'relative', overflow: 'hidden', padding: 0, border: 'none', cursor: 'zoom-in', minWidth: 0,
+                /* the tile shimmers until its photo covers it (owner, 21 Dec 2026) */
+                background: SK_LIGHT, backgroundSize: '400% 100%', animation: `shimmer 1.6s ease-in-out ${i * 0.1}s infinite`,
+              }}>
+              {/* the large tile is wider than the 760px copy, so it takes the original */}
+              <img className="gallery-tile" loading="lazy" decoding="async" src={i === 0 ? src : thumbOf(src)} alt={altOf(i)}
+                style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', objectFit: 'cover', display: 'block' }}
+                onError={e => { e.currentTarget.style.visibility = 'hidden'; }} />
+            </button>
+          ))}
+          {allButton({ position: 'absolute', insetInlineEnd: '16px', bottom: '16px', padding: '9px 18px', border: 'none', boxShadow: '0 4px 16px rgba(0,0,0,0.2)' })}
         </div>
       ) : (
-        /* ── Desktop: masonry columns ── */
+        /* ── Computer, fewer than five photos: three columns ── */
         <div style={{ columnCount: 3, columnGap: '10px' }}>
           {images.map((src, i) => {
             const ratio = orient(i) === 'portrait' ? '3/4' : '4/3';

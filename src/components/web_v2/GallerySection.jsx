@@ -2,7 +2,7 @@
  * GallerySection.jsx - homepage "הצטרפו לחוויה של פעם בחיים"
  *
  * The same 11 photos as before, shown with the trip pages' gallery
- * (PhotoGallery: masonry on desktop, the snap carousel on phones, the same
+ * (PhotoGallery: one large photo and four on desktop, a mosaic on phones, the same
  * lightbox), so the homepage and the trip pages look alike (owner, 24 Oct 2026).
  * Photos and sizes come from galleryManifest.json ('home'); the grid shows the
  * 800px copies (imageVariants), the lightbox the originals.
