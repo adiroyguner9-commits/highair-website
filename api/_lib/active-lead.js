@@ -155,6 +155,19 @@ export async function cardsOnPhone({ base, token, phone, fields = [] }) {
   } catch { return []; }
 }
 
+/** The phone behind a personal booking link: a Book Code, or the older record id. '' when there is no such card. */
+export async function phoneOfLead({ base, token, lead }) {
+  const tok = String(lead || '').trim(), H = { headers: { Authorization: `Bearer ${token}` } };
+  const table = `https://api.airtable.com/v0/${base}/${encodeURIComponent('Website Leads')}`;
+  if (/^rec[A-Za-z0-9]{14}$/.test(tok)) {
+    const r = await fetch(`${table}/${tok}`, H);   // no fields[]: 422 on this endpoint
+    return r.ok ? (await r.json()).fields?.Phone || '' : '';
+  }
+  if (!/^[a-z0-9]{4,12}$/.test(tok)) return '';
+  const r = await fetch(`${table}?filterByFormula=${encodeURIComponent(`{Book Code}="${tok}"`)}&maxRecords=1&fields[]=Phone`, H);
+  return r.ok ? (await r.json()).records?.[0]?.fields?.Phone || '' : '';
+}
+
 /* ── The agent a booking customer already belongs to ───────────────────────
    Owner, 22 Sep 2026 (option 2 of two): a customer whose lead already has an
    agent is offered only that agent's free times, and the lead never moves to
@@ -170,21 +183,8 @@ export async function cardsOnPhone({ base, token, phone, fields = [] }) {
    the card has no agent yet, and every free agent's time stays open. */
 export async function bookingAgent({ base, token, lead = '', phone = '' }) {
   let ph = String(phone || '');
-  const tok = String(lead || '').trim();
-  if (!last9(ph) && tok) {
-    try {
-      let lf = null;
-      const H = { headers: { Authorization: `Bearer ${token}` } };
-      if (/^rec[A-Za-z0-9]{14}$/.test(tok)) {
-        const r = await fetch(`https://api.airtable.com/v0/${base}/${encodeURIComponent('Website Leads')}/${tok}`, H);   // no fields[]: 422 on this endpoint
-        if (r.ok) lf = (await r.json()).fields || null;
-      } else if (/^[a-z0-9]{4,12}$/.test(tok)) {
-        const f = encodeURIComponent(`{Book Code}="${tok}"`);
-        const r = await fetch(`https://api.airtable.com/v0/${base}/${encodeURIComponent('Website Leads')}?filterByFormula=${f}&maxRecords=1&fields[]=Phone`, H);
-        if (r.ok) lf = (await r.json()).records?.[0]?.fields || null;
-      }
-      ph = lf?.Phone || '';
-    } catch { return ''; }
+  if (!last9(ph) && lead) {
+    try { ph = await phoneOfLead({ base, token, lead }); } catch { return ''; }
   }
   const cards = await cardsOnPhone({ base, token, phone: ph });
   const rec = pickActive(cards);

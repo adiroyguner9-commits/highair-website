@@ -116,7 +116,7 @@ describe('who and where', () => {
     const page = readFileSync('src/components/web_v2/ExpeditionDetail.jsx', 'utf8');
     expect(page).toContain(") : callSkipped || (!isRtl && currentLang() !== 'en') ? (");   // after the waitlist thank-you (15 Dec 2026)
     const widget = readFileSync('src/components/web_v2/BookingWidget.jsx', 'utf8');
-    expect(widget).toContain('`${tx("Choose a time")} (${tx("Israel time")})`');
+    expect(widget).toContain('`${tx("Choose a time")} (${their ? clockLabel : tx("Israel time")})`');
     for (const l of ['de', 'es']) expect(JSON.parse(readFileSync(`src/i18n/ui-${l}.json`, 'utf8'))['Israel time']).toBeTruthy();
   });
 });

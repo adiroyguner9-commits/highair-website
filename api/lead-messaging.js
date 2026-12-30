@@ -31,7 +31,8 @@ import { sendBackupAlert } from './_lib/backup-alert.js';   // a safety-net send
 import { destInfo, tripIcon } from './_lib/dest.js';   // single source of truth for destination → Hebrew name + slug
 import { tripKey } from './_lib/active-lead.js';   // same-trip test — a call booked for a DIFFERENT destination must not suppress this enquiry's link
 import { isEmailOnlyLead, isEnglishLead, NOT_EMAIL_ONLY_FORMULA } from './_lib/lead-channel.js';   // German/Spanish site: email only; English site: WhatsApp in English
-import { msgNudgeEn, msgNudge2En, followUpTextEn, inLeadWindow } from './_lib/lead-en.js';
+import { msgNudgeEn, msgNudge2En, followUpTextEn, inLeadWindow, minutesIn, onOwnClock, OWN_CLOCK_FORMULA } from './_lib/lead-en.js';
+import { usZone } from './_lib/us-clock.js';
 import { hiHe } from './_lib/name.js';  // friendly WhatsApp greeting — first name only
 import { followUpText, futureDepartureEvents, readSeats, tripHasDeparture } from './_lib/followup.js';   // shared with the manual "send now" button
 import { fetchAllPages } from './departures.js';   // every Groups page, or an error: never a short list
@@ -113,16 +114,16 @@ export function msgNudge(name, expedition, code) {
 }
 /* ── Nudge 2 (owner, Jul 26 2026): still hasn't booked 24h after submitting ──
    A soft "when suits you?" that invites a reply instead of a link. Greeting
-   adapts to the Israel clock so "צהריים טובים" can never land at 3am — and the
+   adapts to the Israel clock (their own, for a number of the USA or Canada) so "צהריים טובים" can never land at 3am — and the
    send itself is held to 09:00-20:00 (inSendWindow; the 24-96h window lets it wait). */
-function greetHe() {
-  const h = Number(new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Jerusalem', hour: 'numeric', hour12: false }).format(new Date()));
+function greetHe(phone, now) {
+  const h = Math.floor(minutesIn(usZone(phone) || 'Asia/Jerusalem', now) / 60);
   return h < 12 ? 'בוקר טוב' : h < 18 ? 'צהריים טובים' : 'ערב טוב';
 }
-export function msgNudge2(name, expedition) {
+export function msgNudge2(name, expedition, phone = '', now = new Date()) {
   const info = destInfo(expedition);
   const about = info.slug !== 'call' ? `ה${info.he}` : 'המסע';
-  return `${hiHe(name)}, ${greetHe()} 🙂\n\nמתי יהיה לך נוח שניצור קשר לגבי ${about}?`;
+  return `${hiHe(name)}, ${greetHe(phone, now)} 🙂\n\nמתי יהיה לך נוח שניצור קשר לגבי ${about}?`;
 }
 
 /* The no-answer notice (owner, Jul 29 2026) lives in _lib/no-answer.js —
@@ -392,8 +393,9 @@ export default async function handler(req, res) {
      wide enough to just wait, once it was widened to 96h to survive the hold. */
   try {
     /* An English lead waits for 09:00-20:00 at ITS OWN hour, by the phone's country
-       code (owner, 17 Nov 2026: "לפי השעה אצל הליד"); everyone else for Israel's.
-       While Israel is outside the window only the English leads are read. */
+       code (owner, 17 Nov 2026: "לפי השעה אצל הליד"), and so does every lead on a number of the
+       USA or Canada (30 Dec 2026); everyone else for Israel's. While Israel is outside the
+       window only those are read. */
     const ilNight2 = !inSendWindow();
     if (!israelClosedHold()) {
       /* The upper bound is 96h, not 48h, and the weekend hold is exactly why.
@@ -409,7 +411,7 @@ export default async function handler(req, res) {
         + `{Nudge 2 Sent}!=TRUE(),`
         + `{Stage}='New Lead',`                          // still never booked/advanced
         + NOT_EMAIL_ONLY_FORMULA                       // the German and Spanish sites get email only
-        + (ilNight2 ? `{Language}='English',` : '')    // Israel's night: only a lead whose own day it may be
+        + (ilNight2 ? `${OWN_CLOCK_FORMULA},` : '')    // Israel's night: only a lead whose own day it may be
         + `{Phone}!='',`
         + `OR(AND(`
         +   `NOT(FIND('WhatsApp',{Source}&'')),`
@@ -433,7 +435,7 @@ export default async function handler(req, res) {
         const english = isEnglishLead(f);
         const ageH = (nowMs - enquiryMs(f)) / 3600000;
         if (!(ageH >= 24)) continue;                     // wait the full day
-        if (english ? !inLeadWindow(f.Phone) : ilNight2) { result.nudge2HeldForNight = (result.nudge2HeldForNight || 0) + 1; continue; }
+        if (onOwnClock(f) ? !inLeadWindow(f.Phone) : ilNight2) { result.nudge2HeldForNight = (result.nudge2HeldForNight || 0) + 1; continue; }
         if (await hasAppointment(f.Phone, f.Expedition)) {
           await patchLead(rec.id, { 'Nudge 2 Sent': true, 'Stage': 'Call Scheduled' });
           continue;                                      // healing a stage costs nobody a message
@@ -444,7 +446,7 @@ export default async function handler(req, res) {
         n2ThisRun++;
         const claim = await patchLead(rec.id, { 'Nudge 2 Sent': true });   // claim FIRST
         if (!claim.ok) { result.errors.push('nudge2 claim failed ' + rec.id); continue; }
-        const sent = await sendWA(f.Phone, english ? msgNudge2En(f.Name, f.Expedition, f.Phone) : msgNudge2(f.Name, f.Expedition), { kind: 'nudge_2', leadId: rec.id });
+        const sent = await sendWA(f.Phone, english ? msgNudge2En(f.Name, f.Expedition, f.Phone) : msgNudge2(f.Name, f.Expedition, f.Phone), { kind: 'nudge_2', leadId: rec.id });
         if (sent.ok) { result.nudge2++; continue; }
         await patchLead(rec.id, { 'Nudge 2 Sent': false });   // release — next run retries
         result.nudge2Failed++;
@@ -522,12 +524,13 @@ export default async function handler(req, res) {
     if (weekend) result.followUpHeldForWeekend = true;
     /* And the night (owner, 16 Nov 2026): from 20:00 it waits for 09:00, like the weekend,
        on the same no-upper-bound query, so nothing is skipped. An English lead's night is
-       its own (owner, 17 Nov 2026, by the phone's country code): while Israel sleeps only
-       the English leads are read, and each one goes only inside its own 09:00-20:00. */
+       its own (owner, 17 Nov 2026, by the phone's country code), and so is that of a number of
+       the USA or Canada (30 Dec 2026): while Israel sleeps only those are read, and each one
+       goes only inside its own 09:00-20:00. */
     const night = !weekend && !inSendWindow();
     if (night) result.followUpHeldForNight = true;
     const dueBy = new Date(nowMs - 4 * 86400000).toISOString();
-    const due = weekend ? [] : await queryLeads(`AND({Call Done At}!='',IS_BEFORE({Call Done At},DATETIME_PARSE('${dueBy}')),{Follow-Up Sent}!=TRUE(),${FOLLOW_UP_SKIP_STAGES.map(st => `{Stage}!='${st}'`).join(',')},${NOT_EMAIL_ONLY_FORMULA.slice(0, -1)}${night ? `,{Language}='English'` : ''})`);
+    const due = weekend ? [] : await queryLeads(`AND({Call Done At}!='',IS_BEFORE({Call Done At},DATETIME_PARSE('${dueBy}')),{Follow-Up Sent}!=TRUE(),${FOLLOW_UP_SKIP_STAGES.map(st => `{Stage}!='${st}'`).join(',')},${NOT_EMAIL_ONLY_FORMULA.slice(0, -1)}${night ? `,${OWN_CLOCK_FORMULA}` : ''})`);
     /* A failed send used to count against the cap of three, and the query came
        back in the same order every tick, so three leads whose sends always fail
        (a number not on WhatsApp) would hold every other follow-up back for good.
@@ -560,7 +563,7 @@ export default async function handler(req, res) {
       const f = rec.fields || {};
       if (isEmailOnlyLead(f)) continue;                // email only (lead-channel.js)
       const english = isEnglishLead(f);
-      if (english ? !inLeadWindow(f.Phone) : night) continue;   // its own night (English), or Israel's
+      if (onOwnClock(f) ? !inLeadWindow(f.Phone) : night) continue;   // its own night, or Israel's
       if (!followUpDue(f, nowMs)) continue;            // four days after the LAST call, and not while a call is ahead
       if (!f.Phone) { result.followUpNoPhone++; continue; }   // nothing to send to — never tick "Sent"
       const ahead = await departuresAhead();

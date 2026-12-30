@@ -15,13 +15,15 @@ import { firstName } from './name.js';
 import { monthsEn } from './travel-month.js';
 import { DATES_NAMED, MONTHS_NAMED, dmy, followUpPlan } from './followup.js';
 import { israelNow } from './iltime.js';
-export { isEnglishLead, ENGLISH_LEAD_AGENT } from './lead-channel.js';   // who is an English lead: one rule, there
+import { usZone, theirWhen } from './us-clock.js';
+import { isEnglishLead, ENGLISH_LEAD_AGENT } from './lead-channel.js';   // who is an English lead: one rule, there
+export { isEnglishLead, ENGLISH_LEAD_AGENT };
 
 export const SITE_EN = 'https://en.highair-expeditions.com';
 
 /* ── The lead's own hour, from the phone's country code ─────────────────────
-   A time zone per prefix, the main one where a country has several (the USA and Canada take New York,
-   Australia Sydney, Russia Moscow, Brazil São Paulo). Longest prefix first; unknown, Israel. */
+   A time zone per prefix, the main one where a country has several (Australia Sydney, Russia Moscow, Brazil
+   São Paulo); the USA and Canada go by the area code (./us-clock.js, 30 Dec 2026). Longest prefix first; unknown, Israel. */
 const TZ_BY_CODE = [
   ['1', 'America/New_York'], ['7', 'Europe/Moscow'], ['20', 'Africa/Cairo'], ['27', 'Africa/Johannesburg'],
   ['30', 'Europe/Athens'], ['31', 'Europe/Amsterdam'], ['32', 'Europe/Brussels'], ['33', 'Europe/Paris'],
@@ -43,6 +45,8 @@ const TZ_BY_CODE = [
 
 /** The lead's time zone from an international phone (+44 7…, 0044…, 447…). Israeli and unknown: Israel. */
 export function leadTimeZone(phone) {
+  const us = usZone(phone);
+  if (us) return us;
   let d = String(phone || '').replace(/\D/g, '');
   if (d.startsWith('00')) d = d.slice(2);
   if (!d || d.startsWith('0') || (d.length === 9 && d.startsWith('5'))) return 'Asia/Jerusalem';
@@ -62,6 +66,12 @@ export function inLeadWindow(phone, now = new Date(), from = 9 * 60, until = 20 
   const m = minutesIn(leadTimeZone(phone), now);
   return m >= from && m < until;
 }
+
+/** Whose own clock decides when a message we start may go: the English site's leads (owner, 17 Nov 2026), and every
+    lead on a number of the USA or Canada, whatever their language (owner, 30 Dec 2026). The rest go by Israel's. */
+export const onOwnClock = f => isEnglishLead(f) || !!usZone(f?.Phone);
+/** The same, for a query made while it is night in Israel. */
+export const OWN_CLOCK_FORMULA = `OR({Language}='English',LEFT(REGEX_REPLACE({Phone}&'','[^0-9]',''),1)='1')`;
 
 /* ── The texts, the Hebrew ones in English ───────────────────────────────────
    Our own flights line is left out: a customer abroad flies from home, not with our ticketing. */
@@ -140,21 +150,24 @@ export function msgRegisterReminderEn(name, registerUrl) {
     + `A quick reminder to complete your registration here, so we can move ahead 👇🏼\n${registerUrl}`;
 }
 
-export function msgBookedEn(name, expedition, date, time) {
+/* The three about a booked call. `phone`: a number of the USA or Canada reads its own day and hour (./us-clock.js). */
+export function msgBookedEn(name, expedition, date, time, phone = '') {
+  const at = theirWhen(phone, date, time, 'en');
   return `Hi ${firstName(name)} 🙂\n\nYour call about ${about(expedition)} is booked! 🏔️\n\n`
-    + `🗓️ When? ${formatDateEn(date)}\n⏰ Time: ${time} (Israel time)\n\n`
+    + `🗓️ When? ${formatDateEn(at.date)}\n⏰ Time: ${at.time}\n\n`
     + `We'll call you at that time. Looking forward to talking with you! 😁`;
 }
 
-export function msgReminderEn(name, expedition, time) {
+export function msgReminderEn(name, expedition, time, { phone = '', date = '', tomorrow = false } = {}) {
   return `Hi ${firstName(name)}, how are you? 🙂\n\n`
-    + `A quick reminder about our call today at ${time} (Israel time)${tripEn(expedition) ? ` about ${tripEn(expedition)} 🏔️` : ''}\n\n`
+    + `A quick reminder about our call ${tomorrow ? 'tomorrow' : 'today'} at ${theirWhen(phone, date, time, 'en').time}${tripEn(expedition) ? ` about ${tripEn(expedition)} 🏔️` : ''}\n\n`
     + `A 👍🏼 to confirm would be great.`;
 }
 
-export function msgRescheduleEn(name, expedition, date, time) {
+export function msgRescheduleEn(name, expedition, date, time, phone = '') {
+  const at = theirWhen(phone, date, time, 'en');
   return `Hi ${firstName(name)} 🙂\n\n`
     + `Just to let you know, our call${tripEn(expedition) ? ` about ${tripEn(expedition)}` : ''} has moved 🗓️\n\n`
-    + `🗓️ When? ${formatDateEn(date)}\n⏰ Time: ${time} (Israel time)\n\n`
+    + `🗓️ When? ${formatDateEn(at.date)}\n⏰ Time: ${at.time}\n\n`
     + `We'll call you at the new time. Talk soon! 😁`;
 }

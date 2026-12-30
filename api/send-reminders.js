@@ -10,7 +10,7 @@
 
 export const config = { api: { bodyParser: false } };
 
-import { israelNow } from './_lib/iltime.js';
+import { israelNow, isYomTov } from './_lib/iltime.js';
 import { setSecurityHeaders } from './_security.js';
 import { destHe, tripIcon } from './_lib/dest.js';
 import { hiHe } from './_lib/name.js';   // WhatsApp greeting — first name only
@@ -18,6 +18,7 @@ import { greenFetch } from './_lib/green.js';
 import { fetchActiveLead } from './_lib/active-lead.js';   // resolve the lead's Hebrew name by phone
 import { messagingPaused, whatsappVerdict, isEnglishLead, CHANNEL_FIELDS } from './_lib/lead-channel.js';
 import { msgReminderEn } from './_lib/lead-en.js';
+import { usZone, toTheirs, nowIn, theirWhen } from './_lib/us-clock.js';
 
 /* Normalise any stored phone to Israeli intl form ("972XXXXXXXXX") for the
    Green API chatId — handles 0…, +972…, "+972 0…", and the missing-leading-0
@@ -69,9 +70,28 @@ async function markReminder(base, token, id, value) {
   } catch { return false; }
 }
 
-/** The reminder on the day of the call, in Hebrew. */
-export function msgReminder(name, expedition, time) {
-  return `${hiHe(name)}, מה שלומך? 🙂\n\nתזכורת קטנה לשיחה שלנו היום בשעה ${time}${expedition ? ` לגבי ${destHe(expedition)} ${tripIcon(expedition)}` : ''}\n\nנשמח לאישור שלך ב- 👍🏼`;
+/* A lead of the USA or Canada (owner, 30 Dec 2026): our afternoon is their early morning, and two hours before a
+   call at 08:00 it is six there. A call before ten in their morning is reminded of the evening before, between 18:00
+   and 20:00 of their own day; any later one two hours ahead, like everybody's. Booked that same day, the
+   confirmation is the reminder. When that evening is a Saturday or a festival it goes after dark, 21:30 to 22:15:
+   in summer it is still Shabbat there at 20:00. */
+export const EVE_FRESH_MS = 6 * 60 * 60 * 1000;
+const dayAfter = ymd => new Date(Date.parse(`${ymd}T12:00:00Z`) + 86400000).toISOString().slice(0, 10);
+/** null when it is reminded two hours ahead, else whether now is the evening for it. */
+export function eveReminder({ phone, date, time, createdTime = '', now = new Date() }) {
+  const zone = usZone(phone);
+  if (!zone) return null;
+  const call = toTheirs(zone, date, time);
+  if (call.time >= '10:00') return null;
+  const at = nowIn(zone, now);
+  const booked = Date.parse(createdTime);
+  const [from, to] = new Date(`${at.date}T12:00:00Z`).getUTCDay() === 6 || isYomTov(at.date) ? ['21:30', '22:15'] : ['18:00', '20:00'];
+  return dayAfter(at.date) === call.date && at.time >= from && at.time < to && !(now.getTime() - booked < EVE_FRESH_MS);
+}
+
+/** The reminder on the day of the call, in Hebrew; `tomorrow`: the evening before it. */
+export function msgReminder(name, expedition, time, { phone = '', date = '', tomorrow = false } = {}) {
+  return `${hiHe(name)}, מה שלומך? 🙂\n\nתזכורת קטנה לשיחה שלנו ${tomorrow ? 'מחר' : 'היום'} בשעה ${theirWhen(phone, date, time).time}${expedition ? ` לגבי ${destHe(expedition)} ${tripIcon(expedition)}` : ''}\n\nנשמח לאישור שלך ב- 👍🏼`;
 }
 
 export default async function handler(req, res) {
@@ -144,7 +164,8 @@ export default async function handler(req, res) {
     const [h, m]      = Time.split(':').map(Number);
     const slotMinutes = h * 60 + m;
 
-    if (slotMinutes < windowStart || slotMinutes > windowEnd) continue;
+    const eve = eveReminder({ phone: Phone, date: dateStr, time: Time, createdTime: record.createdTime });
+    if (eve === null ? slotMinutes < windowStart || slotMinutes > windowEnd : !eve) continue;
     /* Booked in the last half hour (the team may book a call for 90 minutes from now): the
        confirmation they just received is the reminder. A later run still sees an earlier booking. */
     if (bookedJustNow(record.createdTime, Date.now())) continue;
@@ -172,7 +193,8 @@ export default async function handler(req, res) {
     }
 
     /* The English site's lead reads it in English, the hour said to be Israel's (17 Nov 2026). */
-    const message   = isEnglishLead(lead?.fields || {}) ? msgReminderEn(greetName, Expedition, Time) : msgReminder(greetName, Expedition, Time);
+    const when      = { phone: Phone, date: dateStr, tomorrow: eve === true };
+    const message   = isEnglishLead(lead?.fields || {}) ? msgReminderEn(greetName, Expedition, Time, when) : msgReminder(greetName, Expedition, Time, when);
 
     /* Claimed BEFORE it goes, like every once-only message: with four runs seeing the call, a
        flag written after the send and refused by Airtable would mean a reminder in each of them.

@@ -13,6 +13,10 @@
  * that belong to two different people (owner, Aug 20 2026). Without an
  * expedition the old rule applies: any booking closes the slot for everyone.
  *
+ * A lead of the USA or Canada (by the phone, or the phone behind the link) is offered the hours of ours that are
+ * a decent hour of their own day, and the answer says what each one is on their clock (./_lib/us-clock.js; owner,
+ * 30 Dec 2026): { slots, clock: { he, en }, theirs: { '16:00': { date, time } } }. `slots` stay Israel's.
+ *
  * Availability (open days, hours, slot length, lead time, blackout dates) is
  * read from the Airtable AppContent `booking_availability` key — admin-editable
  * in the webapp Settings → Booking. Falls back to the historical hardcoded
@@ -23,7 +27,8 @@
 import { checkRateLimit, setSecurityHeaders } from './_security.js';
 import { israelNow, isYomTov, halfDayName, HALF_DAY_END } from './_lib/iltime.js';
 import { fetchCallAgents, busyByTime, someoneFreeAt, agentKey, callsOverlap } from './_lib/callAgents.js';
-import { bookingAgent } from './_lib/active-lead.js';
+import { bookingAgent, phoneOfLead } from './_lib/active-lead.js';
+import { usZone, clockName, goodHours, toTheirs } from './_lib/us-clock.js';
 import { siteLanguageOf, ENGLISH_LEAD_AGENT } from './_lib/lead-channel.js';
 
 const DEFAULT_AVAILABILITY = {
@@ -88,6 +93,14 @@ export async function loadAvailability(TOKEN, BASE) {
   } catch {
     return DEFAULT_AVAILABILITY;
   }
+}
+
+/** The answer for this phone. */
+export function forTheirDay(phone, date, slots) {
+  const zone = usZone(phone);
+  if (!zone) return { slots };
+  const good = goodHours(zone, date, slots);
+  return { slots: good, clock: { he: clockName(zone), en: clockName(zone, 'en') }, theirs: Object.fromEntries(good.map(t => [t, toTheirs(zone, date, t)])) };
 }
 
 export default async function handler(req, res) {
@@ -172,7 +185,9 @@ export default async function handler(req, res) {
   // Subtract the slots this customer's agent is already busy on.
   const expedition = String(q.expedition || '').trim();
   const leadTok    = String(q.lead || '').trim().slice(0, 40);
-  const custPhone  = String(q.phone || '').trim().slice(0, 30);
+  let custPhone    = String(q.phone || '').trim().slice(0, 30);
+  if (!custPhone && leadTok) custPhone = await phoneOfLead({ base: BASE, token: TOKEN, lead: leadTok }).catch(() => '');
+  const answer     = slots => res.json(forTheirDay(custPhone, date, slots));
   try {
     /* DATESTR: {Date} is a real date column since 13 Dec 2026, and a date never equals a text; DATESTR reads the text column too. */
     const formula = encodeURIComponent(`AND(DATESTR({Date})="${date}",{Status}="confirmed")`);
@@ -191,7 +206,7 @@ export default async function handler(req, res) {
       own || (siteLanguageOf(req.headers) === 'English' ? ENGLISH_LEAD_AGENT : '')]);
     if (!atRes.ok) {
       // Table may not exist yet — return all future slots
-      return res.json({ slots: futureSlots });
+      return answer(futureSlots);
     }
     const atData = await atRes.json();
     const records = atData.records || [];
@@ -204,9 +219,7 @@ export default async function handler(req, res) {
       try { agents = await fetchCallAgents(BASE, TOKEN); } catch { /* named calls still count */ }
       const busy = busyByTime(records, agents, { slots: futureSlots });   // a call counts at every time it overlaps
       const mine = agentKey(ownAgent);
-      return res.json({
-        slots: futureSlots.filter(time => { const s = busy.get(time); return !s || (!s.unknown && !s.owners.has(mine)); }),
-      });
+      return answer(futureSlots.filter(time => { const s = busy.get(time); return !s || (!s.unknown && !s.owners.has(mine)); }));
     }
 
     /* No expedition on the request (an old client, or a generic booking page):
@@ -216,7 +229,7 @@ export default async function handler(req, res) {
        callsOverlap in ./_lib/callAgents.js). */
     const takenAt = s => records.some(r => callsOverlap(s, r.fields.Time));
     if (!expedition) {
-      return res.json({ slots: futureSlots.filter(s => !takenAt(s)) });
+      return answer(futureSlots.filter(s => !takenAt(s)));
     }
 
     let agents = [];
@@ -226,15 +239,13 @@ export default async function handler(req, res) {
       /* Cannot tell the agents apart → fall back to blocking any taken slot.
          Erring towards a free-looking calendar would double-book a person. */
       console.warn('[slots] agent lookup failed, blocking globally:', e.message);
-      return res.json({ slots: futureSlots.filter(s => !takenAt(s)) });
+      return answer(futureSlots.filter(s => !takenAt(s)));
     }
 
     const busy = busyByTime(records, agents, { slots: futureSlots });
-    return res.json({
-      slots: futureSlots.filter(time => someoneFreeAt({ time, expedition, agents, busy })),
-    });
+    return answer(futureSlots.filter(time => someoneFreeAt({ time, expedition, agents, busy })));
   } catch (err) {
     console.error('[slots] error:', err.message);
-    return res.json({ slots: futureSlots }); // fallback
+    return answer(futureSlots); // fallback
   }
 }

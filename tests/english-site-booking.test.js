@@ -1,6 +1,7 @@
 /* Booking a call from the English site (owner, 17 Nov 2026): the call and the lead are Tomer
    Lan's ("ושהלידים באתר באנגלית יגיעו רק לתומר לן"), the calendar offers his free times, and the
-   confirmation goes in English with the hour said to be Israel's ("שעון ישראל בלבד"). */
+   confirmation goes in English with the hour said to be Israel's ("שעון ישראל בלבד"). A number of the
+   USA or Canada reads its own clock since 30 Dec 2026: tests/us-clock.test.js. */
 import { describe, it, expect, beforeEach, vi } from 'vitest';
 import { isYomTov } from '../api/_lib/iltime.js';
 
@@ -51,7 +52,7 @@ const withCard = card => (u, method) => {
   if (u.includes('api.resend.com')) return { id: 'mail1' };
   return { records: [] };
 };
-const booking = { date: openDay, time: '11:30', name: 'John Smith', phone: '+1 202-555-0123', email: 'john@example.com', expedition: 'קילימנג׳רו' };
+const booking = { date: openDay, time: '11:30', name: 'John Smith', phone: '+44 7700 900123', email: 'john@example.com', expedition: 'קילימנג׳רו' };
 
 describe('a call booked from the English site', () => {
   it('is Tomer Lan\'s: the lead card and the call', async () => {
@@ -118,7 +119,7 @@ describe('the calendar on the English site', () => {
       ] };
       return { records: [] };
     };
-    const r = await run(slots, { body: { date: openDay, expedition: 'Kilimanjaro', phone: '+12025550123' }, headers: EN });
+    const r = await run(slots, { body: { date: openDay, expedition: 'Kilimanjaro', phone: '+447700900123' }, headers: EN });
     expect(r.data.slots).not.toContain('10:00');
     expect(r.data.slots).toContain('11:00');
   });

@@ -29,11 +29,11 @@ describe('the window', () => {
   it('the two messages use it, and nothing still says 21:00', () => {
     const src = readFileSync(new URL('../api/lead-messaging.js', import.meta.url), 'utf8');
     /* Israel's night holds the Hebrew leads; an English lead keeps its own hours (17 Nov 2026,
-       tests/english-site-flow.test.js). */
+       tests/english-site-flow.test.js), and so does a number of the USA or Canada (tests/us-clock.test.js). */
     expect(src).toContain('const ilNight2 = !inSendWindow();');
-    expect(src).toContain("if (english ? !inLeadWindow(f.Phone) : ilNight2)");
+    expect(src).toContain("if (onOwnClock(f) ? !inLeadWindow(f.Phone) : ilNight2)");
     expect(src).toContain('const night = !weekend && !inSendWindow();');
-    expect(src).toContain("if (english ? !inLeadWindow(f.Phone) : night) continue;");
+    expect(src).toContain("if (onOwnClock(f) ? !inLeadWindow(f.Phone) : night) continue;");
     expect(src).not.toMatch(/hourIL\s*<\s*21|09:00-21:00/);
   });
 });
@@ -83,7 +83,7 @@ describe('the lead cron at night', () => {
     expect(r.body.followUp).toBe(0);
     expect(r.body.followUpHeldForNight).toBe(true);
     expect(sentTo).toEqual([]);
-    /* Only the English site's leads are read at Israel's night (their own hour decides). */
+    /* Only the English site's leads and the numbers of the USA and Canada are read at Israel's night (their own hour decides). */
     const nightQueries = formulas.filter(f => f.includes('IS_BEFORE({Call Done At},DATETIME_PARSE(') || f.includes('{Nudge 2 Sent}!=TRUE()'));
     expect(nightQueries.length).toBe(2);
     for (const f of nightQueries) expect(f).toContain("{Language}='English'");

@@ -107,6 +107,9 @@ export default function BookingWidget({ name, phone, email, expedition, expediti
   const [viewMonth,  setViewMonth]  = useState(today.getMonth());
   const [selDate,    setSelDate]    = useState(null);
   const [slots,      setSlots]      = useState([]);
+  /* A customer of the USA or Canada: the hours are sent with what they are on that clock, { clock: { he, en },
+     theirs: { '16:00': { date, time } } }, and that is what is shown (owner, 30 Dec 2026). Booked in Israel's. */
+  const [their,      setTheir]      = useState(null);
   const [slotsLoad,  setSlotsLoad]  = useState(false);
   /* The request for the day's times failed. Shown as a failure with a way to
      ask again: it used to read "no available times", as if the day were full
@@ -138,6 +141,10 @@ export default function BookingWidget({ name, phone, email, expedition, expediti
     body:    JSON.stringify({ date, expedition: expedition || '', lead: leadToken || '', phone: phone || '' }),
   });
 
+  const take = d => { setSlots(d.slots || []); setTheir(d.theirs ? { clock: d.clock, theirs: d.theirs } : null); };
+  const at = (date, time) => ({ date, time, ...their?.theirs[time] });
+  const clockLabel = their ? (isRtl ? their.clock.he : tx(their.clock.en)) : '';
+
   /* Load slots whenever a date is selected */
   useEffect(() => {
     if (!selDate) return;
@@ -148,7 +155,7 @@ export default function BookingWidget({ name, phone, email, expedition, expediti
     setError('');
     fetchSlots(selDate)
       .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .then(d => { setSlots(d.slots || []); setSlotsLoad(false); })
+      .then(d => { take(d); setSlotsLoad(false); })
       .catch(() => { setSlots([]); setSlotsFailed(true); setSlotsLoad(false); });
   }, [selDate, slotsTry]);
 
@@ -250,7 +257,7 @@ export default function BookingWidget({ name, phone, email, expedition, expediti
           setSlotsLoad(true);
           fetchSlots(selDate)
             .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
-            .then(d => { setSlots(d.slots || []); setSelSlot(null); setSlotsLoad(false); })
+            .then(d => { take(d); setSelSlot(null); setSlotsLoad(false); })
             .catch(() => { setSlotsLoad(false); });
         } else if (data.error === 'link_expired' && onLinkExpired) {
           /* The personal link's card is gone (merged into the person's other card): the page asks
@@ -264,7 +271,7 @@ export default function BookingWidget({ name, phone, email, expedition, expediti
         setSubmitting(false);
         return;
       }
-      setBooked({ date: selDate, time: selSlot });
+      setBooked({ ...at(selDate, selSlot), israel: selSlot });
     } catch {
       Analytics.bookingError('network');
       setError(isRtl ? 'שגיאה בתיאום - נסו שוב' : tx("Booking error - please try again"));
@@ -296,7 +303,7 @@ export default function BookingWidget({ name, phone, email, expedition, expediti
           color: '#fff', margin: '0 0 16px', letterSpacing: '-0.5px',
         }}>
           {booked.time}
-          {!isRtl && <span style={{ display: 'block', fontSize: '13px', fontWeight: 500, color: 'rgba(255,255,255,0.5)', letterSpacing: 0, marginTop: '2px' }}>{tx("Israel time")}</span>}
+          {(their || !isRtl) && <span style={{ display: 'block', fontSize: '13px', fontWeight: 500, color: 'rgba(255,255,255,0.5)', letterSpacing: 0, marginTop: '2px' }}>{!their ? tx("Israel time") : isRtl ? `${clockLabel} (${booked.israel} בישראל)` : `${clockLabel} (${booked.israel} ${tx("Israel time")})`}</span>}
         </p>
         {email && (
           <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '6px' }}>
@@ -454,8 +461,9 @@ export default function BookingWidget({ name, phone, email, expedition, expediti
               <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'center', gap: '5px', margin: '0 0 10px' }}>
                 {IC.clock}
                 <span style={{ fontFamily: 'Ploni, sans-serif', fontSize: '12px', color: 'rgba(255,255,255,0.4)' }}>
-                  {/* The times are Israel time on every site (owner, 17 Nov 2026: "שעון ישראל בלבד"), so a visitor abroad is told so */}
-                  {isRtl ? 'בחרו שעה' : `${tx("Choose a time")} (${tx("Israel time")})`}
+                  {/* The times are Israel time on every site (owner, 17 Nov 2026: "שעון ישראל בלבד"), so a visitor abroad is told so;
+                      for the USA and Canada they are that clock's (30 Dec 2026) */}
+                  {isRtl ? `בחרו שעה${their ? ` (${clockLabel})` : ''}` : `${tx("Choose a time")} (${their ? clockLabel : tx("Israel time")})`}
                 </span>
               </div>
               <div style={{ display: 'grid', gridTemplateColumns: 'repeat(4,1fr)', gap: '8px' }}>
@@ -481,7 +489,7 @@ export default function BookingWidget({ name, phone, email, expedition, expediti
                         direction:    'ltr',
                       }}
                     >
-                      {s}
+                      {at(selDate, s).time}
                     </button>
                   );
                 })}
@@ -525,8 +533,8 @@ export default function BookingWidget({ name, phone, email, expedition, expediti
             {submitting
               ? (isRtl ? 'שולח...' : tx("Sending..."))
               : isRtl
-                ? `אשר שיחה - ${formatDateHe(selDate, true)} ב-${selSlot}`
-                : tx("Confirm Call - {0} at {1}", [formatDateHe(selDate, false), selSlot])
+                ? `אשר שיחה - ${formatDateHe(at(selDate, selSlot).date, true)} ב-${at(selDate, selSlot).time}`
+                : tx("Confirm Call - {0} at {1}", [formatDateHe(at(selDate, selSlot).date, false), at(selDate, selSlot).time])
             }
           </button>
         )}

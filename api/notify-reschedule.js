@@ -16,6 +16,7 @@ import { hookAllowed } from './_lib/hook-auth.js';
 import { fetchActiveLead } from './_lib/active-lead.js';
 import { messagingPaused, whatsappVerdict, isEnglishLead, CHANNEL_FIELDS } from './_lib/lead-channel.js';
 import { msgRescheduleEn } from './_lib/lead-en.js';
+import { theirWhen } from './_lib/us-clock.js';
 const HE_DAYS   = ['ראשון', 'שני', 'שלישי', 'רביעי', 'חמישי', 'שישי', 'שבת'];
 function formatDateHe(dateStr) {
   const d = new Date(dateStr + 'T12:00:00');
@@ -31,11 +32,12 @@ function toIntlIL(raw) {
   return d;
 }
 
-/** The call has moved, in Hebrew. */
-export function msgReschedule(name, expedition, date, time) {
+/** The call has moved, in Hebrew. `phone`: a number of the USA or Canada reads its own day and hour. */
+export function msgReschedule(name, expedition, date, time, phone = '') {
+  const at = theirWhen(phone, date, time);
   return `${hiHe(name)} 🙂\n\n`
     + `רצינו לעדכן שמועד השיחה שלנו${expedition ? ` בנוגע ל${destHe(expedition)}` : ''} עודכן 🗓️\n\n`
-    + `🗓️ מתי? ${formatDateHe(date)}\n⏰ שעה: ${time}\n\n`
+    + `🗓️ מתי? ${formatDateHe(at.date)}\n⏰ שעה: ${at.time}\n\n`
     + `נתקשר אליך במועד החדש. נתראה! 😁`;
 }
 
@@ -88,7 +90,7 @@ export default async function handler(req, res) {
     english = isEnglishLead(lead?.fields || {});
   }
 
-  const msg = english ? msgRescheduleEn(name, expedition, date, time) : msgReschedule(name, expedition, date, time);
+  const msg = english ? msgRescheduleEn(name, expedition, date, time, phone) : msgReschedule(name, expedition, date, time, phone);
 
   try {
     const r = await greenFetch('sendMessage', {

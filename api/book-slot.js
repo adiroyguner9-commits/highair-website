@@ -194,6 +194,7 @@ import { fetchActiveLead, bookingAgent, tripKey, last9, cardsOnPhone, returningA
 import { fetchCallAgents, busyByTime, someoneFreeAt, freeCoversAt, coversFor, agentKey, callsOverlap, timeToMin } from './_lib/callAgents.js';
 import { whatsappVerdict, isEnglishLead, siteLanguageOf, ENGLISH_LEAD_AGENT, CHANNEL_FIELDS } from './_lib/lead-channel.js';
 import { msgBookedEn, formatDateEn } from './_lib/lead-en.js';
+import { usZone, clockName, toTheirs, theirWhen } from './_lib/us-clock.js';
 import { KILI_ROTA_FIELD, nextKiliAgent, kiliRotaStamp, callsAgentFor } from './_lib/kiliRota.js';
 import { normalizePhone, phoneIsValid, phoneError, fieldPhone } from './_lib/phone.js';
 import { destHe, destInfo, destEn, tripIcon, callAbout, isSafari } from './_lib/dest.js';
@@ -260,9 +261,11 @@ function generateCancelICS({ date, time, name, uid, attendeeEmail, attendeeName 
   ].join('\r\n');
 }
 
-/** The confirmation of a call, in Hebrew. `expeditionHe`: the trip as the message says it. */
-export function msgBooked(name, expeditionHe, date, time) {
-  return `${hiHe(name)} 🙂\n\nהשיחה שלך לגבי ${expeditionHe} שוריינה בהצלחה! ${tripIcon(expeditionHe)}\n\n🗓️ מתי? ${formatDateHe(date)}\n⏰ שעה: ${time}\n\nאנחנו נתקשר אליך בזמן שנקבע. מצפים לשוחח איתך! 😁`;
+/** The confirmation of a call, in Hebrew. `expeditionHe`: the trip as the message says it. `phone`: a number of the
+    USA or Canada reads its own day and hour (./_lib/us-clock.js). */
+export function msgBooked(name, expeditionHe, date, time, phone = '') {
+  const at = theirWhen(phone, date, time);
+  return `${hiHe(name)} 🙂\n\nהשיחה שלך לגבי ${expeditionHe} שוריינה בהצלחה! ${tripIcon(expeditionHe)}\n\n🗓️ מתי? ${formatDateHe(at.date)}\n⏰ שעה: ${at.time}\n\nאנחנו נתקשר אליך בזמן שנקבע. מצפים לשוחח איתך! 😁`;
 }
 
 export default async function handler(req, res) {
@@ -802,8 +805,8 @@ export default async function handler(req, res) {
     try {
       const clientNum = toIntlIL(phone);
       const waMessage = englishLead
-        ? msgBookedEn(name, expedition, date, time)   // names only a destination it knows (./_lib/lead-en.js)
-        : msgBooked(name, expeditionHe, date, time);
+        ? msgBookedEn(name, expedition, date, time, phone)   // names only a destination it knows (./_lib/lead-en.js)
+        : msgBooked(name, expeditionHe, date, time, phone);
       const gaRes = await greenFetch(
         'sendMessage',
         {
@@ -889,25 +892,27 @@ export default async function handler(req, res) {
     // ── Client email ─────────────────────────────────────────────────────
     /* The English site's customer reads it in English, the hour said to be Israel's,
        and the calendar files say the same (17 Nov 2026). */
+    /* A customer of the USA or Canada reads the day and the hour of their own clock (30 Dec 2026). */
+    const zone = usZone(phone), at = theirWhen(phone, date, time, englishLead ? 'en' : 'he');
     if (email && englishLead) {
       const expEn  = destInfo(expedition).slug !== 'call' ? destEn(expedition) : '';
-      const dateEn = formatDateEn(date);
+      const dateEn = formatDateEn(at.date);
       const enIcs  = Buffer.from(generateICS({ date, time, name, expedition: expEn, en: true }), 'utf-8').toString('base64');
       const enIcsLink = `${SITE}/api/calendar-invite?${new URLSearchParams({ date, time, name: name || '', expedition: expEn, lang: 'en' })}`;
       const enGcal = googleCalUrl({ date, time, name, expedition: expEn, en: true });
       const first  = escapeHtml(String(name || '').trim().split(/\s+/)[0] || '');
       await sendEmail(RESEND_KEY, {
         to:          email,
-        subject:     `Your call is booked for ${dateEn}, ${time} (Israel time) ✅`,
+        subject:     `Your call is booked for ${dateEn}, ${at.time} ✅`,
         attachments: [{ ...icsAttachment[0], content: enIcs }],
         html: emailShell({
           lang: 'en',
           title: 'Your call is booked!', subtitle: expEn ? withFlag(escapeHtml(expEn), expedition) : '',
-          preheader: `${dateEn}, ${time} (Israel time)`,
+          preheader: `${dateEn}, ${at.time}`,
           body: [
             p(first ? `Hi ${first},` : 'Hi,', 4),
             p('We have booked a call for you with our team, and we will call you at this time:'),
-            when({ day: Number(date.slice(8, 10)), month: EN_MONTHS_SHORT[Number(date.slice(5, 7)) - 1], date: dateEn, time, note: 'Israel time' }),
+            when({ day: Number(at.date.slice(8, 10)), month: EN_MONTHS_SHORT[Number(at.date.slice(5, 7)) - 1], date: dateEn, ...(zone ? { time: at.time } : { time, note: 'Israel time' }) }),
             p(`${link(enGcal, 'Add to Google Calendar')}<br>${link(enIcsLink, 'Add to Apple Calendar')}<br>The attached file works with any other calendar.`),
             p(`If the time does not suit you, write to us on ${whatsapp('WhatsApp')} and we will find another one.`),
             p(`Looking forward to talking with you!<br>${strong('The HighAir Expeditions team')}`, 0),
@@ -917,15 +922,15 @@ export default async function handler(req, res) {
     } else if (email) {
       await sendEmail(RESEND_KEY, {
         to:          email,
-        subject:     `השיחה שלך נקבעה ל${dateHe}, בשעה ${time} ✅`,
+        subject:     `השיחה שלך נקבעה ל${formatDateHe(at.date)}, בשעה ${at.time} ✅`,
         attachments: icsAttachment,
         html: emailShell({
           title: 'השיחה נקבעה!', subtitle: expedition ? withFlag(escapeHtml(expeditionHe), expeditionHe) : '',
-          preheader: `${dateHe}, ${time}`,
+          preheader: `${formatDateHe(at.date)}, ${at.time}`,
           body: [
             p(greeting(escapeHtml(name)), 4),
             p('קבענו לך שיחה עם הצוות שלנו, ואנחנו נתקשר אליך במועד הזה:'),
-            when({ day: Number(date.slice(8, 10)), month: HE_MONTHS_SHORT[Number(date.slice(5, 7)) - 1], date: dateHe, time }),
+            when({ day: Number(at.date.slice(8, 10)), month: HE_MONTHS_SHORT[Number(at.date.slice(5, 7)) - 1], date: formatDateHe(at.date), time: at.time }),
             p(`${link(gcalUrl, 'הוספה ל-Google Calendar')}<br>${link(icsLink, 'הוספה ל-Apple Calendar')}<br>הקובץ המצורף מתאים לכל יומן אחר.`, 0),
             signoff('נשמח לדבר איתך!', `אם המועד לא מתאים, אפשר לכתוב לנו ב${whatsapp('וואטסאפ')} ונמצא מועד אחר.`),
           ].join(''),
@@ -942,7 +947,7 @@ export default async function handler(req, res) {
       html: emailShell({
         title: 'שיחה חדשה נקבעה',
         body: [
-          details(callRows({ name, phone, email, expedition, dateHe, time })),
+          details(callRows({ name, phone, email, expedition, dateHe, time, date })),
           p(`${link(gcalUrl, 'הוספה ל-Google Calendar')}<br>${link(icsLink, 'הוספה ל-Apple Calendar')}`, 8),
           p('ב-iPhone: המייל אמור להציג כפתור "קבל" ישירות בראש ההודעה', 0),
         ].join(''),
@@ -994,7 +999,7 @@ export default async function handler(req, res) {
           }],
           html: emailShell({
             title: 'נקבעה לך שיחה',
-            body: details(callRows({ name, phone, email, expedition, dateHe, time }))
+            body: details(callRows({ name, phone, email, expedition, dateHe, time, date }))
               + p('הזימון מצורף למייל, אישור יוסיף אותו ליומן שלך', 0),
           }),
         });
@@ -1006,7 +1011,9 @@ export default async function handler(req, res) {
 }
 
 /* The call, as label and value rows for the office and for the agent. */
-function callRows({ name, phone, email, expedition, dateHe, time }) {
-  return [['שם', name], ['טלפון', phone], ['מייל', email], ['משלחת', expedition], ['תאריך', dateHe], ['שעה', time]]
+function callRows({ name, phone, email, expedition, dateHe, time, date }) {
+  const zone = usZone(phone);
+  return [['שם', name], ['טלפון', phone], ['מייל', email], ['משלחת', expedition], ['תאריך', dateHe], ['שעה', time],
+    ['אצל הלקוח', zone ? `${toTheirs(zone, date, time).time} ${clockName(zone)}` : '']]
     .filter(([, v]) => v).map(([label, v]) => [label, escapeHtml(String(v))]);
 }
