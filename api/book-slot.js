@@ -194,7 +194,7 @@ import { fetchActiveLead, bookingAgent, tripKey, last9, cardsOnPhone, returningA
 import { fetchCallAgents, busyByTime, someoneFreeAt, freeCoversAt, coversFor, agentKey, callsOverlap, timeToMin } from './_lib/callAgents.js';
 import { whatsappVerdict, isEnglishLead, siteLanguageOf, ENGLISH_LEAD_AGENT, CHANNEL_FIELDS } from './_lib/lead-channel.js';
 import { msgBookedEn, formatDateEn } from './_lib/lead-en.js';
-import { usZone, clockOf, deviceZone, clockName, toTheirs, theirWhen } from './_lib/us-clock.js';
+import { theirZone, clockOf, deviceZone, clockName, toTheirs, theirWhen } from './_lib/us-clock.js';
 import { KILI_ROTA_FIELD, nextKiliAgent, kiliRotaStamp, callsAgentFor } from './_lib/kiliRota.js';
 import { normalizePhone, phoneIsValid, phoneError, fieldPhone } from './_lib/phone.js';
 import { destHe, destInfo, destEn, tripIcon, callAbout, isSafari } from './_lib/dest.js';
@@ -901,8 +901,8 @@ export default async function handler(req, res) {
     // ── Client email ─────────────────────────────────────────────────────
     /* The English site's customer reads it in English, the hour said to be Israel's,
        and the calendar files say the same (17 Nov 2026). */
-    /* A customer of the USA or Canada reads the day and the hour of their own clock (30 Dec 2026). */
-    const zone = usZone(clock), at = theirWhen(clock, date, time, englishLead ? 'en' : 'he');
+    /* A customer abroad reads the day and the hour of their own clock (30 Dec 2026). */
+    const zone = theirZone(clock), at = theirWhen(clock, date, time, englishLead ? 'en' : 'he');
     if (email && englishLead) {
       const expEn  = destInfo(expedition).slug !== 'call' ? destEn(expedition) : '';
       const dateEn = formatDateEn(at.date);
@@ -1021,7 +1021,7 @@ export default async function handler(req, res) {
 
 /* The call, as label and value rows for the office and for the agent. */
 function callRows({ name, phone, email, expedition, dateHe, time, date, clock }) {
-  const zone = usZone(clock);
+  const zone = theirZone(clock);
   return [['שם', name], ['טלפון', phone], ['מייל', email], ['משלחת', expedition], ['תאריך', dateHe], ['שעה', time],
     ['אצל הלקוח', zone ? `${toTheirs(zone, date, time).time} ${clockName(zone)}` : '']]
     .filter(([, v]) => v).map(([label, v]) => [label, escapeHtml(String(v))]);

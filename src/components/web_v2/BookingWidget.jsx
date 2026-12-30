@@ -4,7 +4,7 @@
  * Fetches available slots from /api/slots and books via /api/book-slot.
  */
 
-import { tx } from '../../website/lang.js';
+import { tx, currentLang } from '../../website/lang.js';
 import { useState, useEffect } from 'react';
 import { useTranslation } from 'react-i18next';
 import i18n from '../../i18n.js';
@@ -108,7 +108,7 @@ export default function BookingWidget({ name, phone, email, expedition, expediti
   const [viewMonth,  setViewMonth]  = useState(today.getMonth());
   const [selDate,    setSelDate]    = useState(null);
   const [slots,      setSlots]      = useState([]);
-  /* A customer of the USA or Canada: the hours are sent with what they are on that clock, { clock: { he, en },
+  /* A customer abroad, by the clock of this device (or a number of the USA or Canada): the hours are sent with what they are on that clock, { clock: { he, en, … },
      theirs: { '16:00': { date, time } } }, and that is what is shown (owner, 30 Dec 2026). Booked in Israel's. */
   const [their,      setTheir]      = useState(null);
   const [slotsLoad,  setSlotsLoad]  = useState(false);
@@ -144,7 +144,7 @@ export default function BookingWidget({ name, phone, email, expedition, expediti
 
   const take = d => { setSlots(d.slots || []); setTheir(d.theirs ? { clock: d.clock, theirs: d.theirs } : null); };
   const at = (date, time) => ({ date, time, ...their?.theirs[time] });
-  const clockLabel = their ? (isRtl ? their.clock.he : tx(their.clock.en)) : '';
+  const clockLabel = their ? (their.clock[currentLang()] || their.clock.en) : '';
 
   /* Load slots whenever a date is selected */
   useEffect(() => {
@@ -463,7 +463,7 @@ export default function BookingWidget({ name, phone, email, expedition, expediti
                 {IC.clock}
                 <span style={{ fontFamily: 'Ploni, sans-serif', fontSize: '12px', color: 'rgba(255,255,255,0.4)' }}>
                   {/* The times are Israel time on every site (owner, 17 Nov 2026: "שעון ישראל בלבד"), so a visitor abroad is told so;
-                      for the USA and Canada they are that clock's (30 Dec 2026) */}
+                      for a customer abroad they are that clock's (30 Dec 2026) */}
                   {isRtl ? `בחרו שעה${their ? ` (${clockLabel})` : ''}` : `${tx("Choose a time")} (${their ? clockLabel : tx("Israel time")})`}
                 </span>
               </div>

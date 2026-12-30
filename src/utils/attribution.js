@@ -133,7 +133,7 @@ export function captureAttribution() {
   } catch { /* private mode / storage full — attribution is not worth an exception */ }
 }
 
-/** The clock of this device ("America/New_York"): a lead in the USA or Canada is offered a call by it
+/** The clock of this device ("America/New_York"): a lead abroad is offered a call by it
     (api/_lib/us-clock.js). */
 export function deviceTimeZone() {
   try { return Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch { return ''; }

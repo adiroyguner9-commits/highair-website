@@ -32,7 +32,7 @@ import { destInfo, tripIcon } from './_lib/dest.js';   // single source of truth
 import { tripKey } from './_lib/active-lead.js';   // same-trip test — a call booked for a DIFFERENT destination must not suppress this enquiry's link
 import { isEmailOnlyLead, isEnglishLead, NOT_EMAIL_ONLY_FORMULA } from './_lib/lead-channel.js';   // German/Spanish site: email only; English site: WhatsApp in English
 import { msgNudgeEn, msgNudge2En, followUpTextEn, minutesIn, clockOfLead, mayWriteNow, OWN_CLOCK_FORMULA } from './_lib/lead-en.js';
-import { usZone } from './_lib/us-clock.js';
+import { theirZone } from './_lib/us-clock.js';
 import { hiHe } from './_lib/name.js';  // friendly WhatsApp greeting — first name only
 import { followUpText, futureDepartureEvents, readSeats, tripHasDeparture } from './_lib/followup.js';   // shared with the manual "send now" button
 import { fetchAllPages } from './departures.js';   // every Groups page, or an error: never a short list
@@ -114,10 +114,10 @@ export function msgNudge(name, expedition, code) {
 }
 /* ── Nudge 2 (owner, Jul 26 2026): still hasn't booked 24h after submitting ──
    A soft "when suits you?" that invites a reply instead of a link. Greeting
-   adapts to the Israel clock (their own, in the USA or Canada) so "צהריים טובים" can never land at 3am — and the
+   adapts to the Israel clock (their own, abroad) so "צהריים טובים" can never land at 3am — and the
    send itself is held to 09:00-20:00 (inSendWindow; the 24-96h window lets it wait). */
 function greetHe(phone, now) {
-  const h = Math.floor(minutesIn(usZone(phone) || 'Asia/Jerusalem', now) / 60);
+  const h = Math.floor(minutesIn(theirZone(phone) || 'Asia/Jerusalem', now) / 60);
   return h < 12 ? 'בוקר טוב' : h < 18 ? 'צהריים טובים' : 'ערב טוב';
 }
 export function msgNudge2(name, expedition, phone = '', now = new Date()) {
@@ -393,8 +393,8 @@ export default async function handler(req, res) {
      wide enough to just wait, once it was widened to 96h to survive the hold. */
   try {
     /* An English lead waits for 09:00-20:00 at ITS OWN hour, by the phone's country
-       code (owner, 17 Nov 2026: "לפי השעה אצל הליד"), and so does every lead on a number of the
-       USA or Canada (30 Dec 2026); everyone else for Israel's. While Israel is outside the
+       code (owner, 17 Nov 2026: "לפי השעה אצל הליד"), and so does every lead abroad whose
+       clock we know (30 Dec 2026, ./_lib/us-clock.js); everyone else for Israel's. While Israel is outside the
        window only those are read. */
     const ilNight2 = !inSendWindow();
     if (!israelClosedHold()) {
@@ -524,8 +524,8 @@ export default async function handler(req, res) {
     if (weekend) result.followUpHeldForWeekend = true;
     /* And the night (owner, 16 Nov 2026): from 20:00 it waits for 09:00, like the weekend,
        on the same no-upper-bound query, so nothing is skipped. An English lead's night is
-       its own (owner, 17 Nov 2026, by the phone's country code), and so is that of a number of
-       the USA or Canada (30 Dec 2026): while Israel sleeps only those are read, and each one
+       its own (owner, 17 Nov 2026, by the phone's country code), and so is that of a lead abroad
+       whose clock we know (30 Dec 2026): while Israel sleeps only those are read, and each one
        goes only inside its own 09:00-20:00. */
     const night = !weekend && !inSendWindow();
     if (night) result.followUpHeldForNight = true;

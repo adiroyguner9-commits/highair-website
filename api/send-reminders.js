@@ -18,7 +18,7 @@ import { greenFetch } from './_lib/green.js';
 import { fetchActiveLead } from './_lib/active-lead.js';   // resolve the lead's Hebrew name by phone
 import { messagingPaused, whatsappVerdict, isEnglishLead, CHANNEL_FIELDS } from './_lib/lead-channel.js';
 import { msgReminderEn } from './_lib/lead-en.js';
-import { usZone, clockOf, israeliNumber, toTheirs, nowIn, theirWhen } from './_lib/us-clock.js';
+import { theirZone, clockOf, israeliNumber, toTheirs, nowIn, theirWhen } from './_lib/us-clock.js';
 
 /* Normalise any stored phone to Israeli intl form ("972XXXXXXXXX") for the
    Green API chatId — handles 0…, +972…, "+972 0…", and the missing-leading-0
@@ -70,7 +70,7 @@ async function markReminder(base, token, id, value) {
   } catch { return false; }
 }
 
-/* A lead of the USA or Canada (owner, 30 Dec 2026): our afternoon is their early morning, and two hours before a
+/* A lead abroad (owner, 30 Dec 2026). In the USA our afternoon is their early morning, and two hours before a
    call at 08:00 it is six there. A call before ten in their morning is reminded of the evening before, between 18:00
    and 20:00 of their own day; any later one two hours ahead, like everybody's. Booked that same day, the
    confirmation is the reminder. When that evening is a Saturday or a festival it goes after dark, 21:30 to 22:15:
@@ -80,7 +80,7 @@ export const EVE_FRESH_MS = 6 * 60 * 60 * 1000;
 const dayAfter = ymd => new Date(Date.parse(`${ymd}T12:00:00Z`) + 86400000).toISOString().slice(0, 10);
 /** null when it is reminded two hours ahead, else whether now is the evening for it. */
 export function eveReminder({ phone, device = '', date, time, createdTime = '', now = new Date() }) {
-  const zone = usZone(clockOf(phone, device));
+  const zone = theirZone(clockOf(phone, device));
   if (!zone) return null;
   const call = toTheirs(zone, date, time);
   if (call.time >= '10:00') return null;

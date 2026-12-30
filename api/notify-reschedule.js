@@ -32,7 +32,7 @@ function toIntlIL(raw) {
   return d;
 }
 
-/** The call has moved, in Hebrew. `phone`: a number of the USA or Canada, or a place there (clockOf), reads its own day and hour. */
+/** The call has moved, in Hebrew. `phone`: a number of the USA or Canada, or a place (clockOf), reads its own day and hour. */
 export function msgReschedule(name, expedition, date, time, phone = '') {
   const at = theirWhen(phone, date, time);
   return `${hiHe(name)} 🙂\n\n`

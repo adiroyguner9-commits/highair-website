@@ -13,7 +13,7 @@
  * that belong to two different people (owner, Aug 20 2026). Without an
  * expedition the old rule applies: any booking closes the slot for everyone.
  *
- * A lead of the USA or Canada (by the phone, or the phone behind the link) is offered the hours of ours that are
+ * A lead abroad (by the device; with none, a number of the USA or Canada, or the one behind the link) is offered the hours of ours that are
  * a decent hour of their own day, and the answer says what each one is on their clock (./_lib/us-clock.js; owner,
  * 30 Dec 2026): { slots, clock: { he, en }, theirs: { '16:00': { date, time } } }. `slots` stay Israel's.
  *
@@ -28,7 +28,7 @@ import { checkRateLimit, setSecurityHeaders } from './_security.js';
 import { israelNow, isYomTov, halfDayName, HALF_DAY_END } from './_lib/iltime.js';
 import { fetchCallAgents, busyByTime, someoneFreeAt, agentKey, callsOverlap } from './_lib/callAgents.js';
 import { bookingAgent, leadOnLink } from './_lib/active-lead.js';
-import { usZone, clockOf, deviceZone, clockName, goodHours, toTheirs } from './_lib/us-clock.js';
+import { theirZone, clockOf, deviceZone, clockName, goodHours, toTheirs } from './_lib/us-clock.js';
 import { siteLanguageOf, ENGLISH_LEAD_AGENT } from './_lib/lead-channel.js';
 
 const DEFAULT_AVAILABILITY = {
@@ -97,10 +97,11 @@ export async function loadAvailability(TOKEN, BASE) {
 
 /** The answer for this customer. `who`: their number, or the place their device is in (clockOf). */
 export function forTheirDay(who, date, slots) {
-  const zone = usZone(who);
+  const zone = theirZone(who);
   if (!zone) return { slots };
-  const good = goodHours(zone, date, slots);
-  return { slots: good, clock: { he: clockName(zone), en: clockName(zone, 'en') }, theirs: Object.fromEntries(good.map(t => [t, toTheirs(zone, date, t)])) };
+  const good = goodHours(zone, date, slots), same = t => { const x = toTheirs(zone, date, t); return x.date === date && x.time === t; };
+  if (good.length && good.every(same)) return { slots };   // on that day their hour is ours
+  return { slots: good, clock: Object.fromEntries(['he', 'en', 'de', 'es'].map(l => [l, clockName(zone, l)])), theirs: Object.fromEntries(good.map(t => [t, toTheirs(zone, date, t)])) };
 }
 
 export default async function handler(req, res) {

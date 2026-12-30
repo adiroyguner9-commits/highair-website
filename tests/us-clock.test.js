@@ -12,8 +12,8 @@ process.env.GREENAPI_INSTANCE = '7100000000';
 process.env.GREENAPI_TOKEN = 'green';
 process.env.RESEND_API_KEY = 're_test';
 
-const { usZone, clockName, toTheirs, toIsrael, goodHours, callHours, theirWhen, deviceZone, clockOf, israeliNumber, isAbroad } = await import('../api/_lib/us-clock.js');
-const { leadTimeZone, inLeadWindow, onOwnClock, mayWriteNow, clockOfLead, msgBookedEn, msgReminderEn, msgRescheduleEn } = await import('../api/_lib/lead-en.js');
+const { theirZone, clockName, toTheirs, toIsrael, goodHours, callHours, theirWhen, deviceZone, clockOf, israeliNumber, isAbroad } = await import('../api/_lib/us-clock.js');
+const { leadTimeZone, inLeadWindow, onOwnClock, mayWriteNow, clockOfLead, OWN_CLOCK_FORMULA, msgBookedEn, msgReminderEn, msgRescheduleEn } = await import('../api/_lib/lead-en.js');
 const { default: slots } = await import('../api/slots.js');
 const { default: bookSlot, msgBooked } = await import('../api/book-slot.js');
 const { default: sendReminders, eveReminder, msgReminder } = await import('../api/send-reminders.js');
@@ -27,13 +27,13 @@ const GRID = Array.from({ length: 18 }, (_, i) => `${String(9 + Math.floor(i / 2
 
 describe('whose clock', () => {
   it('goes by the area code, whatever way the number is written', () => {
-    expect(usZone('+1 (212) 555-0123')).toBe('America/New_York');
-    expect(usZone('0016505550123')).toBe('America/Los_Angeles');
-    expect([CHICAGO, '+13035550123', '+16025550123', '+18085550123', '+19075550123'].map(p => usZone(p)))
+    expect(theirZone('+1 (212) 555-0123')).toBe('America/New_York');
+    expect(theirZone('0016505550123')).toBe('America/Los_Angeles');
+    expect([CHICAGO, '+13035550123', '+16025550123', '+18085550123', '+19075550123'].map(p => theirZone(p)))
       .toEqual(['America/Chicago', 'America/Denver', 'America/Phoenix', 'Pacific/Honolulu', 'America/Anchorage']);
-    expect(['+14165550123', '+16045550123', '+15145550123', '+17095550123'].map(p => usZone(p)))
+    expect(['+14165550123', '+16045550123', '+15145550123', '+17095550123'].map(p => theirZone(p)))
       .toEqual(['America/Toronto', 'America/Vancouver', 'America/Toronto', 'America/St_Johns']);
-    for (const p of [IL, UK, '0501234567', '501234567', '', 'abc', '+123']) expect(usZone(p), p).toBe('');
+    for (const p of [IL, UK, '0501234567', '501234567', '', 'abc', '+123']) expect(theirZone(p), p).toBe('');
   });
   it('is the zone every message window uses', () => {
     expect(leadTimeZone(LA)).toBe('America/Los_Angeles');
@@ -41,27 +41,27 @@ describe('whose clock', () => {
     expect(leadTimeZone(UK)).toBe('Europe/London');
   });
   it('turns the hour both ways, also in the weeks when only one side has moved its clock', () => {
-    expect(toTheirs(usZone(NY), DAY, '16:30')).toEqual({ date: DAY, time: '09:30' });
-    expect(toTheirs(usZone(NY), '2027-03-16', '16:30')).toEqual({ date: '2027-03-16', time: '10:30' });
-    expect(toTheirs(usZone(LA), DAY, '09:00')).toEqual({ date: '2027-01-03', time: '23:00' });
-    for (const p of [NY, CHICAGO, LA]) for (const d of [DAY, '2027-03-14', '2027-03-26', '2027-10-31', '2027-11-07']) for (const t of goodHours(usZone(p), d, GRID)) {
-      const a = toTheirs(usZone(p), d, t);
-      expect(toIsrael(usZone(p), a.date, a.time)).toEqual({ date: d, time: t });
+    expect(toTheirs(theirZone(NY), DAY, '16:30')).toEqual({ date: DAY, time: '09:30' });
+    expect(toTheirs(theirZone(NY), '2027-03-16', '16:30')).toEqual({ date: '2027-03-16', time: '10:30' });
+    expect(toTheirs(theirZone(LA), DAY, '09:00')).toEqual({ date: '2027-01-03', time: '23:00' });
+    for (const p of [NY, CHICAGO, LA]) for (const d of [DAY, '2027-03-14', '2027-03-26', '2027-10-31', '2027-11-07']) for (const t of goodHours(theirZone(p), d, GRID)) {
+      const a = toTheirs(theirZone(p), d, t);
+      expect(toIsrael(theirZone(p), a.date, a.time)).toEqual({ date: d, time: t });
     }
   });
 });
 
 describe('the hours they are offered', () => {
   it('ours that are a decent hour for them', () => {
-    expect(goodHours(usZone(NY), DAY, GRID)).toEqual(['15:00', '15:30', '16:00', '16:30', '17:00', '17:30']);
-    expect(goodHours(usZone(CHICAGO), DAY, GRID)).toEqual(['16:00', '16:30', '17:00', '17:30']);
-    expect(goodHours(usZone(LA), DAY, GRID)).toEqual(['17:00', '17:30']);                  // 07:00 and 07:30: all our day leaves them
-    expect(callHours(usZone(NY), DAY)).toEqual({ date: DAY, from: '08:00', to: '11:00' });
+    expect(goodHours(theirZone(NY), DAY, GRID)).toEqual(['15:00', '15:30', '16:00', '16:30', '17:00', '17:30']);
+    expect(goodHours(theirZone(CHICAGO), DAY, GRID)).toEqual(['16:00', '16:30', '17:00', '17:30']);
+    expect(goodHours(theirZone(LA), DAY, GRID)).toEqual(['17:00', '17:30']);                  // 07:00 and 07:30: all our day leaves them
+    expect(callHours(theirZone(NY), DAY)).toEqual({ date: DAY, from: '08:00', to: '11:00' });
   });
   it('every zone has some, in every season', () => {
     for (const area of ['212', '312', '303', '602', '650', '907', '808', '787', '416', '204', '306', '403', '604', '902', '709']) {
       for (const d of [DAY, '2027-03-16', '2027-07-05', '2027-11-03']) {
-        const zone = usZone(`+1${area}5550123`), good = goodHours(zone, d, GRID);
+        const zone = theirZone(`+1${area}5550123`), good = goodHours(zone, d, GRID);
         expect(good.length, `${area} ${d}`).toBeGreaterThan(0);
         for (const t of good) { const h = Number(toTheirs(zone, d, t).time.slice(0, 2)); expect(h >= 7 && h <= 22, `${area} ${d} ${t}`).toBe(true); }
       }
@@ -118,7 +118,7 @@ describe('the calendar', () => {
   it('offers a New York number our afternoon, and says what it is there', async () => {
     const r = await run(slots, { body: { date: DAY, expedition: 'Kilimanjaro', phone: NY } });
     expect(r.data.slots).toEqual(['15:00', '15:30', '16:00', '16:30', '17:00', '17:30']);
-    expect(r.data.clock).toEqual({ he: 'שעון ניו יורק', en: 'Eastern Time' });
+    expect(r.data.clock).toMatchObject({ he: 'שעון ניו יורק', en: 'Eastern Time' });
     expect(r.data.theirs['16:30']).toEqual({ date: DAY, time: '09:30' });
   });
   it('knows the number behind a personal link', async () => {
@@ -165,20 +165,20 @@ describe('the clock of the device', () => {
     const hour = (zone, at) => new Intl.DateTimeFormat('en-GB', { timeZone: zone, dateStyle: 'short', timeStyle: 'short' }).format(new Date(at));
     const apart = new Set();
     for (const [ours, name] of names) {
-      expect(usZone(name), name).toBe(ours);
+      expect(theirZone(name), name).toBe(ours);
       for (const at of ['2027-01-15T12:00:00Z', '2027-07-15T12:00:00Z']) if (hour(ours, at) !== hour(name, at)) apart.add(name);
     }
     expect([...apart].sort()).toEqual(['America/Adak', 'America/Atikokan', 'America/Atka', 'America/Blanc-Sablon', 'America/Coral_Harbour', 'America/Creston', 'America/Dawson', 'America/Dawson_Creek', 'America/Fort_Nelson', 'America/Whitehorse', 'Canada/Yukon', 'US/Aleutian']);
-    for (const z of ['America/Sao_Paulo', 'America/Mexico_City', 'America/Bogota', 'Europe/London', ISRAEL]) expect(usZone(z), z).toBe('');
   });
   it('the device comes before the number, wherever one of them is in the USA', () => {
-    expect(usZone(clockOf(IL, HOME))).toBe(HOME);                       // an Israeli in New York
-    expect(usZone(clockOf(LA, HOME))).toBe(HOME);                       // a Californian number there
+    expect(theirZone(clockOf(IL, HOME))).toBe(HOME);                       // an Israeli in New York
+    expect(theirZone(clockOf(LA, HOME))).toBe(HOME);                       // a Californian number there
     expect(clockOf(NY, ISRAEL)).toBe(ISRAEL);                           // an American number in Tel Aviv
-    expect(usZone(clockOf(NY, ISRAEL))).toBe('');
-    expect(usZone(clockOf(NY, 'UTC'))).toBe(HOME);                      // it said nothing: the number
-    expect(usZone(clockOf(NY, ''))).toBe(HOME);
-    expect([clockOf(IL, ISRAEL), clockOf(IL, 'Europe/Berlin'), clockOf(UK, ISRAEL), clockOf(IL)]).toEqual([IL, IL, UK, IL]);   // the rest is as it was
+    expect(theirZone(clockOf(NY, ISRAEL))).toBe('');
+    expect(theirZone(clockOf(NY, 'UTC'))).toBe(HOME);                      // it said nothing: the number
+    expect(theirZone(clockOf(NY, ''))).toBe(HOME);
+    expect([clockOf(IL, ISRAEL), clockOf(IL, 'Asia/Bangkok'), clockOf(UK, ISRAEL), clockOf(UK), clockOf(IL)]).toEqual([ISRAEL, 'Asia/Bangkok', ISRAEL, UK, IL]);
+    expect(theirZone(UK)).toBe('');                                     // a foreign number alone, but for +1: Israel's clock, as it was
   });
   it('who is on Israel\'s clock', () => {
     for (const p of [IL, '972501234567', '0501234567', '501234567', '00972501234567', '03-1234567']) expect([israeliNumber(p), isAbroad(p)], p).toEqual([true, false]);
@@ -249,6 +249,73 @@ describe('the clock of the device', () => {
       answer = u => (table(u) === 'Appointments' ? { records: [{ id: 'recAPPT0000000001', fields: { Phone: IL } }] } : card(IL, HOME)(u));
       await run(notifyReschedule, { body: { phone: IL, name: 'דנה', expedition: 'Kazbek', date: DAY, time: '17:00' }, headers: { 'x-hook-key': 'hook' } });
       expect(green()[0].body.message).toContain('10:00 שעון ניו יורק (17:00 בישראל)');
+    });
+  });
+
+  /* Owner, 31 Dec 2026: "יש גם לקוחות שנמצאים במקומות אחרים בעולם". */
+  describe('anywhere in the world', () => {
+    const ZONES = Intl.supportedValuesOf('timeZone').filter(z => deviceZone(z) && theirZone(z));
+    const SEASONS = ['2027-01-04', '2027-04-12', '2027-07-05', '2027-11-01'];
+    it('its own clock, by the device', () => {
+      expect(theirZone(clockOf(IL, 'Asia/Bangkok'))).toBe('Asia/Bangkok');
+      expect(theirWhen('Asia/Bangkok', DAY, '10:00')).toEqual({ date: DAY, time: '15:00 שעון תאילנד (10:00 בישראל)' });
+      expect(theirWhen('Europe/Berlin', DAY, '10:00', 'en').time).toBe('09:00 Germany Time (10:00 in Israel)');
+      expect(ZONES.length).toBeGreaterThan(350);
+    });
+    it('where the hour is Israel\'s, nothing is turned and no clock is named', () => {
+      for (const z of ['Europe/Athens', 'Europe/Bucharest', 'Europe/Helsinki', 'Asia/Nicosia', ISRAEL]) expect(theirZone(z), z).toBe('');
+      expect(theirWhen('Europe/Athens', DAY, '10:00')).toEqual({ date: DAY, time: '10:00' });
+      for (const z of ['Asia/Tel_Aviv', 'Asia/Hebron', 'Asia/Gaza']) expect(deviceZone(z)).toBe(ISRAEL);
+      expect(theirZone('Africa/Cairo')).toBe('Africa/Cairo');            // an hour apart in April
+      expect([theirWhen('Africa/Cairo', DAY, '10:00').time, theirWhen('Africa/Cairo', '2027-04-12', '10:00').time]).toEqual(['10:00', '09:00 שעון מצרים (10:00 בישראל)']);
+    });
+    it('every clock has a name we can say, in Hebrew and in English', () => {
+      for (const z of ZONES) {
+        expect(clockName(z), z).toMatch(/^שעון [֐-׿]/);
+        expect(clockName(z), z).not.toMatch(/[A-Za-z()]/);
+        expect(clockName(z, 'en'), z).toMatch(/ [Tt]ime$/);
+        expect(clockName(z, 'de'), z).toBeTruthy();
+      }
+      expect(['Europe/London', 'Asia/Dubai', 'Asia/Hong_Kong', 'Pacific/Auckland', 'America/Mexico_City'].map(z => clockName(z))).toEqual(['שעון בריטניה', 'שעון דובאי', 'שעון הונג קונג', 'שעון ניו זילנד', 'שעון מקסיקו סיטי']);
+      expect(clockName('America/Mexico_City', 'en')).toBe('Mexico City Time');
+    });
+    it('everybody is offered at least one hour of a working day, and none in their night', () => {
+      for (const z of ZONES) for (const d of SEASONS) {
+        const good = goodHours(z, d, GRID).map(t => toTheirs(z, d, t).time);
+        expect(good.length, `${z} ${d}`).toBeGreaterThan(0);
+        expect(good.every(t => t >= '07:00' && t <= '22:00'), `${z} ${d}`).toBe(true);
+        expect(callHours(z, d).from >= '07:00', z).toBe(true);
+      }
+      const hours = z => goodHours(z, DAY, GRID).map(t => toTheirs(z, DAY, t).time);
+      expect(hours('Europe/Berlin')).toHaveLength(18);
+      expect([hours('Asia/Bangkok')[0], hours('Asia/Bangkok').at(-1)]).toEqual(['14:00', '22:00']);
+      expect([hours('Australia/Sydney')[0], hours('Australia/Sydney').at(-1)]).toEqual(['18:00', '22:00']);
+      expect([hours('America/Argentina/Buenos_Aires')[0], hours('America/Argentina/Buenos_Aires').at(-1)]).toEqual(['08:00', '12:30']);
+    });
+    it('an Israeli number can be written to every working day, wherever it is', () => {
+      const HALVES = ['19:30', '09:00', '09:30', '10:00', '11:00', '13:00', '15:00', '17:00', '18:30'];
+      const open = (z, d, off) => HALVES.some(t => mayWriteNow({ Phone: IL, 'Time Zone': z }, true, new Date(`${d}T${t}:00${off}`)));
+      for (const z of ZONES) for (const [d, off] of [['2027-01-04', '+02:00'], ['2027-07-05', '+03:00']]) expect(open(z, d, off), `${z} ${d}`).toBe(true);
+    }, 20000);
+    it('the calendar page says whose hours they are, on every site', async () => {
+      vi.setSystemTime(new Date('2027-01-03T08:00:00Z'));
+      const d = (await run(slots, { body: { date: DAY, expedition: 'Kazbek', phone: IL, tz: 'Asia/Bangkok' } })).data;
+      expect(d.clock).toEqual({ he: 'שעון תאילנד', en: 'Thailand Time', de: 'Thailand', es: 'hora de Tailandia' });
+      expect(d.slots.at(-1)).toBe('17:00');
+      expect((await run(slots, { body: { date: DAY, expedition: 'Kazbek', phone: IL, tz: 'Europe/Athens' } })).data).toEqual({ slots: GRID });
+      expect(readFileSync('src/components/web_v2/BookingWidget.jsx', 'utf8')).toContain('(their.clock[currentLang()] || their.clock.en)');
+    });
+    it('a call at eight in the morning in London: the evening before, there', () => {
+      const eve = (phone, now) => eveReminder({ phone, device: 'Europe/London', date: DAY, time: '10:00', createdTime: '2027-01-01T10:00:00Z', now: new Date(now) });
+      expect([eve(UK, '2027-01-03T18:30:00Z'), eve(UK, '2027-01-04T06:00:00Z')]).toEqual([true, false]);
+      expect([eve(IL, '2027-01-03T17:30:00Z'), eve(IL, '2027-01-03T19:30:00Z')]).toEqual([true, false]);
+      expect(eveReminder({ phone: IL, device: 'Asia/Bangkok', date: DAY, time: '10:00', now: new Date('2027-01-03T17:30:00Z') })).toBe(null);   // 15:00 there: two hours ahead
+    });
+    it('while Israel sleeps, a foreign number with a clock of its own is read too', () => {
+      expect(OWN_CLOCK_FORMULA).toContain("AND({Time Zone}!='',LEFT(REGEX_REPLACE({Phone}&'','[^0-9]',''),3)!='972')");
+      const au = { Phone: '+61412345678', 'Time Zone': 'Australia/Sydney' };
+      expect(mayWriteNow(au, false, new Date('2027-01-04T00:00:00Z'))).toBe(true);    // 11:00 there, two in the morning here
+      expect(mayWriteNow(au, true, new Date('2027-01-04T12:00:00Z'))).toBe(false);    // 23:00 there
     });
   });
 
