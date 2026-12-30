@@ -994,7 +994,7 @@ export const CARD_EXPS = [
     "country": "Morocco",
     "countryHe": "מרוקו",
     "flag": "🇲🇦",
-    "img": "/images/cards/toubkal-summit.webp",
+    "img": "/images/cards/toubkal-dawn.webp",
     "grad": "linear-gradient(135deg,#b45309,#92400e,#451a03)",
     "elevNum": 4167,
     "type": "Climbing",
