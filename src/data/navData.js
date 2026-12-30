@@ -939,7 +939,7 @@ export const CARD_EXPS = [
     "airtableEvents": [
       "Rwenzori"
     ],
-    "groupCapacity": 12
+    "groupCapacity": 15
   },
   {
     "id": 27,
@@ -1007,7 +1007,7 @@ export const CARD_EXPS = [
     "airtableEvents": [
       "Toubkal"
     ],
-    "groupCapacity": 12
+    "groupCapacity": 15
   },
   {
     "id": 30,
