@@ -99,7 +99,7 @@ export const LINES = {
  'Nepal 90-day visa fees - $125 per person': ['Visagebühr für Nepal (90 Tage): 125 $ pro Person', 'Visado de Nepal (90 días): 125 $ por persona'],
  'Online preparation call with your group before departure': ['Online-Vorbereitungsgespräch mit Ihrer Gruppe vor der Abreise', 'Llamada de preparación en línea con tu grupo antes de salir'],
  'Optional extras:': ['Optionale Extras:', 'Extras opcionales:'],
- 'Personal expenses, such as drinks, alcohol, laundry, gifts, internet and more': ['Persönliche Ausgaben, etwa Getränke, Alkohol, Wäsche, Geschenke, Internet und mehr', 'Gastos personales, como bebidas, alcohol, lavandería, regalos, internet y más'],
+ 'Personal expenses, such as alcohol, laundry, gifts, internet and more': ['Persönliche Ausgaben, etwa Alkohol, Wäsche, Geschenke, Internet und mehr', 'Gastos personales, como alcohol, lavandería, regalos, internet y más'],
  'Personal gear - clothing and footwear': ['Persönliche Ausrüstung: Kleidung und Schuhe', 'Equipo personal: ropa y calzado'],
  'Personal gear - clothing, footwear and summit boots': ['Persönliche Ausrüstung: Kleidung, Schuhe und Gipfelschuhe', 'Equipo personal: ropa, calzado y botas de cumbre'],
  'Personal gear - clothing, footwear, climbing gear and summit boots': ['Persönliche Ausrüstung: Kleidung, Schuhe, Kletterausrüstung und Gipfelschuhe', 'Equipo personal: ropa, calzado, material de escalada y botas de cumbre'],

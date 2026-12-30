@@ -2292,13 +2292,13 @@
    "src": "/images/gallery/toubkal/23.webp",
    "thumb": "/images/gallery/toubkal/thumbs/23.webp",
    "w": 1500,
-   "h": 1000
+   "h": 844
   },
   {
    "src": "/images/gallery/toubkal/24.webp",
    "thumb": "/images/gallery/toubkal/thumbs/24.webp",
    "w": 1500,
-   "h": 1001
+   "h": 1000
   },
   {
    "src": "/images/gallery/toubkal/25.webp",
@@ -2316,13 +2316,13 @@
    "src": "/images/gallery/toubkal/27.webp",
    "thumb": "/images/gallery/toubkal/thumbs/27.webp",
    "w": 1500,
-   "h": 1001
+   "h": 1000
   },
   {
    "src": "/images/gallery/toubkal/28.webp",
    "thumb": "/images/gallery/toubkal/thumbs/28.webp",
    "w": 1500,
-   "h": 1343
+   "h": 998
   },
   {
    "src": "/images/gallery/toubkal/29.webp",
@@ -2340,89 +2340,29 @@
    "src": "/images/gallery/toubkal/31.webp",
    "thumb": "/images/gallery/toubkal/thumbs/31.webp",
    "w": 1500,
-   "h": 1058
+   "h": 1000
   },
   {
    "src": "/images/gallery/toubkal/32.webp",
    "thumb": "/images/gallery/toubkal/thumbs/32.webp",
-   "w": 1500,
-   "h": 998
+   "w": 1200,
+   "h": 1500
   },
   {
    "src": "/images/gallery/toubkal/33.webp",
    "thumb": "/images/gallery/toubkal/thumbs/33.webp",
-   "w": 1500,
-   "h": 866
+   "w": 1200,
+   "h": 1500
   },
   {
    "src": "/images/gallery/toubkal/34.webp",
    "thumb": "/images/gallery/toubkal/thumbs/34.webp",
-   "w": 1500,
-   "h": 1000
+   "w": 1125,
+   "h": 1500
   },
   {
    "src": "/images/gallery/toubkal/35.webp",
    "thumb": "/images/gallery/toubkal/thumbs/35.webp",
-   "w": 1500,
-   "h": 1125
-  },
-  {
-   "src": "/images/gallery/toubkal/36.webp",
-   "thumb": "/images/gallery/toubkal/thumbs/36.webp",
-   "w": 1500,
-   "h": 1000
-  },
-  {
-   "src": "/images/gallery/toubkal/37.webp",
-   "thumb": "/images/gallery/toubkal/thumbs/37.webp",
-   "w": 1500,
-   "h": 1000
-  },
-  {
-   "src": "/images/gallery/toubkal/38.webp",
-   "thumb": "/images/gallery/toubkal/thumbs/38.webp",
-   "w": 1500,
-   "h": 1000
-  },
-  {
-   "src": "/images/gallery/toubkal/39.webp",
-   "thumb": "/images/gallery/toubkal/thumbs/39.webp",
-   "w": 1500,
-   "h": 1125
-  },
-  {
-   "src": "/images/gallery/toubkal/40.webp",
-   "thumb": "/images/gallery/toubkal/thumbs/40.webp",
-   "w": 1200,
-   "h": 1500
-  },
-  {
-   "src": "/images/gallery/toubkal/41.webp",
-   "thumb": "/images/gallery/toubkal/thumbs/41.webp",
-   "w": 1200,
-   "h": 1500
-  },
-  {
-   "src": "/images/gallery/toubkal/42.webp",
-   "thumb": "/images/gallery/toubkal/thumbs/42.webp",
-   "w": 1125,
-   "h": 1500
-  },
-  {
-   "src": "/images/gallery/toubkal/43.webp",
-   "thumb": "/images/gallery/toubkal/thumbs/43.webp",
-   "w": 1125,
-   "h": 1500
-  },
-  {
-   "src": "/images/gallery/toubkal/44.webp",
-   "thumb": "/images/gallery/toubkal/thumbs/44.webp",
-   "w": 1000,
-   "h": 1500
-  },
-  {
-   "src": "/images/gallery/toubkal/45.webp",
-   "thumb": "/images/gallery/toubkal/thumbs/45.webp",
    "w": 1000,
    "h": 1500
   }
