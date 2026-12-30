@@ -4158,7 +4158,6 @@ Join us for the climb to the roof of North Africa, and take a meaningful part in
       'כל מה שלא צוין בחלק הכלול בטיפוס',
       'תוספות (לא חובה):',
       'חדר יחיד בריאד במרקש - 225€ ל-4 הלילות',
-      'חדר יחיד בבקתות - 180€ לכל תקופת הטיפוס',
     ],
     includedEn: [
       'Gift kit - cap and dry-fit shirt!',
@@ -4194,7 +4193,6 @@ Join us for the climb to the roof of North Africa, and take a meaningful part in
       'Anything not listed in the included section',
       'Optional extras:',
       'Single room at the riad in Marrakech - €225 for the 4 nights',
-      'Single room in the mountain huts - €180 for the entire climb',
     ],
     safety: ['מדריכי הרים מקומיים מוסמכים', 'שני מדריכים בקבוצה של 10 ומעלה', 'תכנית פינוי חירום'],
     dates: [],
