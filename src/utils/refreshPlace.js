@@ -37,3 +37,15 @@ export function stayPutOnRefresh() {
   }, STEP_MS);
   HANDS.forEach(h => window.addEventListener(h, stop, { passive: true }));
 }
+
+/** The page leaves its picture for a refresh (public/same-picture.js). Brought after the page has loaded, so no visitor waits for it. */
+export function keepPictureForRefresh() {
+  const bring = () => {
+    if (window.__haPicture) return;
+    const s = document.createElement('script');
+    s.src = '/same-picture.js'; s.async = true; s.setAttribute('data-keep', 'tab');
+    document.head.appendChild(s);
+  };
+  const later = () => ('requestIdleCallback' in window ? requestIdleCallback(bring, { timeout: 2000 }) : setTimeout(bring, 300));
+  if (document.readyState === 'complete') later(); else window.addEventListener('load', later, { once: true });
+}

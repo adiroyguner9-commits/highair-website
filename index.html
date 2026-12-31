@@ -24,6 +24,15 @@
       })();
     </script>
 
+    <!-- A refresh shows the page as it was until the new one is complete (public/same-picture.js; owner, 31 Dec 2026).
+         Read here only on a refresh that has a picture; a visitor's first page never waits for it (main.jsx brings it later). -->
+    <script>
+      try {
+        if (performance.getEntriesByType('navigation')[0].type === 'reload' && sessionStorage.getItem('ha-picture'))
+          document.write('<script src="/same-picture.js" data-keep="tab"><\/script>');
+      } catch (e) { /* the ordinary start */ }
+    </script>
+
     <title>HighAir Expeditions | משלחות טיפוס הרים וטרקים בעולם</title>
     <meta name="description" content="HighAir Expeditions - משלחות טיפוס הרים וטרקים בארץ ובעולם. קילימנג׳רו, אוורסט בייס קמפ, אנאפורנה, אלברוס, אקונקגואה ועוד - בשילוב תרומה למלחמה בסרטן." />
     <meta name="robots" content="index, follow" />
