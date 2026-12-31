@@ -12,7 +12,7 @@
   if (W.top !== W || W.__haPicture) return;
   var worker = !!(D.currentScript && D.currentScript.getAttribute('data-keep') === 'worker');
   var KEY = 'ha-picture', GROUND = 'ha-ground', FRESH_MS = 60000, GIVE_UP_MS = 7000, QUIET_MS = 220, ASK_MS = 400;
-  var LATE = '.skeleton,[aria-busy="true"]';
+  var LATE = '.skeleton,[aria-busy="true"],#ha-pre';   // #ha-pre: the website's first drawing of a page, before its code
   var api = W.__haPicture = { shown: false };
 
   function reload() { try { return performance.getEntriesByType('navigation')[0].type === 'reload'; } catch (e) { return false; } }
@@ -68,7 +68,7 @@
     return best;
   }
   function take() {
-    var root = D.getElementById('root'); if (!root || !root.firstElementChild || root.querySelector('[aria-label="Loading"][aria-busy="true"]')) return null;
+    var root = D.getElementById('root'); if (!root || !root.firstElementChild || root.querySelector('[aria-label="Loading"][aria-busy="true"],#ha-pre')) return null;
     var html = [].filter.call(D.body.children, function (n) { return n === root || (worker && !/^(SCRIPT|STYLE|NOSCRIPT|LINK)$/.test(n.tagName) && n.id !== 'ha-splash' && n.id !== KEY); })
       .map(function (n) { var c = still(n); if (n === root) { c.removeAttribute('id'); c.setAttribute('data-root', ''); } return c.outerHTML; }).join('');
     return { at: Date.now(), path: location.pathname + location.search, w: W.innerWidth, top: W.scrollY, html: html, css: rules(), page: attrs(H), body: attrs(D.body), back: solid(getComputedStyle(D.body).background) || ground() };
@@ -100,7 +100,7 @@
   function show(p) {
     if (!p || api.shown || Date.now() - p.at > FRESH_MS || p.path !== location.pathname + location.search || Math.abs(p.w - W.innerWidth) > 1) return;
     withBody(function () {
-      var root = D.getElementById('root'); if (root && root.firstElementChild && !root.querySelector(LATE) && !root.querySelector('[aria-busy]')) return;   // the page is quicker than its picture
+      var root = D.getElementById('root'); if (worker && root && root.firstElementChild && !root.querySelector(LATE) && !root.querySelector('[aria-busy]')) return;   // the page is quicker than its picture
       api.shown = true;
       /* the marks the styles hang on (day or night, a wide frame): put on now, and taken off again if the page did not set them itself */
       var mine = [], claimed = {};
@@ -128,7 +128,7 @@
       function inView(n) { var r = n.getBoundingClientRect(); return r.width > 0 && r.height > 0 && r.bottom > 0 && r.top < W.innerHeight && r.right > 0 && r.left < W.innerWidth; }
       function moving() { try { return D.getAnimations().some(function (a) { var e = a.effect, n = e && e.target; return a.playState === 'running' && n && !pic.contains(n) && e.getComputedTiming().iterations !== Infinity && inView(n); }); } catch (e) { return false; } }
       function waits() {   // what the page under it still waits for, in a word; '' = complete
-        if (!root || !root.firstElementChild) return 'code';
+        if (!root || !root.firstElementChild || root.querySelector('#ha-pre')) return 'code';
         if (Date.now() - last < QUIET_MS) return 'changing';
         if ([].some.call(root.querySelectorAll(LATE), inView)) return 'data';
         if ([].some.call(root.querySelectorAll('img'), function (n) { return !n.complete && inView(n); })) return 'photos';
