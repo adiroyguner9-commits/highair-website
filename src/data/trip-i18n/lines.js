@@ -37,6 +37,8 @@ export const LINES = {
  'Accommodation in double tents with mattresses during the trek': ['Übernachtung in Doppelzelten mit Isomatten während des Treks', 'Alojamiento en tiendas dobles con colchonetas durante el trek'],
  'Accommodation in guesthouses and huts in shared rooms throughout the trek': ['Übernachtung in Gästehäusern und Hütten in Mehrbettzimmern während des ganzen Treks', 'Alojamiento en casas de huéspedes y refugios en habitaciones compartidas durante todo el trek'],
  'Accommodation in single tents during the climb': ['Übernachtung in Einzelzelten während der Besteigung', 'Alojamiento en tiendas individuales durante el ascenso'],
+ 'Accommodation in single tents at base camp': ['Übernachtung in Einzelzelten im Basislager', 'Alojamiento en tiendas individuales en el campo base'],
+ 'Accommodation in double tents at the high camps': ['Übernachtung in Doppelzelten in den Hochlagern', 'Alojamiento en tiendas dobles en los campos altos'],
  'Additional porters, beyond the 20 kg included in the program': ['Zusätzliche Träger über die im Programm enthaltenen 20 kg hinaus', 'Porteadores adicionales, más allá de los 20 kg incluidos en el programa'],
  'Airport transfers to the hotel in Addis Ababa and back': ['Flughafentransfers zum Hotel in Addis Abeba und zurück', 'Traslados del aeropuerto al hotel en Adís Abeba y de vuelta'],
  'Airport transfers to the hotel in Cheget and back': ['Flughafentransfers zum Hotel in Tscheget und zurück', 'Traslados del aeropuerto al hotel en Cheget y de vuelta'],
