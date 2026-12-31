@@ -4250,7 +4250,7 @@ Join us for the climb to the roof of North Africa, and take a meaningful part in
     importantToNoteEn: [
       'The climb runs in groups of up to 15 participants only!',
       'A HighAir team member travels with the group, and the local guides lead the walking in the mountains!',
-      'Certified local English-speaking mountain guides lead the group throughout, two guides for groups of 10 and more!',
+      'Certified local English-speaking mountain guides lead the group throughout!',
       'In the mountain huts you sleep in shared rooms with other climbers!',
       'No previous climbing experience is needed, but good walking fitness is. You climb about 1350m on the day of the Aguelzim pass, and about 960m on a stony trail on summit day!',
       'You walk with a light day pack. Mules carry the big bags!',
