@@ -129,6 +129,7 @@ export const LINES = {
  'Standing tent at base camp, all 5 nights - $180 per person per night': ['Stehzelt im Basislager, alle 5 Nächte: 180 $ pro Person und Nacht', 'Tienda alta en el campo base, las 5 noches: 180 $ por persona y noche'],
  'Sleeping bag': ['Schlafsack', 'Saco de dormir'],
  'Snowcat on summit day, up to 5,100 m - $350 per person': ['Pistenraupe am Gipfeltag bis 5100 m: 350 $ pro Person', 'Máquina pisanieves el día de cumbre, hasta 5100 m: 350 $ por persona'],
+ 'Solo tent during the climb - $100/night': ['Einzelzelt während der Besteigung: 100 $ pro Nacht', 'Tienda individual durante el ascenso: 100 $ por noche'],
  'Solo tent during the climb - €90 for the entire climb': ['Einzelzelt während der Besteigung: 90 € für die gesamte Besteigung', 'Tienda individual durante el ascenso: 90 € por todo el ascenso'],
  'Solo tent during the trek - $100 for the entire trek': ['Einzelzelt während des Treks: 100 $ für den gesamten Trek', 'Tienda individual durante el trek: 100 $ por todo el trek'],
  'Summit bonus for the guides - $1,500 per person': ['Gipfelbonus für die Guides: 1500 $ pro Person', 'Bonus de cumbre para los guías: 1500 $ por persona'],
