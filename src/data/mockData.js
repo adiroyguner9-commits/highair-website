@@ -4114,8 +4114,8 @@ Join us for a trek in the heart of the Caucasus, and take a meaningful part in t
   {
     /* Toubkal, 8 days with Toubkal Guide of Imlil: the WESTERN route (owner, 24 Dec 2026: "זו היא הכי טובה ואנחנו נעשה אותה"),
        his own six days of September with a first night in Marrakech, a second night at the refuge and two days
-       around Marrakech; all inclusive. Since 25 Dec 2026: an Israeli escort of ours on this trip (owner: "אנחנו נוסעים עם
-       מלווה ישראלי"; since 29 Dec the Rwenzori has one too) and the price after the supplier's all-inclusive quote. The first version went east, through Oukaimeden and Tacheddirt. Kilometres
+       around Marrakech; all inclusive. No Israeli escort (owner, 31 Dec 2026: "תוריד את המלווה הישראלי"; the Rwenzori
+       still has one), and the price after the supplier's all-inclusive quote. The first version went east, through Oukaimeden and Tacheddirt. Kilometres
        and metres are measured on the map, the hours are ours until the supplier confirms them. Photos are
        Unsplash stock (not ours, never stamped). */
     id: 29, slug: 'toubkal', name: 'Mount Toubkal', nameHe: 'טיפוס לטובקאל', nameEn: 'Mount Toubkal', country: 'Morocco', countryHe: 'מרוקו', flag: '🇲🇦',
@@ -4129,14 +4129,14 @@ Join us for a trek in the heart of the Caucasus, and take a meaningful part in t
     ogImage: '/images/og/toubkal-dawn.jpg',
     seoTitle:       'HighAir Expeditions | טיפוס לטובקאל',
     seoTitleEn:     'Climb Mount Toubkal, Morocco | HighAir Expeditions',
-    seoDescription: 'טיפוס לטובקאל, 4167 מ׳, ההר הגבוה בצפון אפריקה: 8 ימים, 4 ימי הליכה בהרי האטלס דרך מעבר אגלזים, אסאוירה שעל האוקיינוס ומרקש. הכל כלול, עם מלווה ישראלי, קבוצה עד 15.',
+    seoDescription: 'טיפוס לטובקאל, 4167 מ׳, ההר הגבוה בצפון אפריקה: 8 ימים, 4 ימי הליכה בהרי האטלס דרך מעבר אגלזים, אסאוירה שעל האוקיינוס ומרקש. הכל כלול, קבוצה עד 15.',
     seoDescriptionEn: 'Climb Mount Toubkal (4167m), the highest mountain in North Africa: 8 days, 4 hiking days in the High Atlas over the Aguelzim pass, Essaouira on the Atlantic and Marrakech. All inclusive, groups up to 15.',
     grad: 'linear-gradient(135deg,#b45309,#92400e,#451a03)',
     desc: `טובקאל, 4167 מ׳, הוא ההר הגבוה בצפון אפריקה, והדרך אליו עוברת בלב הרי האטלס של מרוקו. אנחנו עולים אליו מהצד המערבי והשקט, דרך עמק אזאדן ומעבר אגלזים, ולא בשביל העמוס שבו עולים רוב המטיילים.
 
 במהלך 8 ימים, 4 מהם עם הליכה, הולכים מאימליל אל בקתת תמסולט והמפלים שלידה, חוצים את מעבר אגלזים, 3550 מ׳, ומגיעים לבקתת מופלון, 3207 מ׳, שלמרגלות הפסגה. המעבר הגבוה נותן לגוף זמן להתרגל, וביום הפסגה יוצאים לפנות בוקר מהבקתה, מטפסים כ-960 מ׳ ומגיעים לפסגה, עם נוף אל כל הרי האטלס.
 
-לפני ההר יש יום במרקש, עם סיור מודרך בעיר העתיקה, בשווקים וברובע היהודי, וזמן להתארגן ולעבור על הציוד. אחרי ההר מחכה יום אחר לגמרי באסאוירה, מוגדור בשמה הישן, עיר חוף על האוקיינוס האטלנטי עם נמל דייגים, חומות ורוח מהים. הכל כלול, מהנחיתה ועד הטיסה חזרה, ומלווה ישראלי שלנו נמצא עם הקבוצה לכל אורך הדרך.
+לפני ההר יש יום במרקש, עם סיור מודרך בעיר העתיקה, בשווקים וברובע היהודי, וזמן להתארגן ולעבור על הציוד. אחרי ההר מחכה יום אחר לגמרי באסאוירה, מוגדור בשמה הישן, עיר חוף על האוקיינוס האטלנטי עם נמל דייגים, חומות ורוח מהים. הכל כלול, מהנחיתה ועד הטיסה חזרה.
 
 הצטרפו אלינו לטיפוס אל גג צפון אפריקה, וקחו חלק משמעותי במאבק במחלת הסרטן!`,
     highlights: ['פסגת טובקאל 4167 מ׳', 'מעבר אגלזים 3550 מ׳', 'אסאוירה על חוף האוקיינוס', 'מרקש והעיר העתיקה'],
@@ -4157,7 +4157,6 @@ Join us for the climb to the roof of North Africa, and take a meaningful part in
       'לינה בבקתות בחדרים משותפים לכל אורך הטיפוס',
       '3 ארוחות מלאות ביום לכל אורך הטיפוס',
       'מדריכים מקומיים מקצועיים דוברי אנגלית',
-      'מלווה ישראלי מטעם HighAir לכל אורך הטיול',
       'פרדות לנשיאת הציוד האישי (עד 15 ק״ג לאדם)',
       'מקלחות ושירותים משותפים בבקתות',
       'סיור מודרך במרקש, כולל דמי כניסה',
@@ -4191,7 +4190,6 @@ Join us for the climb to the roof of North Africa, and take a meaningful part in
       'Mountain hut accommodation in shared rooms throughout the climb',
       '3 full meals per day (breakfast, lunch and dinner) throughout the climb',
       'Professional local English-speaking guides',
-      'A HighAir team member with the group throughout the trip',
       'Mules to carry personal gear (up to 15 kg per person)',
       'Shared showers and toilets in the mountain huts',
       'A guided tour of Marrakech, entrance fees included',
@@ -4224,7 +4222,7 @@ Join us for the climb to the roof of North Africa, and take a meaningful part in
     seasons: ['מאי-ספטמבר'],
     seasonsEn: ['May-September'],
     itinerary: [
-      { day: 1, title: 'ברוכים הבאים למרוקו!', desc: 'טסים מתל אביב למרקש, העיר האדומה שלמרגלות הרי האטלס. בשדה התעופה מחכה לנו הצוות המקומי, ומשם נסיעה קצרה אל הריאד, בית מרוקאי מסורתי סביב חצר פנימית. אחרי קבלת החדרים יש זמן לנוח ולצאת אל סמטאות העיר העתיקה ואל כיכר ג׳מע אל פנא, שמתמלאת לקראת הערב בדוכני אוכל, מוזיקאים ומספרי סיפורים.\n\nבערב נפגשים עם חברי הקבוצה ועם המלווה הישראלי שלנו לארוחת ערב.', travelTime: 'נסיעה קצרה משדה התעופה לריאד במרקש', accommodation: 'ריאד Nesma במרקש או דומה לו' },
+      { day: 1, title: 'ברוכים הבאים למרוקו!', desc: 'טסים מתל אביב למרקש, העיר האדומה שלמרגלות הרי האטלס. בשדה התעופה מחכה לנו הצוות המקומי, ומשם נסיעה קצרה אל הריאד, בית מרוקאי מסורתי סביב חצר פנימית. אחרי קבלת החדרים יש זמן לנוח ולצאת אל סמטאות העיר העתיקה ואל כיכר ג׳מע אל פנא, שמתמלאת לקראת הערב בדוכני אוכל, מוזיקאים ומספרי סיפורים.\n\nבערב נפגשים עם חברי הקבוצה לארוחת ערב.', travelTime: 'נסיעה קצרה משדה התעופה לריאד במרקש', accommodation: 'ריאד Nesma במרקש או דומה לו' },
       { day: 2, title: 'סיור במרקש, התארגנות ומעבר על ציוד', desc: 'אחרי ארוחת הבוקר יוצאים לסיור מודרך במרקש, בדרך כלל מ-9:00 עד 13:00: סמטאות העיר העתיקה, ארמון באהיה, קברי הסעדים, כיכר ג׳מע אל פנא, השווקים הצבעוניים והרובע היהודי, המלאח, עם סיפורה של הקהילה היהודית הגדולה שחיה כאן.\n\nאחר הצהריים מתארגנים לקראת הטיפוס: תדריך קצר, מעבר על הציוד ואריזת התיקים להרים. אם חסר משהו, זה הזמן להשלים. בערב נפגשים לארוחת ערב.', accommodation: 'ריאד Nesma במרקש או דומה לו' },
       { day: 3, title: 'מרקש - אימליל - בקתת תמסולט (2250 מ׳)', desc: 'אחרי ארוחת הבוקר נוסעים כשעה וחצי ממרקש אל הרי האטלס, לאימליל, הכפר שממנו יוצאים רוב הטיפוסים לטובקאל. כאן פוגשים את הפרדות ואת צוות הפרדות, מעמיסים את התיקים הגדולים, ומתחילים ללכת עם תיק קל.\n\nמטפסים בין עצי אגוז וערער אל מעבר טיזי מזיק, 2480 מ׳, ומשם יורדים אל עמק אזאדן השקט ואל בקתת תמסולט. ליד הבקתה נמצאים מפלי תמסולט, ואפשר לצאת אליהם בהליכה קצרה לפני ארוחת הערב.', travelTime: 'כשעה וחצי נסיעה ממרקש לאימליל', distance: '10 ק"מ', duration: '5 עד 6 שעות', elevationGain: '+800 מ׳ עלייה', elevationLoss: '-310 מ׳ ירידה', accommodation: 'בקתת תמסולט' },
       { day: 4, title: 'בקתת תמסולט - מעבר אגלזים - בקתת מופלון (3207 מ׳)', desc: 'היום המאתגר והיפה של הדרך אל ההר. יוצאים מוקדם, חולפים על פני המפלים, ומטפסים בשביל מתפתל שעולה מתוך העמק הירוק אל נוף אלפיני חשוף, עם עצירות למנוחה ולתצפית.\n\nבמעבר אגלזים, 3550 מ׳, נפתח הנוף אל רכס האטלס הגבוה ואל הטובקאל עצמו. הגוף מקבל כאן טעימה ראשונה מהגובה, ואז יורדים אל בקתת מופלון, 3207 מ׳, שלמרגלות הטובקאל, לארוחת ערב חמה ולתדריך לקראת הפסגה.', distance: '12 ק"מ', duration: 'כ-7 שעות', elevationGain: '+1350 מ׳ עלייה', elevationLoss: '-400 מ׳ ירידה', accommodation: 'בקתת מופלון' },
@@ -4235,7 +4233,6 @@ Join us for the climb to the roof of North Africa, and take a meaningful part in
     ],
     importantToNote: [
       'הטיפוס מתבצע בקבוצה עד 15 משתתפים בלבד!',
-      'עם הקבוצה יוצא מלווה ישראלי מטעם HighAir, ואת ההליכה בהרים מובילים המדריכים המקומיים!',
       'צוות מקומי ומנוסה עם מדריכים דוברי אנגלית, ניסיון רב בהובלת קבוצות בהרים, מעניקים ליווי מקצועי וחוויה אותנטית!',
       'על כל מטייל להישמע להוראות הצוות ולשמור על אחריותו וביטחונו האישי לאורך כל המסע!',
       'הצהרת בריאות חתומה נדרשת כתנאי ליציאה למסע, ובמקרים מסוימים גם אישור רופא, על מנת לוודא התאמה ובריאות המטיילים!',
@@ -4249,7 +4246,6 @@ Join us for the climb to the roof of North Africa, and take a meaningful part in
     ],
     importantToNoteEn: [
       'The climb runs in groups of up to 15 participants only!',
-      'A HighAir team member travels with the group, and the local guides lead the walking in the mountains!',
       'Certified local English-speaking mountain guides lead the group throughout!',
       'In the mountain huts you sleep in shared rooms with other climbers!',
       'No previous climbing experience is needed, but good walking fitness is. You climb about 1350m on the day of the Aguelzim pass, and about 960m on a stony trail on summit day!',
@@ -4261,7 +4257,7 @@ Join us for the climb to the roof of North Africa, and take a meaningful part in
       'In the event of an early descent from the mountain, for any reason, all additional costs involved are the traveler\'s responsibility, such as extra hotel nights, meals, and any required flight changes.',
     ],
     itineraryEn: [
-      { day: 1, title: 'Welcome to Morocco!', desc: 'Land in Marrakech, the red city at the foot of the Atlas Mountains. Our local team is waiting at the airport, and from there it is a short drive to the riad, a traditional Moroccan house around an inner courtyard. After check-in there is time to rest and to step out into the alleys of the old city and Jemaa el-Fnaa square, which fills towards evening with food stalls, musicians and storytellers.\n\nIn the evening meet your group and our HighAir team member for dinner.', travelTime: 'A short drive from the airport to the riad in Marrakech', accommodation: 'Riad Nesma, Marrakech (or similar)' },
+      { day: 1, title: 'Welcome to Morocco!', desc: 'Land in Marrakech, the red city at the foot of the Atlas Mountains. Our local team is waiting at the airport, and from there it is a short drive to the riad, a traditional Moroccan house around an inner courtyard. After check-in there is time to rest and to step out into the alleys of the old city and Jemaa el-Fnaa square, which fills towards evening with food stalls, musicians and storytellers.\n\nIn the evening meet your group for dinner.', travelTime: 'A short drive from the airport to the riad in Marrakech', accommodation: 'Riad Nesma, Marrakech (or similar)' },
       { day: 2, title: 'Marrakech Tour, Getting Ready and Gear Check', desc: 'After breakfast set out on a guided tour of Marrakech, usually from 9:00 to 13:00: the alleys of the old city, the Bahia Palace, the Saadian Tombs, Jemaa el-Fnaa square, the colourful markets and the Jewish quarter, the Mellah, with the story of the large Jewish community that lived here.\n\nIn the afternoon get ready for the climb: a short briefing, a gear check and packing the bags for the mountains. If anything is missing, this is the time to get it. In the evening we meet for dinner.', accommodation: 'Riad Nesma, Marrakech (or similar)' },
       { day: 3, title: 'Marrakech - Imlil - Tamsoult Refuge (2250m)', desc: 'After breakfast drive about an hour and a half from Marrakech into the Atlas Mountains, to Imlil, the village where most Toubkal climbs begin. Here you meet the mules and their team, load the big bags, and start walking with a light day pack.\n\nClimb among walnut and juniper trees to the Tizi Mzik pass, 2480m, and descend into the quiet Azzaden valley and to the Tamsoult refuge. The Tamsoult waterfalls are close to the refuge, a short walk away before dinner.', travelTime: 'About a 1.5-hour drive from Marrakech to Imlil', distance: '10 km', duration: '5 to 6 hours', elevationGain: '+800m gain', elevationLoss: '-310m loss', accommodation: 'Tamsoult refuge' },
       { day: 4, title: 'Tamsoult Refuge - Aguelzim Pass - Les Mouflons Refuge (3207m)', desc: 'The most demanding and most beautiful day on the way to the mountain. Leave early, pass the waterfalls, and climb a winding trail that rises out of the green valley into bare alpine country, with stops to rest and take in the view.\n\nAt the Aguelzim pass, 3550m, the view opens onto the High Atlas range and Toubkal itself. Your body gets its first taste of the altitude here, and then you descend to Les Mouflons refuge, 3207m, at the foot of Toubkal, for a hot dinner, the summit briefing and an early night.', distance: '12 km', duration: 'About 7 hours', elevationGain: '+1350m gain', elevationLoss: '-400m loss', accommodation: 'Les Mouflons refuge' },
