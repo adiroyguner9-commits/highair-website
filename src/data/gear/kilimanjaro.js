@@ -56,7 +56,7 @@ export default {
     "Headlamp + Batteries",
     "Hot Water Bottle / Heat Pack",
     "Quick-Dry Towel",
-    "Power Bank (20K + 10K mAh)",
+    "Power Bank (20,000 mAh)",
     "Universal Power Adapter"
    ]
   },
@@ -418,7 +418,7 @@ export default {
      "photo": "מגבת דרייפיט"
     },
     {
-     "t": "מטען נייד (20,000 + 10,000mAh)",
+     "t": "מטען נייד (20,000mAh)",
      "n": null,
      "rent": false,
      "tag": null,
@@ -971,8 +971,8 @@ export default {
   },
   {
    "product": "מטען נייד",
-   "name": "מטען נייד (20,000 + 10,000mAh)",
-   "d": "על ההר אין חשמל ואין גנרטורים, אלה תנאי שטח לגמרי. מטען של 20,000mAh ועוד אחד של 10,000mAh מספיקים בדרך כלל לכל המסע. יש לכם מטענים קטנים בבית? הביאו גם אותם. בטיסה הם בתיק היד.",
+   "name": "מטען נייד (20,000mAh)",
+   "d": "על ההר אין חשמל ואין גנרטורים, אלה תנאי שטח לגמרי. מטען של 20,000mAh מספיק בדרך כלל לכל המסע. יש לכם מטענים קטנים בבית? הביאו גם אותם. בטיסה הם בתיק היד.",
    "brands": "Anker, Xiaomi, Baseus",
    "badge": ""
   },
