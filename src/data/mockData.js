@@ -3799,7 +3799,7 @@ Join us on a journey to your first 7000m peak and take a meaningful part in the 
 
 Over 13 days, 8 of them on the mountain, every day brings a different world: a forest of monkeys and waterfalls, bamboo, heather trees wrapped in moss, valleys of giant lobelias, and at the end rock, ice and snow. The Kilembe route climbs slowly and gives your body time to adjust, and on summit day you set out at 2:30 in the morning, rope up and climb the glacier with one guide for every two climbers.
 
-And before the mountain, a morning you will not forget: a walk through Kibale forest on the trail of the chimpanzees, watching them up close, at home. Everything is included, from landing in Entebbe to the flight home, with the meals, the climbing gear and the sleeping bag, and one of our own team travels with the group all the way.
+And before the mountain, a morning you will not forget: a walk through Kibale forest on the trail of the chimpanzees, watching them up close, at home. Everything is included, from landing in Entebbe to the flight home, with the meals, the climbing gear and the sleeping bag.
 
 Join us for the climb to the Mountains of the Moon, and take a meaningful part in the fight against cancer!`,
     highlightsEn: ['Margherita Peak 5109m', 'A glacier near the equator', 'Chimpanzees of Kibale forest', 'Five vegetation zones'],
@@ -4140,7 +4140,7 @@ Join us for a trek in the heart of the Caucasus, and take a meaningful part in t
 
 Over 8 days, 4 of them on foot, you walk from Imlil to the Tamsoult refuge and the waterfalls beside it, cross the Aguelzim pass, 3550m, and reach Les Mouflons refuge, 3207m, at the foot of the summit. The high pass gives your body time to adjust, and on summit day you leave the refuge before dawn, climb about 960m and reach the summit, with a view over the whole Atlas range.
 
-Before the mountain there is a day in Marrakech, with a guided tour of the old city, the markets and the Jewish quarter, and time to get ready and check the gear. After the mountain comes a very different day in Essaouira, the old Mogador, a town on the Atlantic coast with a fishing harbour, ramparts and a sea wind. Everything is included, from landing to the flight home, and one of our own team travels with the group all the way.
+Before the mountain there is a day in Marrakech, with a guided tour of the old city, the markets and the Jewish quarter, and time to get ready and check the gear. After the mountain comes a very different day in Essaouira, the old Mogador, a town on the Atlantic coast with a fishing harbour, ramparts and a sea wind. Everything is included, from landing to the flight home.
 
 Join us for the climb to the roof of North Africa, and take a meaningful part in the fight against cancer!`,
     highlightsEn: ['Toubkal Summit 4167m', 'Aguelzim Pass 3550m', 'Essaouira on the Atlantic', 'Marrakech and its old city'],
